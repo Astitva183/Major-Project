@@ -7,6 +7,141 @@
   line-height: 1.5;
   font-size: 14px;
 }
+.career-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.career-page h1 {
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+.career-page .small-muted {
+  color: #435560;
+  font-size: 12px;
+}
+.career-search {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  margin: 28px 0;
+}
+.career-search label {
+  flex: 1;
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+.career-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #8696a0;
+  border-radius: 8px;
+  background: white;
+}
+.career-source,
+.career-state {
+  padding: 18px;
+  border-radius: 10px;
+  background: #eef3f6;
+  margin: 20px 0;
+}
+.career-source p {
+  margin: 0 0 10px;
+}
+.career-source small {
+  display: block;
+  color: #435560;
+}
+.career-results,
+.career-elements {
+  list-style: none;
+  padding: 0;
+}
+.career-results > li {
+  padding: 22px;
+  margin: 14px 0;
+  background: white;
+  border: 1px solid #d7e0e5;
+  border-radius: 10px;
+}
+.career-results h2 {
+  font-size: 20px;
+  margin: 5px 0 10px;
+}
+.career-results a,
+.career-source a,
+.career-state a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.career-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 25px 0;
+}
+.career-pagination .button {
+  border: 1px solid #8696a0;
+}
+.career-back {
+  display: inline-block;
+  margin: 20px 0;
+}
+.career-group {
+  border: 1px solid #d7e0e5;
+  border-radius: 10px;
+  background: white;
+  margin: 14px 0;
+  padding: 18px;
+}
+.career-group > summary {
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+}
+.career-group > summary span {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  margin: 4px 0;
+}
+.career-elements > li {
+  border-top: 1px solid #d7e0e5;
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}
+.career-elements h3 {
+  margin: 5px 0;
+}
+.career-elements summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.career-observation {
+  border-left: 3px solid #9bb9cc;
+  padding: 1px 14px;
+  margin: 15px 0;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .career-search {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .career-search input {
+    font-size: 16px;
+  }
+  .career-pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .career-results > li,
+  .career-group {
+    padding: 16px;
+  }
+}
 * {
   box-sizing: border-box;
 }

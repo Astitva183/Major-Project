@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Icon } from "./components/Icon";
-import { CareerDetailPage } from "./pages/CareerDetailPage";
+import { CareerBrowsePage } from "./pages/CareerBrowsePage";
 import { LearningPlanPage } from "./pages/LearningPlanPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { ResultsPage } from "./pages/ResultsPage";
@@ -8,7 +8,7 @@ import { ResultsPage } from "./pages/ResultsPage";
 const navigation = [
   { id: "profile", label: "Your profile", icon: "profile", upcoming: false },
   { id: "results", label: "Career results", icon: "results", upcoming: true },
-  { id: "career", label: "Career details", icon: "career", upcoming: true },
+  { id: "career", label: "Browse careers", icon: "career", upcoming: false },
   { id: "learning-plan", label: "Learning plan", icon: "plan", upcoming: true },
 ] as const;
 const readPage = () => window.location.hash.slice(1) || "profile";
@@ -23,7 +23,8 @@ export default function App() {
     window.addEventListener("hashchange", navigate);
     return () => window.removeEventListener("hashchange", navigate);
   }, []);
-  const current = navigation.find((item) => item.id === page);
+  const section = /^career(?:[/?]|$)/.test(page) ? "career" : page;
+  const current = navigation.find((item) => item.id === section);
   useEffect(() => {
     document.title = `Career Compass · ${current?.label ?? "Page not found"}`;
   }, [current]);
@@ -55,8 +56,8 @@ export default function App() {
             <a
               key={item.id}
               href={`#${item.id}`}
-              className={`nav-item ${page === item.id ? "active" : ""}`}
-              aria-current={page === item.id ? "page" : undefined}
+              className={`nav-item ${section === item.id ? "active" : ""}`}
+              aria-current={section === item.id ? "page" : undefined}
             >
               <Icon name={item.icon} />
               <span>{item.label}</span>
@@ -96,7 +97,7 @@ export default function App() {
             <ProfilePage />
           </div>
           {page === "results" ? <ResultsPage /> : null}
-          {page === "career" ? <CareerDetailPage /> : null}
+          {section === "career" ? <CareerBrowsePage route={page} /> : null}
           {page === "learning-plan" ? <LearningPlanPage /> : null}
           {!current ? (
             <section className="upcoming-page">

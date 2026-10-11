@@ -1,1 +1,1 @@
-"""Only health and profile validation are registered in the foundation."""
+"""Implemented health, profile validation and read-only career browsing routes."""

@@ -2,17 +2,17 @@
 
 **Using Knowledge Graphs, Retrieval-Augmented Generation, and Large Language Models.**
 
-Final-year major project for student career guidance across disciplines. Professional experience and a résumé are not required. **This repository implements the runnable foundation, profile semantics and an offline O*NET 31.0 import command:** validate a student profile and return its normalized form without saving it. It does not yet recommend careers.
+Final-year major project for student career guidance across disciplines. Professional experience and a résumé are not required. **This repository implements profile validation, offline O*NET 31.0 import and read-only career browsing:** validate an unsaved profile or explore sourced occupational facts. It does not yet recommend careers.
 
 Undergraduate students and India pathway guidance are **provisional** product assumptions. They do not restrict accepted disciplines or infer facts about a student. India is a visible, editable suggestion in the form, never an implicit server default.
 
 ## What works
 
-- FastAPI `GET /health`, `POST /profiles/validate`, and OpenAPI at `/docs`.
+- FastAPI `GET /health`, `POST /profiles/validate`, `GET /careers`, `GET /careers/{occupation_id}`, and OpenAPI at `/docs`.
 - Pydantic education, subjects, interests, skills, preferences, evidence, recommendation and feedback contracts.
 - Whitespace normalization, case-insensitive duplicate removal, bounded fields, useful errors, and explicit unknowns. This is textual cleanup, not ontology-based skill matching.
 - Responsive React form with typed API calls, loading/error/success states, and a normalized profile summary.
-- Upcoming Results, Career Detail and Learning Plan pages with no invented results.
+- Real occupation title/code search, paginated browsing and sourced detail views; Results and Learning Plan remain upcoming.
 - Central backend environment configuration, repository-root path resolution, and explicit development CORS.
 - Incomplete profiles, optional education, explicit unknown study status, separate skill possession/proficiency, optional activities/goals and target jurisdiction. Unanswered preferences remain distinct from explicit “No.”
 
@@ -68,6 +68,8 @@ npm.cmd run dev
 
 Open **http://127.0.0.1:5173**. Backend API docs: **http://127.0.0.1:8000/docs**. Stop either server with Ctrl+C. Ports are fixed; Vite fails rather than silently switching to an origin not allowed by CORS.
 
+To browse, first obtain and import the ignored **O*NET 31.0** catalogue using [these exact commands](docs/occupation_import.md#obtain-and-import-locally), then choose **Browse careers**. Profiles and health work without that catalogue. Career requests return a clear 503 if it is absent or fails integrity/schema checks. See [browsing, endpoint contracts and limitations](docs/career_browsing.md). No student profile is required for browsing.
+
 ## Configuration
 
 Root `.env` is backend-only. `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `NEO4J_URI`, `NEO4J_USERNAME` and `NEO4J_PASSWORD` are placeholders for future milestones; leave secrets blank. `PROFILE_DB_PATH`, `CHROMA_PATH` and `MODEL_MANIFEST_PATH` resolve from the repository root even when the process starts elsewhere. Reading configuration does not create files or connections.
@@ -115,7 +117,7 @@ These ranges are **not tested combinations or trained artifacts**. Pin and lock 
 
 - `frontend/`: React + Vite + TypeScript interface.
 - `backend/`: lightweight API, schemas and documented future services.
-- `scripts/`, `ml/`: documented future ingestion and experiment modules.
+- `scripts/`: working occupation importer and documented future utilities; `ml/`: future experiment modules.
 - `data/`, `storage/`, `artifacts/`: data policy and ignored local outputs.
 - `docs/`, `evaluation/`: architecture, decisions, data access, reuse, deployment and evaluation protocol.
 
@@ -127,4 +129,4 @@ See [the repository tree](docs/repository_tree.txt) and [verification record](do
 .\.venv\Scripts\python.exe -B -m scripts.import_onet --source-zip data/raw/db_31_0_text.zip --output-dir data/processed/onet-31.0 --retrieved-at 2026-10-11
 ```
 
-Use the actual download date for `--retrieved-at`. Read [the full acquisition/import guide](docs/occupation_import.md) for official URLs, checksum, terms, schema, counts and limitations. This loads local occupational facts only; the app still validates profiles and has no career API, search or ranking. O*NET is a US source, not evidence of Indian entry requirements. Undergraduate audience and India pathway focus remain provisional. The next application feature must be scoped separately; data labels, ranking policy and GCN/GMF obligations remain unresolved. No deployment, paid provisioning or push occurred.
+Use the actual download date for `--retrieved-at`. Read [the full acquisition/import guide](docs/occupation_import.md) for official URLs, checksum, terms, schema, counts and limitations. [Career browsing](docs/career_browsing.md) consumes this local catalogue; ranking is unimplemented. O*NET is a US source, not evidence of Indian entry requirements. Undergraduate audience and India pathway focus remain provisional. Data labels, ranking policy and academic GCN/GMF obligations remain unresolved. No deployment, paid provisioning or push occurred.

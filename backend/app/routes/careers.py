@@ -1,5 +1,76 @@
-"""Planned career detail API (not registered).
+"""Read-only career browsing; never personal ranking or eligibility assessment."""
 
-Input: a source-backed career identifier. Output: occupation facts, skills and
-education with provenance. Requires an imported catalogue and graph query service.
-"""
+from typing import Annotated
+
+from fastapi import APIRouter, HTTPException, Query, Request
+
+from backend.app.repositories.catalogue import CatalogueUnavailable
+from backend.app.schemas.careers import CareerDetailResponse, CareerListResponse
+
+router = APIRouter(prefix="/careers", tags=["careers"])
+
+
+def unavailable(exc):
+    message = (
+        "Occupation data is not installed. Import the local O*NET catalogue before browsing."
+        if exc.code == "catalogue_missing"
+        else "Local occupation data failed checks. Re-import the catalogue before browsing."
+    )
+    return HTTPException(status_code=503, detail={"code": exc.code, "message": message})
+
+
+@router.get("", response_model=CareerListResponse)
+def list_careers(
+    request: Request,
+    q: Annotated[str, Query(max_length=120)] = "",
+    page: Annotated[int, Query(ge=1, le=1_000_000)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=50)] = 20,
+):
+    try:
+        snapshot = request.app.state.catalogue.snapshot()
+    except CatalogueUnavailable as exc:
+        raise unavailable(exc) from exc
+    query = " ".join(q.split())
+    needle = query.casefold()
+    matches = [
+        item
+        for item in snapshot.summaries
+        if needle in snapshot.search_text[item.occupation_id] or needle in item.occupation_id
+    ]
+    total = len(matches)
+    pages = (total + page_size - 1) // page_size
+    start = (page - 1) * page_size
+    return CareerListResponse(
+        items=matches[start : start + page_size],
+        total=total,
+        page=page,
+        page_size=page_size,
+        total_pages=pages,
+        has_next=page < pages,
+        has_previous=page > 1 and pages > 0,
+        query=query,
+        generation=snapshot.generation,
+        source=snapshot.source,
+        attribution=snapshot.attribution,
+    )
+
+
+@router.get("/{occupation_id}", response_model=CareerDetailResponse)
+def career_detail(request: Request, occupation_id: str):
+    try:
+        repository = request.app.state.catalogue
+        snapshot = repository.snapshot()
+        if occupation_id not in snapshot.offsets:
+            raise HTTPException(
+                status_code=404,
+                detail={
+                    "code": "career_not_found",
+                    "message": "This occupation ID was not found.",
+                },
+            )
+        career = repository.detail(snapshot, occupation_id)
+    except CatalogueUnavailable as exc:
+        raise unavailable(exc) from exc
+    return CareerDetailResponse(
+        career=career, generation=snapshot.generation, attribution=snapshot.attribution
+    )

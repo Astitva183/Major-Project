@@ -1,6 +1,6 @@
 # Product definition draft
 
-Status: **profile semantics and offline occupation import implemented; recommendation product remains a draft**. Initial review 2026-10-02; updated 2026-10-11.
+Status: **profile semantics, offline occupation import and read-only career browsing implemented; recommendation product remains a draft**. Initial review 2026-10-02; updated 2026-10-11.
 
 This draft defines student career exploration and learning guidance. The profile semantics milestone is implemented under the user's provisional assumptions; catalogue import, ranking, training and deployment are outside that milestone. The companion [profile gap review](profile_gap_review.md) records the actual schema, affected tests and API compatibility implications.
 
@@ -21,7 +21,7 @@ The following labels distinguish evidence from intent throughout this document:
 - **Proposed:** a recommended product decision awaiting agreement, not current functionality.
 - **Unresolved:** information or a decision needed before the relevant milestone proceeds.
 
-**Observed:** [AGENTS.md](../AGENTS.md), [README](../README.md), [implementation status](implementation_status.md), [architecture](architecture.md) and the [profile endpoint](../backend/app/routes/profiles.py) describe a stateless validation foundation. The [profile form](../frontend/src/pages/ProfilePage.tsx) sends a profile and displays a normalized response, explicitly without saving it. Results, Career Detail and Learning Plan pages are placeholders. There is no working recommendation engine.
+**Observed:** [AGENTS.md](../AGENTS.md), [README](../README.md), [implementation status](implementation_status.md), [architecture](architecture.md) and the [profile endpoint](../backend/app/routes/profiles.py) describe stateless profile validation. The [profile form](../frontend/src/pages/ProfilePage.tsx) sends a profile and displays a normalized response, explicitly without saving it. [Read-only browsing](career_browsing.md) now supports title/code search and sourced occupation details without a profile. Results and Learning Plan pages remain placeholders. There is no working recommendation engine.
 
 **Observed:** the [schemas](../backend/app/schemas/recommendations.py) describe future recommendation/evidence contracts; their existence does not implement scoring, retrieval, or resource verification. [Data access](data_access.md), [reuse](reuse.md) and the [evaluation protocol](../evaluation/protocol.md) document future data requirements, not acquired student–career labels or measured recommendation performance. The [verification report](verification.md) records foundation and profile-semantics software checks, not career-relevance evaluation.
 
@@ -140,7 +140,7 @@ The offline importer has validated the complete chosen O*NET 31.0 release for it
 
 ## 7. Proposed acceptance criteria
 
-These are **whole-product acceptance requirements**, not claims that the recommendation product has passed. Profile-only portions of optionality/unknown handling are implemented and tested; career, ranking, resource and evaluation conditions remain future work. Software evidence is recorded separately in [verification](verification.md).
+These are **whole-product acceptance requirements**, not claims that the recommendation product has passed. Profile optionality/unknown handling and read-only occupational browsing are implemented and tested; personalized ranking, pathways, resources and evaluation remain future work. Software evidence is recorded separately in [verification](verification.md).
 
 | ID | Observable acceptance condition |
 | --- | --- |
@@ -171,10 +171,10 @@ The profile milestone is complete under provisional assumptions. The following d
 | Labels and evaluation | Identify lawful, suitable label/judgment access, annotation ownership, independent splits, review rubric and acceptance thresholds. Do not assume availability. | Training and recommendation-quality claims; define baseline evaluation before release. |
 | Hosted generation and persistence | Session-only first; agree minimal provider payload and disclosure. Defer saving/feedback writes until the privacy/storage milestone. | External generation or any student-data persistence. |
 
-Offline catalogue import/validation is now complete. Choose the next narrowly scoped milestone separately; no career APIs or ranking were added. Interest-led ranking is still a proposal, suitable student-label access is not established, and GCN/GMF obligations await the academic proposal/supervisor requirements.
+Offline catalogue import/validation and read-only career browsing are now complete. Choose the next narrowly scoped milestone separately. Interest-led ranking is still a proposal, suitable student-label access is not established, and GCN/GMF obligations await the academic proposal/supervisor requirements.
 
 ## Occupation import milestone - 2026-10-11
 
 **Observed:** the offline command imports O*NET 31.0 occupational facts from the official full text archive, validates nine selected tables, and publishes versioned local records plus provenance, manifest and coverage report. All 1,016 occupation records were retained, across 23 SOC major groups. Relationships are unavailable for some occupations and remain null. Source scales, suppression indicators and observation dates are preserved. No student input is used by the importer. See [the import record](occupation_import.md).
 
-**Boundary:** the app still validates profiles only. Occupation-linked interests are not student interest assessments, skill ratings are not student facts, and the US taxonomy supplies no Indian entry eligibility. Undergraduate audience and India pathway guidance remain provisional. Browse/search, source-backed India pathways, ranking policy, labels/evaluation and academic GCN/GMF obligations remain unresolved.
+**Boundary:** the app validates unsaved profiles and supports [read-only browsing](career_browsing.md). Occupation-linked interests are not student interest assessments, skill ratings are not student facts, and the US taxonomy supplies no Indian entry eligibility. Undergraduate audience and India pathway guidance remain provisional. Source-backed India pathways, ranking policy, labels/evaluation and academic GCN/GMF obligations remain unresolved.

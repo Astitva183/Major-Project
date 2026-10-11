@@ -9,7 +9,8 @@ from fastapi.responses import JSONResponse
 
 from backend.app.core.config import Settings, get_settings
 from backend.app.core.logging import configure_logging
-from backend.app.routes import health, profiles
+from backend.app.repositories.catalogue import CatalogueRepository
+from backend.app.routes import careers, health, profiles
 
 
 @asynccontextmanager
@@ -22,10 +23,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     application = FastAPI(
         title="Explainable Career Framework",
-        description="Foundation: student profile validation only. Profiles are not saved.",
+        description=(
+            "Student profile validation and sourced occupation browsing. Profiles are not saved."
+        ),
         version="0.1.0",
         lifespan=lifespan,
     )
+    application.state.catalogue = CatalogueRepository(settings.catalogue_path)
     application.add_middleware(
         CORSMiddleware,
         allow_origins=settings.allowed_origins,
@@ -51,6 +55,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     application.include_router(health.router)
     application.include_router(profiles.router)
+    application.include_router(careers.router)
     return application
 
 

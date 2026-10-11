@@ -1,6 +1,6 @@
 # Implementation status
 
-Milestones 1–3: **runnable foundation, profile semantics and offline occupation import implemented** (2026-10-11). Read this file before changing code. The application still validates profiles only.
+Milestones 1–4: **runnable foundation, profile semantics, offline occupation import and read-only career browsing implemented** (2026-10-11). Read this file before changing code. No career recommendations are generated.
 
 ## Provisional product assumptions
 
@@ -21,7 +21,7 @@ Milestones 1–3: **runnable foundation, profile semantics and offline occupatio
 - Optional `preferred_activities` and `goals` lists added alongside interests; the form groups them in a collapsible section. Subjects describe study exposure, not mastery or interests.
 - Optional `preferences.target_jurisdiction` is separate from preferred work locations. Null booleans stay unknown and explicit false stays negative.
 - Frontend, backend, synthetic fixture and tests updated together. See [profile gap review](profile_gap_review.md) for the current contract, old-payload handling and migration assessment.
-- ResultsPage, CareerDetailPage and LearningPlanPage clearly marked upcoming.
+- ResultsPage and LearningPlanPage remain upcoming. CareerBrowsePage replaces the career-detail placeholder with real search and detail views.
 - Privacy-aware validation errors, no-store responses, Git exclusions and a single reviewed synthetic fixture.
 - Backend regression tests and recorded live/browser/build verification (see `verification.md`).
 
@@ -35,7 +35,7 @@ Milestones 1–3: **runnable foundation, profile semantics and offline occupatio
 - Suitable student–career labels and independent model evaluation.
 - Hosted Gemini grounded explanations, verified resources and learning plans.
 - Résumé parsing; optional throughout.
-- Career/recommendation/resource/feedback/résumé API routes.
+- Recommendation/resource/feedback/résumé API routes.
 - Deployment, production security and observability.
 
 Schemas and future module files do not imply those features work. There are no career recommendations, trained models, benchmark results, student datasets or paid integrations in this repository.
@@ -44,7 +44,13 @@ Schemas and future module files do not imply those features work. There are no c
 
 The endpoint and unsaved response envelope are unchanged. A legacy rated skill without possession now receives 422 rather than an inferred possession claim. Legacy name-only/unknown-proficiency skills remain accepted as unknown. The old frontend may send its preselected `studying` value as an explicit answer; serve the updated client with the backend and ask students to review any reused old payload. No profile storage exists in this checkout, and the configured profile database does not exist; no data migration was needed.
 
-The profile-semantics test/build/browser evidence is recorded separately in [verification](verification.md). Only health and profile validation routes are registered. Optional integrations and ranking remain unimplemented. Planned output schema classes exist, but their features and factor/provenance design are unfinished.
+The profile-semantics test/build/browser evidence is recorded separately in [verification](verification.md). Health, profile validation and career browsing routes are now registered. Optional integrations and ranking remain unimplemented. Planned recommendation output schema classes exist, but their features and factor/provenance design are unfinished.
+
+## Career browsing milestone — 2026-10-11
+
+`GET /careers` searches occupation titles/codes with stable title/code ordering, bounded pagination, totals and generation/source metadata. `GET /careers/{occupation_id}` returns the original normalized description and six relationship families, retaining source rows, dates, scales, flags, statistics and nulls. Unknown IDs return 404; absent/corrupt catalogues return structured 503 errors. A lazy verified summary/byte-offset index is built once per observed generation/file change; detail reads seek directly to one record. No catalogue access occurs at startup.
+
+React browsing needs no profile and supports search, pagination, linked detail, back navigation, loading, empty, unavailable and missing-data states. O*NET 31.0, USDOL/ETA attribution, CC BY 4.0 and US scope are visible. This is occupational information, not student suitability, India eligibility, ranking, a graph or a model. Profile request/response semantics are unchanged. No dependencies or real-data fixtures were added. See [API/operations](career_browsing.md) and [actual verification](verification.md).
 
 ## Remaining decisions / next milestone
 

@@ -1,6 +1,6 @@
 # O*NET® occupation import and validation
 
-Implemented 2026-10-11. This is an offline data milestone. The application still only validates profiles; no career API, search, ranking, graph, model, evidence retrieval or frontend feature was added.
+Implemented 2026-10-11. The import milestone was offline and added no career API or frontend feature. The subsequent [career browsing milestone](career_browsing.md) now consumes its CURRENT generation read-only. Ranking, graph, model and evidence retrieval remain unimplemented.
 
 ## Exact source and reuse record
 

@@ -44,7 +44,12 @@ def test_health_without_ai_or_databases(client):
 
 def test_only_implemented_routes_registered(client):
     schema = client.get("/openapi.json").json()
-    assert set(schema["paths"]) == {"/health", "/profiles/validate"}
+    assert set(schema["paths"]) == {
+        "/health",
+        "/profiles/validate",
+        "/careers",
+        "/careers/{occupation_id}",
+    }
     assert client.post("/recommendations", json=minimal_profile()).status_code == 404
 
 

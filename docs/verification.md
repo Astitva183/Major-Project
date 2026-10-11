@@ -1,4 +1,48 @@
-# Foundation and profile semantics verification
+# Implementation verification
+
+## Career browsing milestone — 2026-10-11
+
+**Newly run in this milestone:** the checks below use the existing installed environment and the ignored O*NET 31.0 generation imported in `09fbf3f`. Earlier profile/import sections below are historical results, not reruns of those browser stories.
+
+**Story:** Browse careers -> title/code GET search -> lazy verified CURRENT catalogue index -> paginated summaries -> linked occupation GET -> sourced description and expandable original relationship observations. No profile, ranking, Indian entry assessment, database or provider call is involved.
+
+| Check / boundary | Actual result |
+| --- | --- |
+| Backend regression | **138 passed**, including 26 new browsing cases plus existing profile/import tests. Synthetic catalogue publication uses the already reviewed nonpersonal source fixture and authored in-test variations; tests do not download real data. |
+| Covered API conditions | Title/code/empty/no-match search, whitespace/case handling, stable title/code ties, pagination and out-of-range pages, bounds/invalid queries, known/unknown IDs, null descriptions/relationships/statistics, false/zero versus null, suppression metadata, missing catalogue, malformed pointer/traversal, missing file, schema/checksum/count/provenance failures, duplicate IDs, cached failures and generation recovery. |
+| Index and isolation | Repeated search/detail calls build the full index once; changed catalogue metadata invalidates it, a changed CURRENT generation recovers without restart. Startup performs no catalogue I/O. Missing/corrupt catalogue tests keep health working; missing catalogue tests also validate an empty unsaved profile. Relative catalogue paths resolve from the repository root. |
+| Backend quality | Repository-wide `ruff check . --no-cache` and `ruff format --check . --no-cache` passed (79 Python files formatted). Pytest used `python -B -m pytest -p no:cacheprovider`. |
+| Frontend quality/build | TypeScript `tsc --noEmit` and Vite production build passed on the existing portable Node 24.21.0. Prettier checked the changed frontend files. No dependency/package-lock changes or installations. |
+| Full local catalogue -> live API | **1,016 distinct occupations** over **21 API pages** of size 50, globally sorted by case-folded title then ID, with no duplicate IDs. The UI uses size 20 and shows 51 total pages. Manifest/catalogue/schema validation succeeded. |
+| Nursing journey | Typed `nurse`, submitted Search careers, opened **Registered Nurses (29-1141.00)**; both real GETs returned 200. Description, O*NET 31.0 attribution and broad-interest elements rendered; expanded the interest section. |
+| Arts journey | Returned to search, typed `Fine Artists`, submitted and opened **Fine Artists, Including Painters, Sculptors, and Illustrators (27-1013.00)**; both real GETs returned 200 and the sourced description/detail rendered. |
+| Agriculture/science journey | Returned to search, typed `Soil and Plant`, submitted and opened **Soil and Plant Scientists (19-1013.00)**; both real GETs returned 200, with all six relationship groups rendered. |
+| Missing source relationships | Code search `11-1031` -> **Legislators (11-1031.00)** -> expanded Essential skills: **No data reported**, explicitly not an absence claim. API confirmed null essential/transferable/work-activity families. |
+| Pagination and navigation | Browse all -> Next page -> 20 different items, Page 2 of 51. Opened Agricultural Technicians; browser Back restored page 2, Forward restored detail. Back-to-search links also preserved each query/page. |
+| Empty and unknown | An unmatched search showed **No matching occupations** and Browse all recovery; direct unknown ID showed **This occupation ID was not found** (real HTTP 404). |
+| Loading | Temporarily deferred the real browser fetch: `aria-busy=true` and **Loading occupational information…** rendered; releasing the request rendered the real Lawyers result. Instrumentation was restored. |
+| Unavailable catalogue and retry | A separate loopback backend on 8001 used a nonexistent catalogue path. Temporarily routed browser fetches to it: real 503 `catalogue_missing` -> import instruction and Try again. Restored the original fetch/backend; Try again completed successfully. That backend's health remained 200. No generation files were altered. |
+| Connection failure | A temporary rejected browser fetch showed the connection-specific error. Restored the original fetch before further journeys. Corruption variants were tested in backend temporary directories, not by damaging the full local release. |
+| Existing profile flow | Navigated to Your profile, submitted an untouched empty form: **Profile validated** and an unsaved normalized summary remained available; no schema changes. |
+| Browser/layout/accessibility | Existing local agent-browser 0.38.2/Chrome tooling used because the connected browser tool reported no browsers. Visually inspected desktop 1440×1100 and mobile 390×844 detail screenshots. Mobile document width equalled 390 for list/detail. Fixed new muted source-label contrast. axe-core 4.12.1 then reported **0 violations, 0 incomplete checks** on mobile list/detail and desktop list/detail. These sampled automated checks are not accessibility certification. No uncaught page errors. |
+
+Representative live detail observation counts (these are **rows on original scales**, not student scores or unique element counts):
+
+| Occupation | Broad interests | Specific interests | Essential skills | Transferable skills | Activities | Software examples |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Registered Nurses | 9 | 82 | 20 | 50 | 82 | 43 |
+| Fine Artists | 9 | 82 | 20 | 50 | 82 | 53 |
+| Soil and Plant Scientists | 9 | 82 | 20 | 50 | 82 | 35 |
+| Legislators | 9 | 82 | null | null | null | 32 |
+
+The existing non-failing HTTPX/Starlette deprecation warning remains (one pytest warning). Vite emitted a callback-timing advisory while completing successfully. No recommendation-quality evaluation, data download, model training, push or deployment occurred. Raw/generated data and browser screenshots remain outside Git. Test servers/browser were stopped after verification. See [API and operating contract](career_browsing.md) and [status](implementation_status.md).
+
+Changed files for this milestone:
+
+- Backend: `backend/app/core/config.py`, `backend/app/main.py`, `backend/app/repositories/__init__.py`, new `backend/app/repositories/catalogue.py`, `backend/app/routes/__init__.py`, `backend/app/routes/careers.py`, new `backend/app/schemas/careers.py`.
+- Tests: new `backend/tests/test_careers.py`, `backend/tests/test_foundation.py` route-registration expectation. Existing profile/importer logic and fixtures are unchanged.
+- Frontend: `frontend/src/App.tsx`, new `frontend/src/api/careers.ts`, new `frontend/src/api/careerTypes.ts`, new `frontend/src/components/OccupationDetails.tsx`, new `frontend/src/pages/CareerBrowsePage.tsx`, `frontend/src/styles.css`. Removed the old `frontend/src/pages/CareerDetailPage.tsx` placeholder. Updated stale prerequisite/status copy in `frontend/src/components/UpcomingPage.tsx` and `frontend/src/pages/ResultsPage.tsx`.
+- Configuration/docs: `.env.example`, `README.md`, new `docs/career_browsing.md`, `docs/architecture.md`, `docs/implementation_status.md`, `docs/occupation_import.md`, `docs/product_definition_draft.md`, `docs/profile_gap_review.md`, `docs/repository_tree.txt`, `docs/verification.md`.
 
 ## Profile semantics milestone — 2026-10-11
 
