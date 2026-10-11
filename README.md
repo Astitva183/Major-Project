@@ -1,0 +1,124 @@
+# An Explainable Career Recommendation Framework
+
+**Using Knowledge Graphs, Retrieval-Augmented Generation, and Large Language Models.**
+
+Final-year major project for student career guidance across disciplines. Professional experience and a résumé are not required. **This repository implements the runnable foundation and profile semantics:** validate a student profile and return its normalized form without saving it. It does not yet recommend careers.
+
+Undergraduate students and India pathway guidance are **provisional** product assumptions. They do not restrict accepted disciplines or infer facts about a student. India is a visible, editable suggestion in the form, never an implicit server default.
+
+## What works
+
+- FastAPI `GET /health`, `POST /profiles/validate`, and OpenAPI at `/docs`.
+- Pydantic education, subjects, interests, skills, preferences, evidence, recommendation and feedback contracts.
+- Whitespace normalization, case-insensitive duplicate removal, bounded fields, useful errors, and explicit unknowns. This is textual cleanup, not ontology-based skill matching.
+- Responsive React form with typed API calls, loading/error/success states, and a normalized profile summary.
+- Upcoming Results, Career Detail and Learning Plan pages with no invented results.
+- Central backend environment configuration, repository-root path resolution, and explicit development CORS.
+- Incomplete profiles, optional education, explicit unknown study status, separate skill possession/proficiency, optional activities/goals and target jurisdiction. Unanswered preferences remain distinct from explicit “No.”
+
+`POST /profiles/validate` accepts `{}`. A named skill defaults to unknown possession/proficiency. A rating such as `beginner` requires explicit `possession: "has_skill"`; legacy rated payloads without possession return 422 and must be clarified rather than guessed. See [the current profile contract and compatibility notes](docs/profile_gap_review.md).
+
+No SQLite writes, Neo4j connection, Chroma index, embedding download or LLM API key is needed. See [implementation status](docs/implementation_status.md) before extending the code.
+
+## Windows PowerShell setup
+
+Use **Python 3.11–3.13** (verified on 3.13.1), **Node 24 LTS** (verified on 24.21.0), and npm. Vite requires Node 22.12+ on the supported newer Node line; do not use the machine's old Node 18 installation. Dependencies are pinned in `pyproject.toml`, `requirements-dev.lock` and `frontend/package-lock.json`.
+
+Open PowerShell at the repository root:
+
+```powershell
+Set-Location 'C:\Users\Chandu-pc\OneDrive\Desktop\Career Recommendation System'
+python --version
+node --version
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.lock
+.\.venv\Scripts\python.exe -m pip install --no-deps --no-build-isolation -e .
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+Push-Location frontend
+npm.cmd ci
+Pop-Location
+```
+
+Activation is unnecessary; using the environment's Python avoids PowerShell execution-policy changes. The editable install supports `backend.app.main:app` from the repository root. The lock includes the build backend; optional AI/graph groups are not installed by these commands.
+
+This workspace also has a checksum-verified portable Node 24.21.0 in ignored `.dist/` for local verification. To use it instead of Node 18, run this **in each PowerShell terminal that runs npm**:
+
+```powershell
+Set-Location 'C:\Users\Chandu-pc\OneDrive\Desktop\Career Recommendation System'
+$env:Path = "$(Join-Path (Get-Location) '.dist\node-v24.21.0-win-x64');$env:Path"
+node --version
+```
+
+That runtime is not committed. For a fresh clone, install Node 24 LTS from [nodejs.org](https://nodejs.org/en/download), then use the ordinary commands above.
+
+## Run the applications
+
+Terminal 1, from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Terminal 2, from the repository root (with Node 24 available):
+
+```powershell
+Set-Location frontend
+npm.cmd run dev
+```
+
+Open **http://127.0.0.1:5173**. Backend API docs: **http://127.0.0.1:8000/docs**. Stop either server with Ctrl+C. Ports are fixed; Vite fails rather than silently switching to an origin not allowed by CORS.
+
+## Configuration
+
+Root `.env` is backend-only. `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `NEO4J_URI`, `NEO4J_USERNAME` and `NEO4J_PASSWORD` are placeholders for future milestones; leave secrets blank. `PROFILE_DB_PATH`, `CHROMA_PATH` and `MODEL_MANIFEST_PATH` resolve from the repository root even when the process starts elsewhere. Reading configuration does not create files or connections.
+
+`ALLOWED_ORIGINS` is a JSON array of explicit origins, defaulting to `http://localhost:5173` and `http://127.0.0.1:5173`. No wildcard or credentialed browser requests. Follow the [FastAPI CORS origin rules](https://fastapi.tiangolo.com/tutorial/cors/).
+
+The frontend defaults to `http://127.0.0.1:8000`. Only if changing the backend address, copy `frontend/.env.example` to `frontend/.env.local`, edit `VITE_API_BASE_URL`, and restart Vite. **All `VITE_*` values are public. Never put provider keys there.** Backend credentials never enter the browser bundle.
+
+## Verify
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m ruff format --check .
+Push-Location frontend
+npm.cmd run build
+Pop-Location
+
+# With the backend running:
+Invoke-RestMethod http://127.0.0.1:8000/health
+$profile = Get-Content data/demo/profile.example.json -Raw
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/profiles/validate -ContentType 'application/json' -Body $profile
+# Expect HTTP 422 (PowerShell reports it as an error):
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/profiles/validate -ContentType 'application/json' -Body '{"education":{"level":" ","field_of_study":"Biology"}}'
+```
+
+Use the browser form to submit education details and observe “Profile validated” and “has not been saved.” Browser data is held only in memory and cleared by refresh; it is not sent to external AI providers. No authentication or production deployment has been implemented. Do not expose this development server publicly.
+
+## Future dependency groups
+
+Only foundation and developer tooling are installed now. Optional extras in `pyproject.toml` document future requirements:
+
+| Extra | Intended milestone |
+| --- | --- |
+| `graph` | Neo4j graph import/query |
+| `embeddings` | Sentence Transformers catalogue embeddings |
+| `retrieval` | Chroma evidence retrieval |
+| `llm` | Hosted Gemini grounded explanations using `google-genai` |
+| `resume` | Optional PDF/DOCX parsing; never required for student entry |
+| `training` | PyTorch and PyTorch Geometric GCN/GMF experiments |
+
+These ranges are **not tested combinations or trained artifacts**. Pin and lock them per milestone after checking Python/platform compatibility. Choose PyTorch wheels for the actual CPU/CUDA environment. SQLite uses Python's standard library when persistence is implemented. Do not install every extra to run the foundation.
+
+## Project map and next milestone
+
+- `frontend/`: React + Vite + TypeScript interface.
+- `backend/`: lightweight API, schemas and documented future services.
+- `scripts/`, `ml/`: documented future ingestion and experiment modules.
+- `data/`, `storage/`, `artifacts/`: data policy and ignored local outputs.
+- `docs/`, `evaluation/`: architecture, decisions, data access, reuse, deployment and evaluation protocol.
+
+See [the repository tree](docs/repository_tree.txt) and [verification record](docs/verification.md).
+
+**Next milestone to scope: occupation catalogue import and validation.** O*NET remains a candidate; confirm source release, licensing, cross-disciplinary coverage and how it relates to the provisional India pathway context before importing. See [remaining product decisions](docs/product_definition_draft.md) and [data access](docs/data_access.md); an occupation catalogue alone is not student–career training labels. No deployment, paid service provisioning or GitHub push is part of this milestone.

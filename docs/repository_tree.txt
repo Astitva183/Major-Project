@@ -1,0 +1,136 @@
+Career Recommendation System/
+(Source/documentation tree; ignored .git, .dist, .venv, caches, node_modules and build output omitted.)
+|-- artifacts/
+|   `-- README.md
+|-- backend/
+|   |-- app/
+|   |   |-- core/
+|   |   |   |-- __init__.py
+|   |   |   |-- config.py
+|   |   |   `-- logging.py
+|   |   |-- prompts/
+|   |   |   `-- __init__.py
+|   |   |-- repositories/
+|   |   |   `-- __init__.py
+|   |   |-- routes/
+|   |   |   |-- __init__.py
+|   |   |   |-- careers.py
+|   |   |   |-- feedback.py
+|   |   |   |-- health.py
+|   |   |   |-- profiles.py
+|   |   |   |-- recommendations.py
+|   |   |   |-- resources.py
+|   |   |   `-- resumes.py
+|   |   |-- schemas/
+|   |   |   |-- __init__.py
+|   |   |   |-- common.py
+|   |   |   |-- feedback.py
+|   |   |   |-- profiles.py
+|   |   |   `-- recommendations.py
+|   |   |-- services/
+|   |   |   |-- ranking/
+|   |   |   |   |-- __init__.py
+|   |   |   |   |-- baseline.py
+|   |   |   |   |-- learned.py
+|   |   |   |   `-- router.py
+|   |   |   |-- __init__.py
+|   |   |   |-- explanations.py
+|   |   |   |-- gap_service.py
+|   |   |   |-- graph_service.py
+|   |   |   |-- learning_plan.py
+|   |   |   |-- resource_matcher.py
+|   |   |   |-- resume_parser.py
+|   |   |   |-- retrieval.py
+|   |   |   `-- skill_normalizer.py
+|   |   |-- __init__.py
+|   |   `-- main.py
+|   |-- tests/
+|   |   |-- __init__.py
+|   |   `-- test_foundation.py
+|   `-- __init__.py
+|-- data/
+|   |-- demo/
+|   |   `-- profile.example.json
+|   |-- evidence/
+|   |   `-- .gitkeep
+|   |-- processed/
+|   |   `-- .gitkeep
+|   |-- raw/
+|   |   `-- .gitkeep
+|   |-- resources/
+|   |   `-- .gitkeep
+|   `-- README.md
+|-- docs/
+|   |-- architecture.md
+|   |-- data_access.md
+|   |-- decisions.md
+|   |-- deployment.md
+|   |-- implementation_status.md
+|   |-- product_definition_draft.md
+|   |-- profile_gap_review.md
+|   |-- repository_tree.txt
+|   |-- reuse.md
+|   `-- verification.md
+|-- evaluation/
+|   |-- results/
+|   |   `-- .gitkeep
+|   |-- splits/
+|   |   `-- .gitkeep
+|   |-- __init__.py
+|   |-- cold_start.py
+|   |-- protocol.md
+|   `-- run_metrics.py
+|-- frontend/
+|   |-- public/
+|   |   `-- compass.svg
+|   |-- src/
+|   |   |-- api/
+|   |   |   |-- client.ts
+|   |   |   `-- types.ts
+|   |   |-- components/
+|   |   |   |-- Icon.tsx
+|   |   |   `-- UpcomingPage.tsx
+|   |   |-- pages/
+|   |   |   |-- CareerDetailPage.tsx
+|   |   |   |-- LearningPlanPage.tsx
+|   |   |   |-- ProfilePage.tsx
+|   |   |   `-- ResultsPage.tsx
+|   |   |-- App.tsx
+|   |   |-- main.tsx
+|   |   `-- styles.css
+|   |-- .env.example
+|   |-- index.html
+|   |-- package-lock.json
+|   |-- package.json
+|   |-- tsconfig.json
+|   `-- vite.config.ts
+|-- ml/
+|   |-- configs/
+|   |   `-- README.md
+|   |-- models/
+|   |   |-- __init__.py
+|   |   |-- fusion.py
+|   |   |-- gcn_ranker.py
+|   |   `-- gmf.py
+|   |-- __init__.py
+|   |-- export_graph.py
+|   |-- infer.py
+|   |-- prepare_dataset.py
+|   `-- train.py
+|-- scripts/
+|   |-- __init__.py
+|   |-- build_evidence_index.py
+|   |-- build_graph.py
+|   |-- embed_catalogue.py
+|   |-- import_onet.py
+|   |-- import_resources.py
+|   |-- ingest_evidence.py
+|   `-- refresh_evidence.py
+|-- storage/
+|   `-- README.md
+|-- .env.example
+|-- .gitignore
+|-- AGENTS.md
+|-- pyproject.toml
+|-- README.md
+`-- requirements-dev.lock

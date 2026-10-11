@@ -1,0 +1,9 @@
+{
+  "education": {"level": "Bachelor's", "field_of_study": "Environmental studies", "stage": "studying"},
+  "subjects": [" Ecology ", "Statistics", "ecology"],
+  "interests": ["Conservation", "Community education"],
+  "preferred_activities": ["Community projects"],
+  "goals": ["Explore learning opportunities"],
+  "skills": [{"name": "Report writing", "possession": "has_skill", "proficiency": "beginner", "source": "self_reported"}],
+  "preferences": {"work_environments": ["Outdoors"], "locations": [], "willing_to_relocate": null, "further_study": null}
+}

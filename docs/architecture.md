@@ -1,0 +1,34 @@
+# Intended architecture
+
+## Implemented boundary
+
+```text
+React student form -> typed HTTP client -> FastAPI /profiles/validate
+                                       -> Pydantic normalization -> response
+```
+
+This path is stateless. Only `/health` and `/profiles/validate` are registered application routes. FastAPI also exposes its documentation/schema routes. SQLite, Neo4j, Chroma, hosted Gemini, embeddings, and ML packages are neither imported nor contacted on startup. Configuration may mention them without creating clients.
+
+The frontend collects optional education, subjects, interests, preferred activities, goals, self-reported skill possession/proficiency and work preferences, with no discipline or career whitelist. An omitted education block normalizes to unknown details. Skill absence requires an explicit `does_not_have_skill` statement; unprovided skills do not become gaps. A target jurisdiction is separate from preferred work locations, and India is a visible opt-in suggestion, not a server default. See the [profile contract](profile_gap_review.md).
+
+In-memory state survives navigation within the tab, but not a reload. HTTP errors contain field locations and messages without echoing whole request bodies. Responses use `Cache-Control: no-store`. Operational logging excludes profile bodies and credentials. No persistence was added in the profile-semantics milestone.
+
+## Planned responsibilities
+
+- **SQLite repositories:** consented profiles and feedback; migrations, access controls, retention and deletion before persistence goes live. Python standard library is sufficient initially.
+- **Skill normalizer:** resolve free text to versioned ontology identifiers with ambiguity and confidence; never convert unknown into confirmed skill.
+- **Neo4j graph service:** catalogue-backed occupations, skills, subjects and education relationships, each with source provenance. Cross-disciplinary coverage must be measured.
+- **Ranking baseline:** deterministic, explainable scoring with traceable feature contributions. Explicitly label missing information.
+- **Learned ranking/router:** load only evaluated, versioned GCN/GMF/fusion artifacts from a manifest; explicit readiness and fallback policy, no fabricated output. Suitable student–career labels are a prerequisite.
+- **Gap service:** distinguish assessed gaps from unknown skills; do not infer absence from omission.
+- **Sentence Transformers:** offline catalogue/evidence embeddings with a pinned model and source manifest.
+- **Chroma retrieval:** evidence retrieval with source URLs, timestamps, licensing and metadata filters; refuse unsupported statements.
+- **Gemini explanations:** backend-hosted generation grounded in ranked results and retrieved evidence. It does not assign ranking scores. Cite evidence IDs, validate provenance and abstain when support is insufficient.
+- **Resource matcher/learning plan:** verified resource links and prerequisites matched to evidenced needs and student constraints.
+- **Résumé parser:** later, optional enrichment requiring upload validation and consent. Never an entry requirement.
+
+## Planned flow
+
+Catalogue import/validation -> graph -> baseline ranking -> gap assessment -> evidence retrieval -> grounded explanation -> verified resources -> learning plan. Independent evaluation gates learned rankers. Feedback is an observational signal, not automatically an unbiased training label.
+
+Module placeholders are documentation only, have no router or runtime side effects, and are not imported by the live application. There is no recommendation endpoint until its behavior, dependencies, error handling and evaluation are real.

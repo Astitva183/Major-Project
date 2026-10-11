@@ -1,0 +1,670 @@
+import { useState, type FormEvent } from "react";
+import { ApiError, validateProfile } from "../api/client";
+import type {
+  ProfileValidationResponse,
+  Proficiency,
+  SkillPossession,
+  StudentProfile,
+} from "../api/types";
+import { Icon } from "../components/Icon";
+
+const splitList = (value: string) =>
+  value
+    .split(/[,\n]/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+const optionalBoolean = (value: string): boolean | null =>
+  value === "" ? null : value === "yes";
+const optionalText = (value: string): string | null => value.trim() || null;
+const possessionLabels: Record<SkillPossession, string> = {
+  has_skill: "You say you have this skill",
+  does_not_have_skill: "You say you do not have this skill",
+  unknown: "Not sure whether you have this skill",
+};
+const stageLabels = {
+  unknown: "Not answered",
+  studying: "Currently studying",
+  completed: "Completed my studies",
+  exploring: "Exploring what to study",
+};
+
+export function ProfilePage() {
+  const [skills, setSkills] = useState([
+    {
+      id: 0,
+      name: "",
+      possession: "unknown" as SkillPossession,
+      proficiency: "unknown" as Proficiency,
+    },
+  ]);
+  const [nextSkillId, setNextSkillId] = useState(1);
+  const [pending, setPending] = useState(false);
+  const [jurisdiction, setJurisdiction] = useState("");
+  const [error, setError] = useState<ApiError | null>(null);
+  const [result, setResult] = useState<ProfileValidationResponse | null>(null);
+
+  function clearStatus() {
+    setResult(null);
+    setError(null);
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+    const form = new FormData(event.currentTarget);
+    const text = (key: string) => String(form.get(key) ?? "");
+    const profile: StudentProfile = {
+      education: {
+        level: optionalText(text("level")),
+        field_of_study: optionalText(text("field_of_study")),
+        stage: text("stage") as StudentProfile["education"]["stage"],
+      },
+      subjects: splitList(text("subjects")),
+      interests: splitList(text("interests")),
+      preferred_activities: splitList(text("preferred_activities")),
+      goals: splitList(text("goals")),
+      skills: skills
+        .filter((skill) => skill.name.trim() || skill.possession !== "unknown")
+        .map(({ name, possession, proficiency }) => ({
+          name,
+          possession,
+          proficiency,
+          source: "self_reported",
+        })),
+      preferences: {
+        work_environments: splitList(text("work_environments")),
+        locations: splitList(text("locations")),
+        willing_to_relocate: optionalBoolean(text("willing_to_relocate")),
+        further_study: optionalBoolean(text("further_study")),
+        target_jurisdiction: optionalText(jurisdiction),
+      },
+    };
+    clearStatus();
+    setPending(true);
+    try {
+      setResult(await validateProfile(profile));
+    } catch (issue) {
+      setError(
+        issue instanceof ApiError
+          ? issue
+          : new ApiError("Something went wrong. Please try again."),
+      );
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <>
+      <header className="page-intro">
+        <span className="eyebrow">A LITTLE ABOUT YOU</span>
+        <h1>
+          Every path starts
+          <br className="desktop-break" /> with a starting point.
+        </h1>
+        <p className="intro">
+          Bring your curiosity. Tell us what you’re studying, what you enjoy,
+          and what you’d like to explore.
+        </p>
+        <p className="field-help provisional-note">
+          Our provisional focus is undergraduate students across disciplines,
+          with India as a starting point for pathway guidance. You can choose
+          another place below. These are project assumptions, not assumptions
+          about you.
+        </p>
+        <div className="intro-tags">
+          <span>
+            <Icon name="check" size={15} /> All disciplines welcome
+          </span>
+          <span>
+            <Icon name="check" size={15} /> No résumé needed
+          </span>
+        </div>
+      </header>
+
+      <div className="profile-layout">
+        <form
+          onSubmit={handleSubmit}
+          onChange={clearStatus}
+          aria-busy={pending}
+        >
+          <div className="form-card">
+            <div className="form-heading">
+              <h2>Your student profile</h2>
+              <span className="small-muted">All sections optional</span>
+            </div>
+            <fieldset disabled={pending} className="form-fields">
+              <legend className="sr-only">Student profile details</legend>
+              <section
+                className="form-section"
+                aria-labelledby="education-heading"
+              >
+                <div className="section-heading">
+                  <span className="section-number">01</span>
+                  <div>
+                    <h3 id="education-heading">Your education</h3>
+                    <p>
+                      Share what you know. You can leave any detail unanswered.
+                    </p>
+                  </div>
+                </div>
+                <div className="field-grid">
+                  <label>
+                    Education level <span className="optional">Optional</span>
+                    <input
+                      name="level"
+                      maxLength={120}
+                      placeholder="e.g. Secondary school, Bachelor’s"
+                      autoComplete="off"
+                    />
+                  </label>
+                  <label>
+                    Field of study <span className="optional">Optional</span>
+                    <input
+                      name="field_of_study"
+                      maxLength={120}
+                      placeholder="e.g. Arts, Agriculture — leave blank if undecided"
+                      autoComplete="off"
+                    />
+                  </label>
+                  <label className="full-width">
+                    Current stage
+                    <select name="stage" defaultValue="unknown">
+                      <option value="unknown">
+                        Not answered / not sure yet
+                      </option>
+                      <option value="studying">Currently studying</option>
+                      <option value="completed">Completed my studies</option>
+                      <option value="exploring">Exploring what to study</option>
+                    </select>
+                  </label>
+                  <label className="full-width">
+                    Subjects studied or currently studying{" "}
+                    <span className="optional">Optional</span>
+                    <input
+                      name="subjects"
+                      placeholder="e.g. Biology, Economics, Literature"
+                      aria-describedby="subjects-help"
+                    />
+                    <span className="field-help" id="subjects-help">
+                      Separate subjects with commas. Up to 50, 120 characters
+                      each. This describes study exposure, not grades or
+                      mastery.
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+              <section
+                className="form-section"
+                aria-labelledby="interests-heading"
+              >
+                <div className="section-heading">
+                  <span className="section-number">02</span>
+                  <div>
+                    <h3 id="interests-heading">What draws you in?</h3>
+                    <p>
+                      Classroom learning, personal projects, and everyday
+                      interests all count.
+                    </p>
+                  </div>
+                </div>
+                <label>
+                  Interests <span className="optional">Optional</span>
+                  <textarea
+                    name="interests"
+                    rows={2}
+                    placeholder="e.g. Helping people, Sustainable farming, Visual storytelling"
+                    aria-describedby="interests-help"
+                  />
+                  <span className="field-help" id="interests-help">
+                    Separate interests with commas or new lines. Up to 50, 120
+                    characters each.
+                  </span>
+                </label>
+                <details className="exploration-details">
+                  <summary>Preferred activities and goals (optional)</summary>
+                  <div className="field-grid">
+                    <label className="full-width">
+                      Activities you enjoy or want to try
+                      <textarea
+                        name="preferred_activities"
+                        rows={2}
+                        placeholder="e.g. Making things, Working with animals"
+                        aria-describedby="exploration-help"
+                      />
+                    </label>
+                    <label className="full-width">
+                      What would you like to explore or work towards?
+                      <textarea
+                        name="goals"
+                        rows={2}
+                        placeholder="e.g. Explore study options, Learn a practical skill"
+                        aria-describedby="exploration-help"
+                      />
+                    </label>
+                    <p id="exploration-help" className="field-help full-width">
+                      Separate entries with commas or new lines. Up to 50 per
+                      field, 120 characters each. These are your preferences,
+                      not an aptitude assessment.
+                    </p>
+                  </div>
+                </details>
+                <div className="skills-heading">
+                  <h4>
+                    Skills <span className="optional">Optional</span>
+                  </h4>
+                  <span className="small-muted">Your own assessment</span>
+                </div>
+                <p className="field-help" id="skills-help">
+                  Add only what you want to share. A skill you leave out stays
+                  unknown. “I do not have this skill” is different from “Not
+                  sure.”
+                </p>
+                {skills.map((skill, index) => (
+                  <div className="skill-row" key={skill.id}>
+                    <label className="skill-name">
+                      Skill {index + 1}
+                      <input
+                        maxLength={120}
+                        required={skill.possession !== "unknown"}
+                        value={skill.name}
+                        aria-describedby="skills-help"
+                        placeholder="e.g. Writing, Lab techniques"
+                        onChange={(event) =>
+                          setSkills(
+                            skills.map((item) =>
+                              item.id === skill.id
+                                ? { ...item, name: event.target.value }
+                                : item,
+                            ),
+                          )
+                        }
+                      />
+                    </label>
+                    <label className="skill-possession">
+                      Do you have this skill?
+                      <select
+                        aria-label={`Skill ${index + 1}: do you have this skill?`}
+                        value={skill.possession}
+                        onChange={(event) => {
+                          const possession = event.target
+                            .value as SkillPossession;
+                          setSkills((current) =>
+                            current.map((item) =>
+                              item.id === skill.id
+                                ? {
+                                    ...item,
+                                    possession,
+                                    proficiency:
+                                      possession === "has_skill"
+                                        ? item.proficiency
+                                        : "unknown",
+                                  }
+                                : item,
+                            ),
+                          );
+                        }}
+                      >
+                        <option value="unknown">Not sure / not answered</option>
+                        <option value="has_skill">I have this skill</option>
+                        <option value="does_not_have_skill">
+                          I do not have this skill
+                        </option>
+                      </select>
+                    </label>
+                    <label className="skill-proficiency">
+                      Your comfort level{" "}
+                      <span className="optional">Optional</span>
+                      <select
+                        aria-label={`Skill ${index + 1}: comfort level`}
+                        disabled={skill.possession !== "has_skill"}
+                        aria-describedby={`proficiency-help-${skill.id}`}
+                        value={skill.proficiency}
+                        onChange={(event) =>
+                          setSkills(
+                            skills.map((item) =>
+                              item.id === skill.id
+                                ? {
+                                    ...item,
+                                    proficiency: event.target
+                                      .value as Proficiency,
+                                  }
+                                : item,
+                            ),
+                          )
+                        }
+                      >
+                        <option value="unknown">
+                          Not rated / not sure yet
+                        </option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                      </select>
+                    </label>
+                    <p
+                      className="field-help skill-rating-help"
+                      id={`proficiency-help-${skill.id}`}
+                    >
+                      Rate only a skill you say you have. Your own rating is
+                      optional, not independently verified. Changing to “No” or
+                      “Not sure” clears it.
+                    </p>
+                    <button
+                      type="button"
+                      className="remove-skill"
+                      aria-label={`Remove skill ${index + 1}`}
+                      onClick={() => {
+                        clearStatus();
+                        setSkills(
+                          skills.filter((item) => item.id !== skill.id),
+                        );
+                      }}
+                    >
+                      <Icon name="close" size={16} />
+                    </button>
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  className="text-button"
+                  disabled={skills.length >= 50}
+                  onClick={() => {
+                    clearStatus();
+                    setSkills([
+                      ...skills,
+                      {
+                        id: nextSkillId,
+                        name: "",
+                        possession: "unknown",
+                        proficiency: "unknown",
+                      },
+                    ]);
+                    setNextSkillId(nextSkillId + 1);
+                  }}
+                >
+                  + Add a skill
+                </button>
+              </section>
+
+              <section
+                className="form-section"
+                aria-labelledby="preferences-heading"
+              >
+                <div className="section-heading">
+                  <span className="section-number">03</span>
+                  <div>
+                    <h3 id="preferences-heading">Room for your preferences</h3>
+                    <p>
+                      Everything here is optional. It’s okay to be undecided.
+                    </p>
+                  </div>
+                </div>
+                <div className="field-grid">
+                  <label className="full-width">
+                    Country or region for pathway guidance
+                    <input
+                      name="target_jurisdiction"
+                      maxLength={120}
+                      value={jurisdiction}
+                      onChange={(event) => setJurisdiction(event.target.value)}
+                      placeholder="Leave blank if undecided"
+                      aria-describedby="jurisdiction-help"
+                    />
+                  </label>
+                  <div className="full-width jurisdiction-suggestion">
+                    <p id="jurisdiction-help" className="field-help">
+                      India is suggested for this early version. Choose it, type
+                      another country or region, or leave this unanswered. This
+                      is about where you want to explore pathways, not your
+                      citizenship or current location.
+                    </p>
+                    <button
+                      type="button"
+                      className="text-button"
+                      onClick={() => {
+                        clearStatus();
+                        setJurisdiction("India");
+                      }}
+                    >
+                      Use India
+                    </button>
+                  </div>
+                  <label className="full-width">
+                    Work environments
+                    <input
+                      name="work_environments"
+                      placeholder="e.g. Outdoors, A studio, A laboratory"
+                      aria-describedby="preferences-help"
+                    />
+                  </label>
+                  <label className="full-width">
+                    Preferred locations
+                    <input
+                      name="locations"
+                      placeholder="Cities, regions, or countries you would consider"
+                      aria-describedby="preferences-help"
+                    />
+                  </label>
+                  <p id="preferences-help" className="field-help full-width">
+                    Separate entries with commas. Up to 30 per field, 120
+                    characters each.
+                  </p>
+                  <label>
+                    Open to relocating?
+                    <select name="willing_to_relocate" defaultValue="">
+                      <option value="">Not sure yet</option>
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </label>
+                  <label>
+                    Open to further study?
+                    <select name="further_study" defaultValue="">
+                      <option value="">Not sure yet</option>
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </label>
+                </div>
+              </section>
+            </fieldset>
+            <div className="submit-section">
+              <p>
+                Ready to check your profile?
+                <span>
+                  This step validates your entries. It does not save them.
+                </span>
+              </p>
+              <button
+                className="button primary"
+                type="submit"
+                disabled={pending}
+              >
+                {pending ? (
+                  <>
+                    <span className="spinner" /> Validating…
+                  </>
+                ) : (
+                  <>
+                    Validate profile <Icon name="arrow" size={18} />
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+          <div aria-live="polite" aria-atomic="true" className="status-region">
+            {pending ? (
+              <p className="loading-text" role="status">
+                Checking your profile with the validation service…
+              </p>
+            ) : null}
+            {result ? (
+              <section className="success-panel" role="status">
+                <div className="success-heading">
+                  <Icon name="check" />
+                  <h2>Profile validated</h2>
+                </div>
+                <p>
+                  Your entries have been normalized. Your profile has not been
+                  saved, and no recommendations have been generated.
+                </p>
+                <h3>Your normalized profile</h3>
+                <dl className="profile-summary">
+                  <div>
+                    <dt>Education</dt>
+                    <dd>
+                      {result.profile.education.level ?? "Level not provided"} ·{" "}
+                      {result.profile.education.field_of_study ??
+                        "Field not provided"}{" "}
+                      · {stageLabels[result.profile.education.stage]}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Subjects</dt>
+                    <dd>
+                      {result.profile.subjects.join(", ") || "Not provided"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Interests</dt>
+                    <dd>
+                      {result.profile.interests.join(", ") || "Not provided"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Activities</dt>
+                    <dd>
+                      {result.profile.preferred_activities.join(", ") ||
+                        "Not provided"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Goals</dt>
+                    <dd>{result.profile.goals.join(", ") || "Not provided"}</dd>
+                  </div>
+                  <div>
+                    <dt>Skills</dt>
+                    <dd>
+                      {result.profile.skills
+                        .map(
+                          (skill) =>
+                            `${skill.name}: ${possessionLabels[skill.possession]} (${skill.proficiency === "unknown" ? "proficiency not rated" : skill.proficiency}; self-reported)`,
+                        )
+                        .join("; ") ||
+                        "Not provided — no skill absence inferred"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Environments</dt>
+                    <dd>
+                      {result.profile.preferences.work_environments.join(
+                        ", ",
+                      ) || "Not provided"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Locations</dt>
+                    <dd>
+                      {result.profile.preferences.locations.join(", ") ||
+                        "Not provided"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Pathway location</dt>
+                    <dd>
+                      {result.profile.preferences.target_jurisdiction ??
+                        "Not provided"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Relocation</dt>
+                    <dd>
+                      {result.profile.preferences.willing_to_relocate === null
+                        ? "Not sure yet"
+                        : result.profile.preferences.willing_to_relocate
+                          ? "Yes"
+                          : "No"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Further study</dt>
+                    <dd>
+                      {result.profile.preferences.further_study === null
+                        ? "Not sure yet"
+                        : result.profile.preferences.further_study
+                          ? "Yes"
+                          : "No"}
+                    </dd>
+                  </div>
+                </dl>
+              </section>
+            ) : null}
+          </div>
+          {error ? (
+            <div className="error-panel" role="alert">
+              <h2>We couldn’t validate your profile</h2>
+              <p>{error.message}</p>
+              {error.fields.length ? (
+                <ul>
+                  {error.fields.map((issue, index) => (
+                    <li key={`${issue.field}-${index}`}>
+                      <strong>{issue.field}:</strong> {issue.message}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          ) : null}
+          <p className="privacy-note">
+            No name, email, résumé, or work experience needed. Entries stay in
+            this tab and are sent to the backend only for validation. Refreshing
+            clears them.
+          </p>
+        </form>
+
+        <aside className="profile-aside" aria-label="About this project">
+          <div className="journey-card">
+            <div className="orbit-art" aria-hidden="true">
+              <div className="orbit outer" />
+              <div className="orbit inner" />
+              <span className="orbit-dot" />
+              <Icon name="compass" size={62} />
+            </div>
+            <span className="eyebrow">YOUR PATH, EXPLAINED</span>
+            <h2>
+              More than
+              <br /> a career match.
+            </h2>
+            <p>
+              Guidance should help you understand the why behind a possibility.
+            </p>
+            <ul className="future-list">
+              <li>
+                <span>01</span> Careers with supporting evidence
+              </li>
+              <li>
+                <span>02</span> Skills and education to explore
+              </li>
+              <li>
+                <span>03</span> Verified learning resources
+              </li>
+            </ul>
+            <span className="planned-label">Planned for future milestones</span>
+          </div>
+          <div className="scope-note">
+            <span className="small-dot" />
+            <div>
+              <h3>A foundation in progress</h3>
+              <p>
+                Profile validation is available now. Career ranking,
+                explanations, and learning plans are upcoming.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </>
+  );
+}
