@@ -9,7 +9,7 @@
 7. **Scoring separation:** deterministic ranking comes before learned ranking; the LLM explains evidence but cannot supply or silently modify scores.
 8. **Training:** PyTorch + PyTorch Geometric support future GCN/GMF experiments. Architectures, task definition, negative sampling and training objectives remain decisions contingent on suitable labels. A graph or catalogue alone cannot validate personalized recommendation accuracy.
 9. **Dependencies:** foundation versions are exact and the working development environment is locked. Optional extras specify future ranges only and must be separately resolved/tested. Node 24 LTS is used because installed Node 18 does not meet [Vite's supported engine requirement](https://vite.dev/guide/).
-10. **Catalogue:** O*NET is the next planned source; its jurisdictional/occupational coverage and educational mappings must be documented during import. It must not become a hard-coded exclusive list of careers.
+10. **Catalogue:** the official O*NET 31.0 Database is now the pinned occupational-fact source for offline import. Its US scope, missingness and SOC-group breadth are documented; educational/Indian entry mappings remain unimplemented. It must not become a hard-coded exclusive list of careers.
 11. **Validation semantics:** normalize whitespace and duplicate text only. Reject conflicting skill levels instead of choosing the higher value. Limits constrain accidental oversized inputs; production body limits/rate controls are a deployment milestone.
 
 ## Profile semantics milestone — 2026-10-11
@@ -21,3 +21,7 @@
 - **Jurisdiction:** nullable free text with a visible “Use India” suggestion. The student must choose/type a value; clearing leaves null. No inference from preferred locations or citizenship. Jurisdiction validation against sources is future work.
 - **Compatibility:** preserve old literal education strings and explicit stage values; never reinterpret them silently. Legacy rated skills require explicit possession; see [compatibility and migration notes](profile_gap_review.md). No persisted profiles or database were found in this checkout before editing.
 - **Scope:** still validation-only; existing recommendation/result schemas remain planned and need separate factor/provenance design. Interest-led ranking, suitable datasets, evaluation and GCN/GMF academic obligations remain unresolved.
+
+## Occupation import milestone - 2026-10-11
+
+Use the complete official 31.0 text ZIP with a project-recorded SHA-256; parse nine selected tables with the Python standard library. Validate actual text headers and dictionary reference semantics. Preserve occupational scales, flags, dates and nulls; never convert them to student assertions or Indian entry requirements. Publish complete immutable generations and an atomic CURRENT pointer; repeat identical imports without appending records. No new dependencies or application integrations. The archive-advertised text dictionary URL returned 404; the working versioned Excel dictionary plus direct TSV inspection are recorded in [occupation import](occupation_import.md).

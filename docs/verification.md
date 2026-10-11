@@ -75,3 +75,20 @@ The test suite emits one upstream `StarletteDeprecationWarning`: its HTTPX compa
 Optional integration dependency groups, full production browser matrix, deployment, catalogue import, recommendation quality and training performance have **not** been tested or implemented. They are future milestones, not missing foundation functionality.
 
 The React review checked hook usage, labelled controls, explicit loading/unknown states, small dependency surface and separation of API calls from rendering. No external browser assets or provider credentials are bundled.
+
+## Occupation import milestone - 2026-10-11
+
+Fresh checks for the offline milestone (not recommendation-quality evaluation):
+
+- Before implementation, inspected Git status, reviewed the 102 publishable files and created baseline commit `2284ffeacc7a1431fd8467b885044909f9639bb7`. Ignored environments, tooling, secrets, generated files and private-data paths were excluded. Nothing was pushed.
+- Downloaded the official full O*NET 31.0 text release: 13,183,034 bytes, SHA-256 `6883548adf5fde64cf6f801b35d15519c9225f2732c3cab0e281c652d16b23a9`. Reviewed archive README/headers, versioned dictionary and CC BY 4.0 attribution requirements. The advertised text-dictionary URL returned 404; documented the working Excel dictionary and actual text-schema differences.
+- Full import: **1,016 occupations; all source rows from nine selected tables imported; zero validation errors**. Counts, missingness, source URLs, limitations and inspected records are in [occupation import](occupation_import.md); full manifest/coverage remain ignored local outputs.
+- Final generation `995e0b74d4e8f4cf3935edfdcfaded9896d3c8277daa130102d4d9ae62ddef89`; catalogue SHA-256 `0e3b93cc013b4cd59ab22fc9f80294e2c6986aa2895d80824630770ea59824ee`. Source code hash is recorded in the generated manifest.
+- Repeated the full import using script invocation from `frontend/`, with default root-relative data paths and the same acquisition date. Generation, all five output checksums, CURRENT and generation count remained identical. One earlier development-code generation remains locally for inspection; identical reruns create none.
+- Representative records inspected: Fine Artists, Registered Nurses, Soil and Plant Scientists, Lawyers, Civil Engineers, Elementary School Teachers and Chief Executives. Checked occupational relationships, source scales, dates, provenance and unavailable statistics. No Indian eligibility inference was made.
+- Backend/importer tests: **112 passed**, comprising the existing 73 and 39 importer cases. Includes schema drift, malformed rows, required values, duplicate keys, broken references, numeric/flag/date validation, explicit zero versus missing, source provenance, manifest checksums, identical reruns, corrupt output, failure receipts and preservation of CURRENT after validation/publication failure. Fixtures are authored, reviewed and nonpersonal; tests need no network or full dataset.
+- Ruff lint and formatting passed. Existing non-failing Starlette/HTTPX deprecation warning remains; no dependency changes were made.
+- TypeScript and Vite production compilation passed as an additional regression check using installed tooling, with output writing disabled. No fresh browser/UI verification was performed; earlier browser evidence above is historical.
+- Git diff whitespace check and tracked-file exclusions reviewed. Application/profile/frontend source and dependency configurations are unchanged from baseline. Raw ZIP and generated catalogue/manifest/reports are ignored. No graph, model, ranking, deployment or push occurred.
+
+Commands: `python -B -m pytest -p no:cacheprovider`, `python -B -m ruff check --no-cache .`, `python -B -m ruff format --check --no-cache .`, and the import command in the guide. Use `.venv/Scripts/python.exe` in this checkout. The frontend check used portable Node 24.21.0 with `tsc --noEmit` and Vite's build API (`write: false`) against the unchanged config.

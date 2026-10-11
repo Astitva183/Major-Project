@@ -1,6 +1,6 @@
 # Data access and labels
 
-The next milestone imports and validates an official O*NET occupation catalogue. Record source URL, release, retrieval date, license, checksum, stable identifiers, field definitions and coverage limits. Confirm reuse terms before redistribution; this repository does not contain or claim to have imported that dataset.
+The offline importer now uses the official **O*NET 31.0 Database (August 2026)** text archive. Full-release validation has run locally. Exact URLs, observed SHA-256, acquisition/import commands, selected tables, reuse terms and actual counts are in [occupation import](occupation_import.md). Raw downloads and generated outputs remain ignored, not distributed with the source checkout. O*NET describes US occupations; it is not evidence of Indian qualifications, licensing or entry requirements.
 
 A catalogue, occupation–skill graph and learning-resource list **do not supply student–career relevance labels**. GCN/GMF training and personalized ranking evaluation require a defensible task definition and suitable examples connecting student profiles to careers: e.g. consented expert relevance judgments, carefully designed student assessments, or appropriate longitudinal outcomes. A click is not automatically a good-career label.
 

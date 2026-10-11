@@ -132,3 +132,7 @@ The matrix covers all possession states against omitted, unknown and each rated 
 - Suitable permissioned student–career labels, independent evaluation data/rubric and academic proposal/supervisor requirements remain unresolved. GCN/GMF are not approved training deliverables merely because placeholder files exist.
 
 No ranking, catalogue download, training, résumé parsing, persistence or deployment was implemented in this milestone.
+
+## Subsequent occupation milestone - 2026-10-11
+
+The separate [offline O*NET 31.0 import](occupation_import.md) is implemented. It imports source occupation, interest and skill identifiers; it does not map student free text, alter profile semantics, verify student skills, or supply Indian entry rules. Earlier references to no download describe the profile milestone at its completion. Profile API compatibility remains unchanged by the occupation milestone.

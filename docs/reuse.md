@@ -15,14 +15,21 @@ Official references consulted for implementation:
 
 The compass icon/illustration and CSS are local project assets. There are no remote font/image requests. `data/demo/profile.example.json` is a deliberately synthetic, non-personal validation fixture created for this repository.
 
-## Future assets — none imported yet
+## Future assets — not acquired
 
 | Asset | Required record before use |
 | --- | --- |
-| O*NET occupation catalogue | Official release URL, license/attribution, release/checksum, field/coverage notes |
 | Sentence Transformer model | Hub/source URL, exact revision, model card, license, domain limitations |
 | Evidence/resource content | Canonical URL, publisher, rights, retrieval/verification dates, excerpt policy |
 | Student–career labels | Consent/access approval, provenance, protected storage location, label protocol |
 | GCN/GMF reference code | Original paper and code, exact revision, license, modifications |
 
 Optional dependency names are plans, not evidence that models or datasets were obtained or evaluated. This scaffolding is not derived from a trained recommender.
+
+## Incorporated data: O*NET® 31.0 Database
+
+Owner/source: U.S. Department of Labor, Employment and Training Administration (USDOL/ETA); developed by the National Center for O*NET Development. Release: August 2026; downloaded 2026-10-11 from the [official text ZIP](https://www.onetcenter.org/dl_files/database/db_31_0_text.zip). Observed SHA-256: `6883548adf5fde64cf6f801b35d15519c9225f2732c3cab0e281c652d16b23a9`. This is a project-recorded checksum, not a claimed publisher signature.
+
+The [database terms](https://www.onetcenter.org/license_db.html) permit copying/adaptation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), requiring source/version credit, a license link and indication of modifications. The database license does not grant rights to career-exploration instruments or arbitrary website content. No questionnaire or Interest Profiler instrument was copied. Developer registration is optional.
+
+Attribution carried in every generated manifest: contains information from the O*NET 31.0 Database by USDOL/ETA, used under CC BY 4.0; O*NET® is a trademark of USDOL/ETA. This project normalized and reorganized selected files; USDOL/ETA has not approved, endorsed or tested the modifications. See [selected tables and transformations](occupation_import.md). Source archive and derived catalogue are local ignored files. Synthetic fixtures were authored for parser testing and contain no source excerpts or personal information.

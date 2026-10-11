@@ -1,0 +1,161 @@
+{
+  "Occupation Data.txt": [
+    {
+      "O*NET-SOC Code": "11-0000.00",
+      "Title": "Fixture coordinator",
+      "Description": "  Synthetic   occupation for parser tests. "
+    },
+    {
+      "O*NET-SOC Code": "29-0000.00",
+      "Title": "Fixture health role",
+      "Description": "Synthetic role with unavailable relationships."
+    }
+  ],
+  "Content Model Reference.txt": [
+    {
+      "Element ID": "1.B.1.a",
+      "Element Name": "Fixture broad interest",
+      "Description": ""
+    },
+    {
+      "Element ID": "1.B.3.a",
+      "Element Name": "Fixture specific interest",
+      "Description": "Synthetic element definition."
+    },
+    {
+      "Element ID": "2.A.1.a",
+      "Element Name": "Fixture essential skill",
+      "Description": "Synthetic element definition."
+    },
+    {
+      "Element ID": "2.B.1.a",
+      "Element Name": "Fixture transferable skill",
+      "Description": "Synthetic element definition."
+    },
+    {
+      "Element ID": "4.A.1.a.1",
+      "Element Name": "Fixture activity",
+      "Description": "Synthetic element definition."
+    },
+    {
+      "Element ID": "2.E.5.a",
+      "Element Name": "Fixture software category",
+      "Description": "Synthetic element definition."
+    }
+  ],
+  "Scales Reference.txt": [
+    {
+      "Scale ID": "IM",
+      "Scale Name": "Importance",
+      "Minimum": "1",
+      "Maximum": "5"
+    },
+    {
+      "Scale ID": "LV",
+      "Scale Name": "Level",
+      "Minimum": "0",
+      "Maximum": "7"
+    },
+    {
+      "Scale ID": "OI",
+      "Scale Name": "Occupational Interests",
+      "Minimum": "1",
+      "Maximum": "7"
+    },
+    {
+      "Scale ID": "IH",
+      "Scale Name": "Interest High-Point",
+      "Minimum": "0",
+      "Maximum": "6"
+    },
+    {
+      "Scale ID": "DS",
+      "Scale Name": "Display Order",
+      "Minimum": "0",
+      "Maximum": "41"
+    }
+  ],
+  "Software Skills.txt": [
+    {
+      "O*NET-SOC Code": "11-0000.00",
+      "Workplace Example": "Fixture editor",
+      "Element ID": "2.E.5.a",
+      "Element Name": "Fixture software category",
+      "Hot Technology": "N",
+      "In Demand": "Y"
+    }
+  ],
+  "Career Interest Types.txt": [
+    {
+      "O*NET-SOC Code": "11-0000.00",
+      "Element ID": "1.B.1.a",
+      "Element Name": "Fixture broad interest",
+      "Scale ID": "OI",
+      "Data Value": "3.00",
+      "Date": "08/2026",
+      "Domain Source": "Synthetic fixture"
+    }
+  ],
+  "Specific Interest Areas.txt": [
+    {
+      "O*NET-SOC Code": "11-0000.00",
+      "Element ID": "1.B.3.a",
+      "Element Name": "Fixture specific interest",
+      "Scale ID": "DS",
+      "Data Value": "3.00",
+      "Date": "08/2026",
+      "Domain Source": "Synthetic fixture"
+    }
+  ],
+  "Essential Skills.txt": [
+    {
+      "O*NET-SOC Code": "11-0000.00",
+      "Element ID": "2.A.1.a",
+      "Element Name": "Fixture essential skill",
+      "Scale ID": "IM",
+      "Data Value": "3.00",
+      "N": "8",
+      "Standard Error": "n/a",
+      "Lower CI Bound": "",
+      "Upper CI Bound": "",
+      "Recommend Suppress": "N",
+      "Not Relevant": "n/a",
+      "Date": "08/2026",
+      "Domain Source": "Synthetic fixture"
+    }
+  ],
+  "Transferable Skills.txt": [
+    {
+      "O*NET-SOC Code": "11-0000.00",
+      "Element ID": "2.B.1.a",
+      "Element Name": "Fixture transferable skill",
+      "Scale ID": "LV",
+      "Data Value": "3.00",
+      "N": "8",
+      "Standard Error": "n/a",
+      "Lower CI Bound": "",
+      "Upper CI Bound": "",
+      "Recommend Suppress": "N",
+      "Not Relevant": "n/a",
+      "Date": "08/2026",
+      "Domain Source": "Synthetic fixture"
+    }
+  ],
+  "Work Activities.txt": [
+    {
+      "O*NET-SOC Code": "11-0000.00",
+      "Element ID": "4.A.1.a.1",
+      "Element Name": "Fixture activity",
+      "Scale ID": "IM",
+      "Data Value": "3.00",
+      "N": "8",
+      "Standard Error": "n/a",
+      "Lower CI Bound": "",
+      "Upper CI Bound": "",
+      "Recommend Suppress": "N",
+      "Not Relevant": "n/a",
+      "Date": "08/2026",
+      "Domain Source": "Synthetic fixture"
+    }
+  ]
+}

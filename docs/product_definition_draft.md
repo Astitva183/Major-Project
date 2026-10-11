@@ -1,6 +1,6 @@
 # Product definition draft
 
-Status: **profile semantics implemented; recommendation product remains a draft**. Initial review 2026-10-02; updated 2026-10-11.
+Status: **profile semantics and offline occupation import implemented; recommendation product remains a draft**. Initial review 2026-10-02; updated 2026-10-11.
 
 This draft defines student career exploration and learning guidance. The profile semantics milestone is implemented under the user's provisional assumptions; catalogue import, ranking, training and deployment are outside that milestone. The companion [profile gap review](profile_gap_review.md) records the actual schema, affected tests and API compatibility implications.
 
@@ -35,7 +35,7 @@ The following labels distinguish evidence from intent throughout this document:
 
 **Observed:** the current form accepts optional free-text education levels, includes a secondary-school example, and offers unknown/studying/completed/exploring stages with unknown selected initially. There is no undergraduate eligibility check. School students, graduates and other learners therefore represent a pilot-audience decision still to settle, not cohorts whose outcomes have been evaluated.
 
-**Provisional geographic focus:** India for future pathway guidance. India is visibly suggested, selectable, editable and optional. No occupation or pathway sources have been imported, and the suggestion does not imply India-specific requirements have been verified. Preferred work locations are not used to infer the jurisdiction.
+**Provisional geographic focus:** India for future pathway guidance. India is visibly suggested, selectable, editable and optional. O*NET 31.0 occupational facts have been imported locally; no India-specific pathway sources or requirements have been verified. Preferred work locations are not used to infer the jurisdiction.
 
 **Required direction:** careers outside IT must remain first-class possibilities. Accepting arbitrary discipline text in a form is not proof that the eventual catalogue covers those disciplines. Coverage and limitations must be reported from imported data.
 
@@ -122,13 +122,13 @@ The stack choices below are **observed plans** in [decisions](decisions.md); the
 
 ## 6. Data needed by feature
 
-No data availability or results are established by this table. Existing documentation supplies requirements and one synthetic profile fixture, not a usable training/evaluation dataset.
+The offline importer has validated the complete chosen O*NET 31.0 release for its nine selected tables. This is occupational information, not a student training/evaluation dataset. See [import scope, counts and limitations](occupation_import.md).
 
 | Feature | Data needed before implementing the feature | Current review evidence / release condition |
 | --- | --- | --- |
 | Profile validation | Student-entered fields and explicit semantics for unknown, absence and provenance | Revised schema/form, synthetic fixture and regression tests implemented. No persistence or assessed-ability data. |
-| Catalogue browse and graph | Official versioned occupation IDs, titles, descriptions, tasks, skill relationships; license, checksums and mapping metadata | O*NET is named as the next candidate source; import/coverage validation is not implemented. Confirm jurisdiction, release and coverage before importing. |
-| Interest alignment | Source-backed task/domain descriptions; reviewed mapping from student language to concepts; ambiguity handling | No implemented interest taxonomy/mapping or validated questionnaire. Free text is not a psychometric instrument. Define a mapping approach before baseline scoring. |
+| Catalogue browse and graph | Official versioned occupation IDs, titles, descriptions, tasks, skill relationships; license, checksums and mapping metadata | O*NET 31.0 import/validation implemented for IDs, titles, descriptions, interests, skills and general work activities. Tasks, browse UI and graph remain unimplemented; US coverage does not establish Indian entry requirements. |
+| Interest alignment | Source-backed task/domain descriptions; reviewed mapping from student language to concepts; ambiguity handling | Source interest elements and scales are imported; no mapping from student free text or validated questionnaire is implemented. Free text is not a psychometric instrument. Define a mapping approach before baseline scoring. |
 | Preparation comparison | Canonical skill mappings, student possession statements and optional proficiency; cautiously interpreted education exposure | Explicit possession and optional proficiency now exist. No comparison engine, canonical mapping, verified skill inventory or transcript is supplied. |
 | Career entry information | Credible occupation/education/licensing sources scoped to the chosen jurisdiction and date; distinction between typical and required | No verified prerequisite collection documented. Catalogue associations alone must not be presented as local mandatory rules. |
 | Ranking and explanation trace | Versioned candidate features, approved ranking rules, input-to-factor provenance and reproducible tie handling | No scoring formula, weights or factor trace contract implemented. Handcrafted rules also need evaluation appropriate to their claims. |
@@ -163,7 +163,7 @@ The profile milestone is complete under provisional assumptions. The following d
 | Decision | Proposed starting position | Required before |
 | --- | --- | --- |
 | Initial audience and use case | Undergraduate exploration across disciplines is **provisional**; confirm pilot recruitment and whether completed/exploring and school-level users are included. | Finalizing the evaluation population and release claims. |
-| Geographic scope and coverage | India is the **provisional** pathway target. Confirm source release/license, cross-disciplinary coverage and suitable India-specific entry sources; do not infer a student's jurisdiction. | Occupation import and any prerequisite mapping. |
+| Geographic scope and coverage | India is the **provisional** pathway target. O*NET 31.0 source/reuse terms are recorded. Confirm pilot discipline coverage and suitable India-specific entry sources; do not infer a student's jurisdiction. | Any prerequisite mapping or local-applicability claim. |
 | Profile contract rollout | Implemented and documented in the companion review. New/old clients must not silently translate rated skills to possession; confirm any external consumer rollout if one is introduced. | External integrations or persistence, neither present now. |
 | Ranking objective and display | Start interest-led; display preparation/entry requirements separately. Agree minimum usable signals, mapping approach, ranking factors/weights, tie policy and whether scores are shown. | Building the baseline and result contracts. |
 | V1 learning scope | Verified resource shortlist plus simple next steps, without timed or outcome-predictive plans. | Resource acquisition and Learning Plan behavior. |
@@ -171,4 +171,10 @@ The profile milestone is complete under provisional assumptions. The following d
 | Labels and evaluation | Identify lawful, suitable label/judgment access, annotation ownership, independent splits, review rubric and acceptance thresholds. Do not assume availability. | Training and recommendation-quality claims; define baseline evaluation before release. |
 | Hosted generation and persistence | Session-only first; agree minimal provider payload and disclosure. Defer saving/feedback writes until the privacy/storage milestone. | External generation or any student-data persistence. |
 
-After the relevant decisions are recorded, choose a narrowly scoped next milestone, such as catalogue import/validation. Interest-led ranking is still a proposal, suitable data access is not established, and GCN/GMF obligations await the academic proposal/supervisor requirements.
+Offline catalogue import/validation is now complete. Choose the next narrowly scoped milestone separately; no career APIs or ranking were added. Interest-led ranking is still a proposal, suitable student-label access is not established, and GCN/GMF obligations await the academic proposal/supervisor requirements.
+
+## Occupation import milestone - 2026-10-11
+
+**Observed:** the offline command imports O*NET 31.0 occupational facts from the official full text archive, validates nine selected tables, and publishes versioned local records plus provenance, manifest and coverage report. All 1,016 occupation records were retained, across 23 SOC major groups. Relationships are unavailable for some occupations and remain null. Source scales, suppression indicators and observation dates are preserved. No student input is used by the importer. See [the import record](occupation_import.md).
+
+**Boundary:** the app still validates profiles only. Occupation-linked interests are not student interest assessments, skill ratings are not student facts, and the US taxonomy supplies no Indian entry eligibility. Undergraduate audience and India pathway guidance remain provisional. Browse/search, source-backed India pathways, ranking policy, labels/evaluation and academic GCN/GMF obligations remain unresolved.

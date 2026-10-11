@@ -2,7 +2,7 @@
 
 **Using Knowledge Graphs, Retrieval-Augmented Generation, and Large Language Models.**
 
-Final-year major project for student career guidance across disciplines. Professional experience and a résumé are not required. **This repository implements the runnable foundation and profile semantics:** validate a student profile and return its normalized form without saving it. It does not yet recommend careers.
+Final-year major project for student career guidance across disciplines. Professional experience and a résumé are not required. **This repository implements the runnable foundation, profile semantics and an offline O*NET 31.0 import command:** validate a student profile and return its normalized form without saving it. It does not yet recommend careers.
 
 Undergraduate students and India pathway guidance are **provisional** product assumptions. They do not restrict accepted disciplines or infer facts about a student. India is a visible, editable suggestion in the form, never an implicit server default.
 
@@ -121,4 +121,10 @@ These ranges are **not tested combinations or trained artifacts**. Pin and lock 
 
 See [the repository tree](docs/repository_tree.txt) and [verification record](docs/verification.md).
 
-**Next milestone to scope: occupation catalogue import and validation.** O*NET remains a candidate; confirm source release, licensing, cross-disciplinary coverage and how it relates to the provisional India pathway context before importing. See [remaining product decisions](docs/product_definition_draft.md) and [data access](docs/data_access.md); an occupation catalogue alone is not student–career training labels. No deployment, paid service provisioning or GitHub push is part of this milestone.
+**Offline occupation import is implemented:** obtain the official O*NET 31.0 text archive and run:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m scripts.import_onet --source-zip data/raw/db_31_0_text.zip --output-dir data/processed/onet-31.0 --retrieved-at 2026-10-11
+```
+
+Use the actual download date for `--retrieved-at`. Read [the full acquisition/import guide](docs/occupation_import.md) for official URLs, checksum, terms, schema, counts and limitations. This loads local occupational facts only; the app still validates profiles and has no career API, search or ranking. O*NET is a US source, not evidence of Indian entry requirements. Undergraduate audience and India pathway focus remain provisional. The next application feature must be scoped separately; data labels, ranking policy and GCN/GMF obligations remain unresolved. No deployment, paid provisioning or push occurred.

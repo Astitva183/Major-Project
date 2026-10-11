@@ -46,7 +46,11 @@ Career Recommendation System/
 |   |   `-- main.py
 |   |-- tests/
 |   |   |-- __init__.py
-|   |   `-- test_foundation.py
+|   |   |-- fixtures/
+|   |   |   |-- README.md
+|   |   |   `-- onet31_synthetic.json
+|   |   |-- test_foundation.py
+|   |   `-- test_import_onet.py
 |   `-- __init__.py
 |-- data/
 |   |-- demo/
@@ -66,6 +70,7 @@ Career Recommendation System/
 |   |-- decisions.md
 |   |-- deployment.md
 |   |-- implementation_status.md
+|   |-- occupation_import.md
 |   |-- product_definition_draft.md
 |   |-- profile_gap_review.md
 |   |-- repository_tree.txt

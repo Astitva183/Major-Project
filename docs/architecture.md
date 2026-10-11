@@ -32,3 +32,7 @@ In-memory state survives navigation within the tab, but not a reload. HTTP error
 Catalogue import/validation -> graph -> baseline ranking -> gap assessment -> evidence retrieval -> grounded explanation -> verified resources -> learning plan. Independent evaluation gates learned rankers. Feedback is an observational signal, not automatically an unbiased training label.
 
 Module placeholders are documentation only, have no router or runtime side effects, and are not imported by the live application. There is no recommendation endpoint until its behavior, dependencies, error handling and evaluation are real.
+
+## Implemented offline data boundary
+
+`scripts/import_onet.py` reads the pinned official O*NET 31.0 archive and validates nine selected tables into a local, versioned catalogue, element/scale references, manifest and coverage report. It is never imported by application startup. It performs no downloads, student processing, graph writes or ranking. No career route consumes its output yet. [Import contract](occupation_import.md).

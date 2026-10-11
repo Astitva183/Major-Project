@@ -1,1 +1,1 @@
-"""Documentation-only ingestion jobs; no runnable commands in the foundation."""
+"""Offline O*NET import/validation command and documentation-only future ingestion jobs."""
