@@ -20,6 +20,9 @@ VARIANTS = {
     "plants": "plant",
     "crops": "crop",
     "teaching": "teach",
+    "teacher": "teach",
+    "teachers": "teach",
+    "mathematical": "mathematics",
     "farming": "farm",
     "farms": "farm",
 }
@@ -94,7 +97,9 @@ def facts_for(career, source_token_cache):
                 or row.not_relevant is True
             ):
                 continue
-            for column, points in [("name", 2), ("description", 1)]:
+            # Dictionary definitions often enumerate unrelated example domains.
+            # Match the named element, not every word in its generic definition.
+            for column, points in [("name", 2)]:
                 text = getattr(row, column)
                 if text:
                     facts.append(

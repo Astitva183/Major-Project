@@ -2,6 +2,8 @@
 
 Milestones 1–5: **foundation, profile semantics, offline import, browsing and deterministic recommendation exploration preview implemented** (2026-10-12). Read this file before changing code. The preview is not validated career suitability.
 
+Professor-demo preparation is also complete (2026-10-12): lexical policy v2, 13 reviewed fictional profiles with before/after results, reduced dictionary-definition noise, named-skill preparation, base-occupation deduplication and clearer limitations. No new model or major feature. See [demo guide](professor_demo.md), [qualitative review](demo_evaluation.md), [current formula](recommendation_preview.md) and [new checks](verification.md). Earlier milestone descriptions below record their original behavior; v2 supersedes v1 matching details. Independent relevance evaluation remains unimplemented.
+
 ## Provisional product assumptions
 
 - Initial audience: undergraduate students across disciplines. This is provisional, not an API eligibility restriction or an inferred education level.

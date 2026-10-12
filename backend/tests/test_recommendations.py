@@ -222,3 +222,51 @@ def test_preparation_breaks_alignment_ties_but_does_not_override_alignment(tmp_p
         body = post(client, {"interests": ["agriculture"], "subjects": ["specialist"]})
         assert body["suggestions"][0]["occupation"]["occupation_id"] == "19-0001.00"
         assert body["suggestions"][-1]["occupation"]["occupation_id"] == "29-0005.00"
+
+
+def test_generic_dictionary_definitions_are_not_interest_evidence(tmp_path, catalogue):
+    for row in catalogue:
+        row["essential_skills"][0]["description"] = "Synthetic plants and art examples."
+    publish(tmp_path, catalogue)
+    with TestClient(create_app(Settings(_env_file=None, catalogue_path=tmp_path))) as client:
+        body = post(client, {"interests": ["plants"]})
+        assert body["matched_occupation_count"] == 0
+
+
+def test_declared_skill_cannot_match_title_or_unrelated_interest_element(tmp_path, catalogue):
+    for row in catalogue:
+        row["title"] += " Writing"
+        row["essential_skills"] = None
+    publish(tmp_path, catalogue)
+    with TestClient(create_app(Settings(_env_file=None, catalogue_path=tmp_path))) as client:
+        body = post(client, {"skills": [{"name": "Writing", "possession": "has_skill"}]})
+        assert body["matched_occupation_count"] == 0
+
+
+def test_base_occupation_diversity_prefers_general_only_on_equal_factors(tmp_path, catalogue):
+    extra = copy.deepcopy(catalogue[0])
+    extra.update(occupation_id="19-0000.01", title="AAA synthetic agriculture specialist")
+    catalogue.append(extra)
+    publish(tmp_path, catalogue)
+    with TestClient(create_app(Settings(_env_file=None, catalogue_path=tmp_path))) as client:
+        body = post(client, {"interests": ["agriculture"]})
+        ids = [item["occupation"]["occupation_id"] for item in body["suggestions"]]
+        assert "19-0000.00" in ids and "19-0000.01" not in ids
+        assert len(ids) == 6
+        body = post(client, {"interests": ["agriculture", "specialist"]})
+        ids = [item["occupation"]["occupation_id"] for item in body["suggestions"]]
+        assert ids[0] == "19-0000.01" and "19-0000.00" not in ids
+
+
+def test_fewer_than_five_base_occupations_are_not_padded(tmp_path, catalogue):
+    for index, row in enumerate(catalogue[:6]):
+        row["occupation_id"] = f"19-0000.{index:02}"
+    publish(tmp_path, catalogue)
+    with TestClient(create_app(Settings(_env_file=None, catalogue_path=tmp_path))) as client:
+        body = post(client, {"interests": ["agriculture"]})
+        assert body["matched_occupation_count"] == 6
+        assert body["status"] == "insufficient_information" and body["suggestions"] == []
+
+
+def test_teaching_and_mathematics_variants_are_symmetric():
+    assert tokens("teaching mathematics") == tokens("mathematical teachers")

@@ -1,5 +1,26 @@
 # Implementation verification
 
+## Professor-demo preparation — 2026-10-12
+
+**Newly run in this milestone:** existing Python/Node/frontend/browser installation and unchanged ignored O*NET 31.0 catalogue. Previous sections below are historical. No dependencies, new source data or models installed/downloaded.
+
+Story: fictional optional profile -> existing validation -> explicit exploration -> v2 source matching -> inspect reason/release -> real career detail -> return -> edit/revalidate -> contrasting results. The qualitative review informed changes; it is not independent suitability evaluation.
+
+| Boundary/check | Actual evidence |
+| --- | --- |
+| Real API/source | 13 fictional profiles POSTed before (`41061d1`, v1) and after (v2), each HTTP 200. Full top suggestions, actual reasons and individual findings are in [demo_evaluation.md](demo_evaluation.md); fixed reviewed inputs in `evaluation/fixtures/professor_profiles.json`. Final capture command `python -B -m scripts.review_demo --output .dist/demo-after.json` checked **140 returned reasons** against live GET details, student inputs and factor sums. |
+| Full-release determinism | Repeated all 13 final profiles into ignored `.dist/demo-repeat.json`: decoded responses matched the final capture exactly; 140 source checks passed again. |
+| Concrete changes | Agriculture candidate count 571→50 and biomass plant roles leave the top eight; teaching/mathematics changes from insufficient to Mathematical Science Teachers first; nurse specializations sharing a base code collapse to one representative. Unknown and absent Writing retain identical ordering/factors. No unsupported source/input reason found in the checked v2 outputs; literal support does not establish relevance. |
+| Remaining weak cases | Painting still returns construction/coating/removal work; animal care includes broad Health Specialties Teachers; teaching tail remains other postsecondary disciplines; different base codes can still be similar. Advanced/licensed careers remain without entry assessment. No accuracy/relevance metric reported. |
+| Backend regression | **162 passed**, including five new regression tests for dictionary-definition noise, skill evidence boundaries, base-code selection/ties, minimum distinct families and symmetric teaching/math variants. Existing Starlette/HTTPX deprecation warning only. `python -B -m pytest -p no:cacheprovider`. |
+| Quality/build | Repository Ruff lint and format passed; changed frontend/fictional fixture Prettier check passed; TypeScript `tsc --noEmit` and Vite production build passed. No dependency/lock changes. |
+| Browser arts | Computer science undergraduate, visual arts/illustration, no skills -> validation -> 8 results with Fine Artists first -> expanded source match -> real Fine Artists detail -> return. Source/release and separate preparation visible; editing retained form fields. |
+| Browser agriculture/compare | Edited same tab to Agriculture, agriculture/plants, Writing explicitly absent -> revalidate -> 8 changed results, Agricultural Technicians/Soil and Plant Scientists/Conservation Scientists leading -> expanded absence reflection -> Soil and Plant Scientists detail -> return restores results. Comparison is sequential or two independent tabs, not stored history. |
+| Browser insufficient information | Removed interests and the skill while retaining optional education -> validate -> explore -> A little more information would help, no suggestions, edit/browse recovery links. Education alone did not imply a career preference. |
+| Mobile/desktop | Visually inspected results and mobile detail at 390×844, desktop results at 1440×1100. Mobile results width equalled 390, with source and long reasons wrapping. axe-core 4.12.1: **0 violations, 0 incomplete checks** on sampled mobile/desktop results; not accessibility certification. No uncaught page errors. Existing local agent-browser used because connected browser inventory returned no surfaces; some pointer-link commands did not navigate, so links were verified with keyboard focus/Enter and one DOM activation. |
+
+Changed code: `occupation_facts.py`, ranking `baseline.py`, preview schema method version, recommendation tests, and `ResultsPage.tsx` wording/warnings. Added fictional fixture, repeatable `scripts/review_demo.py`, full review and concise professor guide; updated README, current formula, implementation status, verification and tree. Profile and career-browsing API shapes/behavior are unchanged. Preview request/response shape is unchanged except method now identifies `lexical-exploration-v2`; old numerical results are superseded. Profiles remain unsaved, no migration needed.
+
 ## Stateless exploration MVP — 2026-10-12
 
 **Newly run:** existing installed environment, unchanged ignored O*NET 31.0 catalogue from `09fbf3f`, generation `995e0b74d4e8f4cf3935edfdcfaded9896d3c8277daa130102d4d9ae62ddef89`. Earlier sections below are historical milestone results. No dependencies or source data were downloaded for this milestone.

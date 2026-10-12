@@ -76,15 +76,19 @@ Career Recommendation System/
 |   |-- data_access.md
 |   |-- decisions.md
 |   |-- deployment.md
+|   |-- demo_evaluation.md
 |   |-- implementation_status.md
 |   |-- occupation_import.md
 |   |-- product_definition_draft.md
 |   |-- profile_gap_review.md
+|   |-- professor_demo.md
 |   |-- recommendation_preview.md
 |   |-- repository_tree.txt
 |   |-- reuse.md
 |   `-- verification.md
 |-- evaluation/
+|   |-- fixtures/
+|   |   `-- professor_profiles.json
 |   |-- results/
 |   |   `-- .gitkeep
 |   |-- splits/
@@ -143,7 +147,8 @@ Career Recommendation System/
 |   |-- import_onet.py
 |   |-- import_resources.py
 |   |-- ingest_evidence.py
-|   `-- refresh_evidence.py
+|   |-- refresh_evidence.py
+|   `-- review_demo.py
 |-- storage/
 |   `-- README.md
 |-- .env.example

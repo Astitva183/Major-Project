@@ -138,6 +138,11 @@ export function ResultsPage({ profile }: { profile: StudentProfile | null }) {
         skills do not establish gaps. Qualifications and Indian eligibility have
         not been assessed.
       </p>
+      <p className="field-help">
+        Words can have different meanings. Check each matched fact and try a
+        more specific topic if a result seems unrelated. Some careers require
+        further study or licensing that this preview does not check.
+      </p>
       {!profile ? (
         <div className="career-state">
           <h2>Start with your profile</h2>
@@ -227,8 +232,9 @@ export function ResultsPage({ profile }: { profile: StudentProfile | null }) {
                   <Reasons reasons={item.existing_preparation} />
                 ) : (
                   <p>
-                    No preparation match was reported. This does not mean you
-                    lack the skills or cannot enter this career.
+                    No preparation match was found in the available source
+                    facts. This does not mean you lack the skills or cannot
+                    enter this career.
                   </p>
                 )}
                 {item.reported_absence_context.length ? (
@@ -250,7 +256,9 @@ export function ResultsPage({ profile }: { profile: StudentProfile | null }) {
           <p className="small-muted">
             Method: {data.method}. Education details, goals, work preferences
             and proficiency ratings are not used by this first baseline. Source
-            ratings filter occupational facts; they do not rate you.
+            ratings filter occupational facts; they do not rate you. One result
+            per O*NET base occupation is shown to reduce repeated
+            specializations.
           </p>
         </>
       ) : null}

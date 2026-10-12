@@ -1,0 +1,127 @@
+{
+  "description": "Reviewed fictional undergraduate examples, authored for debugging and a professor demo. No real students, labels or suitability ground truth. Degree details are context, never career restrictions.",
+  "profiles": [
+    { "id": "sparse", "scenario": "No answers yet", "profile": {} },
+    {
+      "id": "common_skill",
+      "scenario": "Commerce student with only a common declared skill",
+      "profile": {
+        "education": { "level": "Undergraduate", "field_of_study": "Commerce" },
+        "skills": [{ "name": "Writing", "possession": "has_skill" }]
+      }
+    },
+    {
+      "id": "art_outside_degree",
+      "scenario": "Computer science undergraduate exploring visual art, no skills supplied",
+      "profile": {
+        "education": {
+          "level": "Undergraduate",
+          "field_of_study": "Computer science",
+          "stage": "studying"
+        },
+        "interests": ["painting", "illustration"]
+      }
+    },
+    {
+      "id": "visual_arts",
+      "scenario": "Design undergraduate, more specific art wording",
+      "profile": {
+        "education": { "level": "Undergraduate", "field_of_study": "Design" },
+        "interests": ["visual arts", "illustration"]
+      }
+    },
+    {
+      "id": "agriculture",
+      "scenario": "Agriculture undergraduate with an explicitly absent skill",
+      "profile": {
+        "education": {
+          "level": "Undergraduate",
+          "field_of_study": "Agriculture"
+        },
+        "interests": ["agriculture", "plants"],
+        "skills": [{ "name": "Writing", "possession": "does_not_have_skill" }]
+      }
+    },
+    {
+      "id": "health",
+      "scenario": "Nursing undergraduate, study exposure and self-reported skill",
+      "profile": {
+        "education": { "level": "Undergraduate", "field_of_study": "Nursing" },
+        "interests": ["nursing"],
+        "subjects": ["biology"],
+        "skills": [{ "name": "Writing", "possession": "has_skill" }]
+      }
+    },
+    {
+      "id": "health_unknown",
+      "scenario": "Same nursing interests but skill unknown",
+      "profile": {
+        "interests": ["nursing"],
+        "subjects": ["biology"],
+        "skills": [{ "name": "Writing", "possession": "unknown" }]
+      }
+    },
+    {
+      "id": "health_absent",
+      "scenario": "Same nursing interests but skill explicitly absent",
+      "profile": {
+        "interests": ["nursing"],
+        "subjects": ["biology"],
+        "skills": [{ "name": "Writing", "possession": "does_not_have_skill" }]
+      }
+    },
+    {
+      "id": "law",
+      "scenario": "Law undergraduate exploring legal work",
+      "profile": {
+        "education": { "level": "Undergraduate", "field_of_study": "Law" },
+        "interests": ["law", "legal"],
+        "preferred_activities": ["debate"]
+      }
+    },
+    {
+      "id": "commerce",
+      "scenario": "Commerce undergraduate interested in accounting and finance",
+      "profile": {
+        "education": { "level": "Undergraduate", "field_of_study": "Commerce" },
+        "interests": ["accounting", "finance"],
+        "subjects": ["economics"]
+      }
+    },
+    {
+      "id": "engineering",
+      "scenario": "Engineering undergraduate interested in electronics and robotics",
+      "profile": {
+        "education": {
+          "level": "Undergraduate",
+          "field_of_study": "Engineering"
+        },
+        "interests": ["electronics", "robotics"],
+        "subjects": ["mathematics"]
+      }
+    },
+    {
+      "id": "education",
+      "scenario": "Education undergraduate interested in teaching mathematics",
+      "profile": {
+        "education": {
+          "level": "Undergraduate",
+          "field_of_study": "Education"
+        },
+        "interests": ["teaching", "mathematics"]
+      }
+    },
+    {
+      "id": "animals_outside_degree",
+      "scenario": "Psychology undergraduate exploring animal care with unknown skill",
+      "profile": {
+        "education": {
+          "level": "Undergraduate",
+          "field_of_study": "Psychology"
+        },
+        "interests": ["animal care", "veterinary"],
+        "skills": [{ "name": "Science", "possession": "unknown" }]
+      }
+    }
+  ]
+}

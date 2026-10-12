@@ -134,3 +134,5 @@ Use the actual download date for `--retrieved-at`. Read [the full acquisition/im
 ## Initial career exploration
 
 After validating a profile, choose **Explore careers for me**. This stateless preview returns 5–8 source-supported occupations, with separate interest/activity and preparation matches and links to career details. Sparse or overly broad input gets an insufficient-information response and browsing links. It does not save a profile or establish suitability or Indian eligibility. See [formula, API, limitations](docs/recommendation_preview.md) and [actual verification](docs/verification.md).
+
+For a presentation, use the [three-minute professor demo](docs/professor_demo.md). The [13-profile fictional review](docs/demo_evaluation.md) records actual before/after suggestions, source reasons, defects and unresolved weak matches; it is not a validated relevance benchmark.

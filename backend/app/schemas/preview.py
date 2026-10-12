@@ -57,7 +57,7 @@ class RecommendationPreview(CatalogueSchema):
     status: Literal["ready", "insufficient_information"]
     persisted: Literal[False] = False
     message: str
-    method: Literal["lexical-exploration-v1"] = "lexical-exploration-v1"
+    method: Literal["lexical-exploration-v2"] = "lexical-exploration-v2"
     suggestions: list[PreviewSuggestion] = Field(max_length=8)
     matched_occupation_count: int
     input_notices: list[InputNotice]

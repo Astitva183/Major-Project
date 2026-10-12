@@ -60,6 +60,11 @@ def best_match(occupation_id, facts, supplied, *, contribution=True):
     field, text, options = supplied
     best = None
     for fact in facts:
+        if field == "skills" and fact.source_field not in {
+            "essential_skills.name",
+            "transferable_skills.name",
+        }:
+            continue
         for term, words, method in options:
             if words <= fact.words and (best is None or fact.points > best.contribution):
                 best = MatchReason(
@@ -144,8 +149,25 @@ def preview(profile, repository):
         )
     )
     discriminating = any(0 < count <= len(snapshot.summaries) / 2 for count in match_counts)
-    ready = len(candidates) >= 5 and discriminating
-    suggestions = candidates[:8] if ready else []
+    # Specializations share the six-digit O*NET-SOC base before the dot.
+    # Keep the strongest representative, preserving the existing deterministic
+    # order. This is presentation diversity, not a claim of semantic coverage.
+    representatives = {}
+    for candidate in candidates:
+        base = candidate.occupation.occupation_id.split(".")[0]
+        previous = representatives.get(base)
+        if previous is None or (
+            candidate.ranking_factors == previous.ranking_factors
+            and candidate.occupation.occupation_id.endswith(".00")
+        ):
+            representatives[base] = candidate
+    distinct = [
+        candidate
+        for candidate in candidates
+        if representatives[candidate.occupation.occupation_id.split(".")[0]] is candidate
+    ]
+    ready = len(distinct) >= 5 and discriminating
+    suggestions = distinct[:8] if ready else []
     for rank, item in enumerate(suggestions, 1):
         item.rank = rank
         for absence in absences:
@@ -171,8 +193,9 @@ def preview(profile, repository):
             if ready
             else "The inputs are too widely shared for a useful preview. Add a more specific "
             "topic or activity, or browse careers."
-            if len(candidates) >= 5 and not discriminating
-            else "Fewer than five occupations have supported matches. Try short, specific topics "
+            if len(distinct) >= 5 and not discriminating
+            else "Fewer than five distinct occupation families have supported matches. "
+            "Try short, specific topics "
             "or activities, add another subject, or browse careers. We have not filled the "
             "list with generic suggestions."
         ),
