@@ -1,6 +1,6 @@
 # Implementation status
 
-Milestones 1–4: **runnable foundation, profile semantics, offline occupation import and read-only career browsing implemented** (2026-10-11). Read this file before changing code. No career recommendations are generated.
+Milestones 1–5: **foundation, profile semantics, offline import, browsing and deterministic recommendation exploration preview implemented** (2026-10-12). Read this file before changing code. The preview is not validated career suitability.
 
 ## Provisional product assumptions
 
@@ -21,7 +21,7 @@ Milestones 1–4: **runnable foundation, profile semantics, offline occupation i
 - Optional `preferred_activities` and `goals` lists added alongside interests; the form groups them in a collapsible section. Subjects describe study exposure, not mastery or interests.
 - Optional `preferences.target_jurisdiction` is separate from preferred work locations. Null booleans stay unknown and explicit false stays negative.
 - Frontend, backend, synthetic fixture and tests updated together. See [profile gap review](profile_gap_review.md) for the current contract, old-payload handling and migration assessment.
-- ResultsPage and LearningPlanPage remain upcoming. CareerBrowsePage replaces the career-detail placeholder with real search and detail views.
+- ResultsPage provides an initial exploration preview; LearningPlanPage remains upcoming. CareerBrowsePage replaces the career-detail placeholder with real search and detail views.
 - Privacy-aware validation errors, no-store responses, Git exclusions and a single reviewed synthetic fixture.
 - Backend regression tests and recorded live/browser/build verification (see `verification.md`).
 
@@ -31,20 +31,20 @@ Milestones 1–4: **runnable foundation, profile semantics, offline occupation i
 - SQLite profile/feedback persistence, consent, authentication, retention and deletion.
 - Neo4j schema/import/query; canonical skill normalization.
 - Embeddings, Chroma indexing/retrieval, evidence refresh and citations.
-- Ranking baselines, GCN, GMF, fusion, routing and model manifests.
+- Independent baseline relevance evaluation, GCN, GMF, fusion, learned routing and model artifacts.
 - Suitable student–career labels and independent model evaluation.
 - Hosted Gemini grounded explanations, verified resources and learning plans.
 - Résumé parsing; optional throughout.
-- Recommendation/resource/feedback/résumé API routes.
+- Full recommendation/resource/feedback/résumé APIs beyond the stateless preview.
 - Deployment, production security and observability.
 
-Schemas and future module files do not imply those features work. There are no career recommendations, trained models, benchmark results, student datasets or paid integrations in this repository.
+Schemas and future module files do not imply those features work. The lexical preview returns source-supported exploration suggestions; there are no trained models, validated suitability results, student datasets or paid integrations.
 
 ## Compatibility and verification
 
 The endpoint and unsaved response envelope are unchanged. A legacy rated skill without possession now receives 422 rather than an inferred possession claim. Legacy name-only/unknown-proficiency skills remain accepted as unknown. The old frontend may send its preselected `studying` value as an explicit answer; serve the updated client with the backend and ask students to review any reused old payload. No profile storage exists in this checkout, and the configured profile database does not exist; no data migration was needed.
 
-The profile-semantics test/build/browser evidence is recorded separately in [verification](verification.md). Health, profile validation and career browsing routes are now registered. Optional integrations and ranking remain unimplemented. Planned recommendation output schema classes exist, but their features and factor/provenance design are unfinished.
+The profile-semantics test/build/browser evidence is recorded separately in [verification](verification.md). Health, profile validation, career browsing and `/recommendations/preview` are registered. Optional integrations and learned ranking remain unimplemented. Planned recommendation output schema classes exist, but their features and factor/provenance design are unfinished.
 
 ## Career browsing milestone — 2026-10-11
 
@@ -56,10 +56,14 @@ React browsing needs no profile and supports search, pagination, linked detail, 
 
 O*NET 31.0 is now the pinned occupational-fact source. Import integrity and SOC-group coverage are recorded; suitability for the provisional India pathway context and pilot discipline coverage still require review. Identify sources for India-specific educational/entry pathways without assuming the occupation catalogue supplies them.
 
-Ranking objective, signal sufficiency, factors/weights, missing-data policy and score presentation remain open; the product draft's interest-led ordering is a proposal, not implemented behavior. Suitable student–career labels, independent evaluation and academic proposal/supervisor requirements must be established before committing to GCN/GMF experiments. Do not combine catalogue import, ranking and training into this profile milestone.
+The MVP now implements the provisional lexical policy documented in `recommendation_preview.md`, including interest-led ordering, sufficiency and missing-data handling. Its weights, thresholds and broader ranking objective still need independent review and evaluation. Suitable student–career labels, independent evaluation and academic proposal/supervisor requirements must be established before committing to GCN/GMF experiments.
 
 ## Offline occupation import - 2026-10-11
 
 Implemented `python -m scripts.import_onet --retrieved-at YYYY-MM-DD` using Python standard library only. It checks the pinned full-release ZIP, exact selected text schemas, required fields, duplicate IDs/relationships, occupation/element/scale references, finite ratings/ranges, flags and dates. It retains source observations and explicit nulls, publishes immutable complete generations and an atomic CURRENT pointer, and emits manifest/coverage or failure diagnostics. Same inputs and importer reuse identical output. Raw/source/generated data remain ignored. Reviewed synthetic fixtures are in `backend/tests/fixtures`.
 
 Full release: 1,016 occupations; all rows from nine selected tables imported; zero validation failures. See [commands, exact release, counts, exclusions and source caveats](occupation_import.md), and [verification](verification.md). No profile schema, frontend, application route, ranking, graph, model or deployment changes. The application does not load the catalogue at startup.
+
+## Deterministic exploration MVP — 2026-10-12
+
+Implemented `POST /recommendations/preview` over existing StudentProfile semantics and the lazy validated catalogue. Source facts are indexed during the existing load; no startup I/O or student caching. Lexical matching uses finite variants/whole-input alternatives and documented relevance thresholds. Interest/activity contributions order first; studied subjects and self-reported possession break ties. Unknowns and explicit absence never penalize or exclude. At least five supported occupations and one discriminating input are required; otherwise return helpful insufficient information. The UI adds a separate action after validation, 5–8 results, source-checkable reasons, preparation/absence context, retry, editing and detail/back navigation. Profiles remain unsaved; no profile API changes or migration. [Formula, API and known failures](recommendation_preview.md), [actual checks/examples](verification.md). No Neo4j, learned models, RAG, LLM, resume parser, accounts, resources or deployment were added. Broader ranking policy and independent relevance evaluation remain open.

@@ -3,34 +3,12 @@ import { getCareer, listCareers } from "../api/careers";
 import type {
   CareerDetailResponse,
   CareerListResponse,
-  OccupationSource,
 } from "../api/careerTypes";
+import { SourceNote } from "../components/SourceNote";
 import { OccupationDetails } from "../components/OccupationDetails";
 
 function browseLink(q: string, page: number) {
   return `#career?${new URLSearchParams({ q, page: String(page) })}`;
-}
-
-function SourceNote({ source }: { source: OccupationSource }) {
-  return (
-    <aside className="career-source">
-      <p>
-        <a href={source.source_url}>O*NET® {source.release} Database</a> ·{" "}
-        {source.release_date} · {source.publisher}
-      </p>
-      <p>
-        US occupational information. Indian entry requirements and your
-        eligibility have not been assessed. Source observations can predate this
-        release.
-      </p>
-      <small>
-        Downloaded {source.retrieved_at}. Used under{" "}
-        <a href={source.license_url}>CC BY 4.0</a>. Selected data normalized by
-        this project; USDOL/ETA has not approved, endorsed or tested these
-        modifications. O*NET® is a trademark of USDOL/ETA.
-      </small>
-    </aside>
-  );
 }
 
 type Loaded = {
@@ -120,9 +98,16 @@ export function CareerBrowsePage({ route }: { route: string }) {
         </p>
       </header>
       {id ? (
-        <a className="text-button career-back" href={browseLink(query, page)}>
-          ← Back to career search
-        </a>
+        <>
+          {params.get("from") === "results" ? (
+            <a className="button" href="#results">
+              Back to your exploration
+            </a>
+          ) : null}
+          <a className="text-button career-back" href={browseLink(query, page)}>
+            ← Back to career search
+          </a>
+        </>
       ) : (
         <form className="career-search" onSubmit={searchCareers}>
           <label htmlFor="career-query">

@@ -28,7 +28,13 @@ const stageLabels = {
   exploring: "Exploring what to study",
 };
 
-export function ProfilePage() {
+export function ProfilePage({
+  onExplore,
+  onInvalidate,
+}: {
+  onExplore: (profile: StudentProfile) => void;
+  onInvalidate: () => void;
+}) {
   const [skills, setSkills] = useState([
     {
       id: 0,
@@ -44,6 +50,7 @@ export function ProfilePage() {
   const [result, setResult] = useState<ProfileValidationResponse | null>(null);
 
   function clearStatus() {
+    onInvalidate();
     setResult(null);
     setError(null);
   }
@@ -599,6 +606,17 @@ export function ProfilePage() {
                     </dd>
                   </div>
                 </dl>
+                <button
+                  type="button"
+                  className="button primary explore-action"
+                  onClick={() => onExplore(result.profile)}
+                >
+                  Explore careers for me
+                </button>
+                <p className="field-help">
+                  Use this validated profile for an unsaved exploration preview.
+                  You can edit it and try again.
+                </p>
               </section>
             ) : null}
           </div>
@@ -619,8 +637,9 @@ export function ProfilePage() {
           ) : null}
           <p className="privacy-note">
             No name, email, résumé, or work experience needed. Entries stay in
-            this tab and are sent to the backend only for validation. Refreshing
-            clears them.
+            this tab and are sent to the backend for validation and, when you
+            choose, an unsaved career exploration preview. Refreshing clears
+            them.
           </p>
         </form>
 
@@ -658,8 +677,8 @@ export function ProfilePage() {
             <div>
               <h3>A foundation in progress</h3>
               <p>
-                Profile validation is available now. Career ranking,
-                explanations, and learning plans are upcoming.
+                Profile validation, career browsing and an initial exploration
+                preview are available. Learning plans remain upcoming.
               </p>
             </div>
           </div>

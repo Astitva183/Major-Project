@@ -1,7 +1,7 @@
 # Repository instructions
 
 - Read `docs/implementation_status.md` before changing code.
-- Implement one milestone at a time; this foundation does not recommend careers.
+- Implement one milestone at a time; exploration previews do not establish validated career suitability.
 - Preserve student-only, multi-discipline guidance. Neither work experience nor a résumé is required. Do not hard-code a closed career catalogue.
 - Never fabricate recommendations, citations, datasets, labels, or metrics.
 - Distinguish student-reported skills, externally confirmed skills, and unknown information. Omitted skills do not prove a gap.

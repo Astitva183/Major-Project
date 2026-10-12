@@ -39,7 +39,10 @@ def test_health_without_ai_or_databases(client):
     assert response.json() == {"status": "ok", "milestone": "foundation"}
     for module in ["neo4j", "chromadb", "sentence_transformers", "torch", "google.genai"]:
         assert module not in sys.modules
-    assert not any(name.startswith("backend.app.services.") for name in sys.modules)
+    allowed = {"backend.app.services.ranking", "backend.app.services.ranking.baseline"}
+    assert not any(
+        name.startswith("backend.app.services.") and name not in allowed for name in sys.modules
+    )
 
 
 def test_only_implemented_routes_registered(client):
@@ -49,6 +52,7 @@ def test_only_implemented_routes_registered(client):
         "/profiles/validate",
         "/careers",
         "/careers/{occupation_id}",
+        "/recommendations/preview",
     }
     assert client.post("/recommendations", json=minimal_profile()).status_code == 404
 

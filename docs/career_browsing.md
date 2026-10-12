@@ -52,4 +52,4 @@ The additive routes/settings do not change the profile contract. The former `#ca
 
 ## Remaining decisions
 
-Choose and validate Indian qualification/pathway sources before entry guidance. Approve ranking factors, canonical mappings, missing-information treatment and independent evaluation before recommendations. Resolve suitable permissioned student-career labels, baselines/splits, academic proposal requirements and whether GCN/GMF are justified before training. Browsing is not evidence of recommendation quality or career-success prediction.
+Choose and validate Indian qualification/pathway sources before entry guidance. The [exploration MVP](recommendation_preview.md) now implements provisional lexical factors, mappings and missing-information treatment; independent relevance evaluation remains open. Resolve suitable permissioned student-career labels, baselines/splits, academic proposal requirements and whether GCN/GMF are justified before training. Browsing is not evidence of recommendation quality or career-success prediction.

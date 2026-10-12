@@ -1,5 +1,40 @@
 # Implementation verification
 
+## Stateless exploration MVP — 2026-10-12
+
+**Newly run:** existing installed environment, unchanged ignored O*NET 31.0 catalogue from `09fbf3f`, generation `995e0b74d4e8f4cf3935edfdcfaded9896d3c8277daa130102d4d9ae62ddef89`. Earlier sections below are historical milestone results. No dependencies or source data were downloaded for this milestone.
+
+**Story:** optional profile -> existing validation -> explicit Explore careers for me -> real stateless POST -> deterministic source-fact matching -> 5–8 suggestions -> inspect reasons -> existing occupation detail -> return to results or edit/validate/try again. This verifies software behavior and traceability, not career suitability or recommendation quality.
+
+| Check | Actual result |
+| --- | --- |
+| Backend regression | **157 passed**, including 19 new recommendation cases and all existing profile/import/browsing cases. Existing Starlette/HTTPX deprecation warning remains. Command: `.venv/Scripts/python.exe -B -m pytest -p no:cacheprovider`. |
+| New coverage | Three synthetic disciplines, no skills, unknown/absent skills, optional proficiency, subject versus interest semantics, actual contribution sums/source facts, deterministic ordering, duplicates/finite variants, aliases, word boundaries, conservative negation, insufficient/sparse/unmatched/common-only inputs, minimum-five guard, missing/suppressed/low-value facts, privacy-aware invalid combinations, absent/corrupt catalogue, unchanged health/profile validation, and nonranking fields. Tests use reviewed nonpersonal source fixtures and authored synthetic variations. |
+| Quality/build | Ruff check and format, TypeScript `tsc --noEmit`, changed-frontend Prettier check and Vite production build passed using the installed portable Node 24.21.0. No package/lock changes. Vite emitted an informational callback-timing advisory, not a build failure. |
+| Live source verification | Real POST examples below checked against GET detail: full reason text/source family/row/scale and canonical token match agree; returned factor sums equal reason contributions. Unknown/absent inputs do not penalize. No numeric matching points appear as student suitability scores. |
+| Arts browser journey | Profile interests `visual arts`, `illustration`, no skills -> validation -> explicit preview -> 8 suggestions -> expanded Check this match -> Fine Artists detail -> results. Real profile/preview/detail requests returned 200. |
+| Health browser journey | `nursing`, subject `biology`, self-reported Writing with unknown proficiency -> validation -> preview -> Nurse Practitioners detail -> return -> edit retained profile. Preparation rendered separately. |
+| Agriculture browser journey | `agriculture`, `soil`, `crops`, explicitly absent Writing -> preview -> expanded Soil and Plant Scientists absence context -> detail -> return. Context says absence did not lower ranking and is not an entry requirement. |
+| Sparse / loading | Unknown skill with no positive interests/subjects produced insufficient information and browsing links, no suggestions. Temporarily deferred only preview fetch: loading/status and `aria-busy=true` displayed; releasing it completed the real request. |
+| Unavailable / retry | Separate loopback backend with nonexistent catalogue returned real 503 `catalogue_missing` to the browser, showing import guidance and Try again. Restored normal preview fetch; retry returned real results. No catalogue files altered. Backend temporary-directory tests cover corruption. |
+| Network failure | Temporarily rejected preview fetch showed connection-specific error; restored fetch and retry completed a real POST. Instrumentation was removed after checks. |
+| Existing browsing / reload | Browse careers -> search Lawyers -> open real Lawyers detail still works. Returning to exploration preserves the list; refreshing `#results` clears it and shows Start with your profile. Browser localStorage and sessionStorage were both empty. |
+| Layout/accessibility | Existing agent-browser 0.38.2 used because connected browser inventory was unavailable. Visually inspected desktop 1440×1100 and mobile 390×844 results, including separate reasons/preparation. Mobile document width equalled viewport width. axe-core reported **0 violations, 0 incomplete checks** on sampled mobile/desktop results; no uncaught page errors. This is not accessibility certification. |
+
+Actual live API examples (engineering observations, **not evaluation metrics**):
+
+| Reviewed synthetic input | Status / supported candidates / returned | Leading actual results |
+| --- | --- | --- |
+| Interests: visual arts; illustration. No skills. | ready / 52 / 8 | Fine Artists (27-1013.00), Architects, Except Landscape and Naval (17-1011.00), Art Directors (27-1011.00). Fine Artists matches Visual Arts specific-interest name (OI 7, source row 26277) and illustration via the explicit illustrator variant in its title. |
+| Interest: nursing. Subject: biology. Has Writing, proficiency unknown. | ready / 719 / 8 | Nurse Practitioners (29-1171.00), Nursing Instructors and Teachers, Postsecondary (25-1072.00), Acute Care Nurses (29-1141.01). Alignment points 4 for each; first two preparation 3, third 2. These are internal lexical contributions, not success scores. |
+| Interests: agriculture; soil; crops. Does not have Writing. | ready / 569 / 8 | Agricultural Equipment Operators (45-2091.00), Soil and Plant Scientists (19-1013.00), Conservation Scientists (19-1031.00). Alignment contributions 10, 10, 9; preparation 0. Eligible Writing absence context appears for 7 of 8 results, with contribution 0 and no exclusion. |
+| Empty profile `{}` | insufficient_information / 0 / 0 | Helpful input guidance and browsing; no catalogue access or invented suggestions. |
+| Only has Writing | insufficient_information / 715 / 0 | Common-only matching guard; broad-match notice, no generic personalized list. |
+
+Adversarial examples exposed real lexical limitations: `painting` plus `illustration` can include industrial/coating/construction occupations after Fine Artists; `plants` can match power-plant text. These are documented failure cases, not resolved semantic understanding. Advanced/licensed occupations can appear because entry requirements are not modeled. No Indian eligibility or validated relevance claim follows from the examples. See [exact formula, API, mappings, limits and remaining decisions](recommendation_preview.md).
+
+Main implementation files: `backend/app/repositories/occupation_facts.py`, `backend/app/repositories/catalogue.py`, `backend/app/services/ranking/baseline.py`, `backend/app/schemas/preview.py`, `backend/app/routes/recommendations.py`, `backend/app/main.py`, `backend/tests/test_recommendations.py`, `backend/tests/test_foundation.py`; frontend `App.tsx`, `api/recommendations.ts`, `pages/ProfilePage.tsx`, `pages/ResultsPage.tsx`, `pages/CareerBrowsePage.tsx`, shared `components/SourceNote.tsx`, `components/UpcomingPage.tsx`, and `styles.css`. Future recommendation-contract and route-package docstrings and current product/implementation/architecture/tree/README instructions were updated. Existing profile and browsing request/response contracts remain unchanged.
+
 ## Career browsing milestone — 2026-10-11
 
 **Newly run in this milestone:** the checks below use the existing installed environment and the ignored O*NET 31.0 generation imported in `09fbf3f`. Earlier profile/import sections below are historical results, not reruns of those browser stories.

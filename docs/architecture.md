@@ -7,7 +7,7 @@ React student form -> typed HTTP client -> FastAPI /profiles/validate
                                        -> Pydantic normalization -> response
 ```
 
-This path is stateless. `/health`, `/profiles/validate`, `/careers` and `/careers/{occupation_id}` are registered application routes. FastAPI also exposes its documentation/schema routes. SQLite, Neo4j, Chroma, hosted Gemini, embeddings, and ML packages are neither imported nor contacted on startup. Configuration may mention them without creating clients.
+This path is stateless. `/health`, `/profiles/validate`, `/careers`, `/careers/{occupation_id}` and `/recommendations/preview` are registered application routes. FastAPI also exposes its documentation/schema routes. SQLite, Neo4j, Chroma, hosted Gemini, embeddings, and ML packages are neither imported nor contacted on startup. Configuration may mention them without creating clients.
 
 The frontend collects optional education, subjects, interests, preferred activities, goals, self-reported skill possession/proficiency and work preferences, with no discipline or career whitelist. An omitted education block normalizes to unknown details. Skill absence requires an explicit `does_not_have_skill` statement; unprovided skills do not become gaps. A target jurisdiction is separate from preferred work locations, and India is a visible opt-in suggestion, not a server default. See the [profile contract](profile_gap_review.md).
 
@@ -18,7 +18,7 @@ In-memory state survives navigation within the tab, but not a reload. HTTP error
 - **SQLite repositories:** consented profiles and feedback; migrations, access controls, retention and deletion before persistence goes live. Python standard library is sufficient initially.
 - **Skill normalizer:** resolve free text to versioned ontology identifiers with ambiguity and confidence; never convert unknown into confirmed skill.
 - **Neo4j graph service:** catalogue-backed occupations, skills, subjects and education relationships, each with source provenance. Cross-disciplinary coverage must be measured.
-- **Ranking baseline:** deterministic, explainable scoring with traceable feature contributions. Explicitly label missing information.
+- **Ranking baseline:** the lexical exploration baseline is implemented below; independent relevance evaluation and refinements remain planned.
 - **Learned ranking/router:** load only evaluated, versioned GCN/GMF/fusion artifacts from a manifest; explicit readiness and fallback policy, no fabricated output. Suitable student–career labels are a prerequisite.
 - **Gap service:** distinguish assessed gaps from unknown skills; do not infer absence from omission.
 - **Sentence Transformers:** offline catalogue/evidence embeddings with a pinned model and source manifest.
@@ -31,10 +31,14 @@ In-memory state survives navigation within the tab, but not a reload. HTTP error
 
 Catalogue import/validation -> graph -> baseline ranking -> gap assessment -> evidence retrieval -> grounded explanation -> verified resources -> learning plan. Independent evaluation gates learned rankers. Feedback is an observational signal, not automatically an unbiased training label.
 
-Module placeholders are documentation only, have no router or runtime side effects, and are not imported by the live application. There is no recommendation endpoint until its behavior, dependencies, error handling and evaluation are real.
+Remaining module placeholders are documentation only, have no router or runtime side effects, and are not imported by the live application. The implemented preview is an unvalidated exploration aid, not the future full recommendation/learning-plan system.
 
 ## Implemented offline data boundary
 
 `scripts/import_onet.py` reads the pinned official O*NET 31.0 archive and validates nine selected tables into a local, versioned catalogue, element/scale references, manifest and coverage report. It is never imported by application startup. It performs no downloads, student processing, graph writes or ranking. [Import contract](occupation_import.md).
 
-React browse/detail -> typed GET client -> career routes -> lazy `CatalogueRepository` -> CURRENT manifest/checksums/schema -> cached sorted summaries and byte offsets -> one-record detail seek. List searches inspect only cached title/code summaries. Full relationships are validated once when indexing and discarded from the index. Each process builds its own index; generation/file changes invalidate it. Health is liveness, not catalogue readiness. [Read-only contracts and errors](career_browsing.md).
+React browse/detail -> typed GET client -> career routes -> lazy `CatalogueRepository` -> CURRENT manifest/checksums/schema -> cached sorted summaries and byte offsets -> one-record detail seek. List searches inspect only cached title/code summaries. Full relationships are validated once when indexing; the MVP also retains eligible text facts for preview matching, without retaining all relationship statistics. Each process builds its own index; generation/file changes invalidate it. Health is liveness, not catalogue readiness. [Read-only contracts and errors](career_browsing.md).
+
+## Implemented exploration boundary — 2026-10-12
+
+Validated React profile in tab memory -> explicit exploration action -> typed POST `/recommendations/preview` -> existing StudentProfile validation -> deterministic lexical baseline -> cached source facts from the verified catalogue snapshot -> structured matches -> results -> existing career detail. Interest/activity and preparation factors remain separate. No student cache/storage, provider or model. Source-only feature/token indexing adds memory/initial-load work but avoids relationship-file scans on warm preview requests. Future graph, learned ranking, retrieval and generation responsibilities above remain planned. [Full policy and contract](recommendation_preview.md).

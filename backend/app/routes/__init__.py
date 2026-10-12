@@ -1,1 +1,1 @@
-"""Implemented health, profile validation and read-only career browsing routes."""
+"""Implemented health, profile validation, browsing and exploration preview routes."""

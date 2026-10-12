@@ -2,7 +2,7 @@
 
 Initial review: 2026-10-02. **Updated after implementation: 2026-10-11.** This document records actual profile behavior, compatibility and remaining gaps. The original review's `present`/`absent` names were draft proposals; the implemented values are `has_skill`/`does_not_have_skill`/`unknown` as requested for this milestone.
 
-The [product definition](product_definition_draft.md) remains a draft for the wider recommendation product. **Undergraduate students across disciplines and India pathway guidance are provisional assumptions**, not eligibility filters or facts inferred about a student. This review records the profile milestone. Subsequent milestones added offline occupation import and [read-only career browsing](career_browsing.md), independently of profiles; no profile semantics or migration changed. Ranking, training and deployment remain unimplemented.
+The [product definition](product_definition_draft.md) remains a draft for the wider recommendation product. **Undergraduate students across disciplines and India pathway guidance are provisional assumptions**, not eligibility filters or facts inferred about a student. This review records the profile milestone. Subsequent milestones added offline occupation import and [read-only career browsing](career_browsing.md), independently of profiles, then a stateless [exploration preview](recommendation_preview.md) using the same validated profile contract. No profile semantics or migration changed. Learned ranking, training and deployment remain unimplemented.
 
 ## 1. Consumer and persistence assessment before editing
 

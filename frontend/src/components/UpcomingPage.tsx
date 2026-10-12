@@ -22,8 +22,8 @@ export function UpcomingPage({
         <h2>This part of your journey is still being built.</h2>
         <p>
           The current version validates your student profile and lets you browse
-          sourced occupation information. It does not generate career
-          recommendations or learning plans.
+          sourced occupation information, with an initial exploration preview.
+          Learning plans are not available yet.
         </p>
         <h3>Before this page can become available</h3>
         <ul>

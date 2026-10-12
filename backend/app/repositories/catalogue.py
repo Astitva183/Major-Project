@@ -9,6 +9,7 @@ from threading import Lock
 
 from pydantic import ValidationError
 
+from backend.app.repositories.occupation_facts import OccupationFact, facts_for
 from backend.app.schemas.careers import CareerDetail, CareerSummary, OccupationSource
 
 
@@ -28,6 +29,7 @@ class Snapshot:
     search_text: dict[str, str]
     source: OccupationSource
     attribution: str
+    facts: dict[str, tuple[OccupationFact, ...]]
 
     def detail(self, occupation_id):
         offset, length = self.offsets[occupation_id]
@@ -105,7 +107,8 @@ class CatalogueRepository:
         attribution = manifest["attribution"]
         if not isinstance(attribution, str) or not attribution:
             raise ValueError("Missing attribution")
-        offsets, summaries, search_text = {}, [], {}
+        offsets, summaries, search_text, facts = {}, [], {}, {}
+        source_token_cache = {}  # Source text only; never cache student input.
         checksum, position = hashlib.sha256(), 0
         with path.open("rb") as stream:
             for line in stream:
@@ -128,6 +131,7 @@ class CatalogueRepository:
                 )
                 summaries.append(summary)
                 search_text[career.occupation_id] = career.title.casefold()
+                facts[career.occupation_id] = facts_for(career, source_token_cache)
         output = manifest["outputs"]["catalogue.jsonl"]
         if (
             checksum.hexdigest() != output["sha256"]
@@ -147,6 +151,7 @@ class CatalogueRepository:
             search_text,
             source,
             attribution,
+            facts,
         )
 
     def detail(self, snapshot, occupation_id):

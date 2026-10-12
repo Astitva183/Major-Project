@@ -1,6 +1,6 @@
 # Product definition draft
 
-Status: **profile semantics, offline occupation import and read-only career browsing implemented; recommendation product remains a draft**. Initial review 2026-10-02; updated 2026-10-11.
+Status: **profile semantics, import, browsing and deterministic exploration preview implemented; wider recommendation product remains a draft**. Initial review 2026-10-02; updated 2026-10-12.
 
 This draft defines student career exploration and learning guidance. The profile semantics milestone is implemented under the user's provisional assumptions; catalogue import, ranking, training and deployment are outside that milestone. The companion [profile gap review](profile_gap_review.md) records the actual schema, affected tests and API compatibility implications.
 
@@ -21,7 +21,7 @@ The following labels distinguish evidence from intent throughout this document:
 - **Proposed:** a recommended product decision awaiting agreement, not current functionality.
 - **Unresolved:** information or a decision needed before the relevant milestone proceeds.
 
-**Observed:** [AGENTS.md](../AGENTS.md), [README](../README.md), [implementation status](implementation_status.md), [architecture](architecture.md) and the [profile endpoint](../backend/app/routes/profiles.py) describe stateless profile validation. The [profile form](../frontend/src/pages/ProfilePage.tsx) sends a profile and displays a normalized response, explicitly without saving it. [Read-only browsing](career_browsing.md) now supports title/code search and sourced occupation details without a profile. Results and Learning Plan pages remain placeholders. There is no working recommendation engine.
+**Observed:** [AGENTS.md](../AGENTS.md), [README](../README.md), [implementation status](implementation_status.md), [architecture](architecture.md) and the [profile endpoint](../backend/app/routes/profiles.py) describe stateless profile validation. The [profile form](../frontend/src/pages/ProfilePage.tsx) sends a profile and displays a normalized response, explicitly without saving it. [Read-only browsing](career_browsing.md) now supports title/code search and sourced occupation details without a profile. Results now displays a deterministic, source-backed exploration preview; Learning Plan remains a placeholder. This baseline is not validated suitability.
 
 **Observed:** the [schemas](../backend/app/schemas/recommendations.py) describe future recommendation/evidence contracts; their existence does not implement scoring, retrieval, or resource verification. [Data access](data_access.md), [reuse](reuse.md) and the [evaluation protocol](../evaluation/protocol.md) document future data requirements, not acquired student–career labels or measured recommendation performance. The [verification report](verification.md) records foundation and profile-semantics software checks, not career-relevance evaluation.
 
@@ -43,7 +43,7 @@ The following labels distinguish evidence from intent throughout this document:
 
 ## 2. Complete student journey
 
-Only the current validation step works today. The rest of this table is a **proposed journey**, with later features explicitly identified.
+Validation, catalogue browsing and initial deterministic exploration now work. The remainder of this table is a **proposed wider journey**; pathway guidance, resources and learning plans are still future work.
 
 | Step | Student experience | Required system behavior / boundary |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ Profile validation and profile completeness are different concepts. The implemen
 
 | Input | Why it is useful | Proposed requirement / interpretation |
 | --- | --- | --- |
-| Activities/topics the student enjoys or wants to explore | Interest alignment | At least one interpretable, student-declared interest before V1 **interest-led personalized ordering**. Optional for profile validation and general catalogue browsing. This gate is proposed, not implemented. |
+| Activities/topics the student enjoys or wants to explore | Interest alignment | Optional for profile validation and general catalogue browsing. The MVP applies the documented minimum-five and discriminating-input guards; the earlier interest-only gate remains a broader product proposal. |
 | Preferred activities and exploration goals | Additional student-declared context | Implemented as optional separate lists, grouped in a collapsible form section. No minimum answers; no automatic conversion to interests or skill claims. Their use in future ranking remains undecided. |
 | Education level, field and current stage | Preparation context | Optional; unknown is allowed. A programme in progress is not an awarded credential. No universal degree-to-career eligibility inference. |
 | Subjects studied or currently studying | Exposure/preparation context | Optional. Wording should ask about study exposure; a subject does not establish liking, mastery, grades or completion. |
@@ -88,7 +88,7 @@ Name, contact details, exact address, résumé, employer history, grades and a q
 | Learning resource shortlist / simple next steps | Reviewed provider/URL, relevant skill, prerequisites, verification method/date and known constraints. “Link checked” is distinct from quality endorsement. No guaranteed skill acquisition. |
 | Limitations and unavailable states | Unmapped interests, limited discipline/source coverage, missing evidence, unknown jurisdiction and unavailable resources remain visible. Unsupported claims are withheld. |
 
-**Proposed separation rule:** interest alignment determines the first exploration ordering; preparation and entry requirements explain the path, rather than automatically excluding an aspirational choice. The exact ranking policy must be agreed before implementation. Combining dimensions into one suitability score is not approved by this draft.
+**Proposed separation rule:** interest alignment determines the first exploration ordering; preparation and entry requirements explain the path, rather than automatically excluding an aspirational choice. The provisional MVP policy is documented in [recommendation preview](recommendation_preview.md); broader product ranking policy still requires review and independent evaluation. Combining dimensions into one suitability score is not approved by this draft.
 
 ## 4. First-version boundary
 
@@ -114,7 +114,7 @@ The stack choices below are **observed plans** in [decisions](decisions.md); the
 | Component | Responsibility | Must not be treated as |
 | --- | --- | --- |
 | Knowledge graph (planned Neo4j) | Versioned occupations, tasks, skills and education relationships with source provenance; inspectable paths connecting profile concepts to career facts. | Proof that the student has a skill, a complete model of every discipline, or training labels merely because edges exist. |
-| Ranking engine | Deterministic baseline over approved signals; emit ordering, method/version, mappings and factor contributions used. Explicitly handle missingness, ties and insufficient data. | An LLM judgment, an aptitude assessment, or a predictor of career success. No weights/formula are approved yet. |
+| Ranking engine | Deterministic baseline over approved signals; emit ordering, method/version, mappings and factor contributions used. Explicitly handle missingness, ties and insufficient data. | An LLM judgment, an aptitude assessment, or a predictor of career success. The MVP now uses documented provisional lexical weights; they are not validated suitability weights. |
 | Retrieval (planned Sentence Transformers + Chroma) | Retrieve relevant source passages for career facts and resource descriptions; retain URLs, publisher, timestamps, rights and scope. | Permission to add unsupported ranking factors or evidence that a student lacks a skill. Similar text is not verified applicability. |
 | LLM (planned hosted Gemini) | Explain supplied ranking traces and retrieved facts in accessible language; reference evidence IDs and abstain where unsupported. | The scorer, a source of new career facts, or a substitute for checking citations. Failure must not silently change the rank. |
 | Gap/resource services | Join sourced needs with explicit student assertions; suggest verified learning options and preserve unknowns. | Permission to classify omitted skills as absent or certify eligibility. |
@@ -128,7 +128,7 @@ The offline importer has validated the complete chosen O*NET 31.0 release for it
 | --- | --- | --- |
 | Profile validation | Student-entered fields and explicit semantics for unknown, absence and provenance | Revised schema/form, synthetic fixture and regression tests implemented. No persistence or assessed-ability data. |
 | Catalogue browse and graph | Official versioned occupation IDs, titles, descriptions, tasks, skill relationships; license, checksums and mapping metadata | O*NET 31.0 import/validation implemented for IDs, titles, descriptions, interests, skills and general work activities. Tasks, browse UI and graph remain unimplemented; US coverage does not establish Indian entry requirements. |
-| Interest alignment | Source-backed task/domain descriptions; reviewed mapping from student language to concepts; ambiguity handling | Source interest elements and scales are imported; no mapping from student free text or validated questionnaire is implemented. Free text is not a psychometric instrument. Define a mapping approach before baseline scoring. |
+| Interest alignment | Source-backed task/domain descriptions; reviewed mapping from student language to concepts; ambiguity handling | Source interest elements/scales are imported. A finite lexical mapping is implemented for the MVP; independent review and semantic ambiguity handling remain open. Free text is not a psychometric instrument. |
 | Preparation comparison | Canonical skill mappings, student possession statements and optional proficiency; cautiously interpreted education exposure | Explicit possession and optional proficiency now exist. No comparison engine, canonical mapping, verified skill inventory or transcript is supplied. |
 | Career entry information | Credible occupation/education/licensing sources scoped to the chosen jurisdiction and date; distinction between typical and required | No verified prerequisite collection documented. Catalogue associations alone must not be presented as local mandatory rules. |
 | Ranking and explanation trace | Versioned candidate features, approved ranking rules, input-to-factor provenance and reproducible tie handling | No scoring formula, weights or factor trace contract implemented. Handcrafted rules also need evaluation appropriate to their claims. |
@@ -165,16 +165,20 @@ The profile milestone is complete under provisional assumptions. The following d
 | Initial audience and use case | Undergraduate exploration across disciplines is **provisional**; confirm pilot recruitment and whether completed/exploring and school-level users are included. | Finalizing the evaluation population and release claims. |
 | Geographic scope and coverage | India is the **provisional** pathway target. O*NET 31.0 source/reuse terms are recorded. Confirm pilot discipline coverage and suitable India-specific entry sources; do not infer a student's jurisdiction. | Any prerequisite mapping or local-applicability claim. |
 | Profile contract rollout | Implemented and documented in the companion review. New/old clients must not silently translate rated skills to possession; confirm any external consumer rollout if one is introduced. | External integrations or persistence, neither present now. |
-| Ranking objective and display | Start interest-led; display preparation/entry requirements separately. Agree minimum usable signals, mapping approach, ranking factors/weights, tie policy and whether scores are shown. | Building the baseline and result contracts. |
+| Ranking objective and display | MVP uses interest-led lexical ordering and separate preparation; numerical matching points are not student scores. Review provisional signal gates, mappings, weights and tie policy. Entry requirements remain unavailable. | Quality claims and expansion beyond this provisional baseline. |
 | V1 learning scope | Verified resource shortlist plus simple next steps, without timed or outcome-predictive plans. | Resource acquisition and Learning Plan behavior. |
 | Proposal obligations | Obtain the academic proposal/supervisor requirements; determine whether GCN and/or GMF are required experiments or optional comparisons. | Choosing a research architecture or promising a model deliverable. |
 | Labels and evaluation | Identify lawful, suitable label/judgment access, annotation ownership, independent splits, review rubric and acceptance thresholds. Do not assume availability. | Training and recommendation-quality claims; define baseline evaluation before release. |
 | Hosted generation and persistence | Session-only first; agree minimal provider payload and disclosure. Defer saving/feedback writes until the privacy/storage milestone. | External generation or any student-data persistence. |
 
-Offline catalogue import/validation and read-only career browsing are now complete. Choose the next narrowly scoped milestone separately. Interest-led ranking is still a proposal, suitable student-label access is not established, and GCN/GMF obligations await the academic proposal/supervisor requirements.
+Offline catalogue import/validation, read-only career browsing and the provisional exploration baseline are now complete. Choose the next narrowly scoped milestone separately. Suitable student-label access and independent ranking evaluation are not established, and GCN/GMF obligations await the academic proposal/supervisor requirements.
 
 ## Occupation import milestone - 2026-10-11
 
 **Observed:** the offline command imports O*NET 31.0 occupational facts from the official full text archive, validates nine selected tables, and publishes versioned local records plus provenance, manifest and coverage report. All 1,016 occupation records were retained, across 23 SOC major groups. Relationships are unavailable for some occupations and remain null. Source scales, suppression indicators and observation dates are preserved. No student input is used by the importer. See [the import record](occupation_import.md).
 
 **Boundary:** the app validates unsaved profiles and supports [read-only browsing](career_browsing.md). Occupation-linked interests are not student interest assessments, skill ratings are not student facts, and the US taxonomy supplies no Indian entry eligibility. Undergraduate audience and India pathway guidance remain provisional. Source-backed India pathways, ranking policy, labels/evaluation and academic GCN/GMF obligations remain unresolved.
+
+## Initial exploration MVP — observed 2026-10-12
+
+The user-authorized milestone implements a provisional lexical baseline using interests, preferred activities, subjects and student-declared skill possession. It separates interest/activity ordering from preparation tie-breaking, shows actual source/input contributions and handles insufficient information without generic padding. Five to eight occupations are returned only when source-match/specificity guards pass. Profile validation is still independent and does not start ranking until the student chooses exploration. The earlier interest-only readiness rule and unspecified shortlist size were proposals, superseded for this MVP by the [documented formula and matching policy](recommendation_preview.md). No new student facts, eligibility decisions, learned-performance claims, resource plans or LLM generations are introduced. Software examples in verification are not evidence of career suitability. Undergraduates and India remain provisional.

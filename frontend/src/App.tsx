@@ -4,10 +4,16 @@ import { CareerBrowsePage } from "./pages/CareerBrowsePage";
 import { LearningPlanPage } from "./pages/LearningPlanPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { ResultsPage } from "./pages/ResultsPage";
+import type { StudentProfile } from "./api/types";
 
 const navigation = [
   { id: "profile", label: "Your profile", icon: "profile", upcoming: false },
-  { id: "results", label: "Career results", icon: "results", upcoming: true },
+  {
+    id: "results",
+    label: "Career exploration",
+    icon: "results",
+    upcoming: false,
+  },
   { id: "career", label: "Browse careers", icon: "career", upcoming: false },
   { id: "learning-plan", label: "Learning plan", icon: "plan", upcoming: true },
 ] as const;
@@ -15,6 +21,13 @@ const readPage = () => window.location.hash.slice(1) || "profile";
 
 export default function App() {
   const [page, setPage] = useState(readPage);
+  const [previewProfile, setPreviewProfile] = useState<StudentProfile | null>(
+    null,
+  );
+  function explore(profile: StudentProfile) {
+    setPreviewProfile({ ...profile });
+    window.location.hash = "#results";
+  }
   useEffect(() => {
     const navigate = () => {
       setPage(readPage());
@@ -94,9 +107,14 @@ export default function App() {
         </header>
         <main id="main-content" tabIndex={-1}>
           <div hidden={page !== "profile"}>
-            <ProfilePage />
+            <ProfilePage
+              onExplore={explore}
+              onInvalidate={() => setPreviewProfile(null)}
+            />
           </div>
-          {page === "results" ? <ResultsPage /> : null}
+          <div hidden={page !== "results"}>
+            <ResultsPage profile={previewProfile} />
+          </div>
           {section === "career" ? <CareerBrowsePage route={page} /> : null}
           {page === "learning-plan" ? <LearningPlanPage /> : null}
           {!current ? (

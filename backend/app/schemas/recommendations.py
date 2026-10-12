@@ -1,4 +1,4 @@
-"""Planned recommendation contracts; no ranking endpoint is implemented yet.
+"""Richer future recommendation contracts; the implemented preview uses schemas.preview.
 
 Scores must include method/version and are not probabilities by default. Evidence
 requires provenance. Unknown skills must remain distinct from assessed gaps.

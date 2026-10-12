@@ -12,7 +12,8 @@ Career Recommendation System/
 |   |   |   `-- __init__.py
 |   |   |-- repositories/
 |   |   |   |-- __init__.py
-|   |   |   `-- catalogue.py
+|   |   |   |-- catalogue.py
+|   |   |   `-- occupation_facts.py
 |   |   |-- routes/
 |   |   |   |-- __init__.py
 |   |   |   |-- careers.py
@@ -28,6 +29,7 @@ Career Recommendation System/
 |   |   |   |-- common.py
 |   |   |   |-- feedback.py
 |   |   |   |-- profiles.py
+|   |   |   |-- preview.py
 |   |   |   `-- recommendations.py
 |   |   |-- services/
 |   |   |   |-- ranking/
@@ -53,7 +55,8 @@ Career Recommendation System/
 |   |   |   `-- onet31_synthetic.json
 |   |   |-- test_foundation.py
 |   |   |-- test_careers.py
-|   |   `-- test_import_onet.py
+|   |   |-- test_import_onet.py
+|   |   `-- test_recommendations.py
 |   `-- __init__.py
 |-- data/
 |   |-- demo/
@@ -77,6 +80,7 @@ Career Recommendation System/
 |   |-- occupation_import.md
 |   |-- product_definition_draft.md
 |   |-- profile_gap_review.md
+|   |-- recommendation_preview.md
 |   |-- repository_tree.txt
 |   |-- reuse.md
 |   `-- verification.md
@@ -97,10 +101,12 @@ Career Recommendation System/
 |   |   |   |-- careers.ts
 |   |   |   |-- careerTypes.ts
 |   |   |   |-- client.ts
+|   |   |   |-- recommendations.ts
 |   |   |   `-- types.ts
 |   |   |-- components/
 |   |   |   |-- Icon.tsx
 |   |   |   |-- OccupationDetails.tsx
+|   |   |   |-- SourceNote.tsx
 |   |   |   `-- UpcomingPage.tsx
 |   |   |-- pages/
 |   |   |   |-- CareerBrowsePage.tsx

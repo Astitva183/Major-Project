@@ -19,6 +19,38 @@
   color: #435560;
   font-size: 12px;
 }
+.preview-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.preview-actions .button {
+  border: 1px solid #8696a0;
+}
+.preview-results h3 {
+  font-size: 17px;
+  margin: 20px 0 10px;
+}
+.match-reasons {
+  padding-left: 20px;
+}
+.match-reasons > li {
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.match-reasons summary {
+  text-decoration: underline;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.match-reasons details p {
+  font-size: 13px;
+  margin: 8px 0;
+}
+.explore-action {
+  margin: 20px 0 10px;
+}
 .career-search {
   display: flex;
   align-items: end;

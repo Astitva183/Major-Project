@@ -2,17 +2,17 @@
 
 **Using Knowledge Graphs, Retrieval-Augmented Generation, and Large Language Models.**
 
-Final-year major project for student career guidance across disciplines. Professional experience and a résumé are not required. **This repository implements profile validation, offline O*NET 31.0 import and read-only career browsing:** validate an unsaved profile or explore sourced occupational facts. It does not yet recommend careers.
+Final-year major project for student career guidance across disciplines. Professional experience and a résumé are not required. **This repository implements profile validation, offline O*NET 31.0 import, career browsing and a deterministic exploration preview:** validate an unsaved profile, choose **Explore careers for me**, and inspect source-backed suggestions. This initial baseline is not validated career suitability.
 
 Undergraduate students and India pathway guidance are **provisional** product assumptions. They do not restrict accepted disciplines or infer facts about a student. India is a visible, editable suggestion in the form, never an implicit server default.
 
 ## What works
 
-- FastAPI `GET /health`, `POST /profiles/validate`, `GET /careers`, `GET /careers/{occupation_id}`, and OpenAPI at `/docs`.
+- FastAPI `GET /health`, `POST /profiles/validate`, `GET /careers`, `GET /careers/{occupation_id}`, `POST /recommendations/preview`, and OpenAPI at `/docs`.
 - Pydantic education, subjects, interests, skills, preferences, evidence, recommendation and feedback contracts.
 - Whitespace normalization, case-insensitive duplicate removal, bounded fields, useful errors, and explicit unknowns. This is textual cleanup, not ontology-based skill matching.
 - Responsive React form with typed API calls, loading/error/success states, and a normalized profile summary.
-- Real occupation title/code search, paginated browsing and sourced detail views; Results and Learning Plan remain upcoming.
+- Real occupation title/code search, paginated browsing and sourced detail views; initial exploration results are available and Learning Plan remains upcoming.
 - Central backend environment configuration, repository-root path resolution, and explicit development CORS.
 - Incomplete profiles, optional education, explicit unknown study status, separate skill possession/proficiency, optional activities/goals and target jurisdiction. Unanswered preferences remain distinct from explicit “No.”
 
@@ -129,4 +129,8 @@ See [the repository tree](docs/repository_tree.txt) and [verification record](do
 .\.venv\Scripts\python.exe -B -m scripts.import_onet --source-zip data/raw/db_31_0_text.zip --output-dir data/processed/onet-31.0 --retrieved-at 2026-10-11
 ```
 
-Use the actual download date for `--retrieved-at`. Read [the full acquisition/import guide](docs/occupation_import.md) for official URLs, checksum, terms, schema, counts and limitations. [Career browsing](docs/career_browsing.md) consumes this local catalogue; ranking is unimplemented. O*NET is a US source, not evidence of Indian entry requirements. Undergraduate audience and India pathway focus remain provisional. Data labels, ranking policy and academic GCN/GMF obligations remain unresolved. No deployment, paid provisioning or push occurred.
+Use the actual download date for `--retrieved-at`. Read [the full acquisition/import guide](docs/occupation_import.md) for official URLs, checksum, terms, schema, counts and limitations. [Career browsing](docs/career_browsing.md) and the exploration preview consume this local catalogue. O*NET is a US source, not evidence of Indian entry requirements. Undergraduate audience and India pathway focus remain provisional. Suitable labels, independent ranking evaluation and academic GCN/GMF obligations remain unresolved. No deployment, paid provisioning or push occurred.
+
+## Initial career exploration
+
+After validating a profile, choose **Explore careers for me**. This stateless preview returns 5–8 source-supported occupations, with separate interest/activity and preparation matches and links to career details. Sparse or overly broad input gets an insufficient-information response and browsing links. It does not save a profile or establish suitability or Indian eligibility. See [formula, API, limitations](docs/recommendation_preview.md) and [actual verification](docs/verification.md).
