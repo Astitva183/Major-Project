@@ -33,3 +33,12 @@ Owner/source: U.S. Department of Labor, Employment and Training Administration (
 The [database terms](https://www.onetcenter.org/license_db.html) permit copying/adaptation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), requiring source/version credit, a license link and indication of modifications. The database license does not grant rights to career-exploration instruments or arbitrary website content. No questionnaire or Interest Profiler instrument was copied. Developer registration is optional.
 
 Attribution carried in every generated manifest: contains information from the O*NET 31.0 Database by USDOL/ETA, used under CC BY 4.0; O*NET® is a trademark of USDOL/ETA. This project normalized and reorganized selected files; USDOL/ETA has not approved, endorsed or tested the modifications. See [selected tables and transformations](occupation_import.md). Source archive and derived catalogue are local ignored files. Synthetic fixtures were authored for parser testing and contain no source excerpts or personal information.
+
+## Evidence retrieval
+
+The evidence corpus reorganizes only the O*NET facts already covered by
+the reviewed licence above, preserving source and observation references.
+No external webpages, student documents or unreviewed learning resources
+are copied. Chroma is an optional dependency (`retrieval` group); local
+vector indexing uses the same pinned encoder as the semantic graph
+milestone. [Chroma collection configuration reference](https://cookbook.chromadb.dev/core/configuration/).

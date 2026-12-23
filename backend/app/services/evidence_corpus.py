@@ -1,0 +1,132 @@
+"""Ingest only verified, reuse-reviewed O*NET occupational facts."""
+
+import hashlib
+import json
+import os
+import tempfile
+from pathlib import Path
+
+from backend.app.schemas.evidence import EvidencePassage, SourceReference
+
+SCHEMA = "onet-evidence-corpus-v1"
+TOPICS = {
+    "title": "overview",
+    "description": "overview",
+    "career_interest_types": "interests",
+    "specific_interest_areas": "interests",
+    "essential_skills": "skills",
+    "transferable_skills": "skills",
+    "work_activities": "activities",
+}
+CHUNK_SIZE = 6
+
+
+class EvidenceUnavailable(Exception):
+    """An absent, stale, corrupt or unavailable evidence resource."""
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def atomic_write(path, data):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        stream.write(data)
+        temp = Path(stream.name)
+    try:
+        os.replace(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def occupation_passages(snapshot, occupation_id):
+    summary = next(item for item in snapshot.summaries if item.occupation_id == occupation_id)
+    groups = {}
+    for fact in snapshot.facts[occupation_id]:
+        family = fact.source_field.split(".")[0]
+        if family in TOPICS:
+            groups.setdefault(family, []).append(fact)
+    result = []
+    for family, facts in sorted(groups.items()):
+        # Never merge incompatible scales or different source families.
+        for start in range(0, len(facts), CHUNK_SIZE):
+            chunk = facts[start : start + CHUNK_SIZE]
+            references = [
+                SourceReference(
+                    source_file=f.source_file,
+                    source_field=f.source_field,
+                    source_row=f.source_row,
+                    element_id=f.element_id,
+                    scale_id=f.scale_id,
+                    value=f.value,
+                    date=f.date,
+                )
+                for f in chunk
+            ]
+            # Name observations are filtered by the existing public source policy.
+            # Descriptions are exact source text; no additional suitability claim is generated.
+            excerpt = "; ".join(f.text for f in chunk)
+            payload = dict(
+                occupation_id=occupation_id,
+                title=summary.title,
+                topic=TOPICS[family],
+                excerpt=excerpt,
+                references=[r.model_dump(mode="json") for r in references],
+            )
+            identity = digest(canonical([SCHEMA, snapshot.generation, payload]))
+            result.append(EvidencePassage.model_validate(dict(evidence_id=identity, **payload)))
+    return result
+
+
+def corpus(snapshot):
+    rows = [p for code in sorted(snapshot.offsets) for p in occupation_passages(snapshot, code)]
+    if not rows:
+        raise EvidenceUnavailable("No reviewed occupational evidence available")
+    payload = b"".join(canonical(row.model_dump(mode="json")) + b"\n" for row in rows)
+    metadata = {
+        "schema": SCHEMA,
+        "catalogue_generation": snapshot.generation,
+        "rows": len(rows),
+        "corpus_sha256": digest(payload),
+        "source": snapshot.source.model_dump(mode="json"),
+        "attribution": snapshot.attribution,
+    }
+    return rows, payload, metadata
+
+
+def ingest(snapshot, root):
+    _, payload, metadata = corpus(snapshot)
+    root = Path(root)
+    generation = digest(canonical(metadata))
+    folder = root / generation
+    folder.mkdir(parents=True, exist_ok=True)
+    atomic_write(folder / "passages.jsonl", payload)
+    atomic_write(folder / "manifest.json", canonical(metadata))
+    atomic_write(root / "CURRENT.json", canonical({"generation": generation}))
+    return metadata
+
+
+def read_corpus(snapshot, root):
+    # Reconstruct canonical content from the verified source; don't trust arbitrary documents.
+    rows, expected_payload, expected = corpus(snapshot)
+    generation = digest(canonical(expected))
+    root = Path(root).resolve()
+    try:
+        pointer = json.loads((root / "CURRENT.json").read_bytes())
+        folder = (root / generation).resolve()
+        if (
+            pointer != {"generation": generation}
+            or folder.parent != root
+            or (folder / "manifest.json").read_bytes() != canonical(expected)
+            or (folder / "passages.jsonl").read_bytes() != expected_payload
+        ):
+            raise EvidenceUnavailable("Evidence corpus stale or corrupted; re-ingest")
+    except (OSError, ValueError, TypeError) as exc:
+        raise EvidenceUnavailable("Evidence corpus missing or corrupted; re-ingest") from exc
+    return rows, expected

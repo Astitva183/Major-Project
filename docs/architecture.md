@@ -64,3 +64,12 @@ Permissioned explicit judgments and preassigned student-disjoint splits
 gate offline training. Validation selects checkpoints and fusion; independent
 test evaluation is separate. See [learned model architecture](learned_models.md).
 No Torch/PyG import or checkpoint load occurs on API startup.
+
+## Evidence context (RAG retrieval)
+
+Verified occupation facts → deterministic topic passages → local MiniLM
+embeddings → career- and topic-filtered persistent Chroma retrieval →
+canonical source verification → extractive evidence response with citations.
+The optional UI panel runs separately from ranking, and no personal input
+is indexed. Hosted generation and claim-level grounding evaluation remain
+future work. [Evidence contract and operations](evidence_retrieval.md).

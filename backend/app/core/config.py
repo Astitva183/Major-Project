@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     neo4j_password: SecretStr = SecretStr("")
     profile_db_path: Path = Path("storage/profiles.sqlite3")
     chroma_path: Path = Path("storage/chroma")
+    evidence_path: Path = Path("data/evidence")
     model_manifest_path: Path = Path("artifacts/model_manifest.json")
     embedding_path: Path = Path("storage/graph_embeddings")
     catalogue_path: Path = Path("data/processed/onet-31.0")
@@ -31,6 +32,7 @@ class Settings(BaseSettings):
     @field_validator(
         "profile_db_path",
         "chroma_path",
+        "evidence_path",
         "model_manifest_path",
         "catalogue_path",
         "embedding_path",

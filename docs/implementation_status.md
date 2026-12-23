@@ -111,3 +111,16 @@ need for permissioned labels and independent quality assessment. No model
 has been trained or evaluated on real student judgments; no learned method
 is registered in the API or frontend. RAG, grounded explanations and learning
 paths remain future work.
+
+## Evidence retrieval (RAG context) milestone
+
+Implement offline deterministic evidence ingestion from the verified O*NET
+catalogue, a versioned cosine Chroma index, explicit refresh, and
+`POST /careers/{occupation_id}/evidence`. Both recommendation result pages
+offer on-demand source extracts with provenance, topic filters, semantic
+query and no-store responses. The retrieval path verifies returned content
+against canonical source facts; incomplete or incompatible resources fail
+closed. This supersedes earlier Chroma/ingestion placeholder descriptions.
+Existing rankers are unchanged. No hosted Gemini explanation, Indian
+educational pathway guidance, external resource indexing or independent
+relevance/grounding metrics yet. See [evidence guide](evidence_retrieval.md).

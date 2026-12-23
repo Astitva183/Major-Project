@@ -6,6 +6,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 
 from backend.app.repositories.catalogue import CatalogueUnavailable
 from backend.app.schemas.careers import CareerDetailResponse, CareerListResponse
+from backend.app.schemas.evidence import EvidenceRequest, EvidenceResponse
 
 router = APIRouter(prefix="/careers", tags=["careers"])
 
@@ -74,3 +75,34 @@ def career_detail(request: Request, occupation_id: str):
     return CareerDetailResponse(
         career=career, generation=snapshot.generation, attribution=snapshot.attribution
     )
+
+
+@router.post("/{occupation_id}/evidence", response_model=EvidenceResponse)
+def career_evidence(request: Request, occupation_id: str, payload: EvidenceRequest):
+    from backend.app.services.embeddings import EmbeddingsUnavailable
+    from backend.app.services.evidence_corpus import EvidenceUnavailable
+    from backend.app.services.retrieval import retrieve
+
+    try:
+        snapshot = request.app.state.catalogue.snapshot()
+        if occupation_id not in snapshot.offsets:
+            raise HTTPException(
+                status_code=404,
+                detail={
+                    "code": "career_not_found",
+                    "message": "This occupation ID was not found.",
+                },
+            )
+        return retrieve(snapshot, request.app.state.chroma_path, occupation_id, payload)
+    except CatalogueUnavailable as exc:
+        raise unavailable(exc) from exc
+    except (EvidenceUnavailable, EmbeddingsUnavailable) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "code": "evidence_unavailable",
+                "message": (
+                    "Build the matching local evidence index before requesting source passages."
+                ),
+            },
+        ) from exc

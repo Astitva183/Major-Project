@@ -6,6 +6,7 @@ import {
   type GraphStrategy,
 } from "../api/graphRecommendations";
 import type { StudentProfile } from "../api/types";
+import { EvidencePanel } from "../components/EvidencePanel";
 import { SourceNote } from "../components/SourceNote";
 
 const labels: Record<string, string> = {
@@ -235,6 +236,7 @@ export function GraphResultsPage({
                       ),
                   )}
                 />
+                <EvidencePanel occupationId={item.occupation.occupation_id} />
               </li>
             ))}
           </ol>

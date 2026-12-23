@@ -156,3 +156,13 @@ training, validation-selected fusion, held-out metrics and research-only
 inference are implemented. See [the learned-model guide](docs/learned_models.md).
 No permissioned relevance dataset or trained model is available yet;
 existing recommendation endpoints remain the supported exploration methods.
+
+## Retrieval and source evidence
+
+Run `python -m scripts.ingest_evidence` and
+`python -m scripts.build_evidence_index` after the local catalogue and
+pinned encoder are installed (optional retrieval/embeddings extras).
+Both recommendation results pages now offer an on-demand evidence panel
+with career-scoped Chroma retrieval, source citations and extractive
+passages. See [setup and limitations](docs/evidence_retrieval.md).
+No hosted LLM is called yet.

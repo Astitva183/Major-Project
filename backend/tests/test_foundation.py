@@ -71,6 +71,7 @@ def test_only_implemented_routes_registered(client):
         "/profiles/validate",
         "/careers",
         "/careers/{occupation_id}",
+        "/careers/{occupation_id}/evidence",
         "/recommendations/preview",
         "/recommendations/graph",
         "/skills/normalize",

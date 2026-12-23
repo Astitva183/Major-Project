@@ -5,6 +5,7 @@ import {
   type RecommendationPreview,
 } from "../api/recommendations";
 import type { StudentProfile } from "../api/types";
+import { EvidencePanel } from "../components/EvidencePanel";
 import { SourceNote } from "../components/SourceNote";
 import { GraphResultsPage } from "./GraphResultsPage";
 import type { GraphStrategy } from "../api/graphRecommendations";
@@ -252,6 +253,7 @@ function LexicalResultsPage({ profile }: { profile: StudentProfile | null }) {
                     <Reasons reasons={item.reported_absence_context} absence />
                   </details>
                 ) : null}
+                <EvidencePanel occupationId={item.occupation.occupation_id} />
               </li>
             ))}
           </ol>

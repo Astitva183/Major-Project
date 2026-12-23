@@ -1237,3 +1237,18 @@ h4 {
     scroll-behavior: auto !important;
   }
 }
+
+.evidence-panel { margin-top: 1rem; }
+.evidence-controls { display: grid; gap: .55rem; margin: .8rem 0; }
+.evidence-controls input, .evidence-controls select {
+  font: inherit;
+  padding: .55rem;
+  border: 1px solid currentColor;
+  border-radius: .45rem;
+  background: transparent;
+  color: inherit;
+  max-width: 100%;
+}
+.evidence-controls button { justify-self: start; }
+.evidence-passage { padding: .75rem 0; border-top: 1px solid #a3a3a35e; }
+.evidence-id { overflow-wrap: anywhere; }

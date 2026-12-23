@@ -27,6 +27,7 @@ Career Recommendation System/
 |   |   |   |-- __init__.py
 |   |   |   |-- careers.py
 |   |   |   |-- common.py
+|   |   |-- evidence.py
 |   |   |   |-- feedback.py
 |   |   |   |-- graph_preview.py
 |   |   |   |-- profiles.py
@@ -41,6 +42,7 @@ Career Recommendation System/
 |   |   |   |   `-- router.py
 |   |   |   |-- __init__.py
 |   |   |   |-- embeddings.py
+|   |   |-- evidence_corpus.py
 |   |   |   |-- explanations.py
 |   |   |   |-- gap_service.py
 |   |   |   |-- graph_service.py
@@ -57,6 +59,7 @@ Career Recommendation System/
 |   |   |   |-- README.md
 |   |   |   `-- onet31_synthetic.json
 |   |   |-- test_embeddings.py
+|   |   |-- test_evidence.py
 |   |   |-- test_foundation.py
 |   |   |-- test_graph.py
 |   |   |-- test_graph_ranking.py
@@ -82,6 +85,7 @@ Career Recommendation System/
 |   |-- career_browsing.md
 |   |-- data_access.md
 |   |-- decisions.md
+|   |-- evidence_retrieval.md
 |   |-- deployment.md
 |   |-- demo_evaluation.md
 |   |-- implementation_status.md
@@ -116,12 +120,14 @@ Career Recommendation System/
 |   |   |   |-- careers.ts
 |   |   |   |-- graphRecommendations.ts
 |   |   |   |-- careerTypes.ts
+|   |   |   |-- evidence.ts
 |   |   |   |-- client.ts
 |   |   |   |-- recommendations.ts
 |   |   |   `-- types.ts
 |   |   |-- components/
 |   |   |   |-- Icon.tsx
 |   |   |   |-- OccupationDetails.tsx
+|   |   |   |-- EvidencePanel.tsx
 |   |   |   |-- SourceNote.tsx
 |   |   |   `-- UpcomingPage.tsx
 |   |   |-- pages/

@@ -277,3 +277,25 @@ Commands: `python -B -m pytest -p no:cacheprovider`, `python -B -m ruff check --
   anyio/pytest deprecation warning remains. No frontend changes.
 - No approved relevance labels, training run, trained checkpoint, external
   quality evaluation, deployed model or learned recommendation route.
+
+## Evidence retrieval milestone — 2026-12-23
+
+- Verified full O*NET catalogue ingestion: 10,908 passages over 1,016
+  occupation IDs; corpus SHA-256
+  `9bb00530cc6438143e40400b4f13f000f58d12c46e52b02e0aea36c6912a80c0`.
+  Local corpus and Chroma files are ignored.
+- Full Python regression suite: 222 passed (existing pytest/anyio warning).
+  The new tests use the reviewed catalogue fixture and a real persistent
+  Chroma 1.5.9 collection with injected unit vectors to verify scope,
+  source integrity, abstention, corrupt/stale resources, strict requests
+  and rollback-safe pointer publication. Fixture vectors are not model
+  quality evidence.
+- Ruff check and formatting on changed Python files passed; TypeScript
+  type check and Vite production build passed. No live browser UI test.
+- No Gemini call, real-student relevance or grounding evaluation, or
+  India-specific pathway claim. No profile or query persisted in the
+  evidence index.
+- Full real MiniLM index construction was initiated locally; CPU embedding
+  was still in progress at the source-code verification checkpoint.
+  No completed full-corpus index or independently measured retrieval
+  quality is claimed. The pointer is published only after all rows exist.

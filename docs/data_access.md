@@ -23,3 +23,12 @@ KGIMCS data are described as available from the corresponding author upon
 reasonable request, not as a bundled public dataset. See the [base paper](https://doi.org/10.1007/s44163-026-00996-9)
 and [local research data contract](learned_models.md). Confirm permission,
 consent, deidentification, objective and split strategy before training.
+
+## Evidence corpus
+
+The initial RAG corpus is derived only from the pinned, reuse-reviewed
+occupation catalogue. Every retrieved extract is mapped to a verified
+source observation or description; corpus and Chroma files are local ignored
+outputs. India educational pathways, licences and learning resources require
+separately reviewed jurisdiction-specific sources. No student data or test
+labels are included in Chroma. See [evidence retrieval](evidence_retrieval.md).
