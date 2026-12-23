@@ -1,5 +1,7 @@
 # SCIBS offline ordinal interest study
 
+For further experiments follow the [development-only protocol and results](../docs/scibs_dev/README.md). Preserve the original private artifacts. Do not rerun preparation or final evaluation for development tuning.
+
 **Exploratory run complete.** See the [measured results](scibs_results.md).
 This study predicts self-reported occupation interest among unseen students.
 No career suitability or production recommendation performance follows.

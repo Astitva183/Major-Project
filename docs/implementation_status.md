@@ -1,5 +1,9 @@
 # Implementation status
 
+## SCIBS development experiments
+
+Completed [48 architecture and objective comparisons](scibs_dev/README.md) across three seeds. Ordinal GMF with items and composites led validation NDCG@10 at 0.6572. Both fusion rules selected GMF alone. The graph contribution remains uncertain. Snapshot caching and endpoint skipping are confined to offline research. A fresh independent cohort is required for generalization claims. The experiment at `70be67d` and production strategies remain unchanged.
+
 ## Exploratory SCIBS training and evaluation
 
 [Five-method evaluation](../evaluation/scibs_results.md) completed on the

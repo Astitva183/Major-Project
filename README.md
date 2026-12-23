@@ -179,6 +179,8 @@ See [the separate offline workflow](evaluation/scibs.md) for the 82-item
 occupation mapping, review gate, numeric predictors and sealed evaluation.
 The [exploratory results](evaluation/scibs_results.md) use owner-confirmed reuse and provisional mappings. No SCIBS model serves the application.
 
+The [development-only architecture study](docs/scibs_dev/README.md) compares 48 configurations and matched graph controls. The frozen test partition remains closed.
+
 ## Learned ranking research: GCN and GMF
 
 Offline PyTorch/PyG model architectures, explicit-label data validation,

@@ -1,5 +1,11 @@
 # Implementation verification
 
+## SCIBS development-only comparison
+
+The [development report](scibs_dev/README.md) records 144 neural fits plus reference models, ridge and occupation means. The private run used the pinned training and validation artifact. No held-out evaluation ran. The shared configuration records reproduced across successive sweep expansions.
+
+Regression verification passed with 415 pytest tests, Ruff check and format check, offline smoke verification of 39 preview orders and 10,908 evidence documents, TypeScript compilation and the Vite production build. The three local Chrome suites passed multi-discipline journeys, résumé review, account persistence, progress, withdrawal, deletion and responsive checks. These software checks do not measure model quality.
+
 ## Exploratory SCIBS fit and one-time evaluation
 
 The exact release and mapping digests matched. Preparation produced 204
