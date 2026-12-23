@@ -1,6 +1,6 @@
 # Dataset decision record · 23 December 2026
 
-**Decision for the supervisor.** Keep the approved-study route as the primary design. Pursue SCIBS for a separate ordinal interest study and ask the KGIMCS authors for documentation first. The supplied private archive is present. Reuse authorization remains unverified.
+**Decision for the supervisor.** Keep the approved-study route as the primary design. Pursue SCIBS for a separate ordinal interest study and ask the KGIMCS authors for documentation first. The supplied private archive is present. Reuse authorization was confirmed by the project owner for exploratory analysis.
 
 ## What the sources establish
 
@@ -18,18 +18,23 @@ to retrieve the component and parent licence metadata were inconclusive
 (timeout and HTTP 500). Missing metadata establishes neither permission nor
 a prohibition.
 
-**Decision: hold participant inspection, training and evaluation.** Obtain
-applicable repository terms or written permission covering this release,
-deidentified model development, held-out evaluation and aggregate thesis
-publication. Record the institutional review or exemption decision, handling
-and retention conditions and any required attribution. Confirm respondent
-uniqueness, coding and missing values with the steward. Only documentation
-was inspected. The reported 292 students remain unverified against the CSV.
+**Exploratory decision.** The owner stated that reuse authorization had
+been obtained through another email and explicitly authorized analysis,
+training and reporting with provisional mappings. This is an owner
+attestation. No permission document, licence, institutional decision or
+independent reviewer decisions were verified or generated. The CSV contained
+292 distinct IDs. The [exploratory analysis](scibs_results.md) collapsed one
+duplicate modeled vector and used a separate private directory.
+
+**Formal research remains gated.** Require supporting documentation covering
+this release and its uses, the institutional decision, steward confirmation of
+coding and unique respondents, duplicate adjudication and two independent
+mapping reviews. No exploratory result substitutes for these checks.
 
 The [SCIBS procedure](scibs.md) now implements a separate numerical ordinal
 workflow. The codebook confirms 82 individual five-level interest variables
 and six SVI features. The initial crosswalk audit needs independent reviewers
-before preparation. The original design considerations follow.
+before formal preparation. The original design considerations follow.
 
 - **Inputs.** Self-concepts in maths, science, spatial skills, English, foreign language and athletics are possible numeric predictors. They do not establish possession or proficiency. Exclude stereotypes, demographics and spatial test scores from the proposed predictor set. Exclude all job-interest answers and any composites derived from them.
 - **Target.** Preserve the ordinal ratings. If approved, predict relative interest within the surveyed list using a preregistered graded NDCG gain, with missing answers masked. Item-level columns and coding must first be verified. Composite scores alone cannot support this analysis. No automatic conversion to binary exploration responses.

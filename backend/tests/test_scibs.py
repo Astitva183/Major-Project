@@ -216,3 +216,46 @@ def test_preflight_lists_only_required_inputs(modules, tmp_path):
         "status": "blocked",
         "missing_or_unusable": ["approval.json", "authorization.evidence", "review2.json"],
     }
+
+
+def test_exploratory_dedup_uses_mapped_panel_and_missingness():
+    from ml.scibs.exploratory import representatives
+
+    selected = {"kept": "code"}
+    rows = [
+        ("20", [1], {"kept": None, "other": 1}),
+        ("3", [1], {"kept": None, "other": 2}),
+        ("8", [1], {"kept": 1, "other": 1}),
+    ]
+    kept = representatives(rows, selected)
+    assert kept == representatives(rows[::-1], selected) == rows[1:]
+    with pytest.raises(ValueError):
+        representatives(rows + [rows[0]], selected)
+
+
+def test_exploratory_requires_dual_opt_in_and_pinned_mapping(modules):
+    from ml.scibs.__main__ import run
+    from ml.scibs.exploratory import panel
+
+    for opt, confirmed in [(True, False), (False, True)]:
+        with pytest.raises(ValueError):
+            run(SimpleNamespace(exploratory=opt, confirm_reuse=confirmed))
+    with pytest.raises(ValueError):
+        panel({"items": {}})
+
+
+def test_exploratory_cannot_bypass_formal_review(tmp_path):
+    from ml.scibs.exploratory import MODE
+
+    data.write(tmp_path / "development.json", data.encode({"mode": MODE}))
+    with pytest.raises(ValueError):
+        data.authorize(tmp_path, {})
+
+
+def test_paired_differences_and_labels(modules):
+    torch, _, r = modules
+    methods = {"fusion": lambda _: torch.ones(1, 10), "ridge": lambda _: torch.full((1, 10), 2.0)}
+    result = r.evaluate(methods, [[[1] * 6, [1] * 10], [[2] * 6, [2] * 10]])
+    assert result["fusion_minus_ridge"]["mae"]["mean"] == 0
+    assert result["fusion_minus_ridge"]["ndcg@10"]["n"] == 1
+    assert b"Exploratory" in r.chart(None, result, exploratory=True)

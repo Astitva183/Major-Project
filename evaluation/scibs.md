@@ -1,10 +1,10 @@
 # SCIBS offline ordinal interest study
 
-**Status — reuse authorization reported, supporting documents and reviewer decisions pending verification.** See
-[acquisition](acquisition.md). This is a proposed analysis of self-reported
-occupation interest among unseen students within a fixed surveyed panel.
-It cannot measure aptitude, occupational suitability, career success or the
-quality of production recommendations. No SCIBS participant results exist.
+**Exploratory run complete.** See the [measured results](scibs_results.md).
+This study predicts self-reported occupation interest among unseen students.
+No career suitability or production recommendation performance follows.
+Documentary verification and independent mapping decisions remain required
+for the formal route. See the [authorization record](acquisition.md).
 
 ## Documentation-only mapping
 
@@ -52,7 +52,52 @@ the public GCN projection. It does not query a live Neo4j database.
   must be null. Keep rationales separately. Reconcile before freezing. Remaining
   disagreements are dropped. At least ten distinct retained codes are needed.
 
+## Exploratory reproduction
+
+This opt-in path is restricted to the exact audited CSV and 48-code mapping
+by SHA-256. The study owner confirmed reuse and explicitly requested a
+provisional run. Use these flags only with actual authorization. No approval
+manifest, documentary evidence or reviewer votes are created or inferred.
+The default path still requires all formal checks. Do not reuse the formal
+audit directory or copy exploratory checkpoints into it.
+
+Use the environment above. Keep the original run and its lock intact. For
+authorized reproduction use a fresh private directory and the exact source
+layout. Keep the same commit and dependencies through final evaluation.
+The shell commands below use Bash.
+
+```bash
+source_dir=private/neo-lab/scibs
+run_dir=private/scibs-exploratory-reproduction
+study=(--source "$source_dir" --work "$run_dir")
+mode=(--exploratory --confirm-reuse)
+python -m ml.scibs map "${study[@]}"
+python -m ml.scibs prepare "${study[@]}" "${mode[@]}"
+# Record the printed development_sha256 in DEVELOPMENT_SHA256.
+python -m ml.scibs train "${study[@]}" "${mode[@]}" \
+  --development-sha256 "$DEVELOPMENT_SHA256"
+# Freeze the printed frozen_sha256 in FROZEN_SHA256 before a single final call.
+python -m ml.scibs final "${study[@]}" "${mode[@]}" \
+  --development-sha256 "$DEVELOPMENT_SHA256" --finalize-sha256 "$FROZEN_SHA256"
+```
+
+Preparation treats blank cells as missing, rejects repeated IDs and collapses
+exact copies of the six inputs and mapped ratings including missing positions.
+Keep the lowest numeric ID per group before the deterministic student split.
+Full-file QA covers all 292 original records. The retained 291 vectors supply
+one unit each. Unmapped responses never affect grouping. Hash checks, train-only
+preprocessing, selection rules, exclusive final-use lock and reporting follow
+the procedures below. The paired fusion-minus-ridge intervals bootstrap
+within-student differences on the same defined outcomes. Reproduction on
+the same test students provides no new independent sample.
+
+The original ignored directory is `private/scibs-exploratory-v1/`.
+Open `report.md` with `curves.svg` and `comparison.svg` in place. Do not
+publish the private working directory.
+
 ## Documentation preflight
+
+The following approval and custody requirements apply to the formal workflow.
 
 After mapping, run this read-only check with the actual source and audit paths.
 

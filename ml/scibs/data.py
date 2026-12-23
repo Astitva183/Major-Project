@@ -170,6 +170,17 @@ def prepare(source, work, audit):
             f"Duplicate IDs: {qa['duplicate_ids']}, duplicate vectors: "
             f"{qa['duplicate_vectors']}. Resolve with the steward."
         )
+    metadata = dict(
+        generation=audit["generation"],
+        release=approval.release_sha256,
+        mapping=approval.mapping_sha256,
+        reviews=[sha256(read(work / f"review{i}.json")) for i in (1, 2)],
+        approval=sha256(read(work / "approval.json")),
+    )
+    return partition(work, rows, selected, qa, metadata)
+
+
+def partition(work, rows, selected, qa, metadata):
     codes, train, valid, test = split(rows, selected)
     require(all(any(row[1][i] is not None for row in train) for i in range(len(codes))))
     require(all(any(row[0][i] is not None for row in train) for i in range(len(FEATURES))))
@@ -180,11 +191,7 @@ def prepare(source, work, audit):
             train=train,
             valid=valid,
             codes=codes,
-            generation=audit["generation"],
-            release=approval.release_sha256,
-            mapping=approval.mapping_sha256,
-            reviews=[sha256(read(work / f"review{i}.json")) for i in (1, 2)],
-            approval=sha256(read(work / "approval.json")),
+            **metadata,
             sealed_sha256=sha256(sealed),
         )
     )

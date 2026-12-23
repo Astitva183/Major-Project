@@ -15,6 +15,7 @@ from evaluation.panel import private_folder
 from ml.export_graph import load_graph
 from ml.prepare_dataset import sha256
 from ml.scibs.data import Approval, DuplicateRecords, authorize, encode, prepare, read, write
+from ml.scibs.exploratory import MAPPING, MODE, RELEASE, panel, prepare_exploratory
 from ml.scibs.mapping import audit, require
 from ml.scibs.models import fit, inputs, predictors
 from ml.scibs.report import chart, evaluate, report
@@ -48,8 +49,12 @@ def train(dev, graph, work, digest):
         validation=len(dev["valid"]),
         jobs=len(dev["codes"]),
     )
+    if dev.get("mode") == MODE:
+        meta["study"] = {
+            k: dev[k] for k in ("mode", "basis", "review", "grouping", "mapping", "release")
+        }
     write(work / "ordinal.pt", checkpoint)
-    write(work / "curves.svg", chart(info))
+    write(work / "curves.svg", chart(info, exploratory="study" in meta))
     frozen = encode(meta)
     write(work / "frozen.json", frozen)
     return dict(frozen_sha256=sha256(frozen))
@@ -75,7 +80,7 @@ def final(dev, graph, work, digest, fingerprint):
     result.update(qa=bundle["qa"], frozen=frozen)
     write(work / "report.json", encode(result))
     write(work / "report.md", report(result))
-    write(work / "comparison.svg", chart(None, result))
+    write(work / "comparison.svg", chart(None, result, exploratory="study" in frozen))
     return dict(students=result["students"], observed=result["observed"])
 
 
@@ -96,6 +101,8 @@ def preflight(work, mapping):
 
 
 def run(args):
+    require(args.exploratory == args.confirm_reuse)
+    require(not args.exploratory or args.action in ("prepare", "train", "final"))
     work = private_folder(args.work)
     source = private_folder(args.source)
     require(work != source)
@@ -126,15 +133,44 @@ def run(args):
     require(read(work / "mapping.json") == encode(mapping))
     if args.action == "preflight":
         return preflight(work, mapping)
+    if args.exploratory:
+        selected = panel(mapping)
+        require(
+            not any(
+                (work / name).exists()
+                for name in (
+                    "approval.json",
+                    "authorization.evidence",
+                    "review1.json",
+                    "review2.json",
+                )
+            )
+        )
     if args.action == "prepare":
-        sizes = prepare(source, work, mapping)
+        sizes = (
+            prepare_exploratory(source, work, mapping, selected)
+            if args.exploratory
+            else prepare(source, work, mapping)
+        )
         return dict(**sizes, development_sha256=sha256(read(work / "development.json")))
-    approval, selected = authorize(work, mapping)
+    if not args.exploratory:
+        approval, selected = authorize(work, mapping)
     raw = read(work / "development.json")
     require(sha256(raw) == args.development_sha256)
     dev = json.loads(raw)
     graph = load_graph()
-    verify(dev, approval, selected, work, graph)
+    if args.exploratory:
+        require(
+            dev.get("mode") == MODE
+            and dev["mapping"] == MAPPING
+            and dev["release"] == RELEASE
+            and dev["codes"] == sorted(selected.values())
+            and dev["generation"] == graph.metadata["catalogue_generation"]
+        )
+        inputs(graph, dev["codes"])
+    else:
+        require("mode" not in dev)
+        verify(dev, approval, selected, work, graph)
     require(not (work / "opened.lock").exists())
     if args.action == "train":
         require(not (work / "frozen.json").exists())
@@ -147,6 +183,14 @@ def main():
     parser.add_argument("action", choices=["map", "preflight", "prepare", "train", "final"])
     parser.add_argument("--source", required=True)
     parser.add_argument("--work", required=True)
+    parser.add_argument(
+        "--exploratory", action="store_true", help="Use the pinned provisional panel"
+    )
+    parser.add_argument(
+        "--confirm-reuse",
+        action="store_true",
+        help="Explicit owner confirmation of reuse authorization for this exploratory run",
+    )
     parser.add_argument("--development-sha256")
     parser.add_argument("--finalize-sha256")
     args = parser.parse_args()

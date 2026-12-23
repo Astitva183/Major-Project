@@ -7,6 +7,7 @@ from time import perf_counter_ns
 import torch
 
 from evaluation.metrics import interval
+from ml.scibs.exploratory import NOTICE
 from ml.scibs.mapping import FEATURES, require
 from ml.scibs.models import tensors
 
@@ -37,6 +38,8 @@ def student(predicted, actual):
 def evaluate(methods, test):
     x, y = tensors(test)
     result = {}
+    paired = {}
+    comparisons = {}
     for name, predict in methods.items():
         predict(x[:1])
         rows = []
@@ -50,7 +53,20 @@ def evaluate(methods, test):
             scores = student(values, actual.tolist())
             rows.append(dict(scores, latency_ms=median(times)))
         result[name] = {k: interval(r.get(k) for r in rows) for k in METRICS}
-    return dict(students=len(x), observed=int(y.isfinite().sum()), methods=result)
+        if name in ("ridge", "fusion"):
+            comparisons[name] = rows
+    if len(comparisons) == 2:
+        paired = {
+            k: interval(
+                a[k] - b[k]
+                for a, b in zip(comparisons["fusion"], comparisons["ridge"], strict=True)
+                if k in a and k in b
+            )
+            for k in METRICS[:-1]
+        }
+    return dict(
+        students=len(x), observed=int(y.isfinite().sum()), methods=result, fusion_minus_ridge=paired
+    )
 
 
 def study_details(result):
@@ -109,6 +125,16 @@ def study_details(result):
 def report(result):
     lines = [
         "# Held-out SCIBS interest prediction",
+        *(
+            [
+                NOTICE,
+                result["frozen"]["study"]["basis"],
+                result["frozen"]["study"]["review"],
+                f"Collapsed {result['qa']['collapsed']} repeated model vectors before splitting.",
+            ]
+            if "study" in result["frozen"]
+            else []
+        ),
         "",
         *study_details(result),
         f"{result['students']} students, {result['observed']} observed mapped ratings.",
@@ -128,6 +154,12 @@ def report(result):
 
     for name, stats in result["methods"].items():
         lines.append("| " + name + " | " + " | ".join(cell(stats[k]) for k in METRICS) + " |")
+    if result["fusion_minus_ridge"]:
+        lines.append(
+            "| Fusion minus ridge (paired) | "
+            + " | ".join(cell(result["fusion_minus_ridge"][k]) for k in METRICS[:-1])
+            + " | — |"
+        )
     lines.extend(
         [
             "",
@@ -148,7 +180,7 @@ def report(result):
     return ("\n".join(lines) + "\n").encode()
 
 
-def chart(info, result=None):
+def chart(info, result=None, *, exploratory=False):
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1080" '
         'font-family="sans-serif" font-size="15" fill="#173549">',
@@ -178,16 +210,26 @@ def chart(info, result=None):
                     f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="3"/>'
                 )
     else:
-        label(30, 30, "SCIBS · Test student means · See report for intervals and sample sizes")
+        label(30, 30, "SCIBS · Test student means and 95% bootstrap intervals")
         for j, key in enumerate(METRICS):
             y = 70 + j * 198
             label(30, y, key + " · " + ("higher is better" if j < 2 else "lower is better"))
-            stats = {m: v[key]["mean"] for m, v in result["methods"].items()}
-            scale = 1 if j < 2 else max(v or 0 for v in stats.values()) or 1
-            for name, value in stats.items():
+            stats = {m: v[key] for m, v in result["methods"].items()}
+            limit = max((s["ci95"] or [s["mean"] or 0])[-1] for s in stats.values())
+            scale = 1 if j < 2 else (limit or 1)
+            for name, stat in stats.items():
+                value = stat["mean"]
                 y += 29
                 label(30, y, name)
                 label(670, y, "undefined" if value is None else f"{value:.5f}")
                 w = 510 * (value or 0) / scale
                 svg.append(f'<rect x="140" y="{y - 13}" width="{w}" height="15" fill="#007969"/>')
+                if stat["ci95"]:
+                    lo, hi = [140 + 510 * v / scale for v in stat["ci95"]]
+                    svg.append(
+                        f'<path d="M{lo} {y - 12}v12m0 -6H{hi}m0 -6v12" '
+                        'stroke="#16293f" stroke-width="2.5"/>'
+                    )
+    if exploratory:
+        label(30, 1060, NOTICE + " · Interest prediction only")
     return ("\n".join(svg) + "</svg>").encode()

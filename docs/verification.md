@@ -1,5 +1,23 @@
 # Implementation verification
 
+## Exploratory SCIBS fit and one-time evaluation
+
+The exact release and mapping digests matched. Preparation produced 204
+training, 43 validation and 44 held-out analysis units. On the development
+file alone, a second deterministic fit reproduced the encoder, occupation
+means, ridge coefficients, GCN and GMF state tensors, losses, selections
+and fusion weight exactly. The frozen manifest preceded a single test call.
+The [aggregate results](../evaluation/scibs_results.md) cover 2,109 observed
+test ratings. Verified the lock, checkpoint and code digests and equality of
+all GMF and fusion quality metrics. Rendered both private SVG charts in Chrome.
+These checks do not confer formal review status.
+
+407 backend tests passed in 6.23 seconds, including 19 SCIBS checks. Ruff
+lint and format checks passed. TypeScript, Vite production build and three
+offline Chrome suites passed with a disposable account database and Gemini
+disabled. The offline smoke check reproduced 39 fictional preview orders
+and verified 10,908 evidence passages.
+
 ## SCIBS preflight and reporting checks
 
 The documentation-only preflight reproduced the frozen mapping and returned

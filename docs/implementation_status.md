@@ -1,5 +1,15 @@
 # Implementation status
 
+## Exploratory SCIBS training and evaluation
+
+[Five-method evaluation](../evaluation/scibs_results.md) completed on the
+owner-authorized release using 48 provisional occupation mappings. One
+repeated modeled vector was collapsed before the 204/43/44 split. Ridge gave
+the highest held-out ranking scores and lowest errors. Fusion selected a zero
+GCN weight. Private checkpoints are offline only. Formal review requirements,
+binary study and production strategies remain unchanged. Earlier status
+entries describe their original milestones.
+
 ## SCIBS authorization preflight and reporting
 
 The study owner reports authorization. Supporting evidence, the approval

@@ -177,15 +177,15 @@ or trained model scores are claimed.
 
 See [the separate offline workflow](evaluation/scibs.md) for the 82-item
 occupation mapping, review gate, numeric predictors and sealed evaluation.
-Participant reuse remains unverified. No SCIBS model serves the application.
+The [exploratory results](evaluation/scibs_results.md) use owner-confirmed reuse and provisional mappings. No SCIBS model serves the application.
 
 ## Learned ranking research: GCN and GMF
 
 Offline PyTorch/PyG model architectures, explicit-label data validation,
 training, validation-selected fusion, held-out metrics and research-only
 inference are implemented. See [the learned-model guide](docs/learned_models.md).
-No permissioned relevance dataset or trained model is available yet;
-existing recommendation endpoints remain the supported exploration methods.
+No trained binary relevance model is available yet.
+Existing recommendation endpoints remain the supported exploration methods.
 
 ## Retrieval and source evidence
 

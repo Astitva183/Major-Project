@@ -4,10 +4,11 @@
 
 [Protocol and gated commands](../evaluation/scibs.md) cover the adapted
 numeric GCN and GMF, validation-selected fusion, mean and ridge baselines,
-independent student splits, bootstrap reporting and private charts. Only
-documentation and software fixtures have been checked. No permissioned
-participant fit or SCIBS test metrics exist. The binary workflow below
-remains separate.
+independent student splits, bootstrap reporting and private charts. The
+[exploratory experiment](../evaluation/scibs_results.md) used 48 provisional
+mappings and an owner-confirmed release. Ridge had the best held-out point
+estimates. Fusion selected GMF alone. All checkpoints remain private and
+separate from the binary workflow and production services.
 
 ## Binary student exploration study
 
@@ -16,7 +17,7 @@ adapting the feature encoder or loss. SCIBS interest ratings and KGIMCS
 interactions cannot enter the current binary importer as-is.
 
 The architectures and executable research workflow are implemented. No permissioned
-student–career relevance dataset has been supplied; **no trained weights,
+binary student–career relevance dataset has been supplied. **No binary trained weights,
 recommendation quality results, or live learned recommendations exist**. The
 existing lexical, graph and semantic graph APIs remain unchanged.
 
