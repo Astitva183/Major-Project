@@ -1,5 +1,7 @@
 # Academic figure register
 
+[Joint model architecture](../methodology/joint/joint.svg) · [Training curves](../methodology/joint/curves.svg) · [Ablation contrasts](../methodology/joint/ablations.svg)
+
 [Methodology supplement](../methodology/diagrams.md) includes five figures covering data lineage, edge projection, frozen inference, rank changes and a proposed joint experiment.
 
 Use the numbered SVGs as scalable figures. Captions and editable Mermaid sources follow the index. Figures 1–8 describe the implementation. Figures 9–11 report measurements. Figures 12–15 are screenshots from local Chrome. No participant examples are shown.

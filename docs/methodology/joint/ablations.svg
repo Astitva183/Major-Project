@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 586" font-family="Arial,sans-serif" role="img">
+<title>Does the joint ordinal model improve ranking?</title>
+<rect width="100%" height="100%" fill="#fafcfc"/>
+<text x="32" y="40" font-size="23" fill="#19334a">Does the joint ordinal model improve ranking?</text>
+<text x="32" y="68" font-size="15" fill="#19334a">SCIBS   /   Validation only   ·   43 students   ·   48 provisional occupations</text>
+<text x="32" y="102" font-size="15" fill="#19334a">NDCG@10 difference vs each control  ·  95% paired student intervals</text>
+<path d="M290.00 124.00L290.00 503.00" stroke="#d4dfe4" stroke-width="1"/>
+<text x="270.0" y="524" font-size="13" fill="#19334a">-0.03</text>
+<path d="M390.00 124.00L390.00 503.00" stroke="#d4dfe4" stroke-width="1"/>
+<text x="370.0" y="524" font-size="13" fill="#19334a">-0.02</text>
+<path d="M490.00 124.00L490.00 503.00" stroke="#d4dfe4" stroke-width="1"/>
+<text x="470.0" y="524" font-size="13" fill="#19334a">-0.01</text>
+<path d="M590.00 124.00L590.00 503.00" stroke="#19334a" stroke-width="1"/>
+<text x="570" y="524" font-size="13" fill="#19334a">+0.00</text>
+<path d="M690.00 124.00L690.00 503.00" stroke="#d4dfe4" stroke-width="1"/>
+<text x="670.0" y="524" font-size="13" fill="#19334a">+0.01</text>
+<path d="M790.00 124.00L790.00 503.00" stroke="#d4dfe4" stroke-width="1"/>
+<text x="770.0" y="524" font-size="13" fill="#19334a">+0.02</text>
+<text x="32" y="148" font-size="15" fill="#19334a">Randomized · three draws</text>
+<path d="M581.56 143.00L706.18 143.00" stroke="#007565" stroke-width="3"/>
+<circle cx="637.70" cy="143" r="5" fill="#007565"/>
+<text x="810" y="148" font-size="14" fill="#19334a">+0.0048</text>
+<text x="32" y="186" font-size="15" fill="#19334a">Graph-free codes</text>
+<path d="M578.98 181.00L744.50 181.00" stroke="#007565" stroke-width="3"/>
+<circle cx="655.70" cy="181" r="5" fill="#007565"/>
+<text x="810" y="186" font-size="14" fill="#19334a">+0.0066</text>
+<text x="32" y="224" font-size="15" fill="#19334a">No relation vector</text>
+<path d="M539.74 219.00L693.43 219.00" stroke="#007565" stroke-width="3"/>
+<circle cx="610.94" cy="219" r="5" fill="#007565"/>
+<text x="810" y="224" font-size="14" fill="#19334a">+0.0021</text>
+<text x="32" y="262" font-size="15" fill="#19334a">No edge value</text>
+<path d="M560.35 257.00L687.06 257.00" stroke="#007565" stroke-width="3"/>
+<circle cx="624.38" cy="257" r="5" fill="#007565"/>
+<text x="810" y="262" font-size="14" fill="#19334a">+0.0034</text>
+<text x="32" y="300" font-size="15" fill="#19334a">Uniform attention</text>
+<path d="M525.17 295.00L743.52 295.00" stroke="#007565" stroke-width="3"/>
+<circle cx="628.42" cy="295" r="5" fill="#007565"/>
+<text x="810" y="300" font-size="14" fill="#19334a">+0.0038</text>
+<text x="32" y="338" font-size="15" fill="#19334a">No name vector</text>
+<path d="M533.81 333.00L694.28 333.00" stroke="#007565" stroke-width="3"/>
+<circle cx="609.90" cy="333" r="5" fill="#007565"/>
+<text x="810" y="338" font-size="14" fill="#19334a">+0.0020</text>
+<text x="32" y="376" font-size="15" fill="#19334a">Combined objective</text>
+<path d="M417.75 371.00L652.77 371.00" stroke="#a34218" stroke-width="3"/>
+<circle cx="534.12" cy="371" r="5" fill="#a34218"/>
+<text x="810" y="376" font-size="14" fill="#19334a">-0.0056</text>
+<text x="32" y="414" font-size="15" fill="#19334a">Standalone GMF</text>
+<path d="M529.04 409.00L697.17 409.00" stroke="#007565" stroke-width="3"/>
+<circle cx="608.00" cy="409" r="5" fill="#007565"/>
+<text x="810" y="414" font-size="14" fill="#19334a">+0.0018</text>
+<text x="32" y="452" font-size="15" fill="#19334a">Optimized GCN</text>
+<path d="M334.78 447.00L687.51 447.00" stroke="#a34218" stroke-width="3"/>
+<circle cx="512.36" cy="447" r="5" fill="#a34218"/>
+<text x="810" y="452" font-size="14" fill="#19334a">-0.0078</text>
+<text x="32" y="490" font-size="15" fill="#19334a">Ridge</text>
+<path d="M471.81 485.00L786.94 485.00" stroke="#007565" stroke-width="3"/>
+<circle cx="629.30" cy="485" r="5" fill="#007565"/>
+<text x="810" y="490" font-size="14" fill="#19334a">+0.0039</text>
+<text x="286" y="558" font-size="14" fill="#a34218">← Control ahead</text>
+<text x="610" y="558" font-size="14" fill="#007565">Joint ordinal ahead →</text>
+</svg>

@@ -1,5 +1,9 @@
 # Implementation status
 
+## Joint relational experiment
+
+The [development report](methodology/joint/README.md) documents a separately trained joint model, matched controls and measured comparisons. All 39 fits used the pinned 204/43 development split. Correct graph endpoints led randomized endpoints by 0.00477 validation NDCG@10 with a paired interval crossing zero. The combined-loss joint variant trailed the optimized GCN at K=10. No original test access, model promotion or application changes.
+
 ## Integrated experimental rankings
 
 [Start locally](../README.md#start-and-stop) and use [career exploration](architecture.md#unified-career-exploration) for default semantic matching, lexical or graph search, optional frozen GCN, GMF and fusion, and the shared-panel comparison. The original demonstration questionnaire is optional. Fictional walkthroughs can continue into occupational evidence, bookmarks, history, comparisons, learning plans and progress. The Research lab remains available for controls and archive inspection.

@@ -1,21 +1,23 @@
 # Research interpretation and proposed experiment
 
+**Subsequent development study.** The [joint GCN–GMF experiment](joint/README.md) implements the one-hop proposal and reports all 39 exploratory fits. The original audit below describes the unchanged application.
+
 [Implementation audit](README.md) · [Fictional numerical walkthrough](trace.md) · [Development runs](../scibs_dev/parameters.csv) · [Archived test report](../../evaluation/scibs_results.md)
 
 ## 1. How closely does this implement KGIMCS?
 
-The motivating study is [Xu and Gao, *A knowledge graph-integrated recommendation method for college student career planning*, ``2–4](https://link.springer.com/article/10.1007/s44163-026-00996-9). The comparison below uses the published method description. We have no verified author implementation or original interaction datasets. **This project is an adaptation.** Paper-specific estimates should not share a leaderboard with SCIBS.
+The motivating study is [Xu and Gao, *A knowledge graph-integrated recommendation method for college student career planning*, sections 2–4](https://link.springer.com/article/10.1007/s44163-026-00996-9). The comparison below uses the published method description. We have no verified author implementation or original interaction datasets. **This project is an adaptation.** Paper-specific estimates should not share a leaderboard with SCIBS.
 
 | Component | KGIMCS as described | Actual Career Compass experiment |
 |---|---|---|
-| Data and target | TF and JD interactions and TREC ratings on career-related items (`4.1) | Self-reported 1–5 occupation interest. No clicks, job offers or hiring labels. See [dataset comparison](../../evaluation/acquisition.md) |
-| Graph construction | Text extraction, relation triplets, TransE completion and Neo4j (`2) | Deterministic joins on standardized O*NET codes and elements. No new facts inferred. Neo4j stores source observations |
+| Data and target | TF and JD interactions and TREC ratings on career-related items (section 4.1) | Self-reported 1–5 occupation interest. No clicks, job offers or hiring labels. See [dataset comparison](../../evaluation/acquisition.md) |
+| Graph construction | Text extraction, relation triplets, TransE completion and Neo4j (section 2) | Deterministic joins on standardized O*NET codes and elements. No new facts inferred. Neo4j stores source observations |
 | Embeddings | Entity and relation representations | Fixed MiniLM concept-name vectors and four type bits. No trainable relation embedding in the current GCN |
-| Neighborhood | Student-conditioned relation scoring, normalized neighbor weights, sampled receptive fields and multiple aggregation alternatives (`3.2, Eqs. 1–8) | All eligible neighbors, static symmetric degree normalization, residual linear layers. Student information enters after propagation |
-| GMF | Student/item latent vectors and elementwise interaction (`3.3, Eq. 9) | Feature-based student projection and item factors permit a new student with no interaction history |
-| Combination | Weighted representations and sigmoid in Eqs. 10–11. ``3.1 and 3.4 also describe concatenation and a dot product | Separate ordinal predictors, scalar mixing of logits or expectations chosen on validation. No learned cross-branch interactions |
-| Objective | Cross-entropy with negative sampling (`3.4) | Masked cumulative binary loss and optional pairwise logistic comparisons among observed ratings |
-| Experimental setup | Reports dimension 15, Adam at 0.001 and a 70/30 evaluation in the parameter analysis. Includes AUC and ACC (`4) | Selected width 32, full-batch Adam at 0.01. Student-disjoint 70/15/15 and graded ranking and rating error |
+| Neighborhood | Student-conditioned relation scoring, normalized neighbor weights, sampled receptive fields and multiple aggregation alternatives (section 3.2, Eqs. 1–8) | All eligible neighbors, static symmetric degree normalization, residual linear layers. Student information enters after propagation |
+| GMF | Student/item latent vectors and elementwise interaction (section 3.3, Eq. 9) | Feature-based student projection and item factors permit a new student with no interaction history |
+| Combination | Weighted representations and sigmoid in Eqs. 10–11. Sections 3.1 and 3.4 also describe concatenation and a dot product | Separate ordinal predictors, scalar mixing of logits or expectations chosen on validation. No learned cross-branch interactions |
+| Objective | Cross-entropy with negative sampling (section 3.4) | Masked cumulative binary loss and optional pairwise logistic comparisons among observed ratings |
+| Experimental setup | Reports dimension 15, Adam at 0.001 and a 70/30 evaluation in the parameter analysis. Includes AUC and ACC (section 4) | Selected width 32, full-batch Adam at 0.01. Student-disjoint 70/15/15 and graded ranking and rating error |
 | Coverage | Career planning knowledge items on the paper's own datasets | Fixed 48-code panel with provisional mappings. The 1,016-code operational ranking is a different task |
 
 A literal reconstruction would need clarification of vector dimensions at fusion, the role of concatenation relative to Eq. 10, how binary targets are derived, and the exposure and sampling policies in each release. We should not silently resolve the paper's ambiguous combination prose by claiming an identical implementation. We also should not assume the reported 70/30 design guarantees a person-disjoint split.
@@ -87,7 +89,7 @@ The original weak job ordering explains why adding it was risky. For development
 
 **Recommendation.** Only if the research question is whether typed, student-conditioned public information adds value beyond equally trained factors. The current GCN already trains message passing and free factors jointly inside one branch. Combining two independent outputs again would not answer that question. Given 204 original training units and the weak signal in the ablations, a small one-hop model is a more interpretable first experiment than a deep multi-task system. Keep the existing models frozen.
 
-![Proposed design, no experiments run](05-proposal.svg)
+![Original proposed design](05-proposal.svg)
 
 ### Candidate specification, entirely prospective
 
@@ -119,4 +121,4 @@ Train all parameters together with masked ordinal loss in the primary design. Ke
 6. **Evaluate once.** Predefine whether deployment uses one fixed seed or a fixed ensemble. Pair outcomes per student, summarize across predetermined random graph draws, and bootstrap independent students or recruitment clusters with matched predictions retained. Report uncertainty across seeds separately. Secondary measures include NDCG@5, MAE, per-student RMSE, calibration by threshold, coverage, abstention, latency and peak memory. Prespecify multiplicity handling for secondary contrasts and report all failures.
 7. **Decision rule.** Claim useful graph information only if the primary interval clears the preregistered meaningful margin and performance remains competitive with simpler controls under prespecified cost and error tolerances. Otherwise retain the simpler baseline and report the inconclusive or negative finding. A separate longitudinal outcome study would be needed for claims about actual career success.
 
-No proposed model, training run or outcome in this section is part of the existing experiment.
+This historical proposal predates the [bounded joint experiment](joint/README.md). The independent-cohort study, prospective controls and institutional approvals remain future work.

@@ -128,6 +128,10 @@ For 43 preprocessed validation rows on Apple Silicon, caching reduced median ful
 
 The main API and simulator agreed exactly on 432 predicted values across three fictional presets, 48 occupations and three model outputs. They share predictor code, so this checks integration consistency only. The simulator uses seed 42 with original fictional scenarios. Its predictions have no observed outcome and therefore no measured accuracy. The [verification record](verification.md) reports execution checks, including failures. Passing a browser or citation consistency check cannot substitute for independent relevance annotation.
 
+### Joint relational model on reused development data
+
+A [bounded follow-up study](methodology/joint/README.md) conditioned one-hop aggregation on the same 32-dimensional student projection used in GMF. The joint head consumed both 32-dimensional interaction vectors and optimized ordered cumulative predictions. Across three seeds the ordinal candidate scored 0.64496 NDCG@10 versus 0.64019 for the average of three degree-preserving swap controls. The 95% paired descriptive interval for the difference was [−0.00084, 0.01162]. The prespecified combined objective reached 0.65055 versus 0.65272 for the optimized GCN. This evidence leaves the incremental graph contribution uncertain. The 43 validation students had been used in prior selection. The study produced no new test estimate.
+
 ## 6. Limitations, future work and conclusion
 
 Self-report, overlapping constructs, the skewed rating distribution and provisional crosswalk restrict interpretation. The official occupation taxonomy cannot supply unverified local licensing requirements. The résumé extractor lacks OCR and a permissioned real-world accuracy benchmark. Course mappings require ongoing review. An external provider can time out, and exact citation checks cannot measure educational usefulness.

@@ -1,5 +1,7 @@
 # Career Compass
 
+[Joint GCN–GMF study](docs/methodology/joint/README.md) · [Full development results](docs/methodology/joint/results.md)
+
 **An explainable career exploration framework for undergraduate students**
 
 Explore occupations from any discipline, inspect source evidence, compare skills and plan what to learn. Browsing and exploration work without an account, résumé or employment history. Compare frozen interest predictions directly in career exploration or inspect the experiments in Research lab. Neither workflow certifies suitability, hiring prospects or entry eligibility.

@@ -1,5 +1,9 @@
 # Implementation verification
 
+## Joint study
+
+The [fixed protocol](methodology/joint/protocol.md) completed 39 development fits and 3,167 updates. See [per-seed aggregates](methodology/joint/aggregate.json) and [all comparisons](methodology/joint/results.md). The full backend suite passed 449 tests. Ruff lint and formatting passed. The offline smoke check verified 39 preview orders and 10,908 evidence documents. Tests cover graph projection, swap invariants, conditioning, masked attention, shared gradients, parameter counts, paired resampling, early stopping and figure reproduction. No original SCIBS test data or application model weights were used for fitting.
+
 ## Unified recommendation integration
 
 On the prepared local Mac, Ruff lint and formatting passed (170 files). The full backend run passed **441 tests** with two warnings. The offline smoke check verified **39 preview orders and 10,908 evidence documents**. TypeScript and the Vite production build passed. Run the [README checks](../README.md) and `RESEARCH_DEMO=1 bash frontend/tests/local.sh` with the private bundle, pinned local assets and Chrome setup.

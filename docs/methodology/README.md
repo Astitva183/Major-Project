@@ -1,5 +1,7 @@
 # What does the graph contribute to occupation-interest prediction?
 
+**Subsequent development study.** The [joint GCN–GMF experiment](joint/README.md) implements the one-hop proposal and reports all 39 exploratory fits. The original audit below describes the unchanged application.
+
 **Methodology audit of Career Compass · main at `4118c15`**
 [Measured numerical appendix](trace.md) · [Five editable figures](diagrams.md) · [KGIMCS comparison and study proposal](research.md)
 
