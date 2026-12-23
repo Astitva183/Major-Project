@@ -1,5 +1,7 @@
 # Academic figure register
 
+[Methodology supplement](../methodology/diagrams.md) includes five figures covering data lineage, edge projection, frozen inference, rank changes and a proposed joint experiment.
+
 Use the numbered SVGs as scalable figures. Captions and editable Mermaid sources follow the index. Figures 1–8 describe the implementation. Figures 9–11 report measurements. Figures 12–15 are screenshots from local Chrome. No participant examples are shown.
 
 | Figure | File | Suggested chapter |

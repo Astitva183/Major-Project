@@ -4,7 +4,7 @@
 
 Explore occupations from any discipline, inspect source evidence, compare skills and plan what to learn. Browsing and exploration work without an account, résumé or employment history. Compare frozen interest predictions directly in career exploration or inspect the experiments in Research lab. Neither workflow certifies suitability, hiring prospects or entry eligibility.
 
-[Setup](#installation) · [Start](#start-and-stop) · [Dissertation](docs/dissertation.md) · [Figure register](docs/figures/README.md) · [Demonstration and viva](docs/viva.md) · [Verification](docs/verification.md) · [Deployment gates](docs/deployment.md)
+[Setup](#installation) · [Start](#start-and-stop) · [Methodology audit](docs/methodology/README.md) · [Dissertation](docs/dissertation.md) · [Figure register](docs/figures/README.md) · [Demonstration and viva](docs/viva.md) · [Verification](docs/verification.md) · [Deployment gates](docs/deployment.md)
 
 ![Student home in Chrome](docs/figures/home.png)
 

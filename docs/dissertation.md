@@ -1,5 +1,7 @@
 # An explainable career recommendation framework using knowledge graphs, retrieval and language models
 
+[Technical appendix](methodology/README.md) · [Numerical trace](methodology/trace.md) · [KGIMCS comparison and proposed experiment](methodology/research.md)
+
 ## Abstract
 
 Career Compass lets students explore occupations, inspect the evidence behind a suggestion and choose learning objectives without supplying an employment history. Three deterministic ranking strategies operate on public occupational facts. An optional language model selects attributable explanations after ranking. The application also exposes frozen predictors as optional experimental rankings. A separate experiment examined whether academic self-concepts predict self-reported occupation interest. On the original exploratory split, ridge regression achieved the highest mean NDCG@10 (0.5830, 44 held-out respondents). In subsequent development work, generalized matrix factorization using item responses and composites reached 0.6572 on 43 validation respondents. The populations, selection rules and predictors differ. The second estimate cannot establish an improvement on unseen students. A matched ablation left the incremental contribution of graph messages unresolved.
