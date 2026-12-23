@@ -1,16 +1,12 @@
 """Catalogue-derived canonical skill names and conservative lexical candidates."""
 
 import re
-import unicodedata
 from difflib import SequenceMatcher
 
+from backend.app.repositories.occupation_facts import label_key
 from backend.app.schemas.skills import SkillCandidate, SkillMapping, SkillNormalizationResponse
 
 MAX_CANDIDATES = 5
-
-
-def _key(text):
-    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
 
 
 def _words(text):
@@ -28,8 +24,8 @@ def _candidate(concept, method):
 
 def map_skill(text, concepts):
     """Only a unique normalized exact label selects an ID. Suggestions need review."""
-    query = _key(text)
-    exact = [concept for concept in concepts if _key(concept.name) == query]
+    query = label_key(text)
+    exact = [concept for concept in concepts if label_key(concept.name) == query]
     if exact:
         return SkillMapping(
             input=text,
@@ -41,7 +37,7 @@ def map_skill(text, concepts):
     ranked = []
     # These scores determine suggestion ordering, not confidence or skill proficiency.
     for concept in concepts:
-        name = _key(concept.name)
+        name = label_key(concept.name)
         name_words = _words(name)
         overlap = query_words & name_words
         union = query_words | name_words
@@ -74,7 +70,7 @@ def reported_mapping(skill, concepts):
     if selected is None:
         return mapping
     for concept in concepts:
-        if concept.element_id == selected and _key(concept.name) == _key(skill.name):
+        if concept.element_id == selected and label_key(concept.name) == label_key(skill.name):
             choice = _candidate(concept, "exact_name")
             return SkillMapping(
                 input=skill.name, status="exact", canonical_element_id=selected, candidates=[choice]

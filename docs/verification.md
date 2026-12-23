@@ -1,5 +1,9 @@
 # Implementation verification
 
+## Final audit after the supplement
+
+See the [audit record](final_audit.md) for independent numerical checks, live local Neo4j verification and the 466-test regression run. The earlier counts below describe previous milestones.
+
 ## Academic 1.0.0 · final offline checks
 
 | Check | Observed result |

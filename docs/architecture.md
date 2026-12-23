@@ -205,9 +205,9 @@ is indexed. Independent grounding evaluation remains pending. [Evidence contract
 
 React result → explicit adult consent → POST /recommendations/explain →
 recompute the selected preview → join positive reasons with retrieved O*NET
-observations → optional Gemini structured generation → exact claim validation →
+observations or an exact public description for a learned result with no supported match → optional Gemini structured generation → exact claim validation →
 local personalization and skill comparison → cited response.
-The ranker never consumes model output. The SDK loads only on demand.
+Without either form of support, the explanation abstains. The ranker never consumes Gemini output. The SDK loads only on demand.
 [Data boundary and failure handling](gemini.md).
 
 ## Standalone skill comparison

@@ -283,3 +283,18 @@ def test_real_canonical_label_active_learning_is_not_negation():
         "Skills: Active Learning", [SkillConcept("1", "Active Learning", None)]
     )
     assert result["skills"][0]["mapping"].status == "exact"
+
+
+@pytest.mark.parametrize(
+    "prefix", ["No experience", "Learning to", "Not yet", "person@example.org"]
+)
+def test_skill_prefix_is_checked_before_colon_removal(prefix):
+    concepts = [SkillConcept("1", "Writing", None)]
+    result = resume_parser.proposals(f"Skills\n{prefix}: Writing", concepts)
+    assert not result["skills"]
+
+
+def test_recognize_label_before_proficiency_without_inferring_level():
+    concepts = [SkillConcept("1", "Writing", None)]
+    result = resume_parser.proposals("Skills\nWriting: beginner", concepts)
+    assert [r["mapping"].input for r in result["skills"]] == ["Writing"]

@@ -9,6 +9,7 @@ from pathlib import Path
 from time import monotonic
 from unicodedata import category, normalize
 
+from backend.app.repositories.occupation_facts import label_key
 from backend.app.services.skill_normalizer import map_skill
 
 
@@ -122,6 +123,7 @@ def proposals(text, concepts):
     seen = set()
     section = "other"
     labels = sorted({c.name for c in concepts}, key=len, reverse=True)
+    label_keys = {label_key(label) for label in labels}
     pattern = (
         re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, labels)) + r")(?!\w)", re.I)
         if labels
@@ -138,7 +140,15 @@ def proposals(text, concepts):
             section = SECTIONS[key]
             line = rest.strip()
         elif colon and section == "skills":
-            line = rest.strip()
+            # Check the whole statement before discarding a category prefix.
+            if NEGATION.search(line) or CONTACT.search(line):
+                continue
+            # In "Writing: beginner" retain the skill, never infer proficiency.
+            line = (
+                f"{heading.strip()}, {rest.strip()}"
+                if label_key(heading) in label_keys
+                else rest.strip()
+            )
         if not line or CONTACT.search(line):
             continue
         if section in ("qualifications", "projects", "certifications") and len(line) <= 120:

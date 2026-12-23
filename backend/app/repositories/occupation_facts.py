@@ -33,6 +33,11 @@ STOP_WORDS = frozenset(
 )
 
 
+def label_key(text):
+    """Shared exact label comparison before tokenization or approximate matching."""
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+
 def raw_tokens(text):
     return re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", text).casefold())
 

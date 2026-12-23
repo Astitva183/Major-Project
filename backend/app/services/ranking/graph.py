@@ -3,10 +3,9 @@
 from collections import defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
-from unicodedata import normalize
 
 from backend.app.repositories.catalogue import CatalogueUnavailable
-from backend.app.repositories.occupation_facts import tokens
+from backend.app.repositories.occupation_facts import label_key, tokens
 from backend.app.schemas.graph_preview import GraphPreview, GraphReason, GraphSuggestion
 from backend.app.schemas.preview import InputNotice
 from backend.app.services.embeddings import local_encoder, read_index
@@ -44,7 +43,7 @@ class GraphIndex:
             graph,
             nodes,
             dict(incoming),
-            {uid: _key(name) for uid, name in labels.items()},
+            {uid: label_key(name) for uid, name in labels.items()},
             {uid: tokens(name) for uid, name in labels.items()},
         )
 
@@ -60,14 +59,10 @@ def _graph_index(repository, generation):
         raise CatalogueUnavailable("catalogue_corrupt") from exc
 
 
-def _key(text):
-    return " ".join(normalize("NFKC", text).casefold().split())
-
-
 def _concepts(term, graph_index, semantic_scores, selected=None):
     field, text, options = term
     result = []
-    query = _key(text)
+    query = label_key(text)
     if field == "skills" and selected is not None:
         return [
             (1.0, uid, "exact", None)

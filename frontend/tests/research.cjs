@@ -32,6 +32,7 @@ const assert = require("node:assert/strict");
     await page.goto("http://127.0.0.1:5173/");
     await page.locator('a[href="#research"]').click();
     await page.locator(".research-summary").waitFor();
+    await page.getByText("GMF · 132 inputs", { exact: true }).waitFor();
     // Read published Markdown only, never the underlying partitions.
     const archived = readFileSync("evaluation/scibs_results.md", "utf8")
       .split("## Held-out comparison")[1]

@@ -1,5 +1,7 @@
 # Career Compass
 
+[Final audit and limitations](docs/final_audit.md) · [Submission package](docs/release.md)
+
 ## Proposed methodology · student-conditioned relation-aware GCN–GMF
 
 **Can occupational relationships improve the ranking of self-reported interests beyond learned job factors?** A shared student vector queries typed O*NET observations and interacts with learned occupation factors. Both products feed one ordinal head. The two frozen variants differ in training loss. The historical score blend selected GMF alone.
@@ -81,6 +83,8 @@ python -m scripts.ingest_evidence
 python -m scripts.build_evidence_index
 HF_HUB_OFFLINE=1 python -m evaluation.verify --smoke
 ```
+
+The catalogue generation hashes the acquisition date, importer and outputs. The frozen generation used the original archive retrieved on 2026-12-23. Record the true date of any new download. A different date yields a different generation even with identical source bytes. For frozen API demonstrations use the matching prepared installation. The [standalone joint command](docs/methodology/joint/README.md#8-freeze-and-standalone-reproduction) only requires its authorized bundle and runtime.
 
 For the exact **private research runtime** on Apple Silicon, the original public concept vectors were built with Torch 2.16.0. In a fresh setup use these two commands in place of the ordinary embedding build above. Keep the application and PyG runtime on Torch 2.10.0. Changing numerical libraries can change the vector digest. Never overwrite a prepared research index or change a frozen digest to accept a mismatch.
 

@@ -116,6 +116,7 @@ docs/figures/home.png
 docs/figures/integration.png
 docs/figures/research.png
 docs/figures/schema.sql
+docs/final_audit.md
 docs/gemini.md
 docs/implementation_status.md
 docs/knowledge_graph.md

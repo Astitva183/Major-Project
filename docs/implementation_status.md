@@ -1,5 +1,9 @@
 # Implementation status
 
+## Final audit of a8fe132
+
+The [independent review](final_audit.md) corrected colon-prefixed résumé statements, canonical skill normalization, an input-width label and documentation. Frozen models, measured results and the original academic tag remain unchanged.
+
 ## Post-release research supplement
 
 The [combined-loss controls](methodology/joint/README.md#10-objective-matched-supplement) completed 66 prespecified development-only fits. The primary paired NDCG@10 gain of 0.00628 fell below the proposed 0.020 margin. The application, private checkpoints, original held-out results and academic-v1.0.0 remain frozen.

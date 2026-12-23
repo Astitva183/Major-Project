@@ -1,6 +1,6 @@
 """Deterministic source-backed lexical preview. No student state is retained."""
 
-from backend.app.repositories.occupation_facts import raw_tokens, tokens
+from backend.app.repositories.occupation_facts import label_key, raw_tokens, tokens
 from backend.app.schemas.preview import (
     InputNotice,
     MatchReason,
@@ -68,7 +68,7 @@ def best_match(occupation_id, facts, supplied, *, contribution=True, selected=No
         if (
             field == "skills"
             and selected is not None
-            and (fact.element_id != selected or fact.text.casefold() != text.casefold())
+            and (fact.element_id != selected or label_key(fact.text) != label_key(text))
         ):
             continue
         for term, words, method in options:

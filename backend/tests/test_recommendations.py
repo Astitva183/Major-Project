@@ -288,3 +288,16 @@ def test_resume_selection_and_context_are_not_extra_ranking_signals(client):
     assert first["existing_preparation"][0]["element_id"] == "2.A.1.a"
     skill["canonical_element_id"] = "stale"
     assert not post(client, base | {"skills": [skill]})["suggestions"][0]["existing_preparation"]
+
+
+def test_selected_skill_matches_normalized_label_but_still_requires_id(client, catalogue):
+    skill = {
+        "name": "Ｗｒｉｔｉｎｇ",
+        "possession": "has_skill",
+        "canonical_element_id": catalogue[0]["essential_skills"][0]["element_id"],
+    }
+    profile = {"interests": ["illustration"], "skills": [skill]}
+    first = post(client, profile)["suggestions"][0]
+    assert first["existing_preparation"][0]["fact_text"] == "Writing"
+    skill["canonical_element_id"] = "stale"
+    assert not post(client, profile)["suggestions"][0]["existing_preparation"]
