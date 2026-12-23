@@ -97,3 +97,43 @@ HF_HUB_OFFLINE=1 python -m evaluation.gemini_check --live --approved-adult-test-
 ```
 
 The digest-pinned visual arts fixture selects the first supported lexical suggestion. The command calls the production explanation service directly with at most one generation attempt, checks the structured selection against matched facts and rechecks every citation against the canonical corpus. It prints counts and generation only, never the returned text or key. It does not test HTTP consent or human usefulness. A failure ends the run. Do not induce quota exhaustion or timeouts. Record provider errors only if observed. Use `python -m pytest backend/tests/test_explanations.py` for controlled offline error and rejection tests. Clear test credentials and restart any running backend after the authorized window. Revoke a disposable key when done.
+
+## Repeat the live browser regression
+
+This is a separate live generation in addition to the CLI. Both checks passed
+for one fictional adult case on 23 December 2026. See [verification](verification.md).
+Confirm **Free Tier** for the exact key's project under [Billing Tier](https://ai.google.dev/gemini-api/docs/billing)
+and check [model pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite)
+before either command when only free usage is authorized. The flags record
+operator confirmation. They cannot inspect billing or enforce a spending cap.
+
+Use the same trusted local checkout for both servers. Start each block in a
+separate terminal from the repository root. Keep credentials in the ignored
+backend .env only. Use an isolated account database and no access logging.
+
+```sh
+HF_HUB_OFFLINE=1 PROFILE_DB_PATH="$(mktemp -d)/demo.sqlite3" \
+  .venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 \
+  --no-access-log --log-level error
+```
+
+```sh
+npm --prefix frontend run build
+.venv/bin/python -m http.server 5173 --bind 127.0.0.1 --directory frontend/dist
+```
+
+Use local Chrome and a temporary Playwright installation. The test uses the
+reviewed visual arts fixture, verifies consent, clicks once, expands each
+citation and checks that ranking and layout remain intact. It never needs the key.
+
+```sh
+PW=$(mktemp -d)
+npm install --prefix "$PW" playwright-core@1.66.1
+NODE_PATH="$PW/node_modules" \
+  CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  node frontend/tests/gemini.cjs --confirmed-free-tier-adult-test
+```
+
+Stop both servers with Ctrl+C. A failed UI assertion can occur after generation.
+Check the failure stage before considering another request. Never include
+API keys, response bodies or submitted profiles in reports.

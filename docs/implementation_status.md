@@ -1,5 +1,15 @@
 # Implementation status
 
+## Live Gemini verification — 2026-12-23
+
+Live structured generation, source grounding and frontend citation display
+passed for one reviewed fictional adult lexical case on the confirmed Free
+Tier project. This supersedes earlier pending Gemini connectivity entries.
+Added an explicitly gated [browser regression](../frontend/tests/gemini.cjs).
+No production changes were needed. Independent usefulness, retrieval and
+ranking studies and live verification of the other explanation strategies
+remain open. [Results and limitations](verification.md) · [Setup](gemini.md).
+
 ## Research readiness and live integrations — 2026-12-23
 
 Verified two full O*NET imports on a dedicated local Neo4j Community

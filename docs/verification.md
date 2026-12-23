@@ -1,5 +1,38 @@
 # Implementation verification
 
+## Live Gemini and browser verification — 2026-12-23
+
+**Passed on the user-confirmed Free Tier project.** The configured model was
+`gemini-3.1-flash-lite`. Two successful generations were requested in total,
+one through the existing command and one from the production frontend.
+Only the hash-pinned fictional visual arts undergraduate case treated as an
+adult was used. No account data or research records were used.
+
+- The offline preflight and live CLI found two eligible matches for O*NET
+  27-1013.00 in index
+  `44d37505b971f7636192fb0111c90177bdd434acc1ec27985d739d7a1893ef55`.
+  The live SDK returned a structured selection accepted by the strict Draft
+  schema and local reason, quote, focus and evidence ID checks. All three
+  resulting claims had citations matching canonical passages and references.
+- The [browser regression](../frontend/tests/gemini.cjs) used Chrome,
+  Playwright Core 1.66.1, the built frontend and a real local FastAPI server.
+  No explanation POST preceded consent. Exactly one followed it. HTTP 200,
+  no-store and persisted=false were verified. Two Gemini-selected reasons
+  and one local skill comparison appeared. Each expanded source matched its
+  response excerpt, evidence ID and source references. All eight suggestion
+  titles remained in order. No page errors or document overflow at 1280,
+  390 and 320 CSS pixels. Temporary servers were stopped.
+- All 344 backend tests passed with provider configuration overridden to
+  empty values. Ruff lint and formatting, TypeScript and Vite build passed.
+  The configured credential was absent from the frontend build and test.
+  The ignored root .env remained mode 0600.
+
+This verifies the extractive explanation path for one lexical case. It does
+not measure usefulness or career relevance. Unsupported selections,
+insufficient evidence, timeouts and rate limits were covered by offline tests.
+No live failure was induced. Billing tier was confirmed by the project owner,
+without an independent billing statement audit. See [repeat instructions](gemini.md).
+
 ## Research readiness and live integrations — 2026-12-23
 
 **Completed.** On Apple Silicon with Temurin 21.0.13.1+2, Neo4j Community
