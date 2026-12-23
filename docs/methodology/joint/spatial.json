@@ -1,0 +1,447 @@
+{
+  "fictional": true,
+  "job": "15-2021.00",
+  "panel_index": 6,
+  "x": [
+    0.9678388237953186,
+    2.028040647506714,
+    -1.0895888805389404,
+    0.94204181432724,
+    -0.9713626503944397,
+    -0.7283901572227478,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "student_first": [
+    0.8601435422897339,
+    0.32228928804397583,
+    -0.6995476484298706,
+    0.16595284640789032
+  ],
+  "slot": 14,
+  "concept": "Complex Problem Solving",
+  "projection_first": [
+    0.4741983115673065,
+    -0.12977787852287292,
+    0.012268551625311375,
+    -0.11437369138002396
+  ],
+  "typed_first": [
+    0.8151152729988098,
+    0.08065199851989746,
+    0.14536893367767334,
+    -0.040261298418045044
+  ],
+  "message_first": [
+    1.0284918546676636,
+    0.33262085914611816,
+    0.43289750814437866,
+    -0.2751466631889343
+  ],
+  "energy": 0.24970918893814087,
+  "normalizer": 18.773456573486328,
+  "attention": 0.06837590038776398,
+  "context_first": [
+    0.3764428198337555,
+    0.33040276169776917,
+    0.7402394413948059,
+    -0.20939788222312927
+  ],
+  "factor_norm": 1.6262184381484985,
+  "graph_product_first": [
+    0.3237948715686798,
+    0.1064852699637413,
+    -0.5178327560424805,
+    -0.03475017473101616
+  ],
+  "factor_product_first": [
+    -0.08734972774982452,
+    0.14760862290859222,
+    -0.02099679224193096,
+    0.019081782549619675
+  ],
+  "head_blocks_of_eight": [
+    -0.15014661848545074,
+    0.15089112520217896,
+    0.1493244469165802,
+    -0.14672189950942993,
+    0.054938219487667084,
+    0.5758718252182007,
+    0.5421315431594849,
+    0.6893935799598694
+  ],
+  "offset": -1.9346694946289062,
+  "score": -0.06898713111877441,
+  "cuts": [
+    -1.3834352493286133,
+    -0.4433436393737793,
+    0.450944185256958,
+    1.3758349418640137
+  ],
+  "logits": [
+    1.3144481182098389,
+    0.3743565082550049,
+    -0.5199313163757324,
+    -1.444822072982788
+  ],
+  "tails": [
+    0.7882565259933472,
+    0.5925112366676331,
+    0.37286829948425293,
+    0.19079972803592682
+  ],
+  "rating": 2.9444358348846436,
+  "ds_denergy": 0.13513486087322235,
+  "ds_dmessage_first": [
+    0.0392862893640995,
+    0.0033904751762747765,
+    -0.030635418370366096,
+    0.003818364115431905
+  ],
+  "ds_dvalue": -0.026897352188825607,
+  "ds_dstudent_first": [
+    0.18594279885292053,
+    0.21356089413166046,
+    0.17619206011295319,
+    -0.022903751581907272
+  ],
+  "ds_dfactor_norm": 2.2619805335998535,
+  "conditional_losses_no_observed_response": {
+    "1": {
+      "bce": 0.7821073532104492,
+      "d_score": 0.4861089587211609,
+      "d_gaps": [
+        0.04603279009461403,
+        0.06037360057234764,
+        0.04454926773905754
+      ],
+      "d_edge": -0.013075043447315693
+    },
+    "2": {
+      "bce": 0.4534952938556671,
+      "d_score": 0.2361089438199997,
+      "d_gaps": [
+        -0.06823121011257172,
+        -0.013514074496924877,
+        0.0068351817317306995
+      ],
+      "d_edge": -0.006350705400109291
+    },
+    "3": {
+      "bce": 0.3599061369895935,
+      "d_score": -0.013891052454710007,
+      "d_gaps": [
+        -0.03014320693910122,
+        -0.08740173280239105,
+        -0.03087889961898327
+      ],
+      "d_edge": 0.0003736325306817889
+    },
+    "4": {
+      "bce": 0.4898889660835266,
+      "d_score": -0.2638910412788391,
+      "d_gaps": [
+        0.007944795303046703,
+        -0.013514067977666855,
+        -0.06859298050403595
+      ],
+      "d_edge": 0.007097970228642225
+    },
+    "5": {
+      "bce": 0.8510944843292236,
+      "d_score": -0.5138910412788391,
+      "d_gaps": [
+        0.04603279009461403,
+        0.06037360057234764,
+        0.04454926773905754
+      ],
+      "d_edge": 0.013822308741509914
+    }
+  },
+  "neighbors": [
+    {
+      "slot": 0,
+      "concept": "Investigative",
+      "row": 1,
+      "relation": "HAS_CAREER_INTEREST",
+      "value": 1.0,
+      "attention": 0.02661542221903801
+    },
+    {
+      "slot": 1,
+      "concept": "Conventional",
+      "row": 5,
+      "relation": "HAS_CAREER_INTEREST",
+      "value": 0.7185714244842529,
+      "attention": 0.05215243995189667
+    },
+    {
+      "slot": 2,
+      "concept": "Mathematics/Statistics",
+      "row": 39,
+      "relation": "HAS_SPECIFIC_INTEREST",
+      "value": 1.0,
+      "attention": 0.02469855546951294
+    },
+    {
+      "slot": 3,
+      "concept": "Reading Comprehension",
+      "row": 50,
+      "relation": "HAS_ESSENTIAL_SKILL",
+      "value": 0.800000011920929,
+      "attention": 0.015049133449792862
+    },
+    {
+      "slot": 4,
+      "concept": "Active Listening",
+      "row": 51,
+      "relation": "HAS_ESSENTIAL_SKILL",
+      "value": 0.6759999990463257,
+      "attention": 0.017371246591210365
+    },
+    {
+      "slot": 5,
+      "concept": "Writing",
+      "row": 52,
+      "relation": "HAS_ESSENTIAL_SKILL",
+      "value": 0.7239999771118164,
+      "attention": 0.01911124214529991
+    },
+    {
+      "slot": 6,
+      "concept": "Speaking",
+      "row": 53,
+      "relation": "HAS_ESSENTIAL_SKILL",
+      "value": 0.6499999761581421,
+      "attention": 0.019736165180802345
+    },
+    {
+      "slot": 7,
+      "concept": "Mathematics",
+      "row": 54,
+      "relation": "HAS_ESSENTIAL_SKILL",
+      "value": 1.0,
+      "attention": 0.02059091627597809
+    },
+    {
+      "slot": 8,
+      "concept": "Science",
+      "row": 55,
+      "relation": "HAS_ESSENTIAL_SKILL",
+      "value": 0.7239999771118164,
+      "attention": 0.019421713426709175
+    },
+    {
+      "slot": 9,
+      "concept": "Critical Thinking",
+      "row": 56,
+      "relation": "HAS_ESSENTIAL_SKILL",
+      "value": 0.8240000009536743,
+      "attention": 0.019598955288529396
+    },
+    {
+      "slot": 10,
+      "concept": "Active Learning",
+      "row": 57,
+      "relation": "HAS_ESSENTIAL_SKILL",
+      "value": 0.800000011920929,
+      "attention": 0.01399332657456398
+    },
+    {
+      "slot": 11,
+      "concept": "Learning Strategies",
+      "row": 58,
+      "relation": "HAS_ESSENTIAL_SKILL",
+      "value": 0.6499999761581421,
+      "attention": 0.019580809399485588
+    },
+    {
+      "slot": 12,
+      "concept": "Monitoring",
+      "row": 59,
+      "relation": "HAS_ESSENTIAL_SKILL",
+      "value": 0.6000000238418579,
+      "attention": 0.014905423857271671
+    },
+    {
+      "slot": 13,
+      "concept": "Instructing",
+      "row": 64,
+      "relation": "HAS_TRANSFERABLE_SKILL",
+      "value": 0.6000000238418579,
+      "attention": 0.047967374324798584
+    },
+    {
+      "slot": 14,
+      "concept": "Complex Problem Solving",
+      "row": 66,
+      "relation": "HAS_TRANSFERABLE_SKILL",
+      "value": 0.800000011920929,
+      "attention": 0.06837590038776398
+    },
+    {
+      "slot": 15,
+      "concept": "Judgment and Decision Making",
+      "row": 78,
+      "relation": "HAS_TRANSFERABLE_SKILL",
+      "value": 0.75,
+      "attention": 0.028064901009202003
+    },
+    {
+      "slot": 16,
+      "concept": "Systems Analysis",
+      "row": 79,
+      "relation": "HAS_TRANSFERABLE_SKILL",
+      "value": 0.6000000238418579,
+      "attention": 0.059140149503946304
+    },
+    {
+      "slot": 17,
+      "concept": "Systems Evaluation",
+      "row": 80,
+      "relation": "HAS_TRANSFERABLE_SKILL",
+      "value": 0.6000000238418579,
+      "attention": 0.05239094793796539
+    },
+    {
+      "slot": 18,
+      "concept": "Getting Information",
+      "row": 85,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.8299999833106995,
+      "attention": 0.01543125044554472
+    },
+    {
+      "slot": 19,
+      "concept": "Estimating the Quantifiable Characteristics of Products, Events, or Information",
+      "row": 89,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.6499999761581421,
+      "attention": 0.015248870477080345
+    },
+    {
+      "slot": 20,
+      "concept": "Processing Information",
+      "row": 91,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.8600000143051147,
+      "attention": 0.013344226405024529
+    },
+    {
+      "slot": 21,
+      "concept": "Analyzing Data or Information",
+      "row": 93,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.9100000262260437,
+      "attention": 0.01517366524785757
+    },
+    {
+      "slot": 22,
+      "concept": "Making Decisions and Solving Problems",
+      "row": 94,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.8399999737739563,
+      "attention": 0.019792860373854637
+    },
+    {
+      "slot": 23,
+      "concept": "Thinking Creatively",
+      "row": 95,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.9399999976158142,
+      "attention": 0.018967237323522568
+    },
+    {
+      "slot": 24,
+      "concept": "Updating and Using Relevant Knowledge",
+      "row": 96,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.8700000047683716,
+      "attention": 0.016923600807785988
+    },
+    {
+      "slot": 25,
+      "concept": "Developing Objectives and Strategies",
+      "row": 97,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.6499999761581421,
+      "attention": 0.02593280002474785
+    },
+    {
+      "slot": 26,
+      "concept": "Organizing, Planning, and Prioritizing Work",
+      "row": 99,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.6899999976158142,
+      "attention": 0.018730580806732178
+    },
+    {
+      "slot": 27,
+      "concept": "Working with Computers",
+      "row": 104,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.8500000238418579,
+      "attention": 0.021768031641840935
+    },
+    {
+      "slot": 28,
+      "concept": "Documenting/Recording Information",
+      "row": 108,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.6700000166893005,
+      "attention": 0.015646861866116524
+    },
+    {
+      "slot": 29,
+      "concept": "Interpreting the Meaning of Information for Others",
+      "row": 109,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.7900000214576721,
+      "attention": 0.022094206884503365
+    },
+    {
+      "slot": 30,
+      "concept": "Communicating with Supervisors, Peers, or Subordinates",
+      "row": 110,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.699999988079071,
+      "attention": 0.05371640995144844
+    },
+    {
+      "slot": 31,
+      "concept": "Communicating with People Outside the Organization",
+      "row": 111,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.6420000195503235,
+      "attention": 0.05602318421006203
+    },
+    {
+      "slot": 32,
+      "concept": "Training and Teaching Others",
+      "row": 119,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.8500000238418579,
+      "attention": 0.04417246952652931
+    },
+    {
+      "slot": 33,
+      "concept": "Coaching and Developing Others",
+      "row": 121,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.6840000152587891,
+      "attention": 0.04907532408833504
+    },
+    {
+      "slot": 34,
+      "concept": "Providing Consultation and Advice to Others",
+      "row": 122,
+      "relation": "HAS_WORK_ACTIVITY",
+      "value": 0.6399999856948853,
+      "attention": 0.0391937755048275
+    }
+  ]
+}

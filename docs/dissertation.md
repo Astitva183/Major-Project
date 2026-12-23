@@ -1,5 +1,7 @@
 # An explainable career recommendation framework using knowledge graphs, retrieval and language models
 
+[Consolidated methodology, archived results and frozen numerical example](methodology/joint/README.md) · [Prospective evaluation protocol](methodology/joint/independent.md)
+
 [Technical appendix](methodology/README.md) · [Numerical trace](methodology/trace.md) · [KGIMCS comparison and proposed experiment](methodology/research.md)
 
 ## Abstract

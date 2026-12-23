@@ -1,5 +1,9 @@
 # Implementation verification
 
+## Frozen joint consolidation
+
+On the prepared arm64 Mac, all 389 historical pre-update losses, six initial gradient records, selected validation losses and NDCG@10 values matched. The ordinal seed-42 fictional example matched the archived record. Fresh fixed replays produced identical safetensors bytes and aggregate diagnostic JSON. The private file is owner-only and ignored. The [recorded trace](methodology/joint/spatial.json) reproduces the standalone command. All 18 scenario, objective and seed combinations passed analytical gradient checks. Ordinary and gradient-enabled execution agreed on every ordering across 864 estimates (maximum absolute score difference 5.96e-7). The complete regression run passed 453 tests and Ruff lint and format checks. Offline smoke verified 39 preview orders and 10,908 documents. The Neo4j queries are illustrative. Their source examples were checked against the local public catalogue. No fresh live database run or external model call was required.
+
 ## Joint study
 
 The [fixed protocol](methodology/joint/protocol.md) completed 39 development fits and 3,167 updates. See [per-seed aggregates](methodology/joint/aggregate.json) and [all comparisons](methodology/joint/results.md). The full backend suite passed 449 tests. Ruff lint and formatting passed. The offline smoke check verified 39 preview orders and 10,908 evidence documents. Tests cover graph projection, swap invariants, conditioning, masked attention, shared gradients, parameter counts, paired resampling, early stopping and figure reproduction. No original SCIBS test data or application model weights were used for fitting.

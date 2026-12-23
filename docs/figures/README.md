@@ -1,5 +1,7 @@
 # Academic figure register
 
+[Conventional and joint paths](../methodology/joint/paths.svg) · [Gradient flow](../methodology/joint/backward.svg) · [Editable sources](../methodology/joint/supervisor.md#editable-diagram-sources)
+
 [Joint model architecture](../methodology/joint/joint.svg) · [Training curves](../methodology/joint/curves.svg) · [Ablation contrasts](../methodology/joint/ablations.svg)
 
 [Methodology supplement](../methodology/diagrams.md) includes five figures covering data lineage, edge projection, frozen inference, rank changes and a proposed joint experiment.

@@ -1,5 +1,7 @@
 # Career Compass
 
+[Supervisor walkthrough](docs/methodology/joint/supervisor.md) · [Frozen fictional inference](docs/methodology/joint/README.md#8-freeze-and-standalone-reproduction) · [Future independent evaluation](docs/methodology/joint/independent.md)
+
 [Joint GCN–GMF study](docs/methodology/joint/README.md) · [Full development results](docs/methodology/joint/results.md)
 
 **An explainable career exploration framework for undergraduate students**

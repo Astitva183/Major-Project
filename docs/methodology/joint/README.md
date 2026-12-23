@@ -1,8 +1,10 @@
-# Does a student-conditioned occupational graph add information to GMF?
+# Joint relation-aware GCN–GMF for student occupation-interest prediction
+
+**Consolidated methodology report** · [Supervisor demonstration](supervisor.md) · [Independent evaluation protocol](independent.md) · [Standalone inference](#8-freeze-and-standalone-reproduction)
 
 **Development experiment on SCIBS** · [Architecture SVG](joint.svg) · [Plan fixed before training](protocol.md) · [All results](results.md) · [Aggregate data](aggregate.json) · [Earlier audit](../README.md)
 
-**Finding.** Joint learning worked. The ordinal model averaged **0.64496 NDCG@10**, versus **0.64019** under degree- and relation-preserving swaps. The paired difference was +0.00477 with a descriptive 95% interval of **[−0.00084, +0.01162]**. The direction favored the graph in all three seed averages, but a benefit of the correct endpoints remains uncertain. The joint model also failed to beat its equal-parameter graph-free control on every seed. The optimized GCN remains the highest mean NDCG@10 in the matched six-composite comparison.
+**Finding.** Joint learning worked. The ordinal model averaged **0.64496 NDCG@10**, versus **0.64019** under degree- and relation-preserving swaps. The paired difference was +0.00477 with a descriptive 95% interval of **[−0.00084, +0.01162]**. The direction favored the graph in all three seed averages, but a benefit of the correct endpoints remains uncertain. The joint model led the equal-parameter graph-free control on two seeds and narrowly trailed on seed 73. The optimized GCN remains the highest mean NDCG@10 in the matched six-composite comparison.
 
 The outcome is reported occupational interest (1–5). There is no new held-out score, suitability result or change to deployed recommendation logic. The original study's 44-person test partition remained sealed. The training code never loads the raw SCIBS release, application weights or participant accounts. Only the authorized, hash-checked development object and public occupational inputs are read.
 
@@ -13,7 +15,41 @@ The [plan](protocol.md) was committed at `c7f65cb` after the historical [methodo
 * **Inputs.** [`development()`](../../../ml/scibs_dev/data.py) checks the development SHA-256, release, exploratory mode and provisional mapping. There are 204 training respondents with 9,763 observed outcomes and 43 validation respondents with 2,056 observed outcomes. All 48 jobs are known at training time. Students are disjoint across splits. See [source and duplicate handling](../../../evaluation/scibs_results.md#sample-and-mapping).
 * **Feature parity.** Everyone uses Math_SVI, Spatial_SVI, English_SVI, Science_SVI, ForLang_SVI and Athletic_SVI. [`fit_encoder` and `transform`](../../../ml/scibs/models.py) subtract each observed training mean, divide by its training population standard deviation (unit fallback), replace missing standardized values by zero and append six missing indicators. Matrices are [204,12] and [43,12]. No job response, identity, demographic, résumé, skill or account field enters the student projection. The 60-item historical join requires reading the original release, so it is outside this experiment.
 * **Budget.** [`study.py`](../../../ml/joint/study.py) ran 13 neural fits per seed for seeds 42, 73 and 101. All **39 fits** completed, totaling 3,167 full-batch updates. Each has a 140-epoch cap, 30 epochs of patience and the earliest highest validation NDCG@10 checkpoint. Adam uses learning rate 0.01, weight decay 0.0001 and PyTorch defaults for other settings. Each fit starts with its seed reset. All joint interventions use the same initial trainable parameters within seed. Random graph construction uses separate generators. No post-result architecture search took place.
-* **Artifacts.** Training states stay in process memory. The [output](aggregate.json) contains environment and lock identifiers, panel counts, intersections, aggregate metrics, first-step gradient norms, curves, paired contrasts and a fictional example. There are no model state dictionaries, respondent-level predictions or ratings. Per-epoch arrays are [training objective before update, validation objective after update, validation NDCG@10 after update]. Scores use the selected checkpoint, which can precede the last epoch.
+* **Artifacts.** The original study kept states in memory. Section 8 describes the subsequent private replay of only the six joint states. The [output](aggregate.json) contains environment and lock identifiers, panel counts, intersections, aggregate metrics, first-step gradient norms, curves, paired contrasts and a fictional example. There are no model state dictionaries, respondent-level predictions or ratings. Per-epoch arrays are [training objective before update, validation objective after update, validation NDCG@10 after update]. Scores use the selected checkpoint, which can precede the last epoch.
+
+### 1.1 How the methods differ
+
+The proposed model is a **one-hop attention-based graph convolution with a jointly trained GMF branch**. Here “graph convolution” means aggregating messages over observed neighbors. It is different from applying a conventional GCNConv layer or a separate matrix per relation. The important distinction is where student information enters and where the two signals meet.
+
+![Four modeling paths](paths.svg)
+
+| Method | Computation and dimensions | What varies across students |
+|---|---|---|
+| Conventional GCN | [Original architecture](../../../ml/models/gcn_ranker.py) computes $S=D^{-1/2}(A+I)D^{-1/2}$, then $H_1=\mathrm{ReLU}(SXW_1+b_1)$ and $H_2=S\,\mathrm{Dropout}(H_1)W_2+b_2$. X is [1142,388], H₁ [1142,64], H₂ [1142,32]. | Job embeddings are fixed for a given checkpoint. A separate 12→64→32 student MLP interacts with each job after propagation |
+| Optimized conventional GCN | [Centered residual model](../../../ml/scibs_dev/network.py) uses 388→32→32, adds the first layer to the second, centers across 48 selected jobs and adds learned 32-vectors. | Student MLP and factor product, with no conditioning of messages |
+| Standalone GMF | $p_u=W_xx_u+b_x$, $s_{uj}=w^\top(p_u\odot f_j)+b+b_j$ for the matched implementation. There is no adjacency. | A feature projection replaces an ID lookup. Historical GMF additionally used 60 items and their flags |
+| Score-level fusion | Independent model outputs are combined through $E(\alpha\ell_G+(1-\alpha)\ell_M)$ or $\alpha E(\ell_G)+(1-\alpha)E(\ell_M)$, with $E(\ell)=1+\sum_k\sigma(\ell_k)$ | A global validation-selected α = 0 returns GMF alone. The older application also offers mean ranks on the intersection with semantic matches. That is a separate display rule |
+| Proposed joint model | A query from the shared student encoder weights the typed neighbors. Concatenate two [32] interactions into [64] **before** one prediction head. Backpropagate one objective through both paths | Both the occupation context and the two products depend on the student. The linear head is additive in the products. There is no learned global mixture percentage |
+
+The conventional projection symmetrizes 39,540 unique pairs into [2,79080] indices and adds loops for 80,222 normalized entries. Its 388 inputs comprise 384 name-vector coordinates (zero for occupations) plus four type indicators. The proposed model instead retains direction, relation and scale as separate inputs. Semantic exploration also uses MiniLM but matches user terms to public concepts by exact, lexical or cosine similarity, then ranks by evidence points. It never supplies the joint model with targets.
+
+### 1.2 Data lineage and historical estimates
+
+The [SCIBS survey](https://www.mdpi.com/2079-3200/12/7/63) provided 292 unique respondent IDs and a 292×82 job grid with 23,876 observed ratings. [Crosswalk code](../../../ml/scibs/mapping.py) joins survey and comparison titles with explicit exceptions. Excluding shared, ambiguous and unsupported codes left 48 provisional mappings. One duplicate vector of six composites and 48 retained responses with matching missingness was collapsed using the lowest numeric ID, which may merge distinct people. Sorting the 291 representatives by the fixed [seeded ID hash](../../../ml/scibs/data.py) and rounding 70% and 85% boundaries gave 204/43/44. ID, demographic and outcome columns are excluded from predictors. The permission basis is [owner-confirmed exploratory use](../../../evaluation/acquisition.md). No independent mapping sign-off or external replication is implied.
+
+**Archived original exploratory test only.** The following values were transcribed from the [original report including intervals](../../../evaluation/scibs_results.md#held-out-comparison). Those 44 students had 2,109 observed ratings. This consolidation never accessed their partition.
+
+| Original method | NDCG@5 | NDCG@10 | MAE | RMSE |
+|---|---:|---:|---:|---:|
+| Job mean | .5503 | .5583 | .8787 | 1.1034 |
+| Ridge | .5609 | .5830 | .8604 | 1.0887 |
+| Conventional GCN | .1906 | .2467 | .9044 | 1.1416 |
+| GMF | .5139 | .5582 | .8776 | 1.0978 |
+| Score fusion | .5139 | .5582 | .8776 | 1.0978 |
+
+The original BCE search used GCN weights 0, .25, .5, .75 and 1. The later [development sweep](../../scibs_dev/sweep.md) used increments of .1 for both pooling rules and maximized validation NDCG@10. Both stages chose zero. That identifies a grid optimum, not proof that every possible combination is inferior. In that development sweep the item-augmented GMF reached .6572. The centered conventional GCN reached .6527 versus .6517 under identity propagation, .6512 without semantics and .6515 under either within-type shuffling or neighborhood reassignment. The difference changed sign across seeds. The old GCN's mean second-layer cosine of .9996 suggests representation collapse. It cannot establish a causal explanation for the new architecture's results.
+
+The new joint candidates have **development results only**. Their training is independent of the application checkpoints. The original threshold-selected networks, the architecture refits in Section 5 and the six joint checkpoints represent different runs.
 
 ## 2. Graph construction and actual data flow
 
@@ -55,6 +91,51 @@ flowchart TD
   O --> J["One masked training objective"]
   J --> BWD["One backward pass updates both branches and encoder"]
 ```
+
+### 2.1 Trace a Neo4j relationship into a tensor
+
+[`import_onet.py`](../../../scripts/import_onet.py) validates nine tables. [`graph_from_snapshot`](../../../backend/app/services/graph_service.py) creates 10,050 domain nodes (1,016 occupations, 35 skills, 50 interests, 41 activities and 8,908 software examples) and 251,592 directed observations. Multiple scale observations can share the same endpoints. Neo4j is a parallel copy. The actual tensor exporter reads that same versioned public snapshot in memory. The following are read-only recipes against the [previously verified Neo4j lab](../../neo4j_lab.md), not a new live database run. Real row values below were checked in the local catalogue and frozen panel.
+
+```cypher
+:param g => 'onet-graph-v1:9cbedaf6d58a7e1df82a9f61e0416ccbfb9197aaf99f3dbad4695c2ac515b5bd'
+```
+
+Run each query separately. First check observation counts and how many survive the joint eligibility filter.
+
+```cypher
+MATCH (:Occupation {generation:$g})-[r {generation:$g}]->(c:CareerGraphEntity {generation:$g})
+RETURN type(r) AS family, count(*) AS raw,
+ sum(CASE WHEN NOT coalesce(r.recommend_suppress,false)
+      AND NOT coalesce(r.not_relevant,false)
+      AND ((c:Interest AND r.scale_id='OI' AND r.value>=4) OR
+           ((c:Skill OR c:Activity) AND r.scale_id='IM' AND r.value>=3))
+      THEN 1 ELSE 0 END) AS eligible
+ORDER BY family
+```
+
+Then inspect all eligible neighbors for Mathematicians. Returning o, r and c instead of individual columns gives a graph view.
+
+```cypher
+MATCH (o:Occupation {generation:$g,occupation_id:'15-2021.00'})-[r {generation:$g}]->(c:CareerGraphEntity {generation:$g})
+WHERE NOT coalesce(r.recommend_suppress,false) AND NOT coalesce(r.not_relevant,false)
+  AND ((c:Interest AND r.scale_id='OI' AND r.value>=4) OR
+       ((c:Skill OR c:Activity) AND r.scale_id='IM' AND r.value>=3))
+RETURN type(r), c.element_id, c.name, r.source_file, r.source_row, r.scale_id,
+       r.value, r.value / CASE r.scale_id WHEN 'OI' THEN 7.0 ELSE 5.0 END AS v
+ORDER BY c.uid
+```
+
+The [panel builder](../../../ml/joint/model.py) maps names by **UID**, then sorts each job's neighborhood by relation index and concept row. Neo4j internal IDs and the query's display order are irrelevant. Zero-based panel row 6 is Mathematicians. Five of the 35 active slots in the [trace](spatial.json) are:
+
+| Slot | Concept row | Relation index | Element and name | Source row | Normalized value |
+|---:|---:|---:|---|---|---:|
+| 0 | 1 | 0 | 1.B.1.b Investigative | Career Interest Types 1191 | 7/7 |
+| 2 | 39 | 1 | 1.B.3.p Mathematics/Statistics | Specific Interest Areas 9709 | 7/7 |
+| 7 | 54 | 2 | 2.A.1.e Mathematics | Essential Skills 2590 | 5/5 |
+| 14 | 66 | 3 | 2.B.2.i Complex Problem Solving | Transferable Skills 6464 | 4/5 |
+| 18 | 85 | 4 | 4.A.1.a.1 Getting Information | Work Activities 10580 | 4.15/5 |
+
+For example, `ids[6,14]=66`, `types[6,14]=3`, `values[6,14]≈0.8` and `mask[6,14]=True`. This one slot selects E[66] and the fourth relation vector. Slots 35–65 are masked. An LV observation for the same endpoints would never create a second message.
 
 ### Tensor ledger
 
@@ -196,6 +277,30 @@ Use the same observed occupations for each respondent. Rank descending by expect
 
 See [all ablations](results.md) for the remaining comparisons. Intervals below resample 43 paired students with replacement 2,000 times (seed 42) after averaging paired NDCG@10 differences across the fixed fits. The endpoints are empirical 2.5th and 97.5th percentiles. They condition on this validation set's checkpoint selection and these three graph draws. They cannot account for repeated validation use, retraining, mapping uncertainty, or a new population. No multiplicity correction or confirmatory hypothesis test was applied.
 
+### Complete exploratory comparisons
+
+All contrasts are joint ordinal minus row NDCG@10. The three swap rows are included to show variability between null graphs.
+
+| Method | Epochs 42/73/101 | NDCG@5 | NDCG@10 | MAE | RMSE | Δ [95%] |
+|---|---|---:|---:|---:|---:|---:|
+| mean | — | 0.53705 | 0.56338 | 0.86151 | 1.07352 | +0.08158 [+0.04502, +0.12424] |
+| ridge | — | 0.61698 | 0.64103 | 0.78117 | 0.99997 | +0.00393 [-0.01182, +0.01969] |
+| joint | 45/114/47 | 0.62607 | 0.64496 | 0.77877 | 0.99470 | reference |
+| combined | 61/60/62 | 0.63608 | 0.65055 | 0.77330 | 0.98757 | -0.00559 [-0.01722, +0.00628] |
+| swap481 | 45/96/47 | 0.62886 | 0.64304 | 0.77969 | 0.99189 | +0.00192 [-0.00467, +0.00979] |
+| swap482 | 46/58/47 | 0.62486 | 0.64078 | 0.77687 | 0.98465 | +0.00418 [-0.00258, +0.01247] |
+| swap483 | 49/40/46 | 0.61516 | 0.63675 | 0.77553 | 0.98345 | +0.00821 [+0.00191, +0.01521] |
+| graph_free | 74/41/67 | 0.61542 | 0.63839 | 0.77804 | 0.98872 | +0.00657 [-0.00110, +0.01545] |
+| no_relation | 47/56/69 | 0.62715 | 0.64287 | 0.77735 | 0.98444 | +0.00209 [-0.00503, +0.01034] |
+| no_weight | 50/90/46 | 0.62405 | 0.64152 | 0.78117 | 0.99355 | +0.00344 [-0.00296, +0.00971] |
+| uniform | 50/59/53 | 0.61213 | 0.64112 | 0.77941 | 0.99315 | +0.00384 [-0.00648, +0.01535] |
+| no_semantics | 49/39/49 | 0.60924 | 0.64297 | 0.77953 | 0.98956 | +0.00199 [-0.00562, +0.01043] |
+| gmf | 43/52/46 | 0.61069 | 0.64316 | 0.78172 | 0.99416 | +0.00180 [-0.00610, +0.01072] |
+| original | 1/1/3 | 0.15447 | 0.20933 | 1.46324 | 1.56676 | +0.43563 [+0.36695, +0.50294] |
+| optimized | 52/46/55 | 0.63175 | 0.65272 | 0.76614 | 0.99454 | -0.00776 [-0.02552, +0.00975] |
+| fusion | — | 0.61069 | 0.64316 | 0.78172 | 0.99416 | +0.00180 [-0.00610, +0.01072] |
+| swaps | — | 0.62296 | 0.64019 | 0.77736 | 0.98666 | +0.00477 [-0.00084, +0.01162] |
+
 ![Joint ordinal minus comparator, paired NDCG differences](ablations.svg)
 
 | NDCG@10 | Seed 42 | Seed 73 | Seed 101 |
@@ -237,6 +342,59 @@ This trace was produced from the selected seed-42 ordinal joint model at epoch 4
 | 4 | Electrical Engineers | 2.979528 |
 | 5 | Mathematicians | 2.944436 |
 
+### 6.1 Reconstruct the forward computation from the private checkpoint
+
+The [new trace](spatial.json) follows [`trace.py`](../../../ml/joint/trace.py) using the restored seed-42 ordinal model. Values are rounded for exposition. Full-dimensional operations are evaluated in float32. The walkthrough shows selected activation coordinates and block sums to keep trained parameter arrays private.
+
+* **Projection at slot 14.** The first coordinate of $UE_{66}$ is the inner product of 384 inputs and the first projection row, 0.474198. Adding relation 3 gives 0.815115. Adding the value term gives $0.815115+0.213377=1.028492$. The same calculation produces 32 coordinates for each active message.
+* **Normalization.** The attention denominator is 18.773457. The slot receives $\exp(0.249709)/18.773457=0.068376$. Its contribution to context coordinate 0 is about 0.07032. Summing all 35 weighted terms yields 0.376443. This occupation representation can change when the query changes.
+* **GMF and concatenation.** The free occupation vector has norm 1.626218. Its first component is approximately −0.10155, recoverable for this coordinate as −0.087350/0.860144. The first four graph products are (0.323795, 0.106485, −0.517833, −0.034750). The first four GMF products are (−0.087350, 0.147609, −0.020997, 0.019082). The graph product occupies columns 0–31, GMF 32–63.
+* **Head.** Consecutive groups of eight weighted coordinates sum to (−0.150147, 0.150891, 0.149324, −0.146722) and (0.054938, 0.575872, 0.542132, 0.689394). Add the combined intercept to recover the score in step 5. A small sum in the first block can arise through cancellation of larger terms.
+
+### 6.2 Numerical loss and backward pass
+
+![Backward propagation through both branches](backward.svg)
+
+The fictional student has **no observed rating**. Instead of assigning one, evaluate the scalar ordinal loss for every admissible y. For a single observed cell the conditional loss and derivative would be
+
+$
+L_y=\tfrac14\sum_k[\operatorname{softplus}(\ell_k)-\mathbf1(y>k)\ell_k],
+\qquad
+\delta_y=(\hat y-y)/4 .
+$
+
+| Conditional y | BCE | ∂L/∂s | ∂L/∂v at slot 14 |
+|---:|---:|---:|---:|
+| 1 | .782107 | +.486109 | −.013075 |
+| 2 | .453495 | +.236109 | −.006351 |
+| 3 | .359906 | −.013891 | +.000374 |
+| 4 | .489889 | −.263891 | +.007098 |
+| 5 | .851094 | −.513891 | +.013822 |
+
+The following chain uses upstream derivative 1 for s. Multiply by the applicable δ to differentiate the conditional loss, then divide by the observed cell count for its contribution to the full ordinal objective.
+
+1. The two head blocks return $w_G$ and $w_F$ to their respective products. For the score, $r=w_G\odot p$. The factor gradient $w_F\odot p$ has norm 2.261981. The occupation bias derivative is one.
+2. The softmax coupling yields $\partial s/\partial d_{14}=\alpha_{14}r^\top(m_{14}-h)=0.135135$. The first four message derivatives are (0.039286, 0.003390, −0.030635, 0.003818). Their full vector dotted with a gives $\partial s/\partial v_{14}=-0.026897$. For the y=3 row the product $(−0.013891)(−0.026897)$ explains +0.000374. High attention does not guarantee a positive derivative.
+3. With $D_e=\partial s/\partial m_e$, accumulate $\partial s/\partial U=\sum_e D_e E_c^\top$, $\partial s/\partial t_r=\sum_{e:r_e=r}D_e$ and $\partial s/\partial a=\sum_e v_e D_e$. Add the direct product and attention paths for the student derivative (0.185943, 0.213561, 0.176192, −0.022904, …). Its outer product with x gives the student weight gradient. For entry (0,0), $0.185943\times0.967839\approx0.17996$.
+4. For threshold gap i, $\partial c_k/\partial\gamma_i=\sigma(\gamma_i)(\mathbf1[k>i]-(4-i)/4)$ using one-based indices. Multiply by the negative logit derivatives and sum. The y=3 conditional gap derivatives are (−0.030143, −0.087402, −0.030879). The trace checks the score Jacobian for messages, encoder, factors, edge values and graph parameters against autograd, and the conditional score derivatives for all five levels.
+5. For a real strict pair j preferred over i, the derivative of $\operatorname{softplus}(s_i-s_j)$ adds $+\sigma(s_i-s_j)$ to i and its negative to j. Normalize by the number of pairs and average with the ordinal gradient for the combined model. No preference is assigned to the fictional example.
+
+**Observed aggregate training calculations.** At the selected post-update states, seed 42 ordinal has training BCE 0.359709. The combined model has $(0.355295+0.452262)/2=0.403779$ on the same training batch. These are data losses at fixed checkpoints. Published training curves instead measure the state before each optimizer update. With coupled decay, Adam uses $g=\nabla L+10^{-4}\theta$, updates first and second moments with β₁=0.9 and β₂=0.999, bias-corrects both, and subtracts $0.01\hat m/(\sqrt{\hat v}+10^{-8})$ from each parameter.
+
+| Selected-state gradient norm, seed 42 | Ordinal | Combined |
+|---|---:|---:|
+| Shared student weights | .002332 | .002074 |
+| Semantic projection | .000823 | .000956 |
+| Relation table | .000977 | .000853 |
+| Value coefficient a | .000704 | .000569 |
+| GMF factors | .001209 | .001258 |
+| Graph head block | .001966 | .001814 |
+| Factor head block | .001088 | .000956 |
+| Input edge values | .000099 | .000203 |
+| Input concept vectors | .001541 | .002915 |
+
+[All six diagnostic records](gradients.json) contain nonzero norms for each of the five relation rows, both head blocks, the learned scale vector, the shared student projection and the free factors. Gradients with respect to public values and concept vectors are sensitivity checks on temporary differentiable copies. The actual optimizer updates neither those inputs nor the discrete edges. Padded edge derivatives were exactly zero. The original first-step gradients and all recorded pre-update training losses were also reproduced. Computational participation does not establish graph superiority.
+
 ## 7. Comparison with KGIMCS
 
 [Xu and Gao, sections 2–4 and equations 1–12](https://link.springer.com/article/10.1007/s44163-026-00996-9) motivate personalized aggregation and elementwise factor interactions. The [historical comparison](../research.md) describes the original application. This study moves closer to the paper's personalized neighborhood mechanism.
@@ -251,21 +409,46 @@ This trace was produced from the selected seed-42 ordinal joint model at epoch 4
 
 The contribution is an executable adaptation and controlled test of actual endpoint information. Existing methods underlie the components. We make no priority claim or cross-dataset superiority comparison. The practical conclusion is to retain the existing frozen system. A future test should independently review mappings and permissions, specify a meaningful effect size, freeze candidates, run matched combined-objective controls if planned, and use a fresh student cohort. Do not unlock the original test to resolve the present uncertainty.
 
-## 8. Reproduce
+## 8. Freeze and standalone reproduction
 
-From the repository root, use the [existing environment and pinned public indexes](../../../README.md#installation). Recorded runtime was Python 3.12.16, torch 2.10.0 and torch-geometric 2.8.1, arm64 CPU, deterministic operations and one Torch thread. The JSON records the development, vector and catalogue digests. The [study runner](../../../ml/joint/study.py) has no test mode, split selector, weight writer or external generation step.
+[Manifest](../../../ml/joint/freeze.json) · [Fixed replay and CLI](../../../ml/joint/frozen.py) · [Supervisor demonstration](supervisor.md) · [Future protocol](independent.md)
+
+| Objective | Seed 42 | Seed 73 | Seed 101 |
+|---|---:|---:|---:|
+| Ordinal | 45 | 114 | 47 |
+| Equal ordinal and ranking loss | 61 | 60 | 62 |
+
+These are **epoch counts already selected at b0944ca**. No new selection was performed. The replay uses the exact training rows, original initialization, one deterministic CPU thread, no dropout and the Adam settings above. It matches each of 389 pre-update losses across the six runs and each initial gradient norm. Only after reaching a fixed endpoint does it check that the recorded validation objective and NDCG@10 match. The development object contains both train and validation rows. No original test file or raw release is needed. The earlier study did not preserve its model bytes. Replay consistency with historical traces and byte equality between fresh fixed replays are separate checks.
+
+The single private `private/scibs-joint-v1.safetensors` file (620,521 bytes, mode 0600 on the prepared Mac) contains six parameter sets, training means and scales, panel indices, normalized observations, masks, public vectors and names. It has no respondent rows. The pinned SHA-256 is `43c5a2c44482f00199677f0e83fe0ac3862dfa5818ab51d7cd0cea446d860c22`. Never distribute this artifact or add it to Git. These are inference states without optimizer moments. The existing application bundle is untouched.
+
+**Fictional inference.** From the repository root use the project Python environment with Torch and safetensors. The stored tensors allow standalone use without the development data, catalogue service, Neo4j, encoder download or web server. Missing or altered bundles are rejected. The command accepts only the spatial, language and sports fictional presets, both objectives, the three recorded seeds and top 1–48.
 
 ```sh
-# Anyone with the project dependencies and aggregate can regenerate the tables and charts.
-.venv/bin/python -m ml.joint.report
-.venv/bin/python -m pytest backend/tests/test_joint.py
-
-# Authorized custodian only. Requires the existing private development.json and public assets.
-out="$(mktemp -d)"
-HF_HUB_OFFLINE=1 .venv/bin/python -m ml.joint.study > "$out/aggregate.json"
-diff -u docs/methodology/joint/aggregate.json "$out/aggregate.json"
+.venv/bin/python -m ml.joint.frozen predict --profile spatial --objective ordinal --seed 42
+.venv/bin/python -m ml.joint.frozen predict --profile language --objective combined --seed 73
+.venv/bin/python -m ml.joint.frozen predict --profile sports --objective combined --seed 101 --top 10
+.venv/bin/python -m ml.joint.frozen trace --profile spatial --objective ordinal --seed 42
 ```
 
-Run the report command against the committed aggregate. It does not fit models. Numerical library or platform differences can affect low-order digits, discrete ranking and selected epochs. Do not replace published results with a rerun without recording its environment and protocol.
+All 18 preset/checkpoint combinations ran. Comparing 864 scores with and without gradients enabled gave identical occupation orders and maximum absolute difference 5.96×10⁻⁷. The archived seed-42 spatial trace matched exactly during replay. These are numerical checks on fictional inputs.
+
+**Custodian-only recovery.** The original run environment used Python 3.12.16, Torch 2.10.0, PyG 2.8.1 and arm64 CPU. Use the [pinned environment and catalogue setup](../../../README.md#installation), original public embedding index and authorized private development object. The pinned aggregate is the reference, not a mutable configuration. Other numerical libraries may fail exact checks. Investigate mismatches instead of replacing hashes. Use only the appropriate command below. Neither runs the sweep.
+
+```sh
+# Create once on a prepared machine only when the private bundle is absent.
+HF_HUB_OFFLINE=1 .venv/bin/python -m ml.joint.frozen replay
+
+# On a machine with the bundle, compare a new fixed replay without writing weights.
+HF_HUB_OFFLINE=1 .venv/bin/python -m ml.joint.frozen verify
+
+# Rebuild aggregate tables and charts without training or private data.
+.venv/bin/python -m ml.joint.report
+.venv/bin/python -m pytest backend/tests/test_joint.py backend/tests/test_joint_frozen.py
+```
+
+## 9. Decision
+
+The real-edge ordinal model has a small positive average validation contrast, with uncertainty spanning zero. Combined loss improved the joint point estimate, but matched combined-loss null models were not part of this study. The [prospective design](independent.md) specifies them before a new cohort, with a proposed minimum useful gain of **0.020 absolute NDCG@10**. This threshold applies only to future confirmation. Keep the current application and both research candidates unchanged.
 
 Public labels and observations are adapted from [O*NET 31.0](https://www.onetcenter.org/database.html), USDOL/ETA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No endorsement implied. See [SCIBS acquisition and authorization limits](../../../evaluation/acquisition.md).
