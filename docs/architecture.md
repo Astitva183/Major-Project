@@ -81,3 +81,12 @@ observations → optional Gemini structured generation → exact claim validatio
 local personalization and skill comparison → cited response.
 The ranker never consumes model output. The SDK loads only on demand.
 [Data boundary and failure handling](gemini.md).
+
+## Standalone skill comparison
+
+Recommendation or career detail → validated skills and source generation →
+`POST /careers/{occupation_id}/skill-gaps` → verified catalogue and one
+occupation's in-memory graph neighborhood → exact canonical skill mapping →
+cited comparisons and ordered learning candidate IDs. This path has no
+ranking, provider, vector index or storage dependency. See the
+[skill comparison contract](skill_gaps.md).

@@ -31,8 +31,10 @@ const stageLabels = {
 export function ProfilePage({
   onExplore,
   onInvalidate,
+  onValidated,
 }: {
   onExplore: (profile: StudentProfile) => void;
+  onValidated: (skills: StudentProfile["skills"]) => void;
   onInvalidate: () => void;
 }) {
   const [skills, setSkills] = useState([
@@ -89,7 +91,9 @@ export function ProfilePage({
     clearStatus();
     setPending(true);
     try {
-      setResult(await validateProfile(profile));
+      const validated = await validateProfile(profile);
+      setResult(validated);
+      onValidated(validated.profile.skills);
     } catch (issue) {
       setError(
         issue instanceof ApiError
@@ -638,9 +642,9 @@ export function ProfilePage({
           <p className="privacy-note">
             No name, email, résumé, or work experience needed. Entries stay in
             this tab and are sent to the backend for validation and, when you
-            choose, an unsaved career exploration preview. Optional Gemini
-            explanations require separate consent on the results page.
-            Refreshing clears them.
+            choose, an unsaved career exploration preview or skill comparison.
+            Optional Gemini explanations require separate consent on the results
+            page. Refreshing clears them.
           </p>
         </form>
 

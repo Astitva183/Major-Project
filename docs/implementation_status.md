@@ -137,3 +137,13 @@ unfinished build checkpoint. Live Gemini output, independent retrieval
 and grounding quality, live Neo4j, permissioned labels and trained models
 remain unverified or unavailable. See [Gemini](gemini.md) and
 [verification](verification.md).
+
+## Evidence-based skill comparison — 2026-12-23
+
+Implemented a standalone career skill comparison endpoint and on-demand
+panels across all exploration strategies and career details. The response
+links canonical skill IDs to occupational graph evidence and keeps reported
+possession, explicit absence and uncertainty distinct. Only reported
+absences with qualifying importance enter the ordered learning list.
+Independent assessment, verified learning resources and personalized plans
+remain pending. See [policy and API](skill_gaps.md) and [checks](verification.md).

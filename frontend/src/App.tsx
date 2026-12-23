@@ -24,6 +24,9 @@ export default function App() {
   const [previewProfile, setPreviewProfile] = useState<StudentProfile | null>(
     null,
   );
+  const [validatedSkills, setValidatedSkills] = useState<
+    StudentProfile["skills"]
+  >([]);
   function explore(profile: StudentProfile) {
     setPreviewProfile({ ...profile });
     window.location.hash = "#results";
@@ -109,13 +112,19 @@ export default function App() {
           <div hidden={page !== "profile"}>
             <ProfilePage
               onExplore={explore}
-              onInvalidate={() => setPreviewProfile(null)}
+              onValidated={setValidatedSkills}
+              onInvalidate={() => {
+                setPreviewProfile(null);
+                setValidatedSkills([]);
+              }}
             />
           </div>
           <div hidden={page !== "results"}>
             <ResultsPage profile={previewProfile} />
           </div>
-          {section === "career" ? <CareerBrowsePage route={page} /> : null}
+          {section === "career" ? (
+            <CareerBrowsePage route={page} skills={validatedSkills} />
+          ) : null}
           {page === "learning-plan" ? <LearningPlanPage /> : null}
           {!current ? (
             <section className="upcoming-page">

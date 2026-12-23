@@ -1265,3 +1265,40 @@ h4 {
   width: 1.15rem;
   height: 1.15rem;
 }
+
+.skill-panel {
+  overflow-wrap: anywhere;
+}
+
+.skill-group {
+  margin: 0.75rem 0;
+  border: 1px solid #d7e0e5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.skill-group summary {
+  cursor: pointer;
+  padding: 0.8rem 1rem;
+}
+
+.skill-group > summary {
+  background: #edf6f4;
+  color: #154b48;
+  font-weight: 600;
+}
+
+.skill-evidence {
+  border-top: 1px solid #d7e0e5;
+}
+
+.skill-evidence summary span {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+  color: #435560;
+}
+
+.skill-evidence p {
+  margin: 0 1rem 0.8rem;
+}

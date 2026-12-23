@@ -5,6 +5,7 @@ import {
   type RecommendationPreview,
 } from "../api/recommendations";
 import type { StudentProfile } from "../api/types";
+import { SkillGapPanel } from "../components/SkillGapPanel";
 import { ExplanationPanel } from "../components/ExplanationPanel";
 import { EvidencePanel } from "../components/EvidencePanel";
 import { SourceNote } from "../components/SourceNote";
@@ -255,12 +256,19 @@ function LexicalResultsPage({ profile }: { profile: StudentProfile | null }) {
                   </details>
                 ) : null}
                 {profile && data.generation && (
-                  <ExplanationPanel
-                    profile={profile}
-                    occupationId={item.occupation.occupation_id}
-                    generation={data.generation}
-                    strategy="lexical"
-                  />
+                  <>
+                    <SkillGapPanel
+                      occupationId={item.occupation.occupation_id}
+                      generation={data.generation}
+                      skills={profile.skills}
+                    />
+                    <ExplanationPanel
+                      profile={profile}
+                      occupationId={item.occupation.occupation_id}
+                      generation={data.generation}
+                      strategy="lexical"
+                    />
+                  </>
                 )}
                 <EvidencePanel occupationId={item.occupation.occupation_id} />
               </li>

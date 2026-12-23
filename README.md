@@ -173,3 +173,11 @@ After retrieval setup, install `python -m pip install -e '.[llm]'` and follow
 **Why this career?** panel calls `POST /recommendations/explain` for one
 result. It shows verified citations and local skill context without changing
 scores. Leave the model and key blank to disable external generation.
+
+## Skill comparisons
+
+Open **Compare skills** on a recommendation or career detail. The local
+`POST /careers/{occupation_id}/skill-gaps` endpoint compares canonical
+self-reports with cited O*NET importance ratings. Only explicitly reported
+absences can become possible learning needs. Works without Gemini or a
+running graph database. See [API and interpretation](docs/skill_gaps.md).

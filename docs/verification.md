@@ -324,3 +324,25 @@ Commands: `python -B -m pytest -p no:cacheprovider`, `python -B -m ruff check --
 - Ruff lint and formatting, pip check, frontend TypeScript and Vite build
   passed. npm audit flagged the previous Vite 8.3.2 dev dependency. Updated
   to 8.3.7 and reran audit with zero reported vulnerabilities.
+
+## Standalone skill comparison — 2026-12-23
+
+- Complete backend suite passed with 263 tests including 23 new cases.
+  Covered empty profiles, explicit possession and absence, conflicts after
+  normalization, ambiguous and approximate names, unavailable ratings, source
+  and graph identity, thresholds, order, generation checks and invalid requests.
+  Ruff lint and format checks passed.
+- Checked every locally imported O*NET 31.0 occupation against the original
+  eligible IM observations. All 31,850 file/row, element, value and date
+  tuples matched. Of 1,016 occupations, 910 had comparison evidence and
+  106 returned insufficient evidence. An empty profile yielded no learning
+  candidates in every case. These are coverage and integrity checks only.
+- TypeScript, Vite production build and changed TS/TSX Prettier checks passed.
+  Headless Chrome used the production bundle, local API and fictional
+  agriculture input with Writing marked absent. Verified the cited learning
+  need and unknown group in lexical, graph, semantic graph and career detail
+  panels. Checked mobile detail width at 390px and the missing-evidence
+  state for Legislators. Comparison requests sent only skills within the
+  profile and no explanation request was made. Test servers stopped.
+- Backend settings had neither a Gemini key nor a model configured.
+  Live generation remains unverified. Existing mocked SDK tests passed.

@@ -5,6 +5,8 @@ import type {
   CareerListResponse,
 } from "../api/careerTypes";
 import { SourceNote } from "../components/SourceNote";
+import { SkillGapPanel } from "../components/SkillGapPanel";
+import type { StudentSkill } from "../api/types";
 import { OccupationDetails } from "../components/OccupationDetails";
 
 function browseLink(q: string, page: number) {
@@ -18,7 +20,13 @@ type Loaded = {
   error?: string;
 };
 
-export function CareerBrowsePage({ route }: { route: string }) {
+export function CareerBrowsePage({
+  route,
+  skills,
+}: {
+  route: string;
+  skills: StudentSkill[];
+}) {
   const [path, search = ""] = route.split("?");
   const params = new URLSearchParams(search);
   const query = params.get("q") ?? "";
@@ -203,6 +211,14 @@ export function CareerBrowsePage({ route }: { route: string }) {
           ) : null}
         </>
       ) : null}
+      {career && current?.detail && (
+        <SkillGapPanel
+          key={career.occupation_id}
+          occupationId={career.occupation_id}
+          generation={current.detail.generation}
+          skills={skills}
+        />
+      )}
       {career ? <OccupationDetails career={career} /> : null}
     </section>
   );

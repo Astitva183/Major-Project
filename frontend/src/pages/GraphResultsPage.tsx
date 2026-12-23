@@ -6,6 +6,7 @@ import {
   type GraphStrategy,
 } from "../api/graphRecommendations";
 import type { StudentProfile } from "../api/types";
+import { SkillGapPanel } from "../components/SkillGapPanel";
 import { ExplanationPanel } from "../components/ExplanationPanel";
 import { EvidencePanel } from "../components/EvidencePanel";
 import { SourceNote } from "../components/SourceNote";
@@ -238,12 +239,19 @@ export function GraphResultsPage({
                   )}
                 />
                 {profile && data.graph_generation && (
-                  <ExplanationPanel
-                    profile={profile}
-                    occupationId={item.occupation.occupation_id}
-                    generation={data.graph_generation}
-                    strategy={strategy}
-                  />
+                  <>
+                    <SkillGapPanel
+                      occupationId={item.occupation.occupation_id}
+                      generation={data.graph_generation}
+                      skills={profile.skills}
+                    />
+                    <ExplanationPanel
+                      profile={profile}
+                      occupationId={item.occupation.occupation_id}
+                      generation={data.graph_generation}
+                      strategy={strategy}
+                    />
+                  </>
                 )}
                 <EvidencePanel occupationId={item.occupation.occupation_id} />
               </li>
