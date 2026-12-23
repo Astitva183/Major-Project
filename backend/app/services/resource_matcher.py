@@ -68,13 +68,7 @@ def match(skill_id, resources, selected, preferences: Preferences, now: datetime
             reasons.add("Missing prerequisite")
             continue
         chain = [resources[key] for key in order if key not in selected]
-        if any(
-            r.verified_at is None
-            or not r.reviewed_at <= r.verified_at <= now
-            or now - r.verified_at > MAX_AGE
-            or now - r.reviewed_at > MAX_AGE
-            for r in chain
-        ):
+        if any(not is_current(r, now) for r in chain):
             reasons.add("Unavailable link or expired review")
             continue
         combined = [*selected.values(), *chain]
@@ -107,3 +101,11 @@ def current_catalogue(snapshot):
 
 def utc_now():
     return datetime.now(UTC)
+
+
+def is_current(row: Resource, now: datetime):
+    return (
+        row.verified_at is not None
+        and row.reviewed_at <= row.verified_at <= now
+        and now - row.reviewed_at <= MAX_AGE
+    )

@@ -67,6 +67,21 @@ assert not any(
 def test_only_implemented_routes_registered(client):
     schema = client.get("/openapi.json").json()
     assert set(schema["paths"]) == {
+        "/account/register",
+        "/account/login",
+        "/account/logout",
+        "/account/delete",
+        "/account/session",
+        "/account/dashboard",
+        "/account/consent",
+        "/account/profile",
+        "/account/bookmark",
+        "/account/recommendation",
+        "/account/roadmap",
+        "/account/progress",
+        "/account/remove",
+        "/account/feedback",
+        "/account/feedback/withdraw",
         "/health",
         "/profiles/validate",
         "/careers",

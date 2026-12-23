@@ -74,3 +74,11 @@ typing-inspection==0.4.4
     #   pydantic-settings
 uvicorn==0.54.0
     # via explainable-career-framework (pyproject.toml)
+argon2-cffi==25.1.0
+    # via explainable-career-framework
+argon2-cffi-bindings==26.2.0
+    # via argon2-cffi
+cffi==2.1.1
+    # via argon2-cffi-bindings
+pycparser==3.12
+    # via cffi
