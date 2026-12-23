@@ -4,11 +4,13 @@
 
 **Can occupational relationships improve the ranking of self-reported interests beyond learned job factors?** A shared student vector queries typed O*NET observations and interacts with learned occupation factors. Both products feed one ordinal head. The two frozen variants differ in training loss. The historical score blend selected GMF alone.
 
-[Start with the complete technical report](docs/methodology/joint/README.md) · [Eight-minute supervisor demonstration](docs/methodology/joint/supervisor.md) · [All comparisons](docs/methodology/joint/results.md) · [Future independent evaluation](docs/methodology/joint/independent.md)
+[Start with the complete technical report](docs/methodology/joint/README.md) · [Eight-minute supervisor demonstration](docs/methodology/joint/supervisor.md) · [Original comparisons](docs/methodology/joint/results.md) · [Supplementary results](docs/methodology/joint/supplement.md) · [Future independent evaluation](docs/methodology/joint/independent.md)
 
 ![Joint forward pass](docs/methodology/joint/joint.svg)
 
-The real graph led randomized endpoints by **0.00477 validation NDCG@10** under ordinal loss. The paired descriptive interval includes zero. The experiment leaves the incremental value of graph structure unresolved. Semantic graph remains the ordinary exploration default.
+**Submission summary.** On the same 43 reused validation students, the real graph led randomized endpoints by 0.00477 NDCG@10 under ordinal loss (interval includes zero). With combined ordinal and ranking loss, the [objective-matched supplement](docs/methodology/joint/README.md#10-objective-matched-supplement) found **0.65055 versus 0.64427**, a gain of **0.00628** [0.00154, 0.01137]. The gain fell below the proposed 0.020 practical margin. The comparison with degree alone was inconclusive. The original 44-person test evaluated earlier methods only.
+
+This submission adds the supplement to the unchanged academic-v1.0.0 application. Semantic graph remains the ordinary exploration default. The tables and charts are ready to review offline without private data or training.
 
 **An explainable career exploration framework for undergraduate students**
 

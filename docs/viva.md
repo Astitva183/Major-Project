@@ -8,9 +8,23 @@ Use the [single supervisor demonstration](methodology/joint/supervisor.md). Pres
 - **Where is fusion?** The shared 32-vector multiplies the attended context and a free job factor separately. Concatenation produces 64 inputs to one head. A single loss updates both products and the shared projection.
 - **Does the graph get zero weight?** Only the historical post-hoc score mixture selected that endpoint. The joint head has 32 coefficients for graph products. Nonzero gradients establish participation, without establishing usefulness.
 - **What does combined mean?** Joint combined training averaged ordinal and pairwise losses. The separate historical shared ranking averages positions of eligible semantic and GMF matches.
-- **What is the strongest causal check available?** Degree-preserving endpoint swaps isolate information in real connections under the ordinal training procedure. The +0.00477 paired contrast has an interval crossing zero. It does not identify a causal effect on students.
+- **What did the original ordinal control show?** Real edges led degree-preserving swaps by 0.00477 NDCG@10. Its paired interval included zero. The later combined-loss comparison used its own matched controls.
 - **Which number can be presented as a joint test score?** None. Both variants used 43 previously reused validation students. The original 44 held-out students evaluated earlier models. A fictional rating prediction has no observed outcome.
 - **What would settle the next research question?** Freeze objective-matched controls and register the proposed 0.020 NDCG@10 improvement threshold before collecting an approved fresh cohort.
+
+## Defending the supplementary comparison
+
+**Thirty-second answer.** “We held the training objective fixed and asked whether the correct occupation–concept links helped rank reported interest. On 43 reused validation students, the real graph scored 0.65055 NDCG@10 versus 0.64427 for randomized links. The paired gain was 0.00628. Its interval stayed below our proposed useful difference of 0.020. We found a small development signal, with no independent evidence of practical superiority.”
+
+Use the [paired figure](methodology/joint/supplement-paired.svg) and [results table](methodology/joint/supplement.md) for follow-up questions.
+
+- **Why repeat the controls?** Changing both the graph and the loss would mix two effects. Each new control used the same equal-weight ordinal and ranking objective as the frozen candidate.
+- **How many runs and students?** Twenty randomized graphs plus graph-free and degree-only inputs across three seeds gave 66 control fits. We reused three frozen real checkpoints. The sample remained 43 validation students.
+- **What did randomization preserve?** Swaps within relationship type preserved job and concept degrees and job weights. About 73% of original panel pairs remained. The intervention changed only part of the graph.
+- **Why bootstrap students?** Each student contributes many correlated ratings. We averaged over draws and seeds within student and resampled the paired differences 10,000 times. The 95% interval was +0.00154 to +0.01137.
+- **Can we claim the graph beats degree?** The gain over degree alone was +0.00277 [−0.00578, +0.01158]. Degree alone led at K=5 and had fewer trainable parameters. The contribution beyond degree remains uncertain.
+- **What about equal capacity?** Replacing graph inputs with noise retained 14,548 parameters. The real graph gained +0.01456 NDCG@10. Noise also removes degree and relation information, so that gap cannot isolate endpoints.
+- **What limits the conclusion?** The real model had already used these students for epoch selection. Even the 37 complete panels are a subset of this cohort. All paired MAE and RMSE intervals included zero. The original 44-person test stayed sealed.
 
 ## Viva questions and answers
 
@@ -62,7 +76,7 @@ Use the [single supervisor demonstration](methodology/joint/supervisor.md). Pres
 35. **Why an ordinal head?** Four ordered thresholds preserve the order of the five levels. One plus the sum of exceedance probabilities yields an expected rating.
 36. **Why combine ranking and ordinal objectives?** Pairwise loss emphasizes relative order while ordinal loss constrains rating magnitude. Pairwise-only fits showed larger rating errors.
 37. **Why does legacy score fusion equal GMF?** Validation chose the endpoint with zero graph contribution. Displaying equality documents an unsuccessful attempt at improvement.
-38. **How was the graph effect isolated?** The matched model retains the trainable architecture and replaces propagation with identity. The mean validation difference was 0.0010 NDCG@10 and its direction varied.
+38. **How was propagation tested in the historical conventional GCN?** The matched model retains the trainable architecture and replaces propagation with identity. The mean validation difference was 0.0010 NDCG@10 and its direction varied.
 39. **Why measure NDCG and errors?** NDCG emphasizes graded interests at high ranks. MAE and RMSE measure deviations in rating units and can favor different models.
 40. **How were confidence intervals calculated?** The original evaluation resampled 44 students with replacement 1,000 times and took percentile limits. The same resampled students were used for paired contrasts.
 41. **Why can’t 0.6572 be compared directly with 0.5830?** The former is a selected validation mean across seeds. The latter is a single original held-out result on different students.

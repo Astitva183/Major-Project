@@ -1,14 +1,14 @@
 # Joint relation-aware GCN–GMF for student occupation-interest prediction
 
-**Post-release supplement.** [Section 10](#10-objective-matched-supplement) adds combined-loss controls on reused validation data. Sections 1–9 describe the original study.
+**Combined-loss finding.** With the same loss and training budgets, the frozen model averaged **0.65055 NDCG@10** against **0.64427** for 20 degree-preserving graph randomizations, **0.63599** for equal-capacity noise and **0.64778** for degree alone. The primary paired gain of **0.00628 [0.00154, 0.01137]** fell below the proposed 0.020 practical margin. The degree-only contrast included zero. All results use 43 reused validation students. [Section 10](#10-objective-matched-supplement) and the [supplementary tables](supplement.md) document the 66 control fits. Sections 1–9 describe the earlier study.
 
 **Consolidated methodology report** · [Supervisor demonstration](supervisor.md) · [Independent evaluation protocol](independent.md) · [Standalone inference](#8-freeze-and-standalone-reproduction)
 
-**Development experiment on SCIBS** · [Architecture SVG](joint.svg) · [Plan fixed before training](protocol.md) · [All results](results.md) · [Aggregate data](aggregate.json) · [Earlier audit](../README.md)
+**Development experiment on SCIBS** · [Architecture SVG](joint.svg) · [Plan fixed before training](protocol.md) · [Original results](results.md) · [Aggregate data](aggregate.json) · [Earlier audit](../README.md)
 
 **Final proposed methodology.** A one-hop relation-aware graph attention layer and a GMF branch share the student encoder and feed one cumulative ordinal head. GCN–GMF here describes the graph and factorization family. The conventional symmetric GCN, standalone GMF and post-training score fusion are historical comparators. Only the historical score blend gives GCN zero weight. The definitive architecture was chosen for the research question, independently of which method topped the validation table.
 
-**Finding.** The ordinal model averaged **0.64496 NDCG@10**, versus **0.64019** under degree- and relation-preserving swaps. The paired difference was +0.00477 with a descriptive 95% interval of **[−0.00084, +0.01162]**. The direction favored the graph in all three seed averages, but a benefit of the correct endpoints remains uncertain. The joint model led the equal-parameter graph-free control on two seeds and narrowly trailed on seed 73. The optimized GCN remains the highest mean NDCG@10 in the matched six-composite comparison.
+**Original ordinal finding.** The ordinal model averaged **0.64496 NDCG@10**, versus **0.64019** under degree- and relation-preserving swaps. The paired difference was +0.00477 with a descriptive 95% interval of **[−0.00084, +0.01162]**. The direction favored the graph in all three seed averages, but a benefit of the correct endpoints remains uncertain. The joint model led the equal-parameter graph-free control on two seeds and narrowly trailed on seed 73. The optimized GCN remains the highest mean NDCG@10 in the matched six-composite comparison.
 
 The outcome is reported occupational interest (1–5). There is no new held-out score, suitability result or change to ordinary semantic ranking. The original study's 44-person test partition remained sealed. The training code never loads the raw SCIBS release, application weights or participant accounts. Only the authorized, hash-checked development object and public occupational inputs are read.
 

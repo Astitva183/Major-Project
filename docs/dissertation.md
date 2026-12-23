@@ -6,7 +6,9 @@
 
 ## Abstract
 
-We investigate whether typed occupational relationships add ranking value beyond learned job factors. Our proposed model shares a student projection between a graph attention layer and a factor interaction, then trains one ordinal head. On 43 reused validation students its ordinal variant led degree-preserving rewiring by 0.00477 NDCG@10. The paired descriptive interval included zero. Career Compass lets students explore occupations, inspect the evidence behind a suggestion and choose learning objectives without supplying an employment history. Three deterministic ranking strategies operate on public occupational facts. An optional language model selects attributable explanations after ranking. The application also exposes frozen predictors as optional experimental rankings. A separate experiment examined whether academic self-concepts predict self-reported occupation interest. On the original exploratory split, ridge regression achieved the highest mean NDCG@10 (0.5830, 44 held-out respondents). In subsequent development work, generalized matrix factorization using item responses and composites reached 0.6572 on 43 validation respondents. The populations, selection rules and predictors differ. The second estimate cannot establish an improvement on unseen students. A matched ablation left the incremental contribution of graph messages unresolved.
+Career Compass combines source-backed occupational exploration with an experimental model of self-reported interest. The proposed model uses a shared student vector to attend to typed O*NET observations and interact with learned occupation factors. One ordinal head combines both representations. In the original exploratory evaluation of earlier models, ridge regression led on 44 held-out students (NDCG@10 0.5830). The joint model was evaluated separately on 43 reused development validation students.
+
+With combined ordinal and pairwise loss, the real graph scored 0.65055 NDCG@10 against 0.64427 for degree-preserving randomized graphs. The paired difference was +0.00628 (descriptive 95% interval +0.00154 to +0.01137). Even the upper bound fell below the proposed practical margin of +0.020. The comparison with degree alone remained inconclusive. These findings support a small ranking difference on the development cohort. Independent generalization and career suitability remain untested.
 
 ## 1. Problem and objectives
 
@@ -150,10 +152,31 @@ The main API matched all 288 full-precision standalone joint predictions for thr
 
 A [bounded follow-up study](methodology/joint/README.md) conditioned one-hop aggregation on the same 32-dimensional student projection used in GMF. The joint head consumed both 32-dimensional interaction vectors and optimized ordered cumulative predictions. Across three seeds the ordinal candidate scored 0.64496 NDCG@10 versus 0.64019 for the average of three degree-preserving swap controls. The 95% paired descriptive interval for the difference was [−0.00084, 0.01162]. The prespecified combined objective reached 0.65055 versus 0.65272 for the optimized GCN. This evidence leaves the incremental graph contribution uncertain. The 43 validation students had been used in prior selection. The study produced no new test estimate.
 
+### Objective-matched controls for combined loss
+
+The original randomized controls used ordinal loss alone. Comparing those controls directly with a model trained for ranking as well as rating prediction would confound the graph intervention with the training objective. The [supplementary plan](methodology/joint/supplement-plan.md) fixed the controls and training budgets before fitting them. The real model's validation results were already known.
+
+We reused the frozen combined checkpoints. All controls minimized the same equal-weight average of cumulative binary cross-entropy and strict-pair ranking loss on the same 204 training students. The six standardized domains and six missingness flags entered a shared 32-dimensional projection. For seeds 42, 73 and 101 we fixed the training duration at 61, 60 and 62 updates respectively. The 20 rewired graphs, one graph-free input and one degree-only input across three seeds yielded 66 control fits. The checkpoint durations had been selected on the real graph, which may favor it.
+
+| Graph input | NDCG@5 | NDCG@10 | MAE | RMSE | Real minus control NDCG@10 [95% interval] |
+|---|---:|---:|---:|---:|---|
+| Real | 0.63608 | 0.65055 | 0.77330 | 0.98757 | Reference |
+| Randomized endpoints | 0.62756 | 0.64427 | 0.77332 | 0.98712 | +0.00628 [+0.00154, +0.01137] |
+| Graph-free noise | 0.61193 | 0.63599 | 0.78025 | 0.99617 | +0.01456 [+0.00403, +0.02612] |
+| Degree only | 0.63778 | 0.64778 | 0.77589 | 0.99399 | +0.00277 [−0.00578, +0.01158] |
+
+All methods scored the same 2,056 observed ratings across 43 validation students and 48 provisionally mapped occupations. We computed metrics per student for each fit, averaged randomized draws within seed and then averaged seeds. We resampled whole students in pairs across methods 10,000 times with seed 42. The 2.5th and 97.5th percentiles describe uncertainty conditional on these fits. They exclude prior model selection uncertainty. The [complete tables](methodology/joint/supplement.md) include all paired intervals and the sensitivity analysis.
+
+![Paired differences on 43 reused validation students](methodology/joint/supplement-paired.svg)
+
+The primary intervention preserved relation types, endpoint degrees and job weights. On average 73.10% of the original panel pairs remained, limiting the contrast. The real model led the randomized average at each seed. For the 37 students with all 48 ratings, the difference was +0.00744 [+0.00247, +0.01270]. These students are a subset of the same cohort.
+
+The graph-free model retained all 14,548 trainable parameters and replaced public observations with noise. Its larger deficit cannot be attributed solely to correct endpoints because several input properties changed together. The degree-only diagnostic retained 2,068 trainable parameters and led at K=5. Randomized endpoints slightly lowered RMSE. All paired error intervals included zero. The results do not establish a consistent rating-error advantage or a practically meaningful benefit beyond degree.
+
 ## 6. Limitations, future work and conclusion
 
 Self-report, overlapping constructs, the skewed rating distribution and provisional crosswalk restrict interpretation. The official occupation taxonomy cannot supply unverified local licensing requirements. The résumé extractor lacks OCR and a permissioned real-world accuracy benchmark. Course mappings require ongoing review. An external provider can time out, and exact citation checks cannot measure educational usefulness.
 
 Future evaluation should preregister the primary metric, minimum meaningful difference, precision target, seed aggregation and missing-data policy. Obtain institutional approval, instrument rights, independent occupation review and fresh respondents before measuring the frozen candidates. Separately, evaluate student-facing ranking with independently reviewed relevance labels, retrieval with evidence judgments, explanations with blinded human ratings and extraction with consented annotations. The [study protocol](../evaluation/study.md) and [production requirements](deployment.md) describe distinct gates.
 
-The strongest evidence is that traceable guidance can operate locally and that simple baselines remain competitive on this particular interest task. Neither a graph advantage nor independent generalization of the optimized candidates has been established.
+The proposed architecture learns both interactions jointly. Correct endpoints yielded a small development ranking gain over randomized endpoints under combined loss. The gain fell short of the proposed practical margin, and simpler comparators remained competitive. The original held-out partition stayed sealed throughout the supplementary comparison.

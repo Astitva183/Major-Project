@@ -71,6 +71,7 @@ backend/tests/test_graph_ranking.py
 backend/tests/test_import_onet.py
 backend/tests/test_joint.py
 backend/tests/test_joint_frozen.py
+backend/tests/test_joint_supplement.py
 backend/tests/test_launcher.py
 backend/tests/test_learned_integration.py
 backend/tests/test_learned_models.py
@@ -140,6 +141,11 @@ docs/methodology/joint/protocol.md
 docs/methodology/joint/results.md
 docs/methodology/joint/spatial.json
 docs/methodology/joint/supervisor.md
+docs/methodology/joint/supplement-paired.svg
+docs/methodology/joint/supplement-plan.md
+docs/methodology/joint/supplement-scores.svg
+docs/methodology/joint/supplement.json
+docs/methodology/joint/supplement.md
 docs/methodology/research.md
 docs/methodology/trace.md
 docs/neo4j_lab.md
@@ -254,6 +260,8 @@ ml/joint/frozen.py
 ml/joint/model.py
 ml/joint/report.py
 ml/joint/study.py
+ml/joint/supplement.py
+ml/joint/supplement_report.py
 ml/joint/trace.py
 ml/models/__init__.py
 ml/models/fusion.py

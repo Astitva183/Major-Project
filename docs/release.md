@@ -1,4 +1,8 @@
-# Academic release 1.0.0 · source submission
+# Final submission · academic 1.0.0 with research supplement
+
+The final ZIP contains the original application plus the [locked plan](methodology/joint/supplement-plan.md) at `c7331b4`, [aggregate research results](methodology/joint/supplement.md) at `b57a256`, their analysis source and updated academic documents. The original tag `academic-v1.0.0` still identifies `c5bdf5a`. Its separate ZIP has SHA-256 `8ff472ef79d3246503225a3f4f3304e830a0e07aab9dca90f5b914f4cdbbd19c`.
+
+Read the [dissertation](dissertation.md#objective-matched-controls-for-combined-loss), [methodology summary](methodology/joint/README.md) and [viva questions](viva.md#defending-the-supplementary-comparison) alongside the supplementary tables. The original 44-person test and the 43-person development validation answer different questions. The supplement uses the latter only.
 
 **Scope.** Supervised local review of [joint GCN–GMF](methodology/joint/README.md). Start with the [single walkthrough](methodology/joint/supervisor.md), [technical chapters](dissertation.md), [figure index](figures/README.md) and [viva questions](viva.md). The [verification record](verification.md) separates this offline release from earlier live provider checks. External services are unnecessary for the methodology demonstration.
 
@@ -10,16 +14,16 @@
 | Serving | Optional model imports are lazy. Verify the owner-only joint bundle digest on each call and match catalogue generation. Cache fixed model states only. Keep default semantic exploration, the historical simulator, baselines and consent controls |
 | Dependencies and cleanup | Retained optional training, graph, extraction, retrieval and provider dependencies used by preserved workflows. Removed the unused docstring-only ranking router and duplicate scoring logic. Replaced the redundant application presentation in the viva guide with one methodology walkthrough |
 | Claims | Historical figures remain labeled. The joint study uses 43 reused validation students. The original test used 44 other students. No joint test estimate exists |
-| Remaining work | Fresh approved cohort, independent mapping and instrument review, same-loss controls and prespecified threshold. See the [future study](methodology/joint/independent.md) and separate [production gates](deployment.md) |
+| Remaining work | Fresh approved cohort, independent mapping and instrument review, independently frozen comparators and confirmation of the proposed threshold. See the [future study](methodology/joint/independent.md) and separate [production gates](deployment.md) |
 
 ## Reproduce the source package
 
-Use the reviewed Git revision on the tagged machine. Never compress the workspace. From the root run
+Use the final documentation commit for the combined submission. The ZIP comment records its Git revision. From a checkout of that commit, write a new archive outside the working tree.
 
 ```sh
-git archive --format=zip --prefix=Career-Compass/ -o artifacts/Career-Compass-academic-v1.0.0.zip academic-v1.0.0
-unzip -tq artifacts/Career-Compass-academic-v1.0.0.zip
-shasum -a 256 artifacts/Career-Compass-academic-v1.0.0.zip
+git archive --format=zip --prefix=Career-Compass/ -o ../Career-Compass-final-with-supplement.zip HEAD
+unzip -tq ../Career-Compass-final-with-supplement.zip
+shasum -a 256 ../Career-Compass-final-with-supplement.zip
 ```
 
 Inspect the tracked [inventory](repository_tree.txt) before sharing. Keep the ZIP local. Exclude real environment files, credentials, uploads, study records, weights, databases, raw datasets, generated indexes and dependency caches. Blank configuration examples, annotation templates, public resource metadata, synthetic tests, aggregate reports and fictional traces are intentional. [Installation](../README.md#installation) covers public prerequisites. Reproducing live predictions requires the separately authorized private checkpoint. Without it present the archived trace explicitly as recorded evidence. No private artifact is distributed with the archive.
