@@ -1,5 +1,16 @@
 # Implementation verification
 
+## Canonical skill normalization — 2026-12-23
+
+- **176 backend tests passed**, including eight new skill mapping tests:
+  unique exact name, uncertain typo and unmapped input, ambiguity,
+  deduplicated concept index, unavailable catalogue and validation boundaries.
+- Ruff lint and format checks passed across the available Python checkout.
+- No frontend change or live model integration. Verified on the same
+  Python 3.12 environment as the graph milestone, with two non-failing
+  upstream deprecation warnings. No semantic mapping quality claim.
+
+
 ## Occupational graph construction — 2026-12-23
 
 - Backend suite: **168 passed**, including six graph cases, using the

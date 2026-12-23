@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from backend.app.core.config import Settings, get_settings
 from backend.app.core.logging import configure_logging
 from backend.app.repositories.catalogue import CatalogueRepository
-from backend.app.routes import careers, health, profiles, recommendations
+from backend.app.routes import careers, health, profiles, recommendations, skills
 
 
 @asynccontextmanager
@@ -58,6 +58,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(profiles.router)
     application.include_router(careers.router)
     application.include_router(recommendations.router)
+    application.include_router(skills.router)
     return application
 
 

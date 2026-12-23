@@ -13,6 +13,14 @@ No application route, ranking, student storage, model or frontend change.
 Real Neo4j import and full-release graph counts are **not yet verified**; see
 [graph schema and instructions](knowledge_graph.md).
 
+## Canonical skill mapping milestone — 2026-12-23
+
+Added `POST /skills/normalize` over the verified catalogue's deduplicated
+skill concepts. Unique exact labels map to canonical IDs; ambiguous and
+approximate matches require review. This is a conservative lexical baseline,
+not embedding-based semantic matching or skill assessment. The existing
+profile and ranking features are unchanged. See [contract and limits](skill_normalization.md).
+
 ## Provisional product assumptions
 
 - Initial audience: undergraduate students across disciplines. This is provisional, not an API eligibility restriction or an inferred education level.
@@ -40,7 +48,7 @@ Real Neo4j import and full-release graph counts are **not yet verified**; see
 
 - Non-US coverage validation and local educational/entry mapping; O*NET 31.0 occupational import itself is implemented.
 - SQLite profile/feedback persistence, consent, authentication, retention and deletion.
-- Live Neo4j integration verification; canonical skill normalization and graph-backed ranking.
+- Live Neo4j integration verification; evaluated semantic skill mapping and graph-backed ranking.
 - Embeddings, Chroma indexing/retrieval, evidence refresh and citations.
 - Independent baseline relevance evaluation, GCN, GMF, fusion, learned routing and model artifacts.
 - Suitable student–career labels and independent model evaluation.

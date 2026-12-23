@@ -140,3 +140,7 @@ For a presentation, use the [three-minute professor demo](docs/professor_demo.md
 ## Occupational knowledge graph
 
 After importing the catalogue, run `python -m scripts.build_graph` to preview the graph schema and counts without a database. The optional Neo4j import and inspection commands are in [the graph guide](docs/knowledge_graph.md). Live database and full-release graph verification remain pending; existing application startup and ranking are unchanged.
+
+## Canonical skill lookup
+
+`POST /skills/normalize` returns source-backed exact skill element IDs or optional lexical suggestions for review. It does not modify profiles, infer possession, or affect existing recommendation scores. See [the skill mapping guide](docs/skill_normalization.md).

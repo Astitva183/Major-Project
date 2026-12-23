@@ -20,6 +20,13 @@ class CatalogueUnavailable(Exception):
 
 
 @dataclass(frozen=True)
+class SkillConcept:
+    element_id: str
+    name: str
+    description: str | None
+
+
+@dataclass(frozen=True)
 class Snapshot:
     generation: str
     path: Path
@@ -30,6 +37,7 @@ class Snapshot:
     source: OccupationSource
     attribution: str
     facts: dict[str, tuple[OccupationFact, ...]]
+    skill_concepts: tuple[SkillConcept, ...]
 
     def detail(self, occupation_id):
         offset, length = self.offsets[occupation_id]
@@ -108,6 +116,7 @@ class CatalogueRepository:
         if not isinstance(attribution, str) or not attribution:
             raise ValueError("Missing attribution")
         offsets, summaries, search_text, facts = {}, [], {}, {}
+        skill_concepts = {}
         source_token_cache = {}  # Source text only; never cache student input.
         checksum, position = hashlib.sha256(), 0
         with path.open("rb") as stream:
@@ -132,6 +141,11 @@ class CatalogueRepository:
                 summaries.append(summary)
                 search_text[career.occupation_id] = career.title.casefold()
                 facts[career.occupation_id] = facts_for(career, source_token_cache)
+                for family in ("essential_skills", "transferable_skills"):
+                    for row in getattr(career, family) or []:
+                        concept = SkillConcept(row.element_id, row.name, row.description)
+                        if skill_concepts.setdefault(row.element_id, concept) != concept:
+                            raise ValueError("Conflicting canonical skill definition")
         output = manifest["outputs"]["catalogue.jsonl"]
         if (
             checksum.hexdigest() != output["sha256"]
@@ -152,6 +166,7 @@ class CatalogueRepository:
             source,
             attribution,
             facts,
+            tuple(skill_concepts[key] for key in sorted(skill_concepts)),
         )
 
     def detail(self, snapshot, occupation_id):

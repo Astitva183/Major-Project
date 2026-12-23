@@ -87,6 +87,7 @@ Career Recommendation System/
 |   |-- recommendation_preview.md
 |   |-- repository_tree.txt
 |   |-- reuse.md
+|   |-- skill_normalization.md
 |   `-- verification.md
 |-- evaluation/
 |   |-- fixtures/

@@ -1,1 +1,1 @@
-"""Implemented health, profile validation, browsing and exploration preview routes."""
+"""Implemented health, profile validation, browsing, exploration and skill lookup routes."""
