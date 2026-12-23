@@ -4,6 +4,15 @@ Milestones 1–5: **foundation, profile semantics, offline import, browsing and 
 
 Professor-demo preparation is also complete (2026-10-12): lexical policy v2, 13 reviewed fictional profiles with before/after results, reduced dictionary-definition noise, named-skill preparation, base-occupation deduplication and clearer limitations. No new model or major feature. See [demo guide](professor_demo.md), [qualitative review](demo_evaluation.md), [current formula](recommendation_preview.md) and [new checks](verification.md). Earlier milestone descriptions below record their original behavior; v2 supersedes v1 matching details. Independent relevance evaluation remains unimplemented.
 
+## Knowledge graph milestone — 2026-12-23
+
+Implemented deterministic occupational graph construction and a dry-run CLI
+over the verified catalogue, plus an opt-in Neo4j importer and explicit-generation
+query helper. Source observations, missingness and versioned IDs are preserved.
+No application route, ranking, student storage, model or frontend change.
+Real Neo4j import and full-release graph counts are **not yet verified**; see
+[graph schema and instructions](knowledge_graph.md).
+
 ## Provisional product assumptions
 
 - Initial audience: undergraduate students across disciplines. This is provisional, not an API eligibility restriction or an inferred education level.
@@ -31,7 +40,7 @@ Professor-demo preparation is also complete (2026-10-12): lexical policy v2, 13 
 
 - Non-US coverage validation and local educational/entry mapping; O*NET 31.0 occupational import itself is implemented.
 - SQLite profile/feedback persistence, consent, authentication, retention and deletion.
-- Neo4j schema/import/query; canonical skill normalization.
+- Live Neo4j integration verification; canonical skill normalization and graph-backed ranking.
 - Embeddings, Chroma indexing/retrieval, evidence refresh and citations.
 - Independent baseline relevance evaluation, GCN, GMF, fusion, learned routing and model artifacts.
 - Suitable student–career labels and independent model evaluation.

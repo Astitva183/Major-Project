@@ -1,0 +1,112 @@
+# Occupational knowledge graph (v1)
+
+The graph builds from the **verified local O*NET 31.0 catalogue**. It is independent
+of the existing stateless application; no Neo4j import or connection on app startup.
+
+## Schema
+
+| Node label | Identity within a catalogue generation |
+| --- | --- |
+| Occupation | O*NET-SOC code |
+| Skill | O*NET element ID |
+| Interest | O*NET element ID |
+| Activity | O*NET element ID |
+| Software | O*NET category element ID + SHA-256 of exact workplace example |
+
+All entity nodes use the additional label `CareerGraphEntity` and a unique
+`uid` prefixed by graph schema and catalogue generation. Each relationship
+retains its original source file and row, and (when available) scale, value,
+date, suppression/relevance flags and statistical fields.
+
+```text
+(Occupation)-[:HAS_CAREER_INTEREST]->(Interest)
+(Occupation)-[:HAS_SPECIFIC_INTEREST]->(Interest)
+(Occupation)-[:HAS_ESSENTIAL_SKILL]->(Skill)
+(Occupation)-[:HAS_TRANSFERABLE_SKILL]->(Skill)
+(Occupation)-[:HAS_WORK_ACTIVITY]->(Activity)
+(Occupation)-[:USES_SOFTWARE]->(Software)
+```
+
+Different observations (e.g. importance versus level) stay separate even
+for identical endpoints. Missing relationship families are listed explicitly
+on the occupation. Individual null-valued properties become absent
+properties in Neo4j, not zero or false. The `CareerGraphGeneration` metadata
+node records the source URL, release, attribution, checksum and US scope.
+Neither occupational ratings nor graph edges are proof of student skill
+possession, aptitude or Indian eligibility.
+
+The selected O*NET tables do not include knowledge/education observations,
+verified local pathways or student–career interactions. These are not
+fabricated. Adding a source family requires a separately validated import.
+No GCN/GMF model training or ranking change is included.
+
+## Local setup and dry run
+
+From the repository root, with the project's Python virtual environment
+active and foundation dependencies installed, first follow
+[O*NET import](occupation_import.md#obtain-and-import-locally).
+
+```sh
+python -m scripts.build_graph
+```
+
+A missing or damaged catalogue gives a nonzero exit and no database
+connection. A valid catalogue prints counts and attribution. A dry run
+needs neither Neo4j nor the optional driver.
+
+## Import to an existing local Neo4j database
+
+Install the graph extra into the same environment:
+
+```sh
+python -m pip install -e ".[graph]"
+```
+
+Start your own Neo4j database and set the following backend-only values in
+the ignored root `.env` (use your own password):
+
+```dotenv
+NEO4J_URI=bolt://localhost:7687
+NEO4J_USERNAME=neo4j
+NEO4J_PASSWORD=
+```
+
+Run only when the chosen database is authorized for this import:
+
+```sh
+python -m scripts.build_graph --import-neo4j --database neo4j
+```
+
+The command writes uniqueness constraints first, then imports the generation
+in one managed transaction using parameterized batches and stable IDs. The
+generation is isolated from previous ones; reruns merge the same IDs, and
+no old generations or unrelated nodes are deleted. Large imports require
+sufficient transaction memory. The application is not yet wired to this graph.
+
+### Inspect in Neo4j Browser
+
+Copy the graph_generation from the dry-run report; use it as the parameter
+`$generation`:
+
+```cypher
+MATCH (g:CareerGraphGeneration {uid: $generation})
+RETURN g;
+```
+
+```cypher
+MATCH (o:CareerGraphEntity:Occupation {generation: $generation})
+      -[r]->(n:CareerGraphEntity {generation: $generation})
+WHERE o.occupation_id = '15-1252.00'
+RETURN o, r, n LIMIT 40;
+```
+
+Check source metadata, relationship/type counts, and repeat the import to
+confirm counts do not grow before using the graph in later milestones.
+The Python service also provides `occupation_connections` with explicit
+catalogue generation and occupation ID; it does not silently use stale data.
+
+## Verification boundary
+
+The automated tests use a synthetic catalogue and mock the Neo4j driver
+transaction interface. A real database import and full-release graph counts
+must be verified locally before marking the graph integration complete.

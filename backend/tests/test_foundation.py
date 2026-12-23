@@ -1,6 +1,7 @@
 """Verify validation semantics, privacy boundary, CORS and integration-free startup."""
 
 import json
+import subprocess
 import sys
 
 import pytest
@@ -37,11 +38,29 @@ def test_health_without_ai_or_databases(client):
     response = client.get("/health")
     assert response.status_code == 200
     assert response.json() == {"status": "ok", "milestone": "foundation"}
-    for module in ["neo4j", "chromadb", "sentence_transformers", "torch", "google.genai"]:
-        assert module not in sys.modules
-    allowed = {"backend.app.services.ranking", "backend.app.services.ranking.baseline"}
-    assert not any(
-        name.startswith("backend.app.services.") and name not in allowed for name in sys.modules
+    # Check startup in a fresh interpreter, not modules imported by pytest collection.
+    subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            """
+import sys
+from fastapi.testclient import TestClient
+from backend.app.core.config import Settings
+from backend.app.main import create_app
+
+with TestClient(create_app(Settings(_env_file=None))) as client:
+    assert client.get("/health").status_code == 200
+for module in ["neo4j", "chromadb", "sentence_transformers", "torch", "google.genai"]:
+    assert module not in sys.modules
+allowed = {"backend.app.services.ranking", "backend.app.services.ranking.baseline"}
+assert not any(
+    name.startswith("backend.app.services.") and name not in allowed for name in sys.modules
+)
+""",
+        ],
+        cwd=PROJECT_ROOT,
+        check=True,
     )
 
 

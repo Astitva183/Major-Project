@@ -42,3 +42,7 @@ React browse/detail -> typed GET client -> career routes -> lazy `CatalogueRepos
 ## Implemented exploration boundary — 2026-10-12
 
 Validated React profile in tab memory -> explicit exploration action -> typed POST `/recommendations/preview` -> existing StudentProfile validation -> deterministic lexical baseline -> cached source facts from the verified catalogue snapshot -> structured matches -> results -> existing career detail. Interest/activity and preparation factors remain separate. No student cache/storage, provider or model. Source-only feature/token indexing adds memory/initial-load work but avoids relationship-file scans on warm preview requests. Future graph, learned ranking, retrieval and generation responsibilities above remain planned. [Full policy and contract](recommendation_preview.md).
+
+## Occupational graph construction
+
+The offline graph builder consumes a verified catalogue snapshot and preserves source observations in versioned occupation–skill/interest/activity/software edges. The explicit Neo4j importer and generation-scoped query helper are implemented but not yet verified against a live database. Existing ranking remains lexical. See [graph guide](knowledge_graph.md).

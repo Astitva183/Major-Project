@@ -1,5 +1,22 @@
 # Implementation verification
 
+## Occupational graph construction — 2026-12-23
+
+- Backend suite: **168 passed**, including six graph cases, using the
+  existing synthetic O*NET fixture. The tests check deterministic IDs,
+  missing families and nulls, multiple scales, generation isolation,
+  dry-run behavior and the mocked driver transaction/query boundary.
+- Startup module isolation is checked in a fresh interpreter independently
+  of imports made by other tests.
+- Ruff lint and format checks passed for the available Python checkout.
+- Runtime: Python 3.12.16, pytest 9.2.0, Ruff 0.17.8, Neo4j driver 6.4.1;
+  not a fresh install of the project's pinned lock. Existing upstream test
+  client and pytest plugin deprecation warnings did not fail tests.
+- No live Neo4j instance or full local O*NET archive was available.
+  No real database import or full-release graph counts were verified.
+  No application or frontend behavior changed; no frontend build was run.
+
+
 ## Professor-demo preparation — 2026-10-12
 
 **Newly run in this milestone:** existing Python/Node/frontend/browser installation and unchanged ignored O*NET 31.0 catalogue. Previous sections below are historical. No dependencies, new source data or models installed/downloaded.

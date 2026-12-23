@@ -54,6 +54,7 @@ Career Recommendation System/
 |   |   |   |-- README.md
 |   |   |   `-- onet31_synthetic.json
 |   |   |-- test_foundation.py
+|   |   |-- test_graph.py
 |   |   |-- test_careers.py
 |   |   |-- test_import_onet.py
 |   |   `-- test_recommendations.py
@@ -78,6 +79,7 @@ Career Recommendation System/
 |   |-- deployment.md
 |   |-- demo_evaluation.md
 |   |-- implementation_status.md
+|   |-- knowledge_graph.md
 |   |-- occupation_import.md
 |   |-- product_definition_draft.md
 |   |-- profile_gap_review.md
