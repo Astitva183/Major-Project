@@ -4,6 +4,7 @@ from fastapi import APIRouter, HTTPException, Request
 
 from backend.app.repositories.catalogue import CatalogueUnavailable
 from backend.app.routes.careers import unavailable
+from backend.app.schemas.explanations import Explanation, ExplanationRequest
 from backend.app.schemas.graph_preview import GraphPreview, GraphPreviewRequest
 from backend.app.schemas.preview import RecommendationPreview
 from backend.app.schemas.profiles import StudentProfile
@@ -42,3 +43,42 @@ def graph_preview(payload: GraphPreviewRequest, request: Request):
                 "message": "Build the matching local embedding index or explicitly use graph mode.",
             },
         ) from exc
+
+
+@router.post("/explain", response_model=Explanation)
+def explain_recommendation(payload: ExplanationRequest, request: Request):
+    if not payload.adult_consent:
+        raise HTTPException(
+            403, detail={"code": "consent_required", "message": "Adult consent required."}
+        )
+    from backend.app.services.embeddings import EmbeddingsUnavailable
+    from backend.app.services.evidence_corpus import EvidenceUnavailable
+    from backend.app.services.explanations import explain
+    from backend.app.services.gemini import GenerationError
+
+    try:
+        return explain(payload, request.app.state)
+    except CatalogueUnavailable as exc:
+        raise unavailable(exc) from exc
+    except (EvidenceUnavailable, EmbeddingsUnavailable):
+        raise HTTPException(
+            503,
+            detail={
+                "code": "evidence_unavailable",
+                "message": "Install the matching local embeddings and evidence index first.",
+            },
+        ) from None
+    except GenerationError as exc:
+        code = str(exc)
+        status, message = {
+            "stale": (409, "Refresh your recommendations before requesting an explanation."),
+            "insufficient": (422, "No retrieved evidence supports this match."),
+            "invalid": (502, "The explanation could not be verified and was discarded."),
+            "limited": (429, "Gemini rate limit reached. Try again later."),
+            "timeout": (504, "Gemini timed out. Try again later."),
+            "unavailable": (
+                503,
+                "Gemini is unavailable. Check the backend configuration or try later.",
+            ),
+        }[code]
+        raise HTTPException(status, detail={"code": code, "message": message}) from None

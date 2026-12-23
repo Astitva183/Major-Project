@@ -1,6 +1,161 @@
-"""Planned hosted Gemini explanation generation, independent of ranking.
+"""Recompute a suggestion locally. Only public facts and match categories leave."""
 
-Input: existing ranked results and retrieved evidence. Output: supported statements
-with validated citations or explicit abstention. Requires backend-only credentials,
-versioned prompts, grounding checks and optional llm extra. Cannot assign scores.
-"""
+from backend.app.schemas.evidence import EvidenceRequest
+from backend.app.schemas.explanations import Claim, Explanation
+from backend.app.schemas.preview import MatchReason
+from backend.app.services import gemini
+from backend.app.services.evidence_corpus import EvidenceUnavailable
+from backend.app.services.graph_service import GRAPH_SCHEMA
+from backend.app.services.ranking.baseline import preview
+from backend.app.services.ranking.graph import preview_graph
+from backend.app.services.retrieval import retrieve
+from backend.app.services.skill_normalizer import map_skill
+
+LABELS = {
+    "interests": "interest",
+    "preferred_activities": "preferred activity",
+    "skills": "self-reported skill",
+    "subjects": "subject you studied",
+}
+
+
+def ranked_reasons(payload, state, snapshot):
+    if payload.strategy == "lexical":
+        result = preview(payload.profile, state.catalogue)
+        generation = result.generation
+        expected = snapshot.generation
+    else:
+        result = preview_graph(
+            payload.profile, state.catalogue, payload.strategy, state.embedding_path
+        )
+        generation = result.graph_generation
+        expected = f"{GRAPH_SCHEMA}:{snapshot.generation}"
+    if generation == expected == payload.generation:
+        for item in result.suggestions:
+            if item.occupation.occupation_id == payload.occupation_id:
+                if payload.strategy == "lexical":
+                    return item.interest_alignment + item.existing_preparation
+                return item.reasons
+    raise gemini.GenerationError("stale")
+
+
+def source_key(row):
+    return row.source_file, row.source_row, row.element_id, row.scale_id, row.value, row.date
+
+
+def supports(reason, fact):
+    if source_key(reason) != source_key(fact):
+        return False
+    if isinstance(reason, MatchReason):
+        return reason.source_field == fact.source_field and reason.fact_text == fact.text
+    return reason.node_name == fact.text
+
+
+def skill_context(profile, snapshot, facts):
+    reports = {}
+    for skill in profile.skills:
+        mapping = map_skill(skill.name, snapshot.skill_concepts)
+        if mapping.status == "exact":
+            reports.setdefault(mapping.canonical_element_id, set()).add(skill.possession)
+    claims = {}
+    for fact, passage in facts:
+        if passage.topic != "skills":
+            continue
+        status = reports.get(fact.element_id)
+        if status == {"does_not_have_skill"}:
+            kind = "reported_absence"
+            message = "You said you do not have this skill. It may be worth exploring."
+        elif status == {"has_skill"}:
+            kind = "reported_skill"
+            message = "You reported this skill. Your proficiency has not been verified."
+        else:
+            kind = "unknown"
+            message = "Your experience with this skill is unclear. No gap can be inferred."
+        claims.setdefault(kind, Claim(kind=kind, text=f"{fact.text} — {message}", citation=passage))
+    return list(claims.values())
+
+
+def compose(matches, title):
+    options = [
+        dict(reason_id=i, category=r.input_field, quote=f.text, citation=p.evidence_id)
+        for i, (r, f, p) in enumerate(matches)
+    ]
+    return {"career": title, "matches": options}
+
+
+def validate_claims(draft, matches):
+    claims = []
+    seen = set()
+    for choice in draft.claims:
+        i = choice.reason_id
+        if i in seen or not 0 <= i < len(matches):
+            raise gemini.GenerationError("invalid")
+        seen.add(i)
+        reason, fact, passage = matches[i]
+        alignment = reason.input_field in {"interests", "preferred_activities"}
+        focus = "interest" if alignment else "preparation"
+        if (
+            choice.focus != focus
+            or choice.quote != fact.text
+            or choice.citation != passage.evidence_id
+        ):
+            raise gemini.GenerationError("invalid")
+        method = reason.match_method if isinstance(reason, MatchReason) else reason.match
+        link = {
+            "semantic": "linked by meaning",
+            "explicit_alias": "matched through a wording variant",
+        }.get(method, "matched")
+        factor = "interest alignment" if alignment else "existing preparation"
+        text = (
+            f"Your {LABELS[reason.input_field]} “{reason.input_text}” was {link} to "
+            f"“{choice.quote}” in O*NET. This contributed to {factor}."
+        )
+        claims.append(Claim(kind="reason", text=text, citation=passage))
+    return claims
+
+
+def explain(payload, state):
+    settings = state.settings
+    if (
+        settings.llm_provider != "gemini"
+        or not settings.llm_model.strip()
+        or not settings.llm_api_key.get_secret_value().strip()
+    ):
+        raise gemini.GenerationError("unavailable")
+    snapshot = state.catalogue.snapshot()
+    reasons = ranked_reasons(payload, state, snapshot)
+    code = payload.occupation_id
+    facts = []
+    generations = set()
+    for topic in ("overview", "interests", "activities", "skills"):
+        result = retrieve(snapshot, state.chroma_path, code, EvidenceRequest(topic=topic, limit=6))
+        generations.add(result.index_generation)
+        if len(generations) != 1 or result.catalogue_generation != snapshot.generation:
+            raise EvidenceUnavailable()
+        for passage in result.passages:
+            if passage.occupation_id != code or passage.topic != topic:
+                raise EvidenceUnavailable()
+            for ref in passage.references:
+                for fact in snapshot.facts[code]:
+                    if (
+                        source_key(ref) == source_key(fact)
+                        and ref.source_field == fact.source_field
+                    ):
+                        facts.append((fact, passage))
+    matches = [
+        (r, f, p) for r in reasons for f, p in facts if r.contribution > 0 and supports(r, f)
+    ][:12]
+    if not matches:
+        raise gemini.GenerationError("insufficient")
+    context = compose(matches, matches[0][2].title)
+    draft = gemini.generate(settings, context)
+    claims = validate_claims(draft, matches)
+    claims.extend(skill_context(payload.profile, snapshot, facts))
+    return Explanation(
+        occupation_id=code,
+        generation=payload.generation,
+        index_generation=generations.pop(),
+        claims=claims,
+        source=snapshot.source,
+        attribution=snapshot.attribution,
+    )

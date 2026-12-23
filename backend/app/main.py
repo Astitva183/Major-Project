@@ -30,6 +30,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version="0.1.0",
         lifespan=lifespan,
     )
+    application.state.settings = settings
     application.state.catalogue = CatalogueRepository(settings.catalogue_path)
     application.state.embedding_path = settings.embedding_path
     application.state.chroma_path = settings.chroma_path

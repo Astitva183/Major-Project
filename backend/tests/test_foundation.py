@@ -74,6 +74,7 @@ def test_only_implemented_routes_registered(client):
         "/careers/{occupation_id}/evidence",
         "/recommendations/preview",
         "/recommendations/graph",
+        "/recommendations/explain",
         "/skills/normalize",
     }
     assert client.post("/recommendations", json=minimal_profile()).status_code == 404
