@@ -1,12 +1,35 @@
 # Dataset decision record · 23 December 2026
 
-**Decision for the supervisor.** Keep the approved-study route as the primary design. Pursue SCIBS for a separate ordinal interest study and ask the KGIMCS authors for documentation first. No participant records were obtained. A documented download location alone cannot establish model-training or publication permission.
+**Decision for the supervisor.** Keep the approved-study route as the primary design. Pursue SCIBS for a separate ordinal interest study and ask the KGIMCS authors for documentation first. The supplied private archive is present. Reuse authorization remains unverified.
 
 ## What the sources establish
 
 [The SCIBS paper, sections 2–3 and Data Availability](https://www.mdpi.com/2079-3200/12/7/63) describes 292 college students rating their interest in 82 jobs on a five-point scale. It points to [data and dictionaries](https://osf.io/59qm2/), [questionnaire](https://osf.io/fjt6m/) and a [job crosswalk](https://osf.io/6dby2/). The separate JSR sample of 300 rated skill demands. Never join JSR respondents to SCIBS students by row or treat perceived job demands as student possession.
 
-OSF page access failed and two metadata API requests timed out. Public availability is author-reported. File contents, version, licence, access restrictions and permitted secondary uses remain unverified. The paper's O*NET CC BY attribution applies to occupational data. Request repository terms, codebook, deidentification details and institutional clearance for reuse before opening participant files.
+### SCIBS reuse decision after local inspection
+
+The supplied DataCite JSON identifies OSF component 59qm2 by URL, publisher
+OSF, title “Data Files and Dictionaries” and parent 68xb9. Its rightsList is
+empty. No separate licence, institutional decision or author grant was found
+in the supplied materials. The [paper's data availability statement](https://www.mdpi.com/2079-3200/12/7/63)
+identifies the repository and attributes CC BY 4.0 to O*NET. That statement
+does not document equivalent terms for SCIBS participant records. Attempts
+to retrieve the component and parent licence metadata were inconclusive
+(timeout and HTTP 500). Missing metadata establishes neither permission nor
+a prohibition.
+
+**Decision: hold participant inspection, training and evaluation.** Obtain
+applicable repository terms or written permission covering this release,
+deidentified model development, held-out evaluation and aggregate thesis
+publication. Record the institutional review or exemption decision, handling
+and retention conditions and any required attribution. Confirm respondent
+uniqueness, coding and missing values with the steward. Only documentation
+was inspected. The reported 292 students remain unverified against the CSV.
+
+The [SCIBS procedure](scibs.md) now implements a separate numerical ordinal
+workflow. The codebook confirms 82 individual five-level interest variables
+and six SVI features. The initial crosswalk audit needs independent reviewers
+before preparation. The original design considerations follow.
 
 - **Inputs.** Self-concepts in maths, science, spatial skills, English, foreign language and athletics are possible numeric predictors. They do not establish possession or proficiency. Exclude stereotypes, demographics and spatial test scores from the proposed predictor set. Exclude all job-interest answers and any composites derived from them.
 - **Target.** Preserve the ordinal ratings. If approved, predict relative interest within the surveyed list using a preregistered graded NDCG gain, with missing answers masked. Item-level columns and coding must first be verified. Composite scores alone cannot support this analysis. No automatic conversion to binary exploration responses.

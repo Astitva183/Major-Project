@@ -1,5 +1,30 @@
 # Implementation verification
 
+## SCIBS integration — 2026-12-23
+
+- 402 backend tests passed in 6.44 s. Ruff check and format check passed
+  across 149 Python files. TypeScript and the production Vite build passed.
+- All three offline Chrome suites passed with Gemini disabled, including
+  commerce, engineering, nursing, résumé review, saved progress, feedback,
+  consent withdrawal and account deletion on a disposable database.
+- Offline smoke reproduced 39 preview orders on 13 fictional inputs and
+  verified 10,908 evidence passages, 10,050 graph entities and 251,592
+  relationships. No live database or provider call was needed.
+- Documentation-only mapping checked all 82 interest variables against the
+  pinned comparison and catalogue. The projected public training graph had
+  1,142 nodes and 39,540 undirected edges. All 48 proposed distinct codes
+  have edges. The 34 exclusions include eight shared-code entries. The private
+  audit digest was `1e0733324fb04885ed52938caad70b83f5cdd84567a3b45f604d62d86fbff05f`.
+- Preparation stopped at the missing authorization gate with exit 1. Only
+  the mapping, blank review and approval schema were written privately.
+  Fourteen software tests checked approval failure, review agreement,
+  numeric validation, split reproducibility, train-only scaling, ordinal
+  masking and order, scoring, report serialization and the final-use lock.
+  The numerical grid test disabled neural optimizer updates. Temporary fixture
+  reports establish no scientific result. No participant count, distribution,
+  trained weight, interest-prediction score or comparison chart from SCIBS
+  is available.
+
 ## Application audit and review readiness — 2026-12-23
 
 Checks on Apple Silicon with Python 3.12.16 and Node 26.15.0. These are

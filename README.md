@@ -173,6 +173,12 @@ Run `python -m evaluation.verify --smoke` with the local catalogue, MiniLM
 and Chroma artifacts for integrity checks. No participant relevance results
 or trained model scores are claimed.
 
+## SCIBS ordinal interest research
+
+See [the separate offline workflow](evaluation/scibs.md) for the 82-item
+occupation mapping, review gate, numeric predictors and sealed evaluation.
+Participant reuse remains unverified. No SCIBS model serves the application.
+
 ## Learned ranking research: GCN and GMF
 
 Offline PyTorch/PyG model architectures, explicit-label data validation,

@@ -1,5 +1,16 @@
 # Milestone: GCN, GMF and weighted fusion (offline research)
 
+## Separate SCIBS ordinal pipeline
+
+[Protocol and gated commands](../evaluation/scibs.md) cover the adapted
+numeric GCN and GMF, validation-selected fusion, mean and ridge baselines,
+independent student splits, bootstrap reporting and private charts. Only
+documentation and software fixtures have been checked. No permissioned
+participant fit or SCIBS test metrics exist. The binary workflow below
+remains separate.
+
+## Binary student exploration study
+
 See the [external data decision](../evaluation/acquisition.md) before
 adapting the feature encoder or loss. SCIBS interest ratings and KGIMCS
 interactions cannot enter the current binary importer as-is.

@@ -1,5 +1,14 @@
 # Implementation status
 
+## SCIBS integration — 2026-12-23
+
+Implemented [offline ordinal interest prediction](../evaluation/scibs.md).
+Checked the supplied codebook and comparison against O*NET 31.0. Of 82 jobs,
+48 remain provisional and 34 were excluded. No participant CSV was opened.
+The [reuse decision](../evaluation/acquisition.md) and independent mapping
+review block real preparation, fitting and held-out evaluation. No application
+routes, recommendation strategies or binary study behavior changed.
+
 ## Application audit and review readiness — 2026-12-23
 
 Ready for a supervised local demonstration. Start at [the walkthrough](professor_demo.md).
