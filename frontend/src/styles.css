@@ -11,6 +11,13 @@
   max-width: 1000px;
   margin: 0 auto;
 }
+.strategy-picker {
+  margin-bottom: 24px;
+}
+.strategy-picker select {
+  max-width: 380px;
+  margin-top: 6px;
+}
 .career-page h1 {
   max-width: none;
   overflow-wrap: anywhere;

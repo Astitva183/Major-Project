@@ -50,3 +50,7 @@ The offline graph builder consumes a verified catalogue snapshot and preserves s
 ## Canonical skill mapping
 
 The verified catalogue index also retains unique canonical skill labels and IDs. The stateless skill lookup API returns exact mappings or unresolved candidate suggestions; no student profile storage, ranking changes or external models. See [skill mapping](skill_normalization.md).
+
+## Graph and semantic exploration
+
+A separate explicit ranking endpoint traverses the same validated graph as the Neo4j importer. Optional local Sentence Transformer concept retrieval supplies semantic candidates through a versioned embedding index; graph paths and source rows explain counted contributions. No learned model, external generation, profile storage or fallback. See [semantic graph contract](semantic_graph_recommendations.md).

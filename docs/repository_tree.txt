@@ -28,6 +28,7 @@ Career Recommendation System/
 |   |   |   |-- careers.py
 |   |   |   |-- common.py
 |   |   |   |-- feedback.py
+|   |   |   |-- graph_preview.py
 |   |   |   |-- profiles.py
 |   |   |   |-- preview.py
 |   |   |   `-- recommendations.py
@@ -35,9 +36,11 @@ Career Recommendation System/
 |   |   |   |-- ranking/
 |   |   |   |   |-- __init__.py
 |   |   |   |   |-- baseline.py
+|   |   |   |   |-- graph.py
 |   |   |   |   |-- learned.py
 |   |   |   |   `-- router.py
 |   |   |   |-- __init__.py
+|   |   |   |-- embeddings.py
 |   |   |   |-- explanations.py
 |   |   |   |-- gap_service.py
 |   |   |   |-- graph_service.py
@@ -53,8 +56,10 @@ Career Recommendation System/
 |   |   |-- fixtures/
 |   |   |   |-- README.md
 |   |   |   `-- onet31_synthetic.json
+|   |   |-- test_embeddings.py
 |   |   |-- test_foundation.py
 |   |   |-- test_graph.py
+|   |   |-- test_graph_ranking.py
 |   |   |-- test_careers.py
 |   |   |-- test_import_onet.py
 |   |   `-- test_recommendations.py
@@ -87,6 +92,7 @@ Career Recommendation System/
 |   |-- recommendation_preview.md
 |   |-- repository_tree.txt
 |   |-- reuse.md
+|   |-- semantic_graph_recommendations.md
 |   |-- skill_normalization.md
 |   `-- verification.md
 |-- evaluation/
@@ -106,6 +112,7 @@ Career Recommendation System/
 |   |-- src/
 |   |   |-- api/
 |   |   |   |-- careers.ts
+|   |   |   |-- graphRecommendations.ts
 |   |   |   |-- careerTypes.ts
 |   |   |   |-- client.ts
 |   |   |   |-- recommendations.ts
@@ -117,6 +124,7 @@ Career Recommendation System/
 |   |   |   `-- UpcomingPage.tsx
 |   |   |-- pages/
 |   |   |   |-- CareerBrowsePage.tsx
+|   |   |   |-- GraphResultsPage.tsx
 |   |   |   |-- LearningPlanPage.tsx
 |   |   |   |-- ProfilePage.tsx
 |   |   |   `-- ResultsPage.tsx

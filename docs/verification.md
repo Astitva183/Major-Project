@@ -1,5 +1,42 @@
 # Implementation verification
 
+## Semantic embeddings and graph exploration — 2026-12-23
+
+- **192 backend tests passed** with one non-failing pytest plugin deprecation
+  warning. The seven embedding tests also passed after restricting the index
+  to concept labels; unit/integration tests inject deterministic fixture vectors
+  only to check artifact integrity, cosine/ranking plumbing and API boundaries.
+- Full official O*NET 31.0 archive downloaded on 2026-12-23 and matched
+  the pinned SHA-256. Import retained 1,016 occupations. Real graph dry run
+  built **10,050 nodes and 251,592 edges**, matching all six imported
+  relationship-table counts. No live Neo4j server was contacted.
+- Real CPU model smoke: Sentence Transformers 6.3.0, PyTorch 2.10.0+cpu,
+  NumPy 2.3.5, Transformers 5.27.1, Linux Python 3.12.16.
+  Downloaded the pinned all-MiniLM-L6-v2 revision, reloaded with
+  local-files-only, generated valid normalized vectors, built and reloaded
+  the complete **126 × 384** concept index with manifest/checksum checks.
+  Generation: catalogue `9cbedaf6d58a7e1df82a9f61e0416ccbfb9197aaf99f3dbad4695c2ac515b5bd`.
+  Vectors SHA-256: `15f36c7d0557369ad5f40980de43b9fbdfbf239dee80229eb3ebaacbae01cb96`.
+- Compared graph and semantic-graph rankers on five fictional interest inputs.
+  All 48 returned graph reasons were checked against original catalogue
+  source file and row. Agriculture and animal care produced plausible
+  source-supported suggestions in both modes. Patient care changed from
+  no results to Health Care Service-linked occupations including Registered
+  Nurses; illustration changed from no results to broad Artistic matches
+  (some weakly related). Computer programming remained insufficient in both
+  graph modes. These are qualitative smoke checks, not an independent
+  relevance or suitability evaluation. Advanced/licensed careers remain
+  without entry-eligibility checks.
+- Browser UI: explicit strategy selection, graph reasons and unavailable-model
+  recovery implemented. TypeScript and Vite production build passed with
+  Node 24.24.0. Live Chromium verification was attempted but the local
+  executable was missing and its replacement download returned HTTP 403.
+  No browser interaction/visual verification claim.
+- Ruff lint/format checks passed. No source data, model weights, generated
+  index, build output, or student records tracked. Existing lexical baseline
+  remains unchanged. No GCN/GMF training, Chroma index or hosted LLM call.
+
+
 ## Canonical skill normalization — 2026-12-23
 
 - **176 backend tests passed**, including eight new skill mapping tests:

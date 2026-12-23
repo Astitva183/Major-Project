@@ -6,6 +6,8 @@ import {
 } from "../api/recommendations";
 import type { StudentProfile } from "../api/types";
 import { SourceNote } from "../components/SourceNote";
+import { GraphResultsPage } from "./GraphResultsPage";
+import type { GraphStrategy } from "../api/graphRecommendations";
 
 const inputLabels = {
   interests: "Interest",
@@ -81,7 +83,7 @@ function Reasons({
   );
 }
 
-export function ResultsPage({ profile }: { profile: StudentProfile | null }) {
+function LexicalResultsPage({ profile }: { profile: StudentProfile | null }) {
   const [loaded, setLoaded] = useState<{
     profile: StudentProfile;
     data?: RecommendationPreview;
@@ -263,5 +265,44 @@ export function ResultsPage({ profile }: { profile: StudentProfile | null }) {
         </>
       ) : null}
     </section>
+  );
+}
+
+export function ResultsPage({ profile }: { profile: StudentProfile | null }) {
+  const [strategy, setStrategy] = useState<"lexical" | GraphStrategy>(
+    "lexical",
+  );
+  return (
+    <>
+      <div className="career-page strategy-picker">
+        <label htmlFor="recommendation-strategy">
+          <strong>Recommendation method</strong>
+        </label>
+        <select
+          id="recommendation-strategy"
+          value={strategy}
+          onChange={(event) => {
+            const next = event.target.value;
+            if (
+              next === "lexical" ||
+              next === "graph" ||
+              next === "semantic_graph"
+            )
+              setStrategy(next);
+          }}
+        >
+          <option value="lexical">Lexical matching (baseline)</option>
+          <option value="graph">Graph matching</option>
+          <option value="semantic_graph">
+            Semantic graph matching (local model)
+          </option>
+        </select>
+      </div>
+      {strategy === "lexical" ? (
+        <LexicalResultsPage profile={profile} />
+      ) : (
+        <GraphResultsPage key={strategy} profile={profile} strategy={strategy} />
+      )}
+    </>
   );
 }

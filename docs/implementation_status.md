@@ -10,7 +10,8 @@ Implemented deterministic occupational graph construction and a dry-run CLI
 over the verified catalogue, plus an opt-in Neo4j importer and explicit-generation
 query helper. Source observations, missingness and versioned IDs are preserved.
 No application route, ranking, student storage, model or frontend change.
-Real Neo4j import and full-release graph counts are **not yet verified**; see
+Full-release graph counts are now verified (10,050 entities and 251,592
+relationships); live Neo4j import remains **not yet verified**. See
 [graph schema and instructions](knowledge_graph.md).
 
 ## Canonical skill mapping milestone — 2026-12-23
@@ -20,6 +21,16 @@ skill concepts. Unique exact labels map to canonical IDs; ambiguous and
 approximate matches require review. This is a conservative lexical baseline,
 not embedding-based semantic matching or skill assessment. The existing
 profile and ranking features are unchanged. See [contract and limits](skill_normalization.md).
+
+## Semantic graph recommendation milestone — 2026-12-23
+
+Added `POST /recommendations/graph`, with explicit graph and semantic_graph
+strategies, independent of lexical preview. Both traverse validated occupational
+graph edges and return source-linked factor traces; semantic mode requires a
+pinned local Sentence Transformer index and refuses missing or stale artifacts.
+The frontend offers all three strategies and shows actual graph reasons.
+No learned GCN/GMF, student interaction labels or suitability claims. See
+[setup, formula and limits](semantic_graph_recommendations.md).
 
 ## Provisional product assumptions
 
@@ -48,8 +59,8 @@ profile and ranking features are unchanged. See [contract and limits](skill_norm
 
 - Non-US coverage validation and local educational/entry mapping; O*NET 31.0 occupational import itself is implemented.
 - SQLite profile/feedback persistence, consent, authentication, retention and deletion.
-- Live Neo4j integration verification; evaluated semantic skill mapping and graph-backed ranking.
-- Embeddings, Chroma indexing/retrieval, evidence refresh and citations.
+- Live Neo4j integration verification, evaluated semantic skill mapping and learned ranking.
+- Chroma evidence indexing/retrieval, evidence refresh and citations; semantic ranking quality validation.
 - Independent baseline relevance evaluation, GCN, GMF, fusion, learned routing and model artifacts.
 - Suitable student–career labels and independent model evaluation.
 - Hosted Gemini grounded explanations, verified resources and learning plans.

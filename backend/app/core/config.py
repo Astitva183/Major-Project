@@ -24,11 +24,17 @@ class Settings(BaseSettings):
     profile_db_path: Path = Path("storage/profiles.sqlite3")
     chroma_path: Path = Path("storage/chroma")
     model_manifest_path: Path = Path("artifacts/model_manifest.json")
+    embedding_path: Path = Path("storage/graph_embeddings")
     catalogue_path: Path = Path("data/processed/onet-31.0")
     allowed_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
     @field_validator(
-        "profile_db_path", "chroma_path", "model_manifest_path", "catalogue_path", mode="before"
+        "profile_db_path",
+        "chroma_path",
+        "model_manifest_path",
+        "catalogue_path",
+        "embedding_path",
+        mode="before",
     )
     @classmethod
     def resolve_local_path(cls, value: str | Path) -> Path:

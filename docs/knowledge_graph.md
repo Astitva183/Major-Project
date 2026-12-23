@@ -108,5 +108,5 @@ catalogue generation and occupation ID; it does not silently use stale data.
 ## Verification boundary
 
 The automated tests use a synthetic catalogue and mock the Neo4j driver
-transaction interface. A real database import and full-release graph counts
-must be verified locally before marking the graph integration complete.
+transaction interface. The full-release dry run on 2026-12-23 verified 10,050 entity nodes and 251,592
+relationships. A real Neo4j database import still needs verification.

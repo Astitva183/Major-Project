@@ -31,6 +31,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     application.state.catalogue = CatalogueRepository(settings.catalogue_path)
+    application.state.embedding_path = settings.embedding_path
     application.add_middleware(
         CORSMiddleware,
         allow_origins=settings.allowed_origins,

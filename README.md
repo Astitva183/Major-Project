@@ -139,8 +139,12 @@ For a presentation, use the [three-minute professor demo](docs/professor_demo.md
 
 ## Occupational knowledge graph
 
-After importing the catalogue, run `python -m scripts.build_graph` to preview the graph schema and counts without a database. The optional Neo4j import and inspection commands are in [the graph guide](docs/knowledge_graph.md). Live database and full-release graph verification remain pending; existing application startup and ranking are unchanged.
+After importing the catalogue, run `python -m scripts.build_graph` to preview the graph schema and counts without a database. The optional Neo4j import and inspection commands are in [the graph guide](docs/knowledge_graph.md). Full-release graph construction has been verified; live database import remains pending; existing application startup and ranking are unchanged.
 
 ## Canonical skill lookup
 
 `POST /skills/normalize` returns source-backed exact skill element IDs or optional lexical suggestions for review. It does not modify profiles, infer possession, or affect existing recommendation scores. See [the skill mapping guide](docs/skill_normalization.md).
+
+## Graph and semantic career exploration
+
+`POST /recommendations/graph` adds explicit graph-only and semantic graph strategies while preserving the existing lexical preview. See [setup and ranking contract](docs/semantic_graph_recommendations.md) for the local pinned encoder, index build and actual graph reasons. Choose a method in the Career exploration page; the lexical baseline remains the default.
