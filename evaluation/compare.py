@@ -179,24 +179,58 @@ def evaluate(records, methods, catalogue_size):
     return report
 
 
+def contrast_table(data):
+    rows = ["", "| Paired NDCG@5 difference | n | Mean | 95% CI |", "|---|---|---|---|"]
+    contrasts = {
+        f"{name} minus train_item_rate": result["paired_ndcg@5_minus_prior"]
+        for name, result in data["methods"].items()
+        if name != "train_item_rate"
+    }
+    for name, estimate in (data["paired_ablation_ndcg@5"] | contrasts).items():
+        bounds = estimate["ci95"]
+        ci = f"[{bounds[0]:.4f}, {bounds[1]:.4f}]" if bounds else "Unavailable"
+        rows.append(f"| {name} | {estimate['n']} | {estimate['mean']:.4f} | {ci} |")
+    return rows
+
+
 def table(report):
-    out = ["# Ranking on reviewed candidates", f"Split: {report['split']}"]
+    split = report["split"]
+    dataset = report["dataset"]
+    missing = dataset["missing"][split]
+    out = [
+        "# Ranking on reviewed candidates",
+        "",
+        f"{split} · {dataset['panel_size']} panel careers · "
+        f"{missing['skip']} skipped · {missing['unsure']} unsure",
+        "",
+        f"Dataset SHA-256 `{dataset['dataset_sha256']}`",
+        "",
+        "Equal weight per student, including abstentions. Paired intervals use "
+        "whole-student percentile bootstrap resampling.",
+    ]
+    excluded = dataset["excluded_by_reason"]
+    if excluded is not None:
+        out += ["", "## Study exclusions", "", "| Reason | Students |", "|---|---|"]
+        out += [f"| {key} | {value} |" for key, value in excluded.items()]
     for group, data in report["cohorts"].items():
         out.extend(["", f"## {group} (n={data['students']})", ""])
+        out += [f"{data['judgments']} judgments across {data['distinct_candidates']} careers", ""]
         keys = [f"{metric}@{k}" for k in KS for metric in ("precision", "recall", "ndcg")] + [
             "mrr",
             "abstention",
         ]
         out += [
-            "| method | " + " | ".join(keys) + " | catalogue@10 | median ms |",
-            "|" + "---|" * (len(keys) + 3),
+            "| method | " + " | ".join(keys) + " | catalogue@10 | median ms | p95 ms |",
+            "|" + "---|" * (len(keys) + 4),
         ]
         for name, result in data["methods"].items():
             nums = [result["metrics"][key]["mean"] for key in keys] + [
                 result["coverage"][10]["catalogue"],
                 result["median_ms"],
+                result["p95_ms"],
             ]
             out.append("| " + name + " | " + " | ".join(f"{x:.4f}" for x in nums) + " |")
+        out.extend(contrast_table(data))
         out.extend(["", "NDCG@5 · each block represents approximately 0.02", "", "```text"])
         for name, result in data["methods"].items():
             value = result["metrics"]["ndcg@5"]["mean"]

@@ -1,5 +1,15 @@
 # Implementation status
 
+## Independent evaluation safeguards — 2026-12-23
+
+[Protocol v2](../evaluation/protocol.md) adds reproducible SOC panel selection,
+separate consent fields, steward exclusion totals and split-level missingness
+checks. Ranking reports display paired differences and intervals. A frozen
+review registry checks question families and complete case returns. No
+production ranking or account changes. [Verification](verification.md) covers
+software only. Next step is supervisor review of dataset rights, ethics and
+a separate feasibility pilot before any confirmatory study.
+
 ## Independent evaluation infrastructure — 2026-12-23
 
 Implemented a separate offline comparison of seven ranking methods, paired

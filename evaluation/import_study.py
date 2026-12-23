@@ -6,40 +6,20 @@ import json
 import tempfile
 from pathlib import Path
 
-from backend.app.core.config import PROJECT_ROOT, get_settings
+from backend.app.core.config import get_settings
 from backend.app.repositories.catalogue import CatalogueRepository
 from backend.app.schemas.profiles import StudentProfile
 from backend.app.services.ranking.baseline import profile_inputs
+from evaluation.panel import private_folder, read, require, select
 from ml.prepare_dataset import (
     SPLITS,
     StudentRecord,
     StudyManifest,
     load_dataset,
-    root_path,
     serialized,
     sha256,
+    split_for,
 )
-
-TEMPLATES = Path(__file__).parent / "templates"
-
-
-def require(condition):
-    if not condition:
-        raise ValueError("Study contract not satisfied")
-
-
-def read(folder, name):
-    with (folder / name).open(encoding="utf-8", newline="") as stream:
-        reader = csv.DictReader(stream)
-        require(reader.fieldnames == (TEMPLATES / name).read_text().strip().split(","))
-        for row in reader:
-            require(None not in row and all(row.values()))
-            yield row
-
-
-def split_for(student_id):
-    bucket = int(sha256(("career-study-v1/" + student_id).encode())[:8], 16) % 100
-    return "train" if bucket < 70 else "validation" if bucket < 85 else "test"
 
 
 def collect(folder, panel):
@@ -48,7 +28,10 @@ def collect(folder, panel):
         uid = row["student_id"]
         require(
             uid not in people
-            and row["adult_undergraduate"] == row["research_consent"] == "yes"
+            and row["adult_undergraduate"]
+            == row["research_consent"]
+            == row["model_evaluation_consent"]
+            == "yes"
             and row["split"] == split_for(uid)
         )
         profile = StudentProfile.model_validate_json(row["profile_json"])
@@ -69,6 +52,7 @@ def collect(folder, panel):
         )
         answers[code] = row["response"]
     groups = {s: [] for s in SPLITS}
+    missing = {s: {"skip": 0, "unsure": 0} for s in SPLITS}
     for uid, (profile, answers) in sorted(people.items()):
         require(set(answers) == set(panel))
         judgments = [
@@ -78,13 +62,17 @@ def collect(folder, panel):
         ]
         require(len(judgments) >= 10)
         split = split_for(uid)
+        for value in answers.values():
+            if value in missing[split]:
+                missing[split][value] += 1
         groups[split].append(
             StudentRecord(student_id=uid, split=split, profile=profile, judgments=judgments)
         )
-    return groups
+    return groups, missing
 
 
 def export(folder, snapshot):
+    require(not (folder / "approval.json").is_symlink())
     approval = json.loads((folder / "approval.json").read_bytes())
     panel = approval.pop("panel")
     ref = approval.pop("approval_reference")
@@ -93,15 +81,15 @@ def export(folder, snapshot):
         and ref.strip()
         and isinstance(panel, list)
         and 10 <= len(panel) == len(set(panel))
-        and set(panel) <= set(snapshot.offsets)
+        and sorted(panel) == select(folder, snapshot)
     )
     require(isinstance(approval["source"], str) and len(approval["source"].strip()) >= 10)
     approval["source"] = (
         ref + " / panel " + sha256(json.dumps(sorted(panel)).encode()) + " / " + approval["source"]
     )
-    StudyManifest(**approval, schema_version="student-career-judgment-v1", dataset_sha256="0" * 64)
     require(approval["catalogue_generation"] == snapshot.generation)
-    groups = collect(folder, panel)
+    groups, missing = collect(folder, panel)
+    exclusions = approval.pop("excluded_by_reason")
     output = folder / "release"
     require(not output.exists())
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
@@ -117,6 +105,10 @@ def export(folder, snapshot):
                 **approval,
                 schema_version="student-career-judgment-v1",
                 development_only=development,
+                panel=sorted(panel),
+                screening_sha256=sha256((folder / "screening.csv").read_bytes()),
+                missing={s: v for s, v in missing.items() if not development or s != "test"},
+                excluded_by_reason=None if development else exclusions,
                 release_sha256=sha256(serialized(groups)),
                 dataset_sha256=sha256(payload),
             )
@@ -135,11 +127,7 @@ def main():
     parser.add_argument("folder")
     args = parser.parse_args()
     try:
-        folder = root_path(args.folder)
-        require(
-            folder.is_relative_to(PROJECT_ROOT / "private")
-            or not folder.is_relative_to(PROJECT_ROOT)
-        )
+        folder = private_folder(args.folder)
         export(folder, CatalogueRepository(get_settings().catalogue_path).snapshot())
     except (OSError, ValueError, KeyError, TypeError, csv.Error):
         parser.error("Import rejected. Check location, approval, consent, splits and judgments.")

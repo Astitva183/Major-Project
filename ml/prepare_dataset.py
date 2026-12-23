@@ -4,7 +4,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, ValidationError, field_validator
 
@@ -36,7 +36,28 @@ class StudentRecord(Contract):
     judgments: list[Judgment] = Field(min_length=2, max_length=10000)
 
 
+Count = Annotated[int, Field(ge=0)]
+
+
+class Missing(Contract):
+    skip: Count
+    unsure: Count
+
+
+class Exclusions(Contract):
+    ineligible: Count
+    declined_or_withdrawn: Count
+    incomplete: Count
+    insufficient_inputs: Count
+    insufficient_judgments: Count
+    single_class: Count
+
+
 class StudyManifest(Contract):
+    panel: list[str] | None = None
+    screening_sha256: str | None = Field(None, pattern=r"^[0-9a-f]{64}$")
+    missing: dict[str, Missing] | None = None
+    excluded_by_reason: Exclusions | None = None
     schema_version: Literal["student-career-judgment-v1"]
     dataset_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     catalogue_generation: str = Field(pattern=r"^[0-9a-f]{64}$")
@@ -68,6 +89,41 @@ def root_path(value):
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def split_for(student_id):
+    bucket = int(sha256(("career-study-v1/" + student_id).encode())[:8], 16) % 100
+    return "train" if bucket < 70 else "validation" if bucket < 85 else "test"
+
+
+def validate_release(study, groups, known):
+    from backend.app.services.ranking.baseline import profile_inputs
+
+    panel = set(study.panel or [])
+    if (
+        not study.screening_sha256
+        or len(panel) < 10
+        or sorted(panel) != study.panel
+        or not panel <= known
+        or len({code[:2] for code in panel}) != len(panel)
+        or set(study.missing or {}) != set(groups)
+        or (study.excluded_by_reason is None) != study.development_only
+    ):
+        raise DataError("Missing or incompatible study screening metadata")
+    for split, rows in groups.items():
+        missing = study.missing[split]
+        slots = missing.skip + missing.unsure
+        for row in rows:
+            if (
+                split_for(row.student_id) != split
+                or len(row.judgments) < 10
+                or not profile_inputs(row.profile)[0]
+                or any(j.occupation_id not in panel for j in row.judgments)
+            ):
+                raise DataError("Frozen assignment, profile or panel mismatch")
+            slots += len(row.judgments)
+        if slots != len(rows) * len(panel):
+            raise DataError("Judged and missing counts do not reconcile")
 
 
 def load_dataset(
@@ -113,6 +169,8 @@ def load_dataset(
         groups[record.split].append(record)
     if any(not groups[split] for split in splits):
         raise DataError("Required splits must all contain distinct students")
+    if study.release_sha256:
+        validate_release(study, groups, known)
     train_items = {j.occupation_id for record in groups["train"] for j in record.judgments}
     for split in splits[1:]:
         evaluated = {j.occupation_id for record in groups[split] for j in record.judgments}
@@ -129,7 +187,12 @@ def development_summary(study, groups):
     dev = {s: groups[s] for s in SPLITS[:2]}
     return summarize(
         study.model_copy(
-            update={"development_only": True, "dataset_sha256": sha256(serialized(dev))}
+            update={
+                "development_only": True,
+                "dataset_sha256": sha256(serialized(dev)),
+                "excluded_by_reason": None,
+                "missing": {s: study.missing[s] for s in dev} if study.missing else None,
+            }
         ),
         dev,
     )
@@ -138,6 +201,11 @@ def development_summary(study, groups):
 def summarize(study, groups):
     return {
         "schema": DATA_SCHEMA,
+        "release_sha256": study.release_sha256,
+        "panel_size": len(study.panel) if study.panel else None,
+        "screening_sha256": study.screening_sha256,
+        "missing": study.model_dump()["missing"],
+        "excluded_by_reason": study.model_dump()["excluded_by_reason"],
         "study_sha256": sha256(study.model_dump_json().encode()),
         "dataset_sha256": study.dataset_sha256,
         "catalogue_generation": study.catalogue_generation,

@@ -61,7 +61,11 @@ label collection and split strategy before fitting. The data steward should
 keep the test labels under independent control. Use the [steward import and evaluation protocol](../evaluation/protocol.md).
 Training now requires a separate development-only export containing train and
 validation. The full sealed release stays with the evaluator. Each manifest
-includes development_only and release_sha256. A fingerprint of the study,
+includes development_only and release_sha256. Protocol v2 also requires the
+screened panel, screening digest and split-level skip and unsure totals.
+Only the steward receives test counts and overall exclusion totals. Previous
+exports cannot establish the two separate consent decisions. Reimport from
+approved sources before fitting. A fingerprint of the study,
 development payload and split membership binds frozen checkpoints to this
 release. Earlier combined files can be inspected with ml.prepare_dataset
 but cannot be used directly for fitting. Access controls remain operational.

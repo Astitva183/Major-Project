@@ -6,5 +6,13 @@
   "permissions_confirmed": false,
   "deidentified_confirmed": false,
   "independent_splits_confirmed": false,
+  "excluded_by_reason": {
+    "ineligible": null,
+    "declined_or_withdrawn": null,
+    "incomplete": null,
+    "insufficient_inputs": null,
+    "insufficient_judgments": null,
+    "single_class": null
+  },
   "panel": []
 }

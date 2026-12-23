@@ -10,6 +10,12 @@ Obtain research approval first. Use a frozen, independently authored set of non-
 4. For each displayed claim in order, verify citation correctness against the referenced occupation, exact excerpt, field, row, scale and date. Mark support true only when the full statement follows from the source, profile and ranking trace. Inferred proficiency, unsupported eligibility, treating omissions as gaps or inventing causality fail. A mismatched canonical citation automatically fails correctness and grounded support. Check self-report wording separately from occupational evidence.
 5. Rate **usefulness** (1 misleading or unusable, 3 relevant but incomplete, 5 helps the student decide what to explore) and **clarity** (1 confusing, 3 understandable with effort, 5 plain, unambiguous and appropriately qualified). Use 2 or 4 for intermediate cases. These reviewer ratings cannot establish student comprehension. Collect student comprehension outcomes in a separately approved study.
 
+## Freeze the case registry
+
+Before running either system, the steward creates a separate private JSONL registry per mode. Inspect the blank schemas with `python -m evaluation.review retrieval --registry-schema` and the corresponding explanation command. Give each case a unique case_id, occupation_id, split (validation or test) and family code. Group paraphrases and related variants together. For retrieval add topic and query. For explanations add context_sha256, the lowercase SHA-256 of the exact archived non-personal input and trace file before generation. Copy that digest into the review record. Verify archive contents independently.
+
+Register each registry file's SHA-256 with the supervisor before scoring. Use the recorded digests for the variables below. Only the steward runs the evaluator with the full registry, including for validation. Release only aggregate validation findings for tuning. Preserve test materials until sign-off. The evaluator rejects file changes, duplicate tasks, declared families crossing splits and missing, extra or changed cases. It cannot detect misclassified paraphrases, validate the archive itself or prevent a custodian replacing both file and digest.
+
 ## Machine-readable return
 
 Generate the exact JSON schemas with `python -m evaluation.review retrieval --schema` and `python -m evaluation.review explanation --schema`. Use one JSON object per line per mode. Each needs case_id, occupation_id and two distinct reviewers. A Decision contains the booleans first and second. Supply adjudicated only for disagreements. Retain adjudicator identity and justification outside the export.
@@ -21,6 +27,6 @@ Generate the exact JSON schemas with `python -m evaluation.review retrieval --sc
 Run only after sign-off. Replace the version variables with the registered retriever and generator/prompt revisions.
 
 ```bash
-python -m evaluation.review retrieval --approved-independent-review --reviews private/retrieval.jsonl --system-version "$RETRIEVER_VERSION" --output evaluation/results/retrieval
-python -m evaluation.review explanation --approved-independent-review --reviews private/explanation.jsonl --system-version "$GENERATOR_VERSION" --output evaluation/results/explanations
+python -m evaluation.review retrieval --registry private/questions.jsonl --registry-sha256 "$QUESTION_HASH" --split test --approved-independent-review --reviews private/retrieval.jsonl --system-version "$RETRIEVER_VERSION" --output evaluation/results/retrieval
+python -m evaluation.review explanation --registry private/contexts.jsonl --registry-sha256 "$CONTEXT_HASH" --split test --approved-independent-review --reviews private/explanation.jsonl --system-version "$GENERATOR_VERSION" --output evaluation/results/explanations
 ```

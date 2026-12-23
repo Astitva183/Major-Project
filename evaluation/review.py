@@ -9,6 +9,7 @@ from pydantic import Field
 
 from backend.app.core.config import PROJECT_ROOT, get_settings
 from backend.app.repositories.catalogue import CatalogueRepository
+from backend.app.schemas.common import ShortText
 from backend.app.schemas.evidence import EvidenceRequest, Topic
 from backend.app.schemas.explanations import Explanation
 from backend.app.services.evidence_corpus import occupation_passages
@@ -19,6 +20,25 @@ from ml.prepare_dataset import Contract, root_path, sha256
 
 Rating = Annotated[int, Field(ge=1, le=5)]
 Key = Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]{1,80}$")]
+
+
+Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
+
+
+class Registered(Contract):
+    case_id: Key
+    family: Key
+    split: Literal["validation", "test"]
+    occupation_id: str
+
+
+class Question(Registered):
+    topic: Topic
+    query: ShortText
+
+
+class ExplanationTask(Registered):
+    context_sha256: Digest
 
 
 class Decision(Contract):
@@ -42,7 +62,7 @@ class Case(Contract):
 
 class RetrievalCase(Case):
     topic: Topic
-    query: str = Field(min_length=1, max_length=120)
+    query: ShortText
     relevance: dict[str, Decision]
 
 
@@ -52,6 +72,7 @@ class ClaimReview(Contract):
 
 
 class ExplanationCase(Case):
+    context_sha256: Digest
     outcome: Literal["answered", "abstained", "failure"]
     answerable: Decision
     response: Explanation | None
@@ -130,23 +151,56 @@ def explanation_scores(case, canonical, generation, snapshot):
     )
 
 
+def private_bytes(filename):
+    path = root_path(filename)
+    if path.is_relative_to(PROJECT_ROOT) and not path.is_relative_to(PROJECT_ROOT / "private"):
+        raise ValueError("Private paths only")
+    return path.read_bytes()
+
+
+def validate_registry(args, cases, snapshot):
+    data = private_bytes(args.registry)
+    if sha256(data) != args.registry_sha256:
+        raise ValueError("Registry changed")
+    retrieval = args.mode == "retrieval"
+    schema = Question if retrieval else ExplanationTask
+    tasks = [schema.model_validate_json(line) for line in data.splitlines()]
+    registered, families, keys = {}, {}, set()
+    for task in tasks:
+        key = (
+            (task.occupation_id, task.topic, task.query.casefold())
+            if retrieval
+            else task.context_sha256
+        )
+        if (
+            task.case_id in registered
+            or task.occupation_id not in snapshot.offsets
+            or key in keys
+            or families.setdefault(task.family, task.split) != task.split
+        ):
+            raise ValueError("Invalid task or leaking family")
+        keys.add(key)
+        registered[task.case_id] = task
+    expected = {k for k, v in registered.items() if v.split == args.split}
+    if not expected or len(cases) != len(expected) or {c.case_id for c in cases} != expected:
+        raise ValueError("Review every registered case in exactly one split")
+    for case in cases:
+        task = registered[case.case_id]
+        if any(
+            getattr(case, k) != v for k, v in task.model_dump(exclude={"family", "split"}).items()
+        ):
+            raise ValueError("Changed task")
+
+
 def run(args):
     settings = get_settings()
     snapshot = CatalogueRepository(settings.catalogue_path).snapshot()
     collection, generation = open_index(snapshot, settings.chroma_path)
-    path = root_path(args.reviews)
-    if path.is_relative_to(PROJECT_ROOT) and not path.is_relative_to(PROJECT_ROOT / "private"):
-        raise ValueError("Private paths only")
-    data = path.read_bytes()
+    data = private_bytes(args.reviews)
     retrieval = args.mode == "retrieval"
     schema = RetrievalCase if retrieval else ExplanationCase
     cases = [schema.model_validate_json(line) for line in data.splitlines()]
-    if not cases or len({c.case_id for c in cases}) != len(cases):
-        raise ValueError("Expected unique cases")
-    if retrieval and len(
-        {(c.occupation_id, c.topic, " ".join(c.query.casefold().split())) for c in cases}
-    ) != len(cases):
-        raise ValueError("Duplicate retrieval task")
+    validate_registry(args, cases, snapshot)
     observations = []
     claims = unsupported = 0
     for case in cases:
@@ -173,6 +227,12 @@ def run(args):
             observations.append(row)
     report = {
         "mode": args.mode,
+        "split": args.split,
+        "registry_sha256": args.registry_sha256,
+        "answerable_cases": sum(
+            row["missed_answer_if_answerable"] is not None for row in observations
+        ),
+        "abstentions": sum(row["abstention"] for row in observations),
         "cases": len(cases),
         "reviews_sha256": sha256(data),
         "catalogue_generation": snapshot.generation,
@@ -188,8 +248,28 @@ def run(args):
         ),
     }
     if not retrieval:
-        report.update(claims=claims, unsupported_claims=unsupported)
-    lines = [f"# {args.mode} review", "", "| measure | n | mean | 95% CI |", "|---|---|---|---|"]
+        report.update(
+            claims=claims,
+            unsupported_claims=unsupported,
+            failures=sum(row["failure"] for row in observations),
+        )
+    else:
+        report.update(ks=[1, 3, 5], reviewed_passages=sum(len(c.relevance) for c in cases))
+    lines = [
+        f"# {args.mode} review",
+        "",
+        f"{args.split} · {len(cases)} cases · {report['answerable_cases']} answerable · "
+        f"{report['abstentions']} abstentions",
+        "",
+        (
+            f"{report['reviewed_passages']} passages reviewed"
+            if retrieval
+            else f"{unsupported} unsupported of {claims} claims · {report['failures']} failures"
+        ),
+        "",
+        "| measure | n | mean | 95% CI |",
+        "|---|---|---|---|",
+    ]
     for key, metric in report["metrics"].items():
         lines.append(f"| {key} | {metric['n']} | {metric['mean']} | {metric['ci95']} |")
     write_report(args.output, report, "\n".join(lines))
@@ -199,19 +279,33 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["retrieval", "explanation"])
     parser.add_argument("--schema", action="store_true")
+    parser.add_argument("--registry-schema", action="store_true")
+    parser.add_argument("--registry")
+    parser.add_argument("--registry-sha256")
+    parser.add_argument("--split", choices=["validation", "test"])
     parser.add_argument("--reviews")
     parser.add_argument("--output")
     parser.add_argument("--system-version")
     parser.add_argument("--approved-independent-review", action="store_true")
     args = parser.parse_args()
+    if args.registry_schema:
+        schema = Question if args.mode == "retrieval" else ExplanationTask
+        print(json.dumps(schema.model_json_schema(), indent=2))
+        return
     if args.schema:
         schema = RetrievalCase if args.mode == "retrieval" else ExplanationCase
         print(json.dumps(schema.model_json_schema(), indent=2))
         return
     if not (
-        args.reviews and args.output and args.system_version and args.approved_independent_review
+        args.registry
+        and args.registry_sha256
+        and args.split
+        and args.reviews
+        and args.output
+        and args.system_version
+        and args.approved_independent_review
     ):
-        parser.error("Require approved reviews, system version and new results output")
+        parser.error("Require frozen registry, hash, split, approved reviews, version and output")
     try:
         run(args)
     except Exception:

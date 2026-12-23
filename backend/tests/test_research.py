@@ -13,6 +13,7 @@ from backend.app.services.graph_service import graph_from_snapshot
 from backend.app.services.ranking.graph import GraphIndex
 from backend.tests import test_evidence
 from evaluation import compare, import_study, metrics, review, verify
+from evaluation.panel import TEMPLATES, prepare, select
 from ml.prepare_dataset import DataError, development_summary, load_dataset, summarize
 
 records = test_evidence.records
@@ -41,7 +42,7 @@ def test_refuse_unknown_or_duplicate_predictions(order):
 @pytest.fixture
 def forms(tmp_path):
     # Transient shape probes for the importer. No enrollment or model use.
-    panel = [f"11-{i:04}.00" for i in range(11)]
+    panel = [f"{11 + i:02}-0000.00" for i in range(11)]
     generation = "a" * 64
     names = {}
     for i in range(200):
@@ -50,19 +51,26 @@ def forms(tmp_path):
     assert len(names) == 3
     for file in ("participants.csv", "judgments.csv"):
         with (tmp_path / file).open("w") as stream:
-            stream.write((import_study.TEMPLATES / file).read_text())
+            stream.write((TEMPLATES / file).read_text())
             writer = csv.writer(stream)
             for split, uid in names.items():
                 if file == "participants.csv":
                     writer.writerow(
-                        [uid, split, "yes", "yes", json.dumps({"subjects": ["writing"]})]
+                        [uid, split, "yes", "yes", "yes", json.dumps({"subjects": ["writing"]})]
                     )
                 else:
                     for i, c in enumerate(panel):
                         writer.writerow(
                             [uid, c, ("skip" if i == 10 else "yes" if i == 0 else "no"), "yes"]
                         )
+    (tmp_path / "screening.csv").write_text(
+        (TEMPLATES / "screening.csv").read_text()
+        + "".join(f"{generation},{c},yes\n" for c in panel)
+    )
     approval = dict(
+        excluded_by_reason=dict.fromkeys(
+            json.loads((TEMPLATES / "approval.json").read_bytes())["excluded_by_reason"], 0
+        ),
         panel=panel,
         source="Unit tests only",
         approval_reference="test-only",
@@ -93,6 +101,8 @@ def test_isolated_release_and_comparison(forms, tmp_path):
         load("steward", True)
     dev, train, _ = load("development", True)
     full, groups, seen = load("steward", False)
+    assert set(dev.missing) == {"train", "validation"} and dev.excluded_by_reason is None
+    assert full.missing["test"].skip == 1 and full.excluded_by_reason is not None
     assert "test" not in train and len(seen) == 10
     assert summarize(dev, train) == development_summary(full, groups)
     pools = []
@@ -116,7 +126,9 @@ def test_isolated_release_and_comparison(forms, tmp_path):
         == 10 / 11
     )
     assert "test_only_" not in json.dumps(report)
-    assert "ndcg@5" in compare.table(dict(split="test", cohorts=report))
+    table = compare.table(dict(split="test", cohorts=report, dataset=summarize(full, groups)))
+    assert "ndcg@5" in table and "1 skipped" in table
+    assert "semantic_graph minus graph" in table and "Unavailable" in table
     groups["train"][0].judgments[0].relevant = 0
     assert summarize(dev, train) != development_summary(full, groups)
 
@@ -125,6 +137,11 @@ def test_isolated_release_and_comparison(forms, tmp_path):
     ("file", "old", "new"),
     [
         ("approval.json", "true", "false"),
+        ("approval.json", '"ineligible": 0', '"ineligible": null'),
+        ("participants.csv", ",yes,yes,yes,", ",yes,yes,no,"),
+        ("screening.csv", ",yes", ",no"),
+        ("screening.csv", ",yes", ","),
+        ("screening.csv", "aaaa", "bbbb"),
         ("participants.csv", ",yes,yes,", ",yes,no,"),
         ("judgments.csv", ",yes,yes", ",unsure,yes"),
         ("participants.csv", ",train,", ",test,"),
@@ -185,6 +202,7 @@ def test_human_review_cannot_validate_altered_source(snapshot):
         occupation_id=code,
         reviewers=["one", "two"],
         outcome="answered",
+        context_sha256="a" * 64,
         answerable=yes,
         response=answer,
         claims=[review.ClaimReview(citation_correct=yes, supported=yes)],
@@ -256,6 +274,11 @@ def test_review_replay_requires_complete_pool(tmp_path, snapshot, indexed, monke
         query="unrelated topic",
         relevance={},
     )
+    task = {k: case[k] for k in ("case_id", "occupation_id", "topic", "query")}
+    args.split = "validation"
+    args.registry = tmp_path / "registry.jsonl"
+    args.registry.write_text(json.dumps(dict(**task, family="one", split=args.split)))
+    args.registry_sha256 = metrics.sha256(args.registry.read_bytes())
     path.write_text(json.dumps(case))
     with pytest.raises(ValueError, match="entire topic"):
         review.run(args)
@@ -281,3 +304,63 @@ def test_research_minimizes_profile_fields(forms, tmp_path):
 def test_no_remote_graph_connection():
     settings = SimpleNamespace(neo4j_uri="bolt://outside.invalid")
     assert verify.neo(settings, None, "neo4j").startswith("blocked")
+
+
+def test_panel_screening_is_complete_and_deterministic(tmp_path, forms):
+    folder = tmp_path / "blank"
+    forms.offsets.append("11-0001.00")
+    prepare(folder, forms)
+    with pytest.raises(FileExistsError):
+        prepare(folder, forms)
+    with pytest.raises(ValueError):
+        select(folder, forms)
+    path = folder / "screening.csv"
+    header, *rows = path.read_text().splitlines()
+    path.write_text(header + "\n" + "".join(row + "yes\n" for row in reversed(rows)))
+    panel = select(folder, forms)
+    assert len(panel) == 11
+    assert panel[0] == min(
+        ["11-0000.00", "11-0001.00"], key=lambda c: metrics.sha256(("panel-v1/" + c).encode())
+    )
+    path.write_text(path.read_text().replace(rows[-1] + "yes\n", ""))
+    with pytest.raises(ValueError):
+        select(folder, forms)
+
+
+def test_missing_counts_reconcile(forms, tmp_path):
+    import_study.export(tmp_path, forms)
+    folder = tmp_path / "release/development"
+    path = folder / "study.json"
+    manifest = json.loads(path.read_bytes())
+    manifest["missing"]["train"]["skip"] += 1
+    path.write_text(json.dumps(manifest))
+    with pytest.raises(DataError, match="reconcile"):
+        load_dataset(
+            folder / "judgments.jsonl", path, forms.generation, forms.offsets, development=True
+        )
+
+
+def test_frozen_registry_protects_review_split(tmp_path, snapshot):
+    task = review.ExplanationTask(
+        case_id="first",
+        family="topic",
+        split="test",
+        occupation_id=next(iter(snapshot.offsets)),
+        context_sha256="a" * 64,
+    )
+    args = SimpleNamespace(mode="explanation", registry=tmp_path / "tasks", split="test")
+    args.registry.write_text(task.model_dump_json())
+    args.registry_sha256 = metrics.sha256(args.registry.read_bytes())
+    review.validate_registry(args, [task], snapshot)
+    with pytest.raises(ValueError, match="every registered"):
+        review.validate_registry(args, [], snapshot)
+    changed = task.model_copy(update={"context_sha256": "b" * 64})
+    with pytest.raises(ValueError, match="Changed task"):
+        review.validate_registry(args, [changed], snapshot)
+    other = changed.model_copy(update={"case_id": "second", "split": "validation"})
+    args.registry.write_text(task.model_dump_json() + "\n" + other.model_dump_json())
+    with pytest.raises(ValueError, match="Registry changed"):
+        review.validate_registry(args, [task], snapshot)
+    args.registry_sha256 = metrics.sha256(args.registry.read_bytes())
+    with pytest.raises(ValueError, match="leaking family"):
+        review.validate_registry(args, [task], snapshot)

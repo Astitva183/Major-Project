@@ -1,5 +1,27 @@
 # Implementation verification
 
+## Evaluation protocol v2 checks — 2026-12-23
+
+On main following 82aa578, 338 backend tests passed, including 24 research
+tests. Repository-wide Ruff lint and format checks and the frontend TypeScript
+and Vite build passed. Both review schemas and both registry schemas parsed.
+Panel preparation produced 1,016 occupation rows with blank decisions.
+Selection correctly rejected the untouched form. No panel was approved.
+
+Repeated the local smoke and graph export commands below on the same
+catalogue, encoder, index and fixture hashes. All 39 preview orders matched.
+Median local preview times over 13 fictional profiles were 4.00 ms lexical,
+1.31 ms graph and 5.12 ms semantic graph, with 2, 7 and 2 empty outputs.
+The six retrieval counts, 10,908 document checks, 10,050 entities, 251,592
+relationships and 39,540 eligible undirected edges matched the prior run.
+These are software observations only. No reviewed relevance data, model
+training, human scoring or quality charts were produced.
+
+The live Neo4j check stopped before connection because no authorized URI
+was configured. No local Bolt listener was observed on 7687. Database
+import integrity and traversals remain unverified. Gemini key and model
+were absent. No provider call was attempted.
+
 ## Independent evaluation infrastructure — 2026-12-23
 
 The full backend suite passed 330 tests, including 16 research cases. Ruff

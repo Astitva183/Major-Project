@@ -1,4 +1,4 @@
-# Independent evaluation protocol v1
+# Independent evaluation protocol v2
 
 **Proposed, pending approval.** No student quality experiment has run. See the [dataset screen, questionnaire and study design](study.md), [human review rubric](human_review.md) and [software verification](../docs/verification.md). These tools run outside FastAPI and never read account storage.
 
@@ -13,10 +13,16 @@ Use separate steward and developer environments with restricted, encrypted stora
 The steward collects and reviews responses using the [study contract](study.md). Use a fresh directory. Run from the repository root with the existing catalogue and Python environment.
 
 ```bash
+python -m evaluation.panel prepare private/study
+# After reviewers complete every eligibility decision
+python -m evaluation.panel select private/study
+# After panel sign-off, approved collection and completion of the steward files
 python -m evaluation.import_study private/study
 ```
 
-The importer validates explicit consent, the frozen panel, assignment, known career IDs, complete responses, distinct people and split compatibility. It atomically publishes release/steward and release/development under the input directory. Only the latter may go to developers. The full copy contains all three splits so the evaluator can verify disjointness and reconstruct training provenance. Release hashes bind both exports to the same study. These checks cannot detect fraudulent attestations or two identifiers for one person. The steward must enforce access controls and record the hashes independently.
+Preparation writes a new screening.csv with blank decisions. Selection returns the catalogue generation and deterministic panel for approval.json. Record the screening file hash and selected IDs independently. The importer recomputes the selection and rejects deviations. A shortfall below ten eligible groups stops the workflow. Document excluded groups. The panel is a study sample only and leaves career browsing unrestricted.
+
+The importer validates separate research and model consent, the frozen panel, assignment, known career IDs, complete responses, distinct people and split compatibility. It atomically publishes release/steward and release/development under the input directory. Only the latter may go to developers. The full copy contains all three splits so the evaluator can verify disjointness and reconstruct training provenance. Release hashes bind both exports to the same study. Only the steward copy includes test missingness and overall exclusion counts. Training and scoring recheck the split hash assignment, panel membership and that judgments plus unsure and skip counts equal exposed slots by split. The full report includes the steward's exclusion counts. Old release manifests without screening metadata require a new approved import. Never infer additional permissions from earlier forms. These checks cannot detect fraudulent attestations or two identifiers for one person. The steward must enforce access controls and record the hashes independently.
 
 ## Fit and compare
 
