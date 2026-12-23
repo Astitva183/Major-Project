@@ -299,3 +299,28 @@ Commands: `python -B -m pytest -p no:cacheprovider`, `python -B -m ruff check --
   was still in progress at the source-code verification checkpoint.
   No completed full-corpus index or independently measured retrieval
   quality is claimed. The pointer is published only after all rows exist.
+
+## Gemini explanations — 2026-12-23
+
+- Rebuilt the verified O*NET 31.0 catalogue (1,016 occupations) and 10,908
+  passages with the same catalogue and corpus digests recorded above.
+  Loaded the pinned MiniLM model, built the 126 × 384 concept index and
+  completed the full Chroma 1.5.9 index. Reopened it and verified the row
+  count. All generated artifacts remain ignored.
+- FastAPI TestClient smoke with the full local catalogue, real MiniLM and
+  Chroma and a **mocked Gemini selection** returned cited explanations for
+  all three strategies. The fictional agriculture input with Writing marked
+  absent produced separate reported-absence and unknown skill examples.
+  This checks integration only.
+- 240 Python tests passed including 18 explanation cases. The SDK tests use
+  google-genai 2.34.0 with intercepted HTTP transport. Cases cover consent,
+  stale suggestions, missing support, privacy, schema and citation rejection,
+  blocked output, provider errors, timeouts and quota responses. No live key
+  or Google request. No independent quality evaluation or live browser check.
+- macOS arm64, Python 3.12.16, Sentence Transformers 6.3.0. Index build
+  used Torch 2.16.0. PyG 2.8.1 failed to import with that Torch release
+  (missing torch.jit.script). The full regression run and smoke used Torch
+  2.10.0. Native Torch import required running outside the command sandbox.
+- Ruff lint and formatting, pip check, frontend TypeScript and Vite build
+  passed. npm audit flagged the previous Vite 8.3.2 dev dependency. Updated
+  to 8.3.7 and reran audit with zero reported vulnerabilities.

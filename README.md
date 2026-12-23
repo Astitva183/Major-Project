@@ -18,7 +18,7 @@ Undergraduate students and India pathway guidance are **provisional** product as
 
 `POST /profiles/validate` accepts `{}`. A named skill defaults to unknown possession/proficiency. A rating such as `beginner` requires explicit `possession: "has_skill"`; legacy rated payloads without possession return 422 and must be clarified rather than guessed. See [the current profile contract and compatibility notes](docs/profile_gap_review.md).
 
-No SQLite writes, Neo4j connection, Chroma index, embedding download or LLM API key is needed. See [implementation status](docs/implementation_status.md) before extending the code.
+The lexical preview requires no SQLite writes, Neo4j connection, Chroma index, embedding download or LLM API key. See [implementation status](docs/implementation_status.md) before extending the code.
 
 ## Windows PowerShell setup
 
@@ -72,7 +72,7 @@ To browse, first obtain and import the ignored **O*NET 31.0** catalogue using [t
 
 ## Configuration
 
-Root `.env` is backend-only. `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `NEO4J_URI`, `NEO4J_USERNAME` and `NEO4J_PASSWORD` are placeholders for future milestones; leave secrets blank. `PROFILE_DB_PATH`, `CHROMA_PATH` and `MODEL_MANIFEST_PATH` resolve from the repository root even when the process starts elsewhere. Reading configuration does not create files or connections.
+Root `.env` is backend-only. `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `NEO4J_URI`, `NEO4J_USERNAME` and `NEO4J_PASSWORD` configure optional integrations. Leave secrets blank for local exploration. `PROFILE_DB_PATH`, `CHROMA_PATH` and `MODEL_MANIFEST_PATH` resolve from the repository root even when the process starts elsewhere. Reading configuration does not create files or connections.
 
 `ALLOWED_ORIGINS` is a JSON array of explicit origins, defaulting to `http://localhost:5173` and `http://127.0.0.1:5173`. No wildcard or credentialed browser requests. Follow the [FastAPI CORS origin rules](https://fastapi.tiangolo.com/tutorial/cors/).
 
@@ -96,7 +96,7 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/profiles/validate -Con
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/profiles/validate -ContentType 'application/json' -Body '{"education":{"level":" ","field_of_study":"Biology"}}'
 ```
 
-Use the browser form to submit education details and observe “Profile validated” and “has not been saved.” Browser data is held only in memory and cleared by refresh; it is not sent to external AI providers. No authentication or production deployment has been implemented. Do not expose this development server publicly.
+Use the browser form to submit education details and observe “Profile validated” and “has not been saved.” Browser data is held only in memory and cleared by refresh; validation and ranking stay local. Optional Gemini explanations share matched occupational facts and input categories only after separate consent. No authentication or production deployment has been implemented. Do not expose this development server publicly.
 
 ## Future dependency groups
 
@@ -165,4 +165,11 @@ pinned encoder are installed (optional retrieval/embeddings extras).
 Both recommendation results pages now offer an on-demand evidence panel
 with career-scoped Chroma retrieval, source citations and extractive
 passages. See [setup and limitations](docs/evidence_retrieval.md).
-No hosted LLM is called yet.
+
+## Optional Gemini explanations
+
+After retrieval setup, install `python -m pip install -e '.[llm]'` and follow
+[Gemini setup, consent and limitations](docs/gemini.md). The optional
+**Why this career?** panel calls `POST /recommendations/explain` for one
+result. It shows verified citations and local skill context without changing
+scores. Leave the model and key blank to disable external generation.

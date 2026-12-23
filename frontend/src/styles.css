@@ -1252,3 +1252,16 @@ h4 {
 .evidence-controls button { justify-self: start; }
 .evidence-passage { padding: .75rem 0; border-top: 1px solid #a3a3a35e; }
 .evidence-id { overflow-wrap: anywhere; }
+
+.explanation-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+
+.explanation-consent input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+}

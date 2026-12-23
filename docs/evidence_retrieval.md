@@ -1,8 +1,7 @@
 # Evidence retrieval and grounded source extracts
 
 This milestone provides the retrieval/context portion of RAG and an
-extractive, citation-linked presentation of the retrieved facts. It does
-not yet call Gemini or generate free-form explanations. Recommendation
+extractive, citation-linked presentation of the retrieved facts. The evidence endpoint makes no hosted calls. Recommendation
 scoring stays separate. The lexical, graph and semantic graph previews
 continue to work without this optional service.
 
@@ -97,6 +96,5 @@ terms, then select **Find evidence**. Sources, observations and licensing
 are inspectable; no change to rank, recommendation profile or score occurs.
 Missing index failure is isolated to the evidence panel.
 
-Next milestone: Gemini-backed evidence-bound generation with a constrained
-claim/citation schema, validation and abstention, followed by independent
-grounding assessment and reviewed non-US educational/resource sources.
+The separate [Gemini explanation endpoint](gemini.md) consumes verified
+passages after consent. Independent grounding evaluation remains pending.

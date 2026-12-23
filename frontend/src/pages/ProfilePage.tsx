@@ -638,8 +638,9 @@ export function ProfilePage({
           <p className="privacy-note">
             No name, email, résumé, or work experience needed. Entries stay in
             this tab and are sent to the backend for validation and, when you
-            choose, an unsaved career exploration preview. Refreshing clears
-            them.
+            choose, an unsaved career exploration preview. Optional Gemini
+            explanations require separate consent on the results page.
+            Refreshing clears them.
           </p>
         </form>
 

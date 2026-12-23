@@ -60,10 +60,10 @@ No learned GCN/GMF, student interaction labels or suitability claims. See
 - Non-US coverage validation and local educational/entry mapping; O*NET 31.0 occupational import itself is implemented.
 - SQLite profile/feedback persistence, consent, authentication, retention and deletion.
 - Live Neo4j integration verification, evaluated semantic skill mapping and learned ranking.
-- Chroma evidence indexing/retrieval, evidence refresh and citations; semantic ranking quality validation.
-- Independent baseline relevance evaluation, GCN, GMF, fusion, learned routing and model artifacts.
+- Independent semantic ranking and retrieval quality validation.
+- Independent baseline relevance evaluation, learned routing and trained model artifacts.
 - Suitable student–career labels and independent model evaluation.
-- Hosted Gemini grounded explanations, verified resources and learning plans.
+- Live Gemini verification, independent grounding assessment, verified resources and learning plans.
 - Résumé parsing; optional throughout.
 - Full recommendation/resource/feedback/résumé APIs beyond the stateless preview.
 - Deployment, production security and observability.
@@ -124,3 +124,16 @@ closed. This supersedes earlier Chroma/ingestion placeholder descriptions.
 Existing rankers are unchanged. No hosted Gemini explanation, Indian
 educational pathway guidance, external resource indexing or independent
 relevance/grounding metrics yet. See [evidence guide](evidence_retrieval.md).
+
+## Gemini explanation milestone — 2026-12-23
+
+Implemented optional consent-based explanations for lexical, graph and
+semantic graph suggestions. Gemini selects and orders cited extracts.
+Local validation binds each to a positive reason and the retrieved source.
+The UI shows personalized reasons and a separate self-reported/unknown
+skill comparison. No confirmed gaps or eligibility assessments.
+The full local MiniLM Chroma build now passes, superseding the previous
+unfinished build checkpoint. Live Gemini output, independent retrieval
+and grounding quality, live Neo4j, permissioned labels and trained models
+remain unverified or unavailable. See [Gemini](gemini.md) and
+[verification](verification.md).

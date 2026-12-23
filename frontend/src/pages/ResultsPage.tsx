@@ -5,6 +5,7 @@ import {
   type RecommendationPreview,
 } from "../api/recommendations";
 import type { StudentProfile } from "../api/types";
+import { ExplanationPanel } from "../components/ExplanationPanel";
 import { EvidencePanel } from "../components/EvidencePanel";
 import { SourceNote } from "../components/SourceNote";
 import { GraphResultsPage } from "./GraphResultsPage";
@@ -253,6 +254,14 @@ function LexicalResultsPage({ profile }: { profile: StudentProfile | null }) {
                     <Reasons reasons={item.reported_absence_context} absence />
                   </details>
                 ) : null}
+                {profile && data.generation && (
+                  <ExplanationPanel
+                    profile={profile}
+                    occupationId={item.occupation.occupation_id}
+                    generation={data.generation}
+                    strategy="lexical"
+                  />
+                )}
                 <EvidencePanel occupationId={item.occupation.occupation_id} />
               </li>
             ))}
@@ -303,7 +312,11 @@ export function ResultsPage({ profile }: { profile: StudentProfile | null }) {
       {strategy === "lexical" ? (
         <LexicalResultsPage profile={profile} />
       ) : (
-        <GraphResultsPage key={strategy} profile={profile} strategy={strategy} />
+        <GraphResultsPage
+          key={strategy}
+          profile={profile}
+          strategy={strategy}
+        />
       )}
     </>
   );
