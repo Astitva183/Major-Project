@@ -1,5 +1,11 @@
 # Optional Gemini explanations
 
+## Evidence on experimental interest results
+
+**Explain occupational evidence** requires the same adult opt-in. The main API checks membership by rerunning the selected method locally. It separates supported profile matches from neural predictions. Only public evidence and associated selection metadata enter the provider request. Questionnaire responses, scores and ranks stay local. Without matching profile evidence, an exactly supported occupational description may be used. Otherwise the explanation abstains. A cited fact cannot explain a latent neural factor. Provider failure leaves the order intact.
+
+For a separately authorized live check on the prepared machine, verify Free Tier for the configured project, use the [Chrome dependencies](professor_demo.md#rehearse-before-presenting), start with `.venv/bin/python -m scripts.start --gemini` and run `node frontend/tests/learned-gemini.cjs --confirmed-free-tier-adult-test` from the root. This sends one fictional-adult explanation request. The regular regression suite runs offline.
+
 The original lexical, graph and semantic graph results work without Gemini.
 Open **Why this career?** on one result, review the disclosure, and opt in for
 that request. A failed request leaves the original ranking and evidence explorer
@@ -33,9 +39,9 @@ The [release check](verification.md) recorded provider errors after a previous s
 ## Request and privacy
 
 `POST /recommendations/explain` accepts the validated `profile`, one
-`occupation_id`, `strategy` (lexical, graph or semantic_graph), `generation`
+`occupation_id`, `strategy` (lexical, graph, semantic_graph, gcn, gmf, fusion or combined), `generation`
 (copy the preview's generation or the graph's graph_generation), and strict
-boolean `adult_consent`. True attests to age 18+ and informed permission for
+boolean `adult_consent`. The four experimental strategies also require `answers` for local recomputation. True attests to age 18+ and informed permission for
 one external request. This is self-attestation. No stored consent record,
 profile, prompt or explanation. Responses are marked no-store.
 
@@ -51,8 +57,8 @@ request-body logging and SDK debug traces.
 
 The backend recomputes the selected preview, checks membership and generation,
 then retrieves up to six canonical passages per topic from one local index
-generation. Only positive ranking contributions with matching source
-observations qualify. Software-only matches lack corpus support. A limited
+generation. For catalogue methods only positive ranking contributions with matching source
+observations qualify. Experimental results use the contextual evidence rules above. Software-only matches lack corpus support. A limited
 retrieval window may miss a valid match.
 
 The [Google Gen AI Python SDK](https://googleapis.github.io/python-genai/)

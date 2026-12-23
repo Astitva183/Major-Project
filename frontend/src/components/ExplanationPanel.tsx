@@ -34,10 +34,15 @@ export function ExplanationPanel(input: ExplanationInput) {
   }
   return (
     <details className="career-group evidence-panel">
-      <summary>Why this career? · Optional Gemini explanation</summary>
+      <summary>
+        {input.answers ? "Explain occupational evidence" : "Why this career?"} ·
+        Optional Gemini explanation
+      </summary>
       {!result && (
         <>
           <p>
+            {input.answers &&
+              "This explains public evidence and any separate profile matches. Gemini cannot explain hidden model factors and receives no questionnaire items, predictions or ranks. "}
             Our backend rechecks your profile locally. Google Gemini receives
             this career, public O*NET facts and which categories matched your
             profile. These can reveal your interests or skills. Your typed
@@ -88,7 +93,11 @@ export function ExplanationPanel(input: ExplanationInput) {
       )}
       {result && (
         <div aria-live="polite">
-          <h4>Why this appeared</h4>
+          <h4>
+            {input.answers
+              ? "Occupational evidence · separate from the model score"
+              : "Why this appeared"}
+          </h4>
           <p className="field-help">
             Gemini selected the matches below. The backend verified their
             sources and added your answers locally. This does not establish

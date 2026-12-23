@@ -1,3 +1,4 @@
+import type { Learned } from "./learned";
 import { BASE } from "./base";
 import type { EvidenceResponse } from "./evidence";
 import type { GraphStrategy } from "./graphRecommendations";
@@ -6,7 +7,8 @@ import type { StudentProfile } from "./types";
 export interface ExplanationInput {
   occupationId: string;
   generation: string;
-  strategy: "lexical" | GraphStrategy;
+  strategy: "lexical" | GraphStrategy | Learned;
+  answers?: number[];
   profile: StudentProfile;
 }
 
@@ -20,7 +22,7 @@ export interface Explanation {
 }
 
 export async function explain(
-  { occupationId, profile, strategy, generation }: ExplanationInput,
+  { occupationId, profile, strategy, generation, answers }: ExplanationInput,
   consent: boolean,
   signal: AbortSignal,
 ): Promise<Explanation> {
@@ -30,6 +32,7 @@ export async function explain(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       profile,
+      answers,
       strategy,
       generation,
       occupation_id: occupationId,

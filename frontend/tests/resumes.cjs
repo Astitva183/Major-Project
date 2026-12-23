@@ -143,6 +143,7 @@ const input = (i) => ({
         r.url().endsWith("/recommendations/preview") && r.method() === "POST",
     );
     await page.locator(".explore-action").click();
+    await page.locator("#recommendation-strategy").selectOption("lexical");
     const sent = (await preview).postDataJSON();
     assert.deepEqual(sent.projects, []);
     assert.deepEqual(sent.qualifications, []);

@@ -1,12 +1,14 @@
 # Career Compass research demonstration and viva guide
 
+For the integrated walkthrough, run `.venv/bin/python -m scripts.start` and follow the [profile and method steps](../README.md#compare-interest-predictions-in-career-exploration). The lab adds numerical baselines, the graph-free control, archived metrics and architecture views. The two interfaces share scoring code and have independent input state.
+
 On the prepared Mac, start the offline stack with `.venv/bin/python -m scripts.start --research`. Stop with Ctrl+C. The individual commands below are available for troubleshooting. See [current verification](verification.md) before enabling external generation.
 
 ## Submission claim
 
 Career Compass supports undergraduate exploration using occupational evidence, optional profile and résumé inputs, skill comparisons and learning plans. Gemini can explain retrieved evidence separately from ranking. The [application diagram](architecture.md) and [guided student walkthrough](professor_demo.md) cover these features.
 
-The research question is narrower. Can academic self-concept responses predict a new student's **reported interest** in a fixed occupation panel, and does occupational graph propagation add information beyond learned factors? We evaluated that question on SCIBS. The simulator illustrates the trained functions using fictional inputs. No application recommendation, assessment of ability, hiring decision or validated career choice follows from these experiments.
+The research question is narrower. Can academic self-concept responses predict a new student's **reported interest** in a fixed occupation panel, and does occupational graph propagation add information beyond learned factors? We evaluated that question on SCIBS. The simulator illustrates the trained functions using fictional inputs. The student interface can display these experimental interest rankings. They cannot establish ability, hiring outcomes or career suitability.
 
 ## Rehearse locally
 
@@ -20,7 +22,7 @@ HF_HUB_OFFLINE=1 .venv/bin/python -m ml.scibs_dev.demo serve
 npm --prefix frontend run dev
 ```
 
-Open [Research lab](http://127.0.0.1:5173/#research). Use fictional examples only. Keep all listeners on loopback. Stop each with Ctrl+C. For the production frontend build use `npm --prefix frontend run build` then `npm --prefix frontend run preview` on port 4173. The standard application backend is separate from research inference.
+Open [Research lab](http://127.0.0.1:5173/#research). Use fictional examples only. Keep all listeners on loopback. Stop each with Ctrl+C. For the production frontend build use `npm --prefix frontend run build` then `npm --prefix frontend run preview` on port 4173. The main backend runs its own copy of the predictor independently of the lab process.
 
 ### Four-minute review script
 
@@ -36,7 +38,7 @@ The project uses newly written English prompts with ten repeated item roles in e
 
 All 60 raw answers are required. Agreement ranges from 1 (completely false) to 7 (completely true). Positions 4 and 7 of every block use 8 minus the raw answer. Average the ten keyed scores per block. The archive already stores keyed values, so replay never reverses them again. Training checks matched all 1,219 observed composites. The six model columns are mathematics, spatial reasoning, English, science, foreign languages and athletics. The GMF additionally uses the keyed items in questionnaire order. Each set uses its own training means, population standard deviations and appended missing indicators. Complete demo inputs have zero missing indicators.
 
-The presets are deliberately simple fictional scenarios. Each uses constant keyed values within a domain to make scoring easy to check. They are neither participant responses nor evaluation data. No answers, accounts, résumé content or model weights enter the dashboard. The browser holds the simulation in memory, clears stale predictions on edits and discards it when leaving the lab. Only Compare models sends 60 integers to the loopback service. It omits cookies and does not invoke a provider. Local origin checks protect the demonstration. Deployment would require authentication.
+The presets are deliberately simple fictional scenarios. Each uses constant keyed values within a domain to make scoring easy to check. They are neither participant responses nor evaluation data. No answers, accounts, résumé content or model weights enter the dashboard. The browser holds the simulation in memory, clears stale predictions on edits and discards it when leaving the lab. Within the lab, only Compare models sends 60 integers to the loopback service. It omits cookies and does not invoke a provider. Local origin checks protect the demonstration. Deployment would require authentication.
 
 ## Methodology and result record
 

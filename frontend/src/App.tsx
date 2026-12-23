@@ -42,7 +42,9 @@ export default function App() {
     profile: StudentProfile;
     version: number;
   } | null>(null);
-  function explore(profile: StudentProfile) {
+  const [answers, setAnswers] = useState<number[]>([]);
+  function explore(profile: StudentProfile, values: number[]) {
+    setAnswers(values);
     // These free-text notes are for validation and optional owner storage only.
     setPreviewProfile({
       ...profile,
@@ -146,12 +148,13 @@ export default function App() {
               onValidated={setValidatedSkills}
               onInvalidate={() => {
                 setPreviewProfile(null);
+                setAnswers([]);
                 setValidatedSkills([]);
               }}
             />
           </div>
           <div hidden={page !== "results"}>
-            <ResultsPage profile={previewProfile} />
+            <ResultsPage profile={previewProfile} answers={answers} />
           </div>
           {section === "career" ? (
             <CareerBrowsePage route={page} skills={validatedSkills} />
@@ -167,6 +170,7 @@ export default function App() {
             <DashboardPage
               edit={(profile) => {
                 setPreviewProfile(null);
+                setAnswers([]);
                 setValidatedSkills([]);
                 setDraft({ profile, version: Date.now() });
                 location.hash = "#profile";

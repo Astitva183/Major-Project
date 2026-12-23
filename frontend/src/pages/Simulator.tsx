@@ -1,30 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 
-const domains = [
-  "English",
-  "Foreign languages",
-  "Athletics",
-  "Science",
-  "Spatial reasoning",
-  "Mathematics",
-];
-const prompts = [
-  "I have a record of doing well in this area.",
-  "I can put what I learn here to practical use.",
-  "I pick up new techniques in this area quickly.",
-  "Even with practice, I feel unable to succeed in this area.",
-  "I could use this subject in my future work.",
-  "Compared with my classmates, I feel capable in this area.",
-  "I find activities in this area dull.",
-  "Tasks in this area usually feel straightforward to me.",
-  "Developing in this area matters to me.",
-  "I look forward to spending time on this subject.",
-];
-const presets = [
-  ["Language enthusiast", [7, 6, 3, 4, 3, 4]],
-  ["Spatial thinker", [4, 3, 4, 6, 7, 6]],
-  ["Sports enthusiast", [4, 4, 7, 5, 4, 3]],
-] as const;
+import { Academic } from "../components/Academic";
 const methods = {
   gmf: "GMF",
   gcn: "GCN",
@@ -36,8 +12,6 @@ const methods = {
 type Method = keyof typeof methods;
 type Prediction = { code: string; title: string } & Record<Method, number>;
 const keys = Object.keys(methods) as Method[];
-const keyed = (value: number, index: number) =>
-  [3, 6].includes(index % 10) ? 8 - value : value;
 function Panel({ rows }: { rows: Prediction[] }) {
   const [sort, setSort] = useState<Method>("gmf");
   const ordered = rows
@@ -109,7 +83,7 @@ function Panel({ rows }: { rows: Prediction[] }) {
 }
 export default function Simulator() {
   const [answers, setAnswers] = useState<number[]>(() => Array(60).fill(0));
-  const [domain, setDomain] = useState(0);
+
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const [rows, setRows] = useState<Prediction[]>([]);
@@ -163,7 +137,7 @@ export default function Simulator() {
       setBusy(false);
     }
   }
-  const count = answers.filter(Boolean).length;
+
   return (
     <>
       <section>
@@ -175,115 +149,7 @@ export default function Simulator() {
           Answers go only to the local simulator when you run it, without
           account storage or Gemini. Leaving Research lab clears the form.
         </p>
-        <fieldset disabled={busy}>
-          <legend>Load a fictional example or complete all six domains</legend>
-          <div className="lab-actions">
-            {presets.map(([label, values]) => (
-              <button
-                key={label}
-                onClick={() => {
-                  update(
-                    values.flatMap((n) => prompts.map((_, i) => keyed(n, i))),
-                  );
-                  setDomain(0);
-                }}
-              >
-                {label}
-              </button>
-            ))}
-            <button
-              onClick={() => {
-                update(Array(60).fill(0));
-                setDomain(0);
-              }}
-            >
-              Clear answers
-            </button>
-          </div>
-          <div className="lab-progress">
-            <progress max={60} value={count} aria-label="Questions answered" />{" "}
-            {count} / 60 answered
-          </div>
-          <div className="lab-domains">
-            {domains.map((name, i) => {
-              const values = answers.slice(i * 10, i * 10 + 10);
-              const done = values.filter(Boolean).length;
-              return (
-                <button
-                  aria-pressed={domain === i}
-                  key={name}
-                  onClick={() => setDomain(i)}
-                >
-                  {name}
-                  <span>
-                    {done === 10
-                      ? "Mean " +
-                        (
-                          values.map(keyed).reduce((a, b) => a + b, 0) / 10
-                        ).toFixed(1)
-                      : done + " / 10"}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          <h3>
-            {domain + 1}. {domains[domain]}
-          </h3>
-          <p>
-            1 = completely false · 4 = midpoint · 7 = completely true. Items 4
-            and 7 are worded negatively. Their contribution to the domain mean
-            is 8 minus the answer.
-          </p>
-          {prompts.map((prompt, i) => {
-            const index = 10 * domain + i;
-            return (
-              <label className="lab-question" key={index}>
-                <span>
-                  {i + 1}. {prompt}
-                </span>
-                <select
-                  value={answers[index]}
-                  onChange={(event) => {
-                    const next = [...answers];
-                    next[index] = Number(event.target.value);
-                    update(next);
-                  }}
-                >
-                  <option value={0}>Choose</option>
-                  {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-                    <option key={n} value={n}>
-                      {n}
-                      {n === 1 ? " · False" : n === 7 ? " · True" : ""}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            );
-          })}
-          <div className="lab-actions">
-            {count < 60 && (
-              <button
-                onClick={() => {
-                  const offset = (domain + 1) * 10;
-                  const n = answers
-                    .slice(offset)
-                    .concat(answers.slice(0, offset))
-                    .indexOf(0);
-                  setDomain(Math.floor(((n + offset) % 60) / 10));
-                  document
-                    .querySelector<HTMLButtonElement>(".lab-domains")
-                    ?.scrollIntoView();
-                }}
-              >
-                Next incomplete domain
-              </button>
-            )}
-            <button className="lab-run" disabled={count !== 60} onClick={run}>
-              {busy ? "Computing locally…" : "Compare models"}
-            </button>
-          </div>
-        </fieldset>
+        <Academic answers={answers} update={update} busy={busy} run={run} />
         {error && (
           <p role="alert">
             Local inference unavailable. Start the research service with{" "}

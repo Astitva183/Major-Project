@@ -20,7 +20,10 @@ def commands(research, gemini):
     node = shutil.which("node")
     if not node or not vite.is_file():
         raise SystemExit("Install Node and run npm --prefix frontend ci first.")
-    if research and not (ROOT / "private/scibs-demo-v1.safetensors").is_file():
+    bundle = ROOT / "private/scibs-demo-v1.safetensors"
+    if research is None:
+        research = bundle.is_file() and not bundle.is_symlink()
+    if research and not bundle.is_file():
         raise SystemExit(
             "Missing private research bundle. Omit --research. See docs/research_demo.md."
         )
@@ -87,6 +90,7 @@ def check_ports(ports):
 
 def run(services):
     check_ports(services)
+    print("Main learned rankings load on demand. Semantic graph is the default.", flush=True)
     children = {}
     stopping = False
 
@@ -102,10 +106,19 @@ def run(services):
                 args, cwd=cwd, env=env, start_new_session=os.name == "posix"
             )
         waiting = set(children)
+        announced = False
         deadline = time.monotonic() + 90
         while not stopping:
-            for port, child in children.items():
+            for port, child in list(children.items()):
                 if child.poll() is not None:
+                    if port == 8011:
+                        print(
+                            "Research lab simulator unavailable. The main API remains active.",
+                            flush=True,
+                        )
+                        waiting.discard(port)
+                        del children[port]
+                        continue
                     raise SystemExit(f"Service on {port} exited. See README troubleshooting.")
             if waiting:
                 for port in list(waiting):
@@ -113,12 +126,17 @@ def run(services):
                         sock.settimeout(0.3)
                         if sock.connect_ex((HOST, port)) == 0:
                             waiting.remove(port)
-                if not waiting:
-                    print(
-                        f"Career Compass ready at http://{HOST}:5173/ · Ctrl+C stops all services",
-                        flush=True,
-                    )
-                elif time.monotonic() > deadline:
+            if not waiting and not announced:
+                print(
+                    f"Career Compass ready at http://{HOST}:5173/ · Ctrl+C stops all services",
+                    flush=True,
+                )
+                announced = True
+            elif waiting and time.monotonic() > deadline:
+                if waiting == {8011}:
+                    children[8011].terminate()
+                    waiting.clear()
+                else:
                     raise SystemExit(f"Startup timed out on {sorted(waiting)}.")
             time.sleep(0.25)
     finally:
@@ -136,7 +154,10 @@ def run(services):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--research", action="store_true", help="Load private local inference on 8011"
+        "--research",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Start the lab on 8011 (automatic with bundle). Main inference runs on 8000.",
     )
     parser.add_argument("--gemini", action="store_true", help="Allow configured adult opt-in calls")
     args = parser.parse_args()

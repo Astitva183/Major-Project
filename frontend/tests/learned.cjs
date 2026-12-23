@@ -1,0 +1,235 @@
+// Local disposable account, fictional presets and two independently running inference paths.
+const { chromium } = require("playwright-core");
+const { randomUUID } = require("node:crypto");
+const assert = require("node:assert/strict");
+const origin = "http://127.0.0.1:5173";
+async function main() {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROME_PATH,
+  });
+  try {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(30000);
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("dialog", (d) => d.accept());
+    page.on("request", (r) => {
+      if (r.method() !== "POST") return;
+      if (!r.url().startsWith("http://127.0.0.1:8000/"))
+        errors.push("nonlocal post");
+      if (
+        !/\/(learned|recommendation|explain)$/.test(r.url()) &&
+        r.postData()?.includes('"answers"')
+      )
+        errors.push("unexpected questionnaire transfer");
+    });
+    const button = (name) =>
+      page.getByRole("button", { name, exact: true }).first();
+    const save = async (name) => {
+      const b = button(name);
+      await b.click();
+      await b.locator("..").getByText("Saved to dashboard.").waitFor();
+    };
+    const nav = (hash) =>
+      page.locator('a.nav-item[href="#' + hash + '"]').click();
+    const picker = page.locator("#recommendation-strategy");
+    async function layout() {
+      for (const width of [1280, 768, 390, 320]) {
+        await page.setViewportSize({ width, height: 850 });
+        assert(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          "Overflow " + width,
+        );
+      }
+      await page.setViewportSize({ width: 1280, height: 850 });
+    }
+    const pass = randomUUID();
+    await page.goto(origin + "/#dashboard");
+    await button("Create a student account").click();
+    await page.locator("input[name=username]").fill("lab_" + randomUUID());
+    await page.locator("input[name=password]").first().fill(pass);
+    await button("Create account").click();
+    await page.locator(".account-check input").check();
+    await button("Enable storage").click();
+    await page.getByText("Student profile", { exact: true }).waitFor();
+    await nav("profile");
+    await page
+      .locator("[name=interests]")
+      .fill("writing, mathematics, biology, teaching");
+    await page.locator(".skill-name input").fill("Writing");
+    await page
+      .locator(".skill-possession select")
+      .selectOption("does_not_have_skill");
+    const submit = async () => {
+      await page.locator("button[type=submit]").click();
+      await page.locator(".explore-action").click();
+      await picker.waitFor();
+      assert.equal(await picker.inputValue(), "semantic_graph");
+    };
+    await submit();
+    await page.locator(".concept-path").first().waitFor({ timeout: 120000 });
+    await picker.selectOption("gcn");
+    await page.getByText(/Complete all 60/).waitFor();
+    await button("Use full-catalogue semantic matching").click();
+    assert.equal(await picker.inputValue(), "semantic_graph");
+    let max = 0,
+      total = 0;
+    for (const preset of [
+      "Spatial thinker",
+      "Language enthusiast",
+      "Sports enthusiast",
+    ]) {
+      await nav("profile");
+      await page.locator(".academic-entry summary").click();
+      await button(preset).click();
+      await layout();
+      await submit();
+      let expected, gmf;
+      for (const strategy of ["gcn", "gmf", "fusion", "combined"]) {
+        const result = page.waitForResponse(
+          (r) =>
+            r.url().endsWith("/recommendations/learned") &&
+            r.request().method() === "POST",
+          { timeout: 120000 },
+        );
+        await picker.selectOption(strategy);
+        const res = await result;
+        assert.equal(res.status(), 200);
+        const { answers } = res.request().postDataJSON();
+        if (!expected) {
+          const ref = await page.request.post(
+            "http://127.0.0.1:8011/simulate",
+            { headers: { Origin: origin }, data: { answers } },
+          );
+          assert.equal(ref.status(), 200);
+          expected = new Map((await ref.json()).map((r) => [r.code, r]));
+        }
+        const {
+          suggestions: rows,
+          catalogue_size,
+          panel_size,
+        } = await res.json();
+        assert.equal(catalogue_size, 1016);
+        assert.equal(panel_size, 48);
+        const first = page.locator(".learned .preview-results > li").first();
+        await first.waitFor();
+        assert.equal(
+          await first.getAttribute("data-code"),
+          rows[0].occupation.occupation_id,
+        );
+        if (strategy === "combined") {
+          assert(rows.length > 0 && rows.length <= 48);
+          assert(
+            rows.every(
+              (r, i) =>
+                r.semantic_rank &&
+                r.mean_rank === (r.model_rank + r.semantic_rank) / 2 &&
+                (!i || r.mean_rank >= rows[i - 1].mean_rank),
+            ),
+          );
+        } else {
+          assert.equal(rows.length, 48);
+          const ordered = [...expected.values()].sort(
+            (a, b) => b[strategy] - a[strategy] || a.code.localeCompare(b.code),
+          );
+          rows.forEach((r, i) => {
+            assert.equal(r.occupation.occupation_id, ordered[i].code);
+            max = Math.max(max, Math.abs(r.rating - ordered[i][strategy]));
+            total++;
+          });
+          if (strategy === "gmf") gmf = rows;
+          if (strategy === "fusion") assert.deepEqual(rows, gmf);
+        }
+        if (preset === "Spatial thinker") {
+          await layout();
+          await save("Save experimental recommendation");
+          if (strategy === "gcn") {
+            await save("Bookmark career");
+            await first.locator(".skill-panel > summary").click();
+            await first.locator(".comparison-counts").waitFor();
+            await first
+              .getByText("Explore source evidence", { exact: true })
+              .click();
+            await first.getByText("Find evidence", { exact: true }).click();
+            await first
+              .locator(".evidence-id")
+              .first()
+              .waitFor({ state: "attached", timeout: 90000 });
+            await first.getByText(/Explain occupational evidence/).click();
+            assert(await button("Explain this match").isDisabled());
+            await first.locator(".explanation-consent input").check();
+            await button("Explain this match").click();
+            await first.getByRole("alert").waitFor();
+            assert(await button("Try again").isDisabled());
+            await first.locator("h2 a").click();
+            await page
+              .getByText("Back to your exploration", { exact: true })
+              .click();
+            await first.waitFor();
+            await first.locator(".plan-link").click();
+            await page
+              .locator(".plan-goals label")
+              .filter({ hasText: "Writing" })
+              .first()
+              .getByRole("checkbox")
+              .check();
+            await button("Create my roadmap").click();
+            await page.locator(".plan-output").waitFor();
+            await save("Save roadmap");
+            await nav("results");
+            await first.waitFor();
+          }
+        }
+      }
+    }
+    console.log(
+      "Frozen parity comparisons",
+      total,
+      "max absolute difference",
+      max,
+    );
+    assert(max < 1e-6);
+    const history = page.waitForResponse(
+      (r) =>
+        r.url().endsWith("/account/dashboard") &&
+        r.request().method() === "GET",
+    );
+    await nav("dashboard");
+    const data = await (await history).json();
+    assert(!JSON.stringify(data).includes('"answers"'));
+    assert.equal(
+      data.items.filter((i) => i.kind === "recommendation").length,
+      4,
+    );
+    await page
+      .getByText("Experimental prediction details", { exact: true })
+      .first()
+      .click();
+    await page
+      .getByText(/Experimental interest .* candidates/)
+      .first()
+      .waitFor();
+    await page.locator(".activity select").first().selectOption("completed");
+    await page
+      .getByText(/1 of .* activities completed/)
+      .first()
+      .waitFor();
+    await layout();
+    await page.getByText("Privacy and deletion").click();
+    await page.locator("input[name=password]").fill(pass);
+    await button("Delete account and data").click();
+    await button("Create a student account").waitFor();
+    assert.deepEqual(errors, []);
+    console.log(
+      "Unified rankings, overlap, detail, evidence, consent, skill comparison, roadmap, history, progress and deletion passed",
+    );
+  } finally {
+    await browser.close();
+  }
+}
+main().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

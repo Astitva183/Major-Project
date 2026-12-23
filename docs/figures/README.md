@@ -1,6 +1,6 @@
 # Academic figure register
 
-Use the numbered SVGs as scalable figures. Captions and editable Mermaid sources follow the index. Figures 1–8 describe the implementation. Figures 9–11 report measurements. Figures 12–14 are screenshots from local Chrome. No participant examples are shown.
+Use the numbered SVGs as scalable figures. Captions and editable Mermaid sources follow the index. Figures 1–8 describe the implementation. Figures 9–11 report measurements. Figures 12–15 are screenshots from local Chrome. No participant examples are shown.
 
 | Figure | File | Suggested chapter |
 |---|---|---|
@@ -18,16 +18,23 @@ Use the numbered SVGs as scalable figures. Captions and editable Mermaid sources
 | 12 | [Student landing page](home.png) | Interface |
 | 13 | [Research dashboard](research.png) | Interface |
 | 14 | [GCN explanation](gcn.png) | Demonstration |
+| 15 | [Fictional shared-panel comparison](integration.png) | Integrated interface |
 
 ## 1. Process and data boundaries
 
-Only an explicit research simulation contacts port 8011. The optional Neo4j lab receives occupational data through an offline importer.
+Only an explicit Research lab simulation contacts port 8011. The main API runs the same frozen predictor in process. The optional Neo4j lab receives occupational data through an offline importer.
 
 ```mermaid
 flowchart LR
  UI[React browser] --> API[FastAPI on 8000]
  API --> Parse[Isolated resume worker]
- API --> Rank[Three exploration strategies]
+ API --> Rank[Semantic default or graph or lexical]
+ API -->|Optional 60 answers| Models[Frozen interest models]
+ Models --> Frozen
+ Models --> Panel[48 supported occupations]
+ Rank -->|Restricted semantic order| Shared[Shared matches only]
+ Panel --> Shared
+ Shared --> Average[Mean of ranks]
  Rank --> Cat[Verified O*NET files]
  API -->|Opt-in account| DB[(SQLite)]
  API --> Retrieve[Evidence checks]
@@ -52,7 +59,14 @@ flowchart TD
  Parse -->|Confirm or discard| Form
  Form --> Validate{Valid profile}
  Validate -->|No| Form
- Validate -->|Yes| Rank{Enough evidence}
+ Validate -->|Yes| Method{Choose strategy}
+ Method -->|Catalogue| Rank{Enough evidence}
+ Method -->|Experimental| Complete{60 answers and frozen bundle}
+ Complete -->|No| Form
+ Complete -->|Yes| Panel[Rank 48 occupations]
+ Panel --> Matches
+ Panel -->|Optional| Both[Average ranks on shared matches]
+ Both --> Rank
  Rank -->|No| Choice
  Rank -->|Yes| Matches[Review matches and sources]
  Matches --> Detail
@@ -63,7 +77,7 @@ flowchart TD
 
 ## 3. Explanation sequence
 
-Gemini selects among supported reasons. The server resolves the source and preserves the existing ordering.
+Gemini selects among supported reasons. The server resolves the source and preserves the existing ordering. Questionnaire values, model scores and ranks stay local.
 
 ```mermaid
 sequenceDiagram
@@ -74,12 +88,16 @@ sequenceDiagram
  participant LLM as Gemini
  Student->>UI: Opt in for one result
  UI->>API: Profile, code, strategy, version and consent
- API->>API: Recompute ranking and check membership
+ API->>API: Recompute strategy and check occupation
+ opt Learned strategy
+ API->>API: Separate semantic paths from neural rating
+ API->>API: Permit a supported public description alone
+ end
  API->>Index: Retrieve canonical passages
  Index-->>API: Source references
- alt No supporting match
+ alt No usable evidence
  API-->>UI: Abstain
- else Positive reason supported
+ else Evidence supported
  API->>LLM: Bounded public facts and categories
  LLM-->>API: Structured selection
  API->>API: Validate reason, quote, citation and focus
@@ -115,6 +133,27 @@ classDiagram
    skills
    preferences
  }
+ class LearnedRequest {
+   answers
+   strategy
+ }
+ class LearnedPreview {
+   checkpoint
+   generation
+   seed
+   panel_size
+ }
+ class LearnedRow {
+   rating
+   rank
+   model_rank
+   semantic_rank
+   mean_rank
+ }
+ LearnedRequest *-- StudentProfile
+ LearnedRequest ..> LearnedPreview : frozen inference
+ LearnedPreview *-- LearnedRow
+ LearnedRow ..> Snapshot : occupation ID
  class ExplanationRequest {
    occupation_id
    generation
@@ -201,7 +240,7 @@ flowchart LR
 
 ## 8. Study design
 
-Only the original frozen comparison used the 44-person test group. No arrow connects it to development selection.
+Only the original frozen comparison used the 44-person test group. It has no path back into development selection or inference. Account events never become training labels.
 
 ```mermaid
 flowchart TD
@@ -217,6 +256,8 @@ flowchart TD
  V --> Dev
  Dev --> Freeze[Three frozen configurations]
  Freeze --> Demo[Fictional simulation]
+ Freeze --> Main[Opt-in interest ranking]
+ Main --> Review[Exploration and saved history]
  Freeze -.-> Future[Future independent study]
 ```
 

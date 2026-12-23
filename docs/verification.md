@@ -1,6 +1,16 @@
 # Implementation verification
 
-## Academic release candidate
+## Unified recommendation integration
+
+On the prepared local Mac, Ruff lint and formatting passed (170 files). The full backend run passed **441 tests** with two warnings. The offline smoke check verified **39 preview orders and 10,908 evidence documents**. TypeScript and the Vite production build passed. Run the [README checks](../README.md) and `RESEARCH_DEMO=1 bash frontend/tests/local.sh` with the private bundle, pinned local assets and Chrome setup.
+
+* Five browser suites passed. Commerce, engineering and health journeys, résumé review, account lifecycle and Research lab checks ran alongside [the integrated journey](../frontend/tests/learned.cjs). Layout checks included 320, 390, 768 and 1280 CSS pixels.
+* Spatial thinker, Language enthusiast and Sports enthusiast each went through port 8000 and the separate simulator on 8011. For 3 presets × 48 codes × 3 learned methods, **432 ratings matched with maximum absolute difference 0** and identical order. Fusion matched GMF. All three shared views passed position averaging and ordering checks. The processes share code and checkpoints. This is software parity on fictional inputs.
+* Chrome checked missing answers and return to semantic matching, history for all four experimental choices and a GCN career through bookmark, details, evidence, disabled-provider handling, skill comparison, roadmap, saved progress and account deletion. [Backend cases](../backend/tests/test_learned_integration.py) also cover invalid input, unavailable and damaged artifacts, coverage and persistence boundaries.
+* Separately, the [authorized live browser check](gemini.md#evidence-on-experimental-interest-results) made one fictional-adult GMF explanation request on Free Tier. Three displayed claims matched their citation IDs and excerpts, the response was marked no-store and displayed order was preserved. This checks one integration path. It does not measure provider reliability or explanation usefulness.
+* No training or test evaluation was run. [Original held-out estimates](../evaluation/scibs_results.md) and [development validation](scibs_dev/README.md) remain separate. The new shared ordering has no measured relevance outcome.
+
+## Historical academic release candidate
 
 The prepared Apple Silicon workspace passed 427 pytest tests, Ruff lint and formatting, TypeScript compilation, Vite production build and all four Chrome suites. The offline check verified 39 preview orders and 10,908 evidence passages. Browser coverage included multi-discipline profiles, PDF and DOCX review, scan and oversize rejection, edit and discard, all three ranking modes, abstention, source evidence, skill comparison, learning plans, account consent, persistence, feedback, withdrawal and deletion. The local checkpoint service returned all 48 occupations for three fictional simulations. Chrome verified dashboard values against archived aggregates and checked widths down to 320 pixels.
 

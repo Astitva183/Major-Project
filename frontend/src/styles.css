@@ -1454,3 +1454,15 @@ summary:focus-visible, h2[tabindex]:focus-visible {
   .form-fields input, .form-fields select, .resume-body input,
   .login-form input, .career-page input, .career-page select { font-size: 16px; }
 }
+
+.academic-entry.research { max-width: none; margin: 1rem 0 1.5rem; background: white; }
+.academic-entry.research > summary { padding: 0.6rem; }
+.academic-entry.research[open] { padding: 1.25rem; }
+.learned h1 { font-size: clamp(25px,3vw,36px); }
+.learned-policy { padding: 1.2rem 1.4rem; background: #e8f4f0; border-left: 4px solid #10695e; border-radius: 8px; }
+.learned-policy small { overflow-wrap: anywhere; }
+.learned-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,215px),1fr)); gap: .7rem; margin: 1rem 0; font-variant-numeric: tabular-nums; }
+.learned-metrics div { display: grid; padding: .85rem 1rem; gap: .35rem; color: #174b48; background: #e8f4f0; border-radius: 8px; }
+.learned-metrics div+div { color: #25465a; background: #edf3f8; }
+.learned-metrics strong { font-size: 14px; }
+.learned .button { white-space: normal; height: auto; }

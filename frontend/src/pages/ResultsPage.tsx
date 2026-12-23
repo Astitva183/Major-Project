@@ -10,6 +10,8 @@ import { SkillGapPanel } from "../components/SkillGapPanel";
 import { ExplanationPanel } from "../components/ExplanationPanel";
 import { EvidencePanel } from "../components/EvidencePanel";
 import { SourceNote } from "../components/SourceNote";
+import { LearnedResults } from "./LearnedResults";
+import { methods, type Learned } from "../api/learned";
 import { GraphResultsPage } from "./GraphResultsPage";
 import type { GraphStrategy } from "../api/graphRecommendations";
 
@@ -288,10 +290,18 @@ function LexicalResultsPage({ profile }: { profile: StudentProfile }) {
   );
 }
 
-export function ResultsPage({ profile }: { profile: StudentProfile | null }) {
-  const [strategy, setStrategy] = useState<"lexical" | GraphStrategy>(
-    "lexical",
-  );
+export function ResultsPage({
+  profile,
+  answers,
+}: {
+  profile: StudentProfile | null;
+  answers: number[];
+}) {
+  type Strategy = "lexical" | GraphStrategy | Learned;
+  const [strategy, setStrategy] = useState<Strategy>("semantic_graph");
+  useEffect(() => {
+    if (!profile) setStrategy("semantic_graph");
+  }, [profile]);
   if (!profile)
     return (
       <section className="career-page">
@@ -319,30 +329,42 @@ export function ResultsPage({ profile }: { profile: StudentProfile | null }) {
         <select
           id="recommendation-strategy"
           value={strategy}
-          onChange={(event) => {
-            const next = event.target.value;
-            if (
-              next === "lexical" ||
-              next === "graph" ||
-              next === "semantic_graph"
-            )
-              setStrategy(next);
-          }}
+          onChange={(e) => setStrategy(e.target.value as Strategy)}
         >
           <option value="lexical">Lexical matching (baseline)</option>
           <option value="graph">Graph matching</option>
           <option value="semantic_graph">
             Semantic graph matching (local model)
           </option>
+          <optgroup label="Experimental · questionnaire required">
+            {Object.entries(methods).map(([key, name]) => (
+              <option key={key} value={key}>
+                {name}
+              </option>
+            ))}
+          </optgroup>
         </select>
+        <p className="field-help">
+          The first three methods search the full catalogue. Experimental
+          methods predict interest within 48 occupations. Questionnaire ·{" "}
+          {answers.filter(Boolean).length}/60.
+        </p>
       </div>
       {strategy === "lexical" ? (
         <LexicalResultsPage profile={profile} />
-      ) : (
+      ) : strategy === "graph" || strategy === "semantic_graph" ? (
         <GraphResultsPage
           key={strategy}
           profile={profile}
           strategy={strategy}
+        />
+      ) : (
+        <LearnedResults
+          key={strategy}
+          profile={profile}
+          answers={answers}
+          strategy={strategy}
+          fallback={() => setStrategy("semantic_graph")}
         />
       )}
     </>

@@ -194,7 +194,23 @@ function SavedCard({ item, update }: { item: SavedItem; update: Update }) {
             {item.strategy.replace("_", " ")} preview
           </p>
           <details>
-            <summary>Source match explanation</summary>
+            <summary>
+              {item.payload.rating !== undefined
+                ? "Experimental prediction details"
+                : "Source match explanation"}
+            </summary>
+            {item.payload.rating !== undefined && (
+              <p>
+                Experimental interest {item.payload.rating.toFixed(2)}/5 ·{" "}
+                {item.payload.candidates} candidates · seed {item.payload.seed}.{" "}
+                {item.payload.mean_rank != null &&
+                  "Average rank " + item.payload.mean_rank + ". "}
+                {["fusion", "combined"].includes(item.strategy) &&
+                  "Fusion uses 100% GMF. "}
+                Any source matches below are separate from the neural rating.
+                This does not assess suitability.
+              </p>
+            )}
             <ul>
               {(
                 item.payload.reasons ?? [

@@ -44,3 +44,6 @@ for suite in journeys resumes accounts research; do
   kill -0 "$api" "$web"
   node "frontend/tests/$suite.cjs"
 done
+if [[ "${RESEARCH_DEMO:-}" == 1 ]]; then
+  node frontend/tests/learned.cjs
+fi

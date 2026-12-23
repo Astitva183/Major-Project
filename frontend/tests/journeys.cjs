@@ -70,6 +70,7 @@ const origin = "http://127.0.0.1:5173/";
       await page.locator("button[type=submit]").click();
       await page.locator(".success-heading h2:focus").waitFor();
       await page.locator(".explore-action").click();
+      await page.locator("#recommendation-strategy").selectOption("lexical");
       const first = page.locator(".preview-results > li").first();
       await first.locator("h2 a").waitFor();
       if (id === "health") {

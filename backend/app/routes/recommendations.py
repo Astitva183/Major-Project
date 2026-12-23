@@ -6,6 +6,7 @@ from backend.app.repositories.catalogue import CatalogueUnavailable
 from backend.app.routes.careers import unavailable
 from backend.app.schemas.explanations import Explanation, ExplanationRequest
 from backend.app.schemas.graph_preview import GraphPreview, GraphPreviewRequest
+from backend.app.schemas.learned import LearnedPreview, LearnedRequest
 from backend.app.schemas.preview import RecommendationPreview
 from backend.app.schemas.profiles import StudentProfile
 from backend.app.services.ranking.baseline import preview
@@ -45,6 +46,48 @@ def graph_preview(payload: GraphPreviewRequest, request: Request):
         ) from exc
 
 
+@router.post("/learned", response_model=LearnedPreview)
+def learned(payload: LearnedRequest, request: Request):
+    from backend.app.services.embeddings import EmbeddingsUnavailable
+    from backend.app.services.ranking.learned import ModelUnavailable, learned_preview
+
+    origin = request.headers.get("origin")
+    if origin is not None and origin not in request.app.state.settings.allowed_origins:
+        raise HTTPException(403, "Untrusted origin.")
+    if payload.answers is None:
+        raise HTTPException(422, "Complete the optional questionnaire or choose semantic graph.")
+    try:
+        return learned_preview(payload, request.app.state)
+    except CatalogueUnavailable as exc:
+        raise unavailable(exc) from exc
+    except ModelUnavailable:
+        raise HTTPException(
+            503, "Frozen models unavailable. Choose semantic graph or lexical matching."
+        ) from None
+    except EmbeddingsUnavailable:
+        raise HTTPException(
+            503, "Semantic index unavailable. Choose a single model or lexical matching."
+        ) from None
+
+
+def unified_preview(payload, request):
+    """Shared recomputation for server-owned history."""
+    from backend.app.schemas.learned import LEARNED
+
+    if payload.strategy in LEARNED:
+        return learned(
+            LearnedRequest(
+                profile=payload.profile, answers=payload.answers, strategy=payload.strategy
+            ),
+            request,
+        )
+    if payload.strategy == "lexical":
+        return recommendation_preview(payload.profile, request)
+    return graph_preview(
+        GraphPreviewRequest(profile=payload.profile, strategy=payload.strategy), request
+    )
+
+
 @router.post("/explain", response_model=Explanation)
 def explain_recommendation(payload: ExplanationRequest, request: Request):
     origin = request.headers.get("origin")
@@ -58,12 +101,13 @@ def explain_recommendation(payload: ExplanationRequest, request: Request):
     from backend.app.services.evidence_corpus import EvidenceUnavailable
     from backend.app.services.explanations import explain
     from backend.app.services.gemini import GenerationError
+    from backend.app.services.ranking.learned import ModelUnavailable
 
     try:
         return explain(payload, request.app.state)
     except CatalogueUnavailable as exc:
         raise unavailable(exc) from exc
-    except (EvidenceUnavailable, EmbeddingsUnavailable):
+    except (EvidenceUnavailable, EmbeddingsUnavailable, ModelUnavailable):
         raise HTTPException(
             503,
             detail={

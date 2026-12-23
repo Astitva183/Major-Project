@@ -2,7 +2,7 @@
 
 ## Development-only SCIBS variants
 
-The [architecture study and reproduction instructions](scibs_dev/README.md) cover the separate `ml.scibs_dev` runner, controlled graph ablations, questionnaire scoring and inference caching. The [research simulator](research_demo.md) serves frozen checkpoints separately from guidance. The sweep has no test evaluation path. Keep the original experiment at `70be67d` frozen.
+The [architecture study and reproduction instructions](scibs_dev/README.md) cover the separate `ml.scibs_dev` runner, controlled graph ablations, questionnaire scoring and inference caching. The [research simulator](research_demo.md) and [student interface](architecture.md#unified-career-exploration) load the same private demonstration bundle in separate processes. The student interface exposes experimental GCN, GMF and fusion orders plus a shared-panel rank comparison. The sweep has no test evaluation path. Keep the original experiment at `70be67d` frozen.
 
 ## Separate SCIBS ordinal pipeline
 
@@ -22,7 +22,7 @@ interactions cannot enter the current binary importer as-is.
 
 The architectures and executable research workflow are implemented. No permissioned
 binary student–career relevance dataset has been supplied. **No binary trained weights,
-recommendation quality results, or live learned recommendations exist**. The
+recommendation quality results, or live binary recommendations exist**. The
 existing lexical, graph and semantic graph APIs remain unchanged.
 
 ## Architecture and assumptions

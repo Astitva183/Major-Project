@@ -34,6 +34,7 @@ backend/app/schemas/explanations.py
 backend/app/schemas/feedback.py
 backend/app/schemas/gaps.py
 backend/app/schemas/graph_preview.py
+backend/app/schemas/learned.py
 backend/app/schemas/learning.py
 backend/app/schemas/preview.py
 backend/app/schemas/profiles.py
@@ -70,6 +71,7 @@ backend/tests/test_graph.py
 backend/tests/test_graph_ranking.py
 backend/tests/test_import_onet.py
 backend/tests/test_launcher.py
+backend/tests/test_learned_integration.py
 backend/tests/test_learned_models.py
 backend/tests/test_live_readiness.py
 backend/tests/test_recommendations.py
@@ -109,6 +111,7 @@ docs/figures/09-held.svg
 docs/figures/README.md
 docs/figures/gcn.png
 docs/figures/home.png
+docs/figures/integration.png
 docs/figures/research.png
 docs/figures/schema.sql
 docs/gemini.md
@@ -177,11 +180,13 @@ frontend/src/api/client.ts
 frontend/src/api/evidence.ts
 frontend/src/api/explanations.ts
 frontend/src/api/graphRecommendations.ts
+frontend/src/api/learned.ts
 frontend/src/api/recommendations.ts
 frontend/src/api/resumes.ts
 frontend/src/api/roadmap.ts
 frontend/src/api/skillGaps.ts
 frontend/src/api/types.ts
+frontend/src/components/Academic.tsx
 frontend/src/components/Account.tsx
 frontend/src/components/EvidencePanel.tsx
 frontend/src/components/ExplanationPanel.tsx
@@ -195,6 +200,7 @@ frontend/src/pages/CareerBrowsePage.tsx
 frontend/src/pages/DashboardPage.tsx
 frontend/src/pages/GraphResultsPage.tsx
 frontend/src/pages/HomePage.tsx
+frontend/src/pages/LearnedResults.tsx
 frontend/src/pages/LearningPlanPage.tsx
 frontend/src/pages/ProfilePage.tsx
 frontend/src/pages/Research.tsx
@@ -205,6 +211,8 @@ frontend/src/styles.css
 frontend/tests/accounts.cjs
 frontend/tests/gemini.cjs
 frontend/tests/journeys.cjs
+frontend/tests/learned-gemini.cjs
+frontend/tests/learned.cjs
 frontend/tests/local.sh
 frontend/tests/research.cjs
 frontend/tests/resumes.cjs

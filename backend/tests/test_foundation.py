@@ -93,6 +93,7 @@ def test_only_implemented_routes_registered(client):
         "/careers/{occupation_id}/roadmap",
         "/recommendations/preview",
         "/recommendations/graph",
+        "/recommendations/learned",
         "/recommendations/explain",
         "/skills/normalize",
     }

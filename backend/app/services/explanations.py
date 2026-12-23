@@ -2,12 +2,14 @@
 
 from backend.app.schemas.evidence import EvidenceRequest
 from backend.app.schemas.explanations import Claim, Explanation
+from backend.app.schemas.learned import LEARNED
 from backend.app.schemas.preview import MatchReason
 from backend.app.services import gemini
 from backend.app.services.evidence_corpus import EvidenceUnavailable
 from backend.app.services.graph_service import GRAPH_SCHEMA
 from backend.app.services.ranking.baseline import preview
 from backend.app.services.ranking.graph import preview_graph
+from backend.app.services.ranking.learned import learned_preview
 from backend.app.services.retrieval import retrieve
 from backend.app.services.skill_normalizer import reported_mapping
 
@@ -20,6 +22,17 @@ LABELS = {
 
 
 def ranked_reasons(payload, state, snapshot):
+    if payload.strategy in LEARNED:
+        if not payload.answers or payload.generation != snapshot.generation:
+            raise gemini.GenerationError("stale")
+        result = learned_preview(payload, state)
+        for item in result.suggestions:
+            if (
+                result.generation == snapshot.generation
+                and item.occupation.occupation_id == payload.occupation_id
+            ):
+                return item.reasons
+        raise gemini.GenerationError("stale")
     if payload.strategy == "lexical":
         result = preview(payload.profile, state.catalogue)
         generation = result.generation
@@ -77,13 +90,18 @@ def skill_context(profile, snapshot, facts):
 
 def compose(matches, title):
     options = [
-        dict(reason_id=i, category=r.input_field, quote=f.text, citation=p.evidence_id)
+        dict(
+            reason_id=i,
+            category=r.input_field if r else "occupation",
+            quote=f.text,
+            citation=p.evidence_id,
+        )
         for i, (r, f, p) in enumerate(matches)
     ]
     return {"career": title, "matches": options}
 
 
-def validate_claims(draft, matches):
+def validate_claims(draft, matches, *, contextual=False):
     claims = []
     seen = set()
     for choice in draft.claims:
@@ -92,6 +110,22 @@ def validate_claims(draft, matches):
             raise gemini.GenerationError("invalid")
         seen.add(i)
         reason, fact, passage = matches[i]
+        if reason is None:
+            if (
+                not contextual
+                or choice.focus != "occupation"
+                or choice.quote != fact.text
+                or choice.citation != passage.evidence_id
+            ):
+                raise gemini.GenerationError("invalid")
+            claims.append(
+                Claim(
+                    kind="reason",
+                    text=f"O*NET describes this occupation as follows. {fact.text}",
+                    citation=passage,
+                )
+            )
+            continue
         alignment = reason.input_field in {"interests", "preferred_activities"}
         focus = "interest" if alignment else "preparation"
         if (
@@ -110,6 +144,11 @@ def validate_claims(draft, matches):
             f"Your {LABELS[reason.input_field]} “{reason.input_text}” was {link} to "
             f"“{choice.quote}” in O*NET. This contributed to {factor}."
         )
+        if contextual:
+            text = (
+                f"Your {LABELS[reason.input_field]} “{reason.input_text}” was {link} to "
+                f"“{choice.quote}” in O*NET. This is a separate source match."
+            )
         claims.append(Claim(kind="reason", text=text, citation=passage))
     return claims
 
@@ -139,6 +178,13 @@ def evidence_for(payload, state):
     matches = [
         (r, f, p) for r in reasons for f, p in facts if r.contribution > 0 and supports(r, f)
     ][:12]
+    if not matches and payload.strategy in LEARNED:
+        # A public description may be cited without asserting any student alignment.
+        matches = [
+            (None, f, p)
+            for f, p in facts
+            if f.source_field == "description" and f.text == p.excerpt
+        ][:1]
     if not matches:
         raise gemini.GenerationError("insufficient")
     return snapshot, facts, matches, generations.pop()
@@ -156,7 +202,7 @@ def explain(payload, state):
     code = payload.occupation_id
     context = compose(matches, matches[0][2].title)
     draft = gemini.generate(settings, context)
-    claims = validate_claims(draft, matches)
+    claims = validate_claims(draft, matches, contextual=payload.strategy in LEARNED)
     claims.extend(skill_context(payload.profile, snapshot, facts))
     return Explanation(
         occupation_id=code,

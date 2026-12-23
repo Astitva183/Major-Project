@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Career Compass lets students explore occupations, inspect the evidence behind a suggestion and choose learning objectives without supplying an employment history. Three deterministic ranking strategies operate on public occupational facts. An optional language model selects attributable explanations after ranking. A separate experiment examined whether academic self-concepts predict self-reported occupation interest. On the original exploratory split, ridge regression achieved the highest mean NDCG@10 (0.5830, 44 held-out respondents). In subsequent development work, generalized matrix factorization using item responses and composites reached 0.6572 on 43 validation respondents. The populations, selection rules and predictors differ. The second estimate cannot establish an improvement on unseen students. A matched ablation left the incremental contribution of graph messages unresolved.
+Career Compass lets students explore occupations, inspect the evidence behind a suggestion and choose learning objectives without supplying an employment history. Three deterministic ranking strategies operate on public occupational facts. An optional language model selects attributable explanations after ranking. The application also exposes frozen predictors as optional experimental rankings. A separate experiment examined whether academic self-concepts predict self-reported occupation interest. On the original exploratory split, ridge regression achieved the highest mean NDCG@10 (0.5830, 44 held-out respondents). In subsequent development work, generalized matrix factorization using item responses and composites reached 0.6572 on 43 validation respondents. The populations, selection rules and predictors differ. The second estimate cannot establish an improvement on unseen students. A matched ablation left the incremental contribution of graph messages unresolved.
 
 ## 1. Problem and objectives
 
@@ -77,6 +77,16 @@ $$L_{pair}=|T|^{-1}\sum_{(u,j,l)\in T}\log(1+\exp(s_{ul}-s_{uj})).$$
 
 The selected centered GCN uses equal ordinal and pairwise loss weights. Selected GMF uses ordinal loss. Fusion interpolates corresponding logits or expected ratings with GCN coefficient $\alpha$ and GMF coefficient $1-\alpha$. At $\alpha=0$ fusion is exactly GMF.
 
+### 4.4 Coverage-aware comparison in the student application
+
+The [integrated implementation](architecture.md#unified-career-exploration) separates the academic response vector from the ordinary student profile. Ten responses per domain yield one mean after reversing positions 4 and 7 by subtracting the response from eight. GCN uses six standardized means and six missing indicators. GMF uses the means and 60 keyed responses with corresponding indicators, giving 132 inputs. Frozen training statistics transform the demonstration responses. The new wording has no established measurement equivalence to SCIBS.
+
+Let P contain the 48 provisionally mapped codes and S contain occupations with eligible semantic matches. The neural scores exist only on P. With validation-selected GCN weight zero, the fused prediction equals GMF. For the optional [comparison view](figures/integration.png), restrict each ordering to C = P ∩ S. For each occupation i in C compute
+
+$$B(i) = (r_{fusion,C}(i) + r_{semantic,C}(i))/2.$$
+
+Positions begin at one. Smaller values rank first with ties resolved by O*NET code. Equal weighting of positions is an interface design choice independent of the learned fusion coefficient. It avoids adding semantic points to an ordinal rating. It also discards score margins and excludes unsupported occupations. The full semantic ranking remains available. No evaluation of the combined ordering on student outcomes has been performed.
+
 ## 5. Experimental protocol and results
 
 For each student, rank observed candidates by expected rating with stable occupation-code ties. Define $DCG@K=\sum_{r=1}^K(y_r-1)/\log_2(r+1)$ and divide by the ideal DCG. Require at least $K$ observations and a positive ideal. Compute MAE as the mean absolute residual and RMSE as the square root of mean squared residual for each student, then average student metrics equally. A rank score does not encode a percentage of correct career decisions.
@@ -114,7 +124,7 @@ For 43 preprocessed validation rows on Apple Silicon, caching reduced median ful
 
 ### Demonstration and system validation
 
-The simulator uses seed 42 with original fictional scenarios. Its predictions have no observed outcome and therefore no measured accuracy. The [verification record](verification.md) reports execution checks, including failures. Passing a browser or citation consistency check cannot substitute for independent relevance annotation.
+The main API and simulator agreed exactly on 432 predicted values across three fictional presets, 48 occupations and three model outputs. They share predictor code, so this checks integration consistency only. The simulator uses seed 42 with original fictional scenarios. Its predictions have no observed outcome and therefore no measured accuracy. The [verification record](verification.md) reports execution checks, including failures. Passing a browser or citation consistency check cannot substitute for independent relevance annotation.
 
 ## 6. Limitations, future work and conclusion
 

@@ -1,6 +1,12 @@
 # Implementation status
 
-## Academic release candidate
+## Integrated experimental rankings
+
+[Start locally](../README.md#start-and-stop) and use [career exploration](architecture.md#unified-career-exploration) for default semantic matching, lexical or graph search, optional frozen GCN, GMF and fusion, and the shared-panel comparison. The original demonstration questionnaire is optional. Fictional walkthroughs can continue into occupational evidence, bookmarks, history, comparisons, learning plans and progress. The Research lab remains available for controls and archive inspection.
+
+[Latest checks](verification.md) include a successful live GMF evidence request. The historical candidate below predates that run. No tuning, training or test reopening occurred. Participant use of the questionnaire and real-world suitability claims remain unsupported.
+
+## Historical academic release candidate
 
 Use the [one-command launcher](../README.md#start-and-stop), [submission guide](release.md), [technical chapters](dissertation.md), [figures](figures/README.md) and [viva script](viva.md). The optional live Gemini release check remains unresolved. Earlier successful Gemini and Neo4j checks are historical observations. The supervised local demonstration remains available offline. No new data collection or model selection occurred.
 

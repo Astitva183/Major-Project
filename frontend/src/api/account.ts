@@ -39,6 +39,11 @@ export type SavedItem = Saved &
         kind: "recommendation";
         payload: {
           rank: number;
+          rating?: number;
+          mean_rank?: number | null;
+          candidates?: number;
+          checkpoint?: string;
+          seed?: number;
           source: OccupationSource;
           reasons?: Trace[];
           interest_alignment: Trace[];

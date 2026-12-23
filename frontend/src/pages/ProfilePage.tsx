@@ -6,6 +6,7 @@ import type {
   SkillPossession,
   StudentProfile,
 } from "../api/types";
+import { Academic } from "../components/Academic";
 import { ResumeReview } from "../components/ResumeReview";
 import { sections, type Additions } from "../api/resumes";
 import { Save } from "../components/Account";
@@ -40,10 +41,11 @@ export function ProfilePage({
 }: {
   initial?: StudentProfile;
   active: boolean;
-  onExplore: (profile: StudentProfile) => void;
+  onExplore: (profile: StudentProfile, answers: number[]) => void;
   onValidated: (skills: StudentProfile["skills"]) => void;
   onInvalidate: () => void;
 }) {
+  const [answers, setAnswers] = useState<number[]>(() => Array(60).fill(0));
   const [context, setContext] = useState({
     qualifications: initial?.qualifications?.join("\n") ?? "",
     projects: initial?.projects?.join("\n") ?? "",
@@ -211,6 +213,34 @@ export function ProfilePage({
       </header>
 
       {active && <ResumeReview merge={merge} disabled={pending} />}
+      {active && (
+        <details className="career-group research academic-entry">
+          <summary>
+            Optional academic questionnaire · {answers.filter(Boolean).length}
+            /60
+          </summary>
+          <p>
+            For experimental GCN, GMF and fusion rankings only. These original
+            prompts follow SCIBS scoring conventions and have not been validated
+            as an assessment. Try a fictional example or answer all six
+            sections. You can skip this and explore the full catalogue.
+          </p>
+          <p>
+            Responses stay in this tab until you clear them or reload. Only
+            experimental requests send them to the local backend. They are
+            excluded from saved profiles, history and Gemini. A saved prediction
+            includes the resulting score and position.
+          </p>
+          <Academic
+            answers={answers}
+            busy={pending}
+            update={(next) => {
+              clearStatus();
+              setAnswers(next);
+            }}
+          />
+        </details>
+      )}
       <div className="profile-layout">
         <form
           onSubmit={handleSubmit}
@@ -779,7 +809,7 @@ export function ProfilePage({
                 <button
                   type="button"
                   className="button primary explore-action"
-                  onClick={() => onExplore(result.profile)}
+                  onClick={() => onExplore(result.profile, answers)}
                 >
                   Explore careers for me
                 </button>

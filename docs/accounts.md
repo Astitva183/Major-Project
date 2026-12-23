@@ -1,5 +1,9 @@
 # Student dashboard and privacy
 
+## Experimental recommendation history
+
+Raw academic responses and computed domain means are excluded from stored profiles. Saving an experimental recommendation sends answers back to the local API to recompute that result. The owner-scoped snapshot includes the predicted interest and rank, model metadata and applicable semantic comparisons, which can contain text from the profile. Treat these snapshots as personal information. A saved prediction cannot restore the questionnaire. Storage consent, session ownership, CSRF protection, withdrawal and deletion apply as for other recommendations.
+
 The optional [résumé review](resumes.md) does not access account storage.
 Saving a validated profile includes any accepted qualifications, projects,
 certifications and skill origins. Migration 3 preserves previous self-reports.

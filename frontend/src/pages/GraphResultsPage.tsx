@@ -31,7 +31,7 @@ const notices: Record<string, string> = {
   duplicate_term: "Equivalent input was counted once.",
 };
 
-function GraphReasons({ reasons }: { reasons: GraphReason[] }) {
+export function GraphReasons({ reasons }: { reasons: GraphReason[] }) {
   if (!reasons.length)
     return (
       <p>

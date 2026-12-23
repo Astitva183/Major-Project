@@ -43,6 +43,7 @@ let stage = "reviewed fixture";
     await page.locator("[name=interests]").fill(profile.interests.join(", "));
     await page.locator("button[type=submit]").click();
     await page.locator(".explore-action").click();
+    await page.locator("#recommendation-strategy").selectOption("lexical");
     const titles = page.locator(".preview-results > li > h2");
     await titles.first().waitFor();
     const before = await titles.allTextContents();

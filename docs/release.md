@@ -1,5 +1,7 @@
 # Academic release candidate 1.0.0
 
+Historical candidate at `871c207`. This record predates unified rankings. See [current verification](verification.md) for the later successful GMF evidence check. Earlier failures below refer to the candidate.
+
 **Scope.** Supervised local demonstration and source submission. The hosted explanation check remains open. No production deployment, new independent evaluation, new model selection or access to the original test partition occurred.
 
 ## Audit findings and actions

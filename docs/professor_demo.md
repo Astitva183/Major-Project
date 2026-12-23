@@ -78,7 +78,7 @@ occupations. Stop both servers with Ctrl+C after deleting any demo account.
 | Time | Action and narration |
 |---|---|
 | 0:00–0:30 | “A student can start with a question, without a résumé or account.” Open **Start with my profile**. Use Undergraduate, Agriculture, interest `agriculture` and Writing marked absent. Leave other skills unanswered. |
-| 0:30–1:10 | **Validate profile** then **Explore careers for me**. Open a match reason. “This is the occupational fact behind the suggestion. The ranking doesn’t predict success.” Switch to graph matching, show a concept and inspect its source row. Return to lexical matching. |
+| 0:30–1:10 | **Validate profile** then **Explore careers for me**. Show the default semantic graph, then select **Lexical matching (baseline)**. Open a match reason. “This is the occupational fact behind the suggestion. The ranking doesn’t predict success.” Switch to graph matching, show a concept and inspect its source row. Return to lexical matching. |
 | 1:10–1:50 | Open **Explore source evidence** and **Find evidence**. Show the excerpt, source reference and ID. “The model can select evidence for an explanation only after separate consent. Ranking stays independent.” Skip live generation in the default demo. |
 | 1:50–2:30 | Expand **Compare skills** on the first lexical result. “Unknown skills stay unknown.” Open **Build a learning plan**, check objectives and create a roadmap. Show a reviewed source and its practice milestone or explain a resource abstention. |
 | 2:30–3:00 | Show a second pre-rehearsed dashboard in a separate browser context, using a disposable account with storage enabled, a saved roadmap and one completed activity. “Progress records practice. It does not certify proficiency.” End with the evidence still needed for research validation. |
@@ -89,6 +89,10 @@ Compare lexical and graph results. Explain why graph matching can abstain.
 For optional upload use only the [fictional software workflow](resumes.md).
 For an authorized adult-only provider demonstration follow the separate
 [Gemini checks](gemini.md). Never expose configuration on screen.
+
+## Optional trained-model demonstration
+
+Use the [one-command launcher](../README.md#start-and-stop) with the authorized bundle. Add writing, mathematics, biology and teaching as interests. Select the fictional **Spatial thinker** scenario and validate again. Compare GCN and GMF on the same panel. Switch to fusion and show the identical GMF order. Switch to shared matches and read the two component positions before showing the mean. Open one career, inspect occupational evidence, compare skills and save a learning objective with a disposable account. Return to full-catalogue matching to show occupations outside the panel. Show the Research lab for the separate test and validation tables.
 
 ## Verified feature inventory
 

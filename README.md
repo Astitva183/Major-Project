@@ -2,7 +2,7 @@
 
 **An explainable career exploration framework for undergraduate students**
 
-Explore occupations from any discipline, inspect source evidence, compare skills and plan what to learn. Browsing and exploration work without an account, résumé or employment history. The separate Research lab demonstrates experimental occupation-interest prediction. Neither workflow certifies suitability, hiring prospects or entry eligibility.
+Explore occupations from any discipline, inspect source evidence, compare skills and plan what to learn. Browsing and exploration work without an account, résumé or employment history. Compare frozen interest predictions directly in career exploration or inspect the experiments in Research lab. Neither workflow certifies suitability, hiring prospects or entry eligibility.
 
 [Setup](#installation) · [Start](#start-and-stop) · [Dissertation](docs/dissertation.md) · [Figure register](docs/figures/README.md) · [Demonstration and viva](docs/viva.md) · [Verification](docs/verification.md) · [Deployment gates](docs/deployment.md)
 
@@ -16,10 +16,10 @@ Explore occupations from any discipline, inspect source evidence, compare skills
 |---|---|
 | Student UI | React 19, TypeScript, Vite, responsive forms, explicit consent and source inspection |
 | Local API | Python, FastAPI, Pydantic, validated requests, no-store responses and optional isolated PDF/DOCX parsing |
-| Ranking | Deterministic lexical and in-memory graph traversals, optional MiniLM concept similarity |
+| Ranking | Deterministic lexical and in-memory graph traversals, MiniLM semantic default and optional frozen SCIBS interest models |
 | Evidence | Local Chroma index and verified O*NET passages. Optional Gemini selection with citation checks |
 | Accounts | SQLite, Argon2id, session cookies, owner-scoped records, consent withdrawal and deletion |
-| Research | Separate loopback FastAPI process, PyTorch, PyG, safetensors, ordinal prediction and numerical baselines |
+| Research | Shared predictor with separate loopback simulator, PyTorch, PyG, safetensors, ordinal prediction and numerical baselines |
 | Graph lab | Optional Neo4j Community import and Cypher verification. The application uses the in-memory projection |
 
 See [architecture and data boundaries](docs/architecture.md), [database schema](docs/figures/schema.sql) and [project file index](docs/repository_tree.txt). The main implementation lives under `frontend/src`, `backend/app`, `scripts`, `ml` and `evaluation`.
@@ -99,12 +99,13 @@ From an activated virtual environment run **one** command.
 python -m scripts.start
 ```
 
-Open [Career Compass](http://127.0.0.1:5173/) and [local API documentation](http://127.0.0.1:8000/docs). Wait for the ready line. Press **Ctrl+C once** in that terminal to stop all child services. A port conflict or failed child stops the launch. Readiness means the listeners started. Use the smoke checks for data readiness.
+Open [Career Compass](http://127.0.0.1:5173/) and [local API documentation](http://127.0.0.1:8000/docs). Wait for the ready line. Press **Ctrl+C once** in that terminal to stop all child services. Port conflicts and failures of required services stop the launch. A simulator process that exits leaves the main application available. Readiness means the listeners started. Use the smoke checks for data readiness.
 
 | Command | Services |
 |---|---|
-| `python -m scripts.start` | API and frontend with external generation disabled |
-| `python -m scripts.start --research` | Also starts local inference on 8011. Requires the existing private bundle and exact graph index |
+| `python -m scripts.start` | API and frontend with external generation disabled. Automatically adds the simulator on 8011 when the private bundle exists |
+| `python -m scripts.start --no-research` | Skip 8011. Main application inference still runs locally on demand |
+| `python -m scripts.start --research` | Explicitly request the simulator on 8011. Requires the existing private bundle and exact graph index |
 | `python -m scripts.start --gemini` | Allows [consented Gemini requests](docs/gemini.md) with configured credentials |
 | `python -m scripts.start --research --gemini` | All three processes plus the optional provider. Startup does not request generation |
 
@@ -117,6 +118,16 @@ On macOS without activation use `.venv/bin/python` in place of `python`. Keep th
 3. Validate the profile and compare [lexical](docs/recommendation_preview.md), [graph and semantic graph](docs/semantic_graph_recommendations.md) suggestions. Review each contribution and source. Optional adult-only Gemini explanations cannot reorder occupations.
 4. [Compare skills](docs/skill_gaps.md) and choose [roadmap objectives](docs/learning_plans.md). Unknown information stays unknown. The reviewed starter set covers 17 learning resources across 14 skills. Unsupported objectives remain visible.
 5. Use the [dashboard](docs/accounts.md) for optional saving, bookmarks, progress, feedback and deletion. Account information and feedback are excluded from research training.
+
+## Compare interest predictions in career exploration
+
+Use fictional walkthroughs only. In **Your profile** add interests such as writing and mathematics. Open the optional academic questionnaire and choose **Spatial thinker**, **Language enthusiast** or **Sports enthusiast**. Edit any response, validate the profile and explore. This original wording is experimental and has no psychometric validation.
+
+**Recommendation method** starts on semantic graph across 1,016 occupations. Lexical and graph matching remain available. Choose GCN, GMF or GCN–GMF fusion for estimated 1–5 interest within 48 provisional mappings. Validation selected 0% GCN and 100% GMF. Choose **Fusion + semantic graph** to average positions on shared matches only. The [ranking contract](docs/architecture.md#unified-career-exploration) explains coverage and missing inputs. No suitability probability is calculated.
+
+![Combined view with a fictional profile](docs/figures/integration.png)
+
+The main API needs the authorized local `private/scibs-demo-v1.safetensors` and matching graph index for experimental choices. No participant files are required. Use a catalogue strategy when the bundle is absent. Inspect sources, compare skills and build a plan on the same career card. Saving a result with consent retains the prediction and match evidence. Questionnaire answers stay out of saved profiles and history.
 
 ## Research lab and datasets
 
@@ -150,7 +161,7 @@ For browser checks stop running servers and follow [Chrome setup](docs/professor
 | Cannot bind 5173, 8000 or 8011 | Stop the previous launcher or your own conflicting process. Do not terminate unrelated services |
 | Catalogue missing or corrupt | Confirm the pinned archive and rerun the verified import in a fresh location |
 | Semantic mapping or evidence unavailable | Check the matching catalogue generation, cached encoder and indexes. Lexical browsing remains available |
-| Missing research bundle or digest mismatch | Omit `--research` for charts and the walkthrough. Follow the [custodian guide](docs/research_demo.md) for authorized inference |
+| Missing research bundle or digest mismatch | Use `--no-research` for the dashboard walkthrough and switch to catalogue matching. Follow the [custodian guide](docs/research_demo.md) for authorized inference |
 | Gemini disabled, busy or timed out | Use local evidence. Check provider settings privately before any separately consented retry |
 | SQLite unavailable | Check the private directory permissions and free space. Avoid deleting an existing student database |
 

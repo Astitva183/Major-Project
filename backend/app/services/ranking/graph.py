@@ -105,7 +105,7 @@ def _concepts(term, graph_index, semantic_scores, selected=None):
     return result[:MAX_CONCEPTS]
 
 
-def graph_order(profile, snapshot, graph_index, *, embedding_index=None, encoder=None):
+def graph_order(profile, snapshot, graph_index, *, embedding_index=None, encoder=None, panel=None):
     positives, _, notices = profile_inputs(profile)
     semantic = embedding_index is not None
     semantic_inputs = [term[1] for term in positives if term[0] != "skills"]
@@ -172,6 +172,9 @@ def graph_order(profile, snapshot, graph_index, *, embedding_index=None, encoder
     suggestions = []
     summaries = {item.occupation_id: item for item in snapshot.summaries}
     for occupation, reasons in matches.items():
+        # Keep catalogue-wide broadness checks. Restrict before specialization collapse.
+        if panel is not None and occupation not in panel:
+            continue
         alignment = {"interests", "preferred_activities"}
         suggestions.append(
             GraphSuggestion(
@@ -194,6 +197,8 @@ def graph_order(profile, snapshot, graph_index, *, embedding_index=None, encoder
             row.occupation.occupation_id,
         )
     )
+    if panel is not None:
+        return suggestions, notices
     seen, distinct = set(), []
     for row in suggestions:
         base = row.occupation.occupation_id.split(".")[0]

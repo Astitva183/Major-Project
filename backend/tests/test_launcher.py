@@ -15,6 +15,7 @@ def test_frontend_isolated_and_offline_default(tmp_path, monkeypatch):
     vite.touch()
     monkeypatch.setenv("LLM_API_KEY", "fake-configuration")
     monkeypatch.setenv("VITE_API_BASE_URL", "https://other.example")
+    assert 8011 not in start.commands(None, False)
     services = start.commands(False, False)
     assert services[8000][2]["LLM_API_KEY"] == ""
     assert "LLM_API_KEY" not in services[5173][2]
@@ -24,6 +25,8 @@ def test_frontend_isolated_and_offline_default(tmp_path, monkeypatch):
     path = tmp_path / "private/scibs-demo-v1.safetensors"
     path.parent.mkdir()
     path.touch()
+    assert 8011 in start.commands(None, False)
+    assert 8011 not in start.commands(False, False)
     enabled = start.commands(True, True)
     assert enabled[8000][2]["LLM_API_KEY"] == "fake-configuration"
     assert enabled[8011][2]["LLM_API_KEY"] == ""
