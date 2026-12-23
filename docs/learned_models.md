@@ -58,11 +58,13 @@ Obtain approved, deidentified, independently collected student–career
 judgments. Define relevance (preference or another validated objective, not
 inferred suitability), population, recruitment, consent, candidate sampling,
 label collection and split strategy before fitting. The data steward should
-keep the test labels under independent control. The current CLI validates
-one local pre-split JSONL file (including test structural constraints), but
-only builds feature tensors and optimizes against train/validation until
-the separate evaluation command. This is procedural isolation, not an
-access-controlled data enclave.
+keep the test labels under independent control. Use the [steward import and evaluation protocol](../evaluation/protocol.md).
+Training now requires a separate development-only export containing train and
+validation. The full sealed release stays with the evaluator. Each manifest
+includes development_only and release_sha256. A fingerprint of the study,
+development payload and split membership binds frozen checkpoints to this
+release. Earlier combined files can be inspected with ml.prepare_dataset
+but cannot be used directly for fitting. Access controls remain operational.
 
 JSONL records have fields:
 
@@ -74,7 +76,7 @@ JSONL records have fields:
 | judgments | List of occupation_id (catalogue SOC code) and relevant (integer 0 or 1) |
 
 Each student has a single record and at least one explicit positive and negative
-judgment; unjudged pairs are omitted, never treated as negatives. Each split
+judgment; unjudged pairs are omitted, never treated as negatives. Each required split
 must be nonempty, and validation/test judged occupation IDs must be observed
 in training. Duplicate student or occupation judgments, unknown occupations,
 invalid labels and incompatible source digests fail closed.
@@ -89,9 +91,8 @@ Keep both inputs outside Git, e.g. under ignored private/. No actual dataset
 or example labels are distributed.
 
 ```bash
-python -m ml.prepare_dataset --dataset private/judgments.jsonl --study private/study.json
-python -m ml.train --dataset private/judgments.jsonl --study private/study.json --output artifacts/gcn-gmf-run1
-python -m evaluation.run_metrics --dataset private/judgments.jsonl --study private/study.json --artifact-dir artifacts/gcn-gmf-run1
+python -m ml.prepare_dataset --development --dataset private/development/judgments.jsonl --study private/development/study.json
+python -m ml.train --dataset private/development/judgments.jsonl --study private/development/study.json --output artifacts/gcn-gmf-run1
 python -m ml.infer --research-only --artifact-dir artifacts/gcn-gmf-run1 --profile private/profile.json
 ```
 
@@ -106,16 +107,9 @@ careers; it does not save the input or serve a user-facing endpoint.
 
 ## Evaluation
 
-Compare train-only item relevance rates and public graph concept cosine
-before fitting, then compare GCN, GMF and fusion on the same candidate sets.
-Macro student Recall@5/10 and nDCG@5/10; fixed tie order by occupation ID;
-1,000 student-level percentile bootstrap replicates (95% intervals, omitted
-for a single student). Metrics concern judged candidates only, not the full
-catalogue. Test results are emitted separately and should be frozen by an
-independent evaluator. This is an initial study protocol, not a guarantee of
-adequate sample size, representativeness or unbiased relevance judgments.
-
-Remaining: obtain approved labels, confirm study and sample-size design
-with supervisor, run actual experiments, compare against existing live
-lexical/semantic policies under the same study, assess cold-start subgroups
-and explanation quality, then decide whether a learned route is justified.
+Use [evaluation.compare](../evaluation/protocol.md) for the seven-method
+comparison and its independent student-level protocol. The narrower
+evaluation.run_metrics remains a steward-only diagnostic for Recall and
+NDCG against the item-rate and public concept cosine baselines. Do not
+use the diagnostic for model selection. No approved study, trained weights
+or measured relevance results are available.

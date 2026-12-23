@@ -48,7 +48,11 @@ def main(argv=None):
     graph = load_graph()
     try:
         study, groups, seen = load_dataset(
-            args.dataset, args.study, graph.metadata["catalogue_generation"], graph.occupation_ids
+            args.dataset,
+            args.study,
+            graph.metadata["catalogue_generation"],
+            graph.occupation_ids,
+            development=True,
         )
         train, validation = (prepare(groups[s], graph) for s in ("train", "validation"))
     except DataError as exc:

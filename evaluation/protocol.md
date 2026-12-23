@@ -1,26 +1,63 @@
-# Independent evaluation protocol (planned)
+# Independent evaluation protocol v1
 
-No results or performance claims exist yet. Validation/unit tests in `backend/tests` check software behavior; they do not measure career recommendation quality.
+**Proposed, pending approval.** No student quality experiment has run. See the [dataset screen, questionnaire and study design](study.md), [human review rubric](human_review.md) and [software verification](../docs/verification.md). These tools run outside FastAPI and never read account storage.
 
-## Define the study before training
+## Register the estimand
 
-Specify the target student population across disciplines, label meaning, admissible inputs and consent/provenance rules. Predefine candidate catalogue/version, relevance scale, K values, ranking metrics, baseline methods and uncertainty reporting. Separate educational suitability from user preference and distinguish self-reported, confirmed and unknown skills.
+This experiment asks whether rankings surface more careers an unseen undergraduate explicitly wishes to explore among the reviewed panel. Primary proposed comparison is the mean within-student NDCG@5 difference between semantic graph and graph. Register that contrast, the smallest meaningful effect, power calculation, exclusions, split policy, panel, seed, code revision and all analysis decisions with the supervisor before enrollment. Other comparisons are descriptive unless separately prespecified with multiplicity control. Record the machine, dependency lock, thread settings, model and prompt revisions, planned strata and timing conditions. Preference does not establish aptitude, employability, eligibility in India or educational outcomes.
 
-## Prevent leakage
+## Isolate research data
 
-- Split by student identity; repeated profiles, feedback, résumé variants and derived samples from the same person remain together. Use time-aware splits where outcomes arrive later.
-- Reserve validation and held-out test sets before preprocessing choices, hyperparameter search, prompt iteration or negative sampling.
-- Fit vocabularies, normalizers and learned transforms using training data only. Do not leak held-out student–career interactions through graph edges or embeddings. Document transductive vs inductive assumptions.
-- Version/freeze source catalogue, graph, encoder, evidence snapshot and model manifests. Public occupation facts may be shared only under a documented protocol; held-out labels and private student data may not enter the retrieval index.
-- Deduplicate sources and related label records across splits. Check generated summaries and retrieved documents for outcome/label leakage.
-- Keep test labels inaccessible during development; log seeds, versions, split hashes and evaluation decisions without publishing personal data.
+Use separate steward and developer environments with restricted, encrypted storage. Keep the consent ledger and identity mapping separate. Never mine accounts, UI events, completion, saved feedback or résumé files for labels. Do not put participant data in the graph, Chroma, embedding cache, prompts, Git, telemetry or public reports. Run with the cached pinned encoder offline. No identities or private edges enter the public graph. Identical public career facts may be shared under the frozen transductive design.
 
-## Assess separately
+The steward collects and reviews responses using the [study contract](study.md). Use a fresh directory. Run from the repository root with the existing catalogue and Python environment.
 
-Compare transparent non-personalized and profile-based baselines before learned GCN/GMF/fusion. Report ranking metrics such as Recall@K and nDCG@K only when labels support them, with sample sizes and student-level confidence intervals. Avoid treating unobserved careers as known negatives. Run component ablations using the same independent splits.
+```bash
+python -m evaluation.import_study private/study
+```
 
-Evaluate evidence relevance, citation correctness, claim support, abstention under insufficient evidence, resource link validity, educational prerequisite accuracy and student comprehension independently of ranking. Use blinded human review where needed, with an annotation rubric and agreement reporting. Do not use an LLM's self-rating as the only measure of explanation quality.
+The importer validates explicit consent, the frozen panel, assignment, known career IDs, complete responses, distinct people and split compatibility. It atomically publishes release/steward and release/development under the input directory. Only the latter may go to developers. The full copy contains all three splits so the evaluator can verify disjointness and reconstruct training provenance. Release hashes bind both exports to the same study. These checks cannot detect fraudulent attestations or two identifiers for one person. The steward must enforce access controls and record the hashes independently.
 
-Cold-start evaluation should distinguish unseen students, sparse/unknown skills, no résumé, unseen careers and underrepresented disciplines. Report cohort coverage and limitations; do not infer protected attributes. Conduct a separate privacy/consent review before recruiting students.
+## Fit and compare
 
-`splits/` and `results/` are local ignored outputs. `run_metrics.py` now implements offline held-out judged-candidate metrics; `cold_start.py` remains a placeholder. See [learned model guide](../docs/learned_models.md) for the implemented protocol and limitations. No relevance study has been run.
+Install optional dependencies as in [learned models](../docs/learned_models.md). The following commands assume approved data. Set DEV to the development export available to the researcher. No development command needs the steward file.
+
+```bash
+export HF_HUB_OFFLINE=1
+DEV=private/development
+python -m ml.prepare_dataset --development --dataset "$DEV/judgments.jsonl" --study "$DEV/study.json"
+python -m evaluation.compare --dataset "$DEV/judgments.jsonl" --study "$DEV/study.json" --output evaluation/results/validation-baselines
+python -m ml.train --dataset "$DEV/judgments.jsonl" --study "$DEV/study.json" --output artifacts/frozen
+python -m evaluation.compare --dataset "$DEV/judgments.jsonl" --study "$DEV/study.json" --artifact-dir artifacts/frozen --output evaluation/results/validation-all
+```
+
+Fit transforms and item rates on training students only. Use validation for hyperparameters, checkpoints, fusion alpha, thresholds and prompt iteration. Do not change the split after tuning. No implicit negatives or held-out interaction edges. Freeze weights, manifest, source data, graph, encoder, configuration and code. After sign-off the independent steward runs **once** on the untouched test split.
+
+```bash
+FULL=private/study/release/steward
+python -m evaluation.compare --held-out --dataset "$FULL/judgments.jsonl" --study "$FULL/study.json" --artifact-dir artifacts/frozen --output evaluation/results/final
+```
+
+Omit the artifact argument for a preregistered four-method study without trained models. A requested unavailable checkpoint fails the run. Never tune on the final report, rerun for a preferred seed or compare results across incompatible panels. The operator must restrict repeat access. Any necessary correction requires a logged deviation and a fresh holdout for confirmatory claims.
+
+## Scoring contract
+
+- Each method receives the same profile and sorted IDs of that student's explicitly judged careers. Test and validation careers must have training observations. Require at least ten distinct judgments, including both classes. Unjudged candidates are outside the estimand. Report panel size, missingness, exclusions and the number of distinct candidates alongside the student and judgment counts.
+- Non-personalized prior ranks by the training fraction of yes judgments for each career. Lexical v2 and graph v1 with and without semantic concept retrieval share production scoring, specificity gates and base-occupation diversity. Restrict the resulting full order to the panel **before** the eight-card UI cap. Unmatched and suppressed careers leave empty slots. This is a restricted ranking experiment. It cannot estimate full-catalogue relevance, and an empty intersection counts as panel abstention.
+- Frozen GCN, GMF and weighted logit fusion score the same panel with the pinned feature extractor. Use occupation ID ties for the prior and learned methods. Preserve native title and code tie rules for the public methods. Compare semantic graph against graph, and fusion against each component with paired NDCG@5 differences. Fusion can coincide with a component at endpoint weights.
+- At K = 5 and 10, precision divides relevant hits by K, recall divides by all positive judgments, and binary NDCG divides discounted gain (weight 1/log2(rank+1)) by ideal gain. Reciprocal rank uses the first positive in the returned order. Empty results score zero for all four. Average equally over students, including abstentions. Coverage counts distinct surfaced occupations divided by all catalogue occupations and separately by the judged union. These descriptive ratios depend on panel sampling.
+- Report mean and percentile 95% intervals for per-student measures with 1,000 resamples of whole students, seed 42, paired differences before resampling. Omit intervals below two units. Small or dependent samples and common panels constrain inference. Monitor uncertainty across additional preregistered training seeds separately. Intervals condition on the fitted models.
+- All evaluated students are unseen and provide no résumé. Overlapping cold-start strata cover at most one supported input, no declared possession, and absent or wholly unknown skill reports. Empty cohorts are omitted. Blank unsupported profiles remain a software test. Unseen careers cannot be assessed fairly with this GMF. Report broad discipline representation separately with disclosure review and minimum cell sizes.
+- Measure elapsed local time per student via perf_counter, including profile encoding and ordering, excluding setup, stored graph projection and network. Report mean, median and nearest-rank p95. Public methods traverse the catalogue while learned methods score the panel. Hardware, caching and fixed method order affect timings. These are descriptive measurements, not service capacity benchmarks.
+
+Each run creates a new ignored results directory with report.json and report.md. The ranking table and bar chart use computed observations only. JSON includes hashes, versions, denominators, confidence intervals, coverage and paired contrasts. The [separate review evaluator](human_review.md) handles evidence and grounding without Gemini calls. Treat small-cell reports as private. Leave all unavailable measures missing and explain why.
+
+## Integration checks without research data
+
+```bash
+python -m evaluation.verify --smoke
+python -m ml.export_graph
+python -m evaluation.verify --neo4j --database neo4j
+```
+
+The first two commands use public data and the reviewed demo fixtures. The last requires a configured authorized local direct Bolt connection and a previously imported generation. It is read-only. If an import is separately authorized, use the [graph importer](../docs/knowledge_graph.md). A blocked message means no live verification. For Gemini follow the [provider guide](../docs/gemini.md) only with an eligible adult setting, approved non-personal test context, supported model, credentials and authorized costs. Preserve failures separately from evidence abstention.

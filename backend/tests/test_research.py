@@ -1,0 +1,283 @@
+"""Contract and arithmetic tests only. No study data, model fitting or performance claims."""
+
+import csv
+import json
+from types import SimpleNamespace
+
+import pytest
+
+from backend.app.schemas.evidence import RetrievedPassage
+from backend.app.schemas.explanations import Claim, Explanation
+from backend.app.services.evidence_corpus import occupation_passages
+from backend.app.services.graph_service import graph_from_snapshot
+from backend.app.services.ranking.graph import GraphIndex
+from backend.tests import test_evidence
+from evaluation import compare, import_study, metrics, review, verify
+from ml.prepare_dataset import DataError, development_summary, load_dataset, summarize
+
+records = test_evidence.records
+snapshot = test_evidence.snapshot
+
+
+def test_rank_math():
+    labels = {"a": 1, "b": 0, "c": 1}
+    result = metrics.scores(["b", "c"], labels, (2,))
+    assert result["precision@2"] == result["recall@2"] == result["mrr"] == 0.5
+    assert result["ndcg@2"] == pytest.approx(0.3868528072)
+    empty = metrics.scores([], labels, (2,))
+    assert empty["abstention"] == 1 and empty["ndcg@2"] == empty["mrr"] == 0
+    assert metrics.scores([], {}, (1,))["recall@1"] is None
+    assert metrics.interval([0, None])["ci95"] is None
+    assert metrics.interval([0, 1]) == metrics.interval([0, 1])
+    assert compare.ordered(["b", "a"], [0, 0]) == ["a", "b"]
+
+
+@pytest.mark.parametrize("order", [["unjudged"], ["a", "a"]])
+def test_refuse_unknown_or_duplicate_predictions(order):
+    with pytest.raises(ValueError):
+        metrics.scores(order, {"a": 1}, (1,))
+
+
+@pytest.fixture
+def forms(tmp_path):
+    # Transient shape probes for the importer. No enrollment or model use.
+    panel = [f"11-{i:04}.00" for i in range(11)]
+    generation = "a" * 64
+    names = {}
+    for i in range(200):
+        key = f"test_only_{i}"
+        names.setdefault(import_study.split_for(key), key)
+    assert len(names) == 3
+    for file in ("participants.csv", "judgments.csv"):
+        with (tmp_path / file).open("w") as stream:
+            stream.write((import_study.TEMPLATES / file).read_text())
+            writer = csv.writer(stream)
+            for split, uid in names.items():
+                if file == "participants.csv":
+                    writer.writerow(
+                        [uid, split, "yes", "yes", json.dumps({"subjects": ["writing"]})]
+                    )
+                else:
+                    for i, c in enumerate(panel):
+                        writer.writerow(
+                            [uid, c, ("skip" if i == 10 else "yes" if i == 0 else "no"), "yes"]
+                        )
+    approval = dict(
+        panel=panel,
+        source="Unit tests only",
+        approval_reference="test-only",
+        catalogue_generation=generation,
+        label_protocol="Only for validation testing",
+        permissions_confirmed=True,
+        independent_splits_confirmed=True,
+        deidentified_confirmed=True,
+    )
+    (tmp_path / "approval.json").write_text(json.dumps(approval))
+    return SimpleNamespace(offsets=panel, generation=generation)
+
+
+def test_isolated_release_and_comparison(forms, tmp_path):
+    import_study.export(tmp_path, forms)
+
+    def load(name, development):
+        p = tmp_path / "release" / name
+        return load_dataset(
+            p / "judgments.jsonl",
+            p / "study.json",
+            forms.generation,
+            forms.offsets,
+            development=development,
+        )
+
+    with pytest.raises(DataError):
+        load("steward", True)
+    dev, train, _ = load("development", True)
+    full, groups, seen = load("steward", False)
+    assert "test" not in train and len(seen) == 10
+    assert summarize(dev, train) == development_summary(full, groups)
+    pools = []
+
+    def check(profile, pool):
+        pools.append(pool)
+        return []
+
+    report = compare.evaluate(
+        groups["test"],
+        {"train_item_rate": lambda p, pool: list(pool), "graph": check, "semantic_graph": check},
+        11,
+    )
+    assert pools == [seen, seen]
+    assert (
+        report["unknown_or_unreported_skills"]["methods"]["graph"]["metrics"]["abstention"]["mean"]
+        == 1
+    )
+    assert (
+        report["all_unseen_students"]["methods"]["train_item_rate"]["coverage"][10]["catalogue"]
+        == 10 / 11
+    )
+    assert "test_only_" not in json.dumps(report)
+    assert "ndcg@5" in compare.table(dict(split="test", cohorts=report))
+    groups["train"][0].judgments[0].relevant = 0
+    assert summarize(dev, train) != development_summary(full, groups)
+
+
+@pytest.mark.parametrize(
+    ("file", "old", "new"),
+    [
+        ("approval.json", "true", "false"),
+        ("participants.csv", ",yes,yes,", ",yes,no,"),
+        ("judgments.csv", ",yes,yes", ",unsure,yes"),
+        ("participants.csv", ",train,", ",test,"),
+    ],
+)
+def test_import_blocks_unapproved_or_invalid(forms, tmp_path, file, old, new):
+    path = tmp_path / file
+    path.write_text(path.read_text().replace(old, new, 1))
+    with pytest.raises(ValueError):
+        import_study.export(tmp_path, forms)
+    assert not (tmp_path / "release").exists()
+
+
+def test_public_comparison_and_graph_integrity(snapshot):
+    graph = graph_from_snapshot(snapshot)
+    assert verify.check_graph(graph)["nodes"] == len(graph.nodes)
+    pool = tuple(snapshot.offsets)
+    methods = compare.public_methods(
+        snapshot, GraphIndex.build(graph), None, None, dict.fromkeys(pool, 0)
+    )
+    profile = import_study.StudentProfile(interests=["Fixture broad interest"])
+    for method in ("graph", "lexical", "train_item_rate"):
+        assert set(methods[method](profile, pool)) <= set(pool)
+    graph.relationships[0]["properties"]["source_row"] = 1
+    with pytest.raises(ValueError):
+        verify.check_graph(graph)
+
+
+def test_independent_review():
+    disagreement = review.Decision(first=True, second=False)
+    with pytest.raises(ValueError):
+        disagreement.value()
+    disagreement.adjudicated = True
+    result = review.retrieval_scores(
+        SimpleNamespace(relevance={"key": disagreement}), SimpleNamespace(passages=[])
+    )
+    assert result["agreement"] == 0 and result["missed_answer_if_answerable"] == 1
+    with pytest.raises(ValueError):
+        review.Decision(first=1, second=True)
+
+
+def test_human_review_cannot_validate_altered_source(snapshot):
+    code = next(iter(snapshot.offsets))
+    source = occupation_passages(snapshot, code)[0]
+    passage = RetrievedPassage(**source.model_dump(), similarity=1.0)
+    claim = Claim(kind="reason", text=source.excerpt, citation=passage)
+    answer = Explanation(
+        occupation_id=code,
+        generation=snapshot.generation,
+        index_generation="fixture",
+        claims=[claim],
+        attribution=snapshot.attribution,
+        source=snapshot.source,
+    )
+    yes = review.Decision(first=True, second=True)
+    case = review.ExplanationCase(
+        case_id="unit",
+        occupation_id=code,
+        reviewers=["one", "two"],
+        outcome="answered",
+        answerable=yes,
+        response=answer,
+        claims=[review.ClaimReview(citation_correct=yes, supported=yes)],
+        usefulness=[1, 2],
+        clarity=[2, 3],
+    )
+    args = case, {source.evidence_id: source}, "fixture", snapshot
+    assert review.explanation_scores(*args)[2] == 0
+    passage.excerpt = "altered"
+    row, n, bad = review.explanation_scores(*args)
+    assert row["citation_correctness"] == 0 and n == bad == 1
+    case.outcome = "abstained"
+    with pytest.raises(ValueError):
+        review.explanation_scores(*args)
+    case.response = None
+    case.claims = case.clarity = case.usefulness = []
+    case.outcome = "failure"
+    row, _, _ = review.explanation_scores(*args)
+    assert row["failure"] and not row["abstention"] and row["claim_support"] is None
+
+
+def test_changed_heldout_release_fails(forms, tmp_path):
+    import_study.export(tmp_path, forms)
+    folder = tmp_path / "release/steward"
+    path = folder / "study.json"
+    manifest = json.loads(path.read_bytes())
+    manifest["dataset_sha256"] = "b" * 64
+    path.write_text(json.dumps(manifest))
+    with pytest.raises(DataError, match="frozen release"):
+        load_dataset(folder / "judgments.jsonl", path, forms.generation, forms.offsets)
+
+
+def test_private_report_is_new_and_aggregate(tmp_path, monkeypatch):
+    monkeypatch.setattr(metrics, "PROJECT_ROOT", tmp_path)
+    target = tmp_path / "evaluation/results/unit"
+    target.parent.mkdir(parents=True)
+    metrics.write_report(target, {"limitations": "unit only"}, "Unit test")
+    assert json.loads((target / "report.json").read_bytes())["bootstrap"]["seed"] == 42
+    assert "Unit test" in (target / "report.md").read_text()
+    for path in (target, tmp_path / "exposed"):
+        with pytest.raises(ValueError):
+            metrics.write_report(path, {}, "")
+
+
+indexed = test_evidence.indexed
+
+
+def test_review_replay_requires_complete_pool(tmp_path, snapshot, indexed, monkeypatch):
+    from backend.app.services import retrieval
+
+    monkeypatch.setattr(retrieval, "local_encoder", test_evidence.FixtureEncoder)
+    monkeypatch.setattr(
+        review,
+        "get_settings",
+        lambda: SimpleNamespace(catalogue_path=snapshot.path.parent.parent, chroma_path=indexed[0]),
+    )
+    results = []
+    monkeypatch.setattr(
+        review, "write_report", lambda output, report, table: results.append(report)
+    )
+    code = next(iter(snapshot.offsets))
+    path = tmp_path / "review.jsonl"
+    args = SimpleNamespace(mode="retrieval", system_version="test", reviews=path, output=None)
+    case = dict(
+        case_id="unit",
+        occupation_id=code,
+        topic="overview",
+        reviewers=["one", "two"],
+        query="unrelated topic",
+        relevance={},
+    )
+    path.write_text(json.dumps(case))
+    with pytest.raises(ValueError, match="entire topic"):
+        review.run(args)
+    case["relevance"] = {
+        p.evidence_id: dict(first=False, second=False)
+        for p in occupation_passages(snapshot, code)
+        if p.topic == "overview"
+    }
+    path.write_text(json.dumps(case))
+    review.run(args)
+    assert results[0]["metrics"]["correct_abstention_if_unanswerable"]["mean"] == 1
+    assert results[0]["metrics"]["recall@5"]["n"] == 0
+    assert "unrelated topic" not in json.dumps(results)
+
+
+def test_research_minimizes_profile_fields(forms, tmp_path):
+    path = tmp_path / "participants.csv"
+    path.write_text(path.read_text().replace('""subjects""', '""goals""'))
+    with pytest.raises(ValueError):
+        import_study.export(tmp_path, forms)
+
+
+def test_no_remote_graph_connection():
+    settings = SimpleNamespace(neo4j_uri="bolt://outside.invalid")
+    assert verify.neo(settings, None, "neo4j").startswith("blocked")

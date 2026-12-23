@@ -1,5 +1,19 @@
 # Implementation status
 
+## Independent evaluation infrastructure — 2026-12-23
+
+Implemented a separate offline comparison of seven ranking methods, paired
+bootstrap analysis, student cold-start strata, ablations, timing, and
+aggregate Markdown and JSON reports. Added a supervisor study draft,
+screening record, blank templates, validated steward import with a separate
+training export, human retrieval and grounding review, and local integrity
+checks. Training rejects the combined release. Public ranking shares the
+same pre-display order with the evaluator.
+
+Research approval, independent judgments, trained models and live Neo4j
+and Gemini verification remain open. No dashboard data was used.
+[Protocol](../evaluation/protocol.md) · [Verification](verification.md).
+
 ## Student accounts, consent and progress — 2026-12-23
 
 Implemented optional pseudonymous accounts, Argon2id authentication,

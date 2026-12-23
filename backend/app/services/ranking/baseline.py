@@ -104,6 +104,44 @@ def preview(profile, repository):
             "have, then try again. You can also browse careers without a profile.",
         )
     snapshot = repository.snapshot()
+    distinct, candidates, discriminating, ready = lexical_order(snapshot, supplied, notices)
+    suggestions = distinct[:8] if ready else []
+    for rank, item in enumerate(suggestions, 1):
+        item.rank = rank
+        for absence in absences:
+            context = best_match(
+                item.occupation.occupation_id,
+                snapshot.facts[item.occupation.occupation_id],
+                absence,
+                contribution=False,
+            )
+            if context:
+                item.reported_absence_context.append(context)
+    return RecommendationPreview(
+        status="ready" if ready else "insufficient_information",
+        suggestions=suggestions,
+        matched_occupation_count=len(candidates),
+        input_notices=notices,
+        source=snapshot.source,
+        generation=snapshot.generation,
+        attribution=snapshot.attribution,
+        message=(
+            "Initial exploration based on your responses and sourced occupation information. "
+            "This is not validated career suitability or a prediction of success."
+            if ready
+            else "The inputs are too widely shared for a useful preview. Add a more specific "
+            "topic or activity, or browse careers."
+            if len(distinct) >= 5 and not discriminating
+            else "Fewer than five distinct occupation families have supported matches. "
+            "Try short, specific topics "
+            "or activities, add another subject, or browse careers. We have not filled the "
+            "list with generic suggestions."
+        ),
+    )
+
+
+def lexical_order(snapshot, supplied, notices):
+    """Shared full order before the UI limit. Apply the same sufficiency rule offline."""
     candidates, match_counts = [], [0] * len(supplied)
     for occupation in snapshot.summaries:
         alignment, preparation = [], []
@@ -167,36 +205,4 @@ def preview(profile, repository):
         if representatives[candidate.occupation.occupation_id.split(".")[0]] is candidate
     ]
     ready = len(distinct) >= 5 and discriminating
-    suggestions = distinct[:8] if ready else []
-    for rank, item in enumerate(suggestions, 1):
-        item.rank = rank
-        for absence in absences:
-            context = best_match(
-                item.occupation.occupation_id,
-                snapshot.facts[item.occupation.occupation_id],
-                absence,
-                contribution=False,
-            )
-            if context:
-                item.reported_absence_context.append(context)
-    return RecommendationPreview(
-        status="ready" if ready else "insufficient_information",
-        suggestions=suggestions,
-        matched_occupation_count=len(candidates),
-        input_notices=notices,
-        source=snapshot.source,
-        generation=snapshot.generation,
-        attribution=snapshot.attribution,
-        message=(
-            "Initial exploration based on your responses and sourced occupation information. "
-            "This is not validated career suitability or a prediction of success."
-            if ready
-            else "The inputs are too widely shared for a useful preview. Add a more specific "
-            "topic or activity, or browse careers."
-            if len(distinct) >= 5 and not discriminating
-            else "Fewer than five distinct occupation families have supported matches. "
-            "Try short, specific topics "
-            "or activities, add another subject, or browse careers. We have not filled the "
-            "list with generic suggestions."
-        ),
-    )
+    return distinct, candidates, discriminating, ready

@@ -1,5 +1,48 @@
 # Implementation verification
 
+## Independent evaluation infrastructure — 2026-12-23
+
+The full backend suite passed 330 tests, including 16 research cases. Ruff
+lint, Ruff format check, TypeScript and Vite production bundling passed.
+Tests used transient contract and numerical probes only. No training or
+study was run.
+
+On local O*NET 31.0 generation
+`9cbedaf6d58a7e1df82a9f61e0416ccbfb9197aaf99f3dbad4695c2ac515b5bd`,
+`python -m evaluation.verify --neo4j --smoke` checked the local graph.
+It contained 1,016 occupations, 35 skills, 50 interests, 41 activities and
+8,908 software entities. All 251,592 observations had resolved endpoints,
+unique IDs and source file and row provenance. `python -m ml.export_graph`
+produced 1,142 × 388 features and 39,540 undirected eligible edges.
+No student edges or weights entered this export.
+
+The pinned MiniLM concept index validated 126 vectors. Chroma index
+`44d37505b971f7636192fb0111c90177bdd434acc1ec27985d739d7a1893ef55`
+matched the canonical corpus digest and all 10,908 IDs and excerpts. The
+skills query “communication” returned zero passages for each of 29-1141.00,
+15-1252.00 and 17-2021.00 at the existing 0.30 threshold. Topic-only
+retrieval returned four per career. Independent human relevance review is
+needed before interpreting those abstentions or changing the threshold.
+
+The evaluator reproduced all 39 displayed orders across 13 reviewed
+fictional demo profiles and three methods. One local pass with preloaded
+artifacts gave the following descriptive software observations.
+
+| Method | Empty previews / 13 | Median local ms |
+| --- | --- | --- |
+| Lexical | 2 | 4.08 |
+| Graph | 7 | 1.28 |
+| Semantic graph | 2 | 4.83 |
+
+The fixture hash was
+`46753b77f62ba12ab55888a5f03279cc368dedee7e269c14265bab6cc14c0aa3`.
+These checks measure behavior and timing on a convenience set, without
+student labels, quality metrics or population confidence intervals.
+The Neo4j verifier reported blocked. No configured local URI or credentials
+or listener on port 7687 was found. No live import or query succeeded.
+Gemini model and key were unset. No provider request was made.
+See [study limits](../evaluation/study.md).
+
 ## Accounts and progress — 2026-12-23
 
 - Full backend pytest run passed all 314 tests, including 18 account cases.

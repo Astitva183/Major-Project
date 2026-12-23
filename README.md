@@ -161,6 +161,17 @@ After importing the catalogue, run `python -m scripts.build_graph` to preview th
 
 `POST /recommendations/graph` adds explicit graph-only and semantic graph strategies while preserving the existing lexical preview. See [setup and ranking contract](docs/semantic_graph_recommendations.md) for the local pinned encoder, index build and actual graph reasons. Choose a method in the Career exploration page; the lexical baseline remains the default.
 
+## Independent research evaluation
+
+The [evaluation protocol](evaluation/protocol.md) covers the seven ranking
+methods, held-out study controls, ablations and offline reporting. The
+[study proposal](evaluation/study.md) includes the dataset screen,
+questionnaire and empty collection templates. See also the
+[human evidence and explanation rubric](evaluation/human_review.md).
+Run `python -m evaluation.verify --smoke` with the local catalogue, MiniLM
+and Chroma artifacts for integrity checks. No participant relevance results
+or trained model scores are claimed.
+
 ## Learned ranking research: GCN and GMF
 
 Offline PyTorch/PyG model architectures, explicit-label data validation,

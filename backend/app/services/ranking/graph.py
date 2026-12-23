@@ -97,7 +97,7 @@ def _concepts(term, graph_index, semantic_scores):
     return result[:MAX_CONCEPTS]
 
 
-def rank_graph(profile, snapshot, graph_index, *, embedding_index=None, encoder=None):
+def graph_order(profile, snapshot, graph_index, *, embedding_index=None, encoder=None):
     positives, _, notices = profile_inputs(profile)
     semantic = embedding_index is not None
     semantic_inputs = [term[1] for term in positives if term[0] != "skills"]
@@ -189,6 +189,14 @@ def rank_graph(profile, snapshot, graph_index, *, embedding_index=None, encoder=
         if base not in seen:
             seen.add(base)
             distinct.append(row)
+    return distinct, notices
+
+
+def rank_graph(profile, snapshot, graph_index, *, embedding_index=None, encoder=None):
+    semantic = embedding_index is not None
+    distinct, notices = graph_order(
+        profile, snapshot, graph_index, embedding_index=embedding_index, encoder=encoder
+    )
     distinct = distinct[:8]
     for rank, row in enumerate(distinct, 1):
         row.rank = rank

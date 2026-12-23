@@ -1,5 +1,15 @@
 # Intended architecture
 
+## Offline research boundary
+
+The research steward produces disjoint development and controlled full
+exports. Training accepts only the former. The evaluator checks catalogue,
+study and checkpoint fingerprints and uses the shared pre-display lexical
+and graph ordering functions. Human review consumes independent assessments,
+local Chroma retrieval and frozen explanations. Neither evaluator reads
+account storage or changes production scoring. See the
+[study protocol](../evaluation/protocol.md).
+
 ## Student accounts and opt-in persistence
 
 The React account provider bootstraps a cookie session separately from

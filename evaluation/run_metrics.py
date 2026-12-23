@@ -8,7 +8,7 @@ import torch
 from ml.experiment import compare, prepare
 from ml.export_graph import load_graph
 from ml.infer import load_checkpoint
-from ml.prepare_dataset import DataError, load_dataset, summarize
+from ml.prepare_dataset import DataError, development_summary, load_dataset, summarize
 
 
 def main(argv=None):
@@ -23,7 +23,7 @@ def main(argv=None):
             args.dataset, args.study, graph.metadata["catalogue_generation"], graph.occupation_ids
         )
         if (
-            summarize(study, groups) != manifest["dataset"]
+            development_summary(study, groups) != manifest["dataset"]
             or list(seen) != manifest["train_seen_items"]
         ):
             raise DataError("Evaluation split differs from frozen experiment")
@@ -37,7 +37,7 @@ def main(argv=None):
         json.dumps(
             {
                 "scope": "held_out_students_judged_candidates_only",
-                "dataset": manifest["dataset"],
+                "dataset": summarize(study, groups),
                 "weights_sha256": manifest["weights_sha256"],
                 "results": results,
             },
