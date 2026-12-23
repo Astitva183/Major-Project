@@ -1,5 +1,7 @@
 # Academic figure register
 
+**Supplement after v1.0.0.** [Combined-loss means](../methodology/joint/supplement-scores.svg) and [paired contrasts](../methodology/joint/supplement-paired.svg) show exploratory validation only, with [tables and intervals](../methodology/joint/supplement.md).
+
 **Final research plates in presentation order.** Use the joint computation, forward-path comparison, gradients, curves and ablation contrasts linked below with the [technical captions and measurements](../methodology/joint/README.md). Curves and contrasts use the reused 43-person validation split. Figures 1–4 and 8–15 document application context and historical studies before joint integration. Figure 9 alone shows the original 44-person held-out results. Screenshots illustrate software behavior only.
 
 [Conventional and joint paths](../methodology/joint/paths.svg) · [Gradient flow](../methodology/joint/backward.svg) · [Editable sources](../methodology/joint/supervisor.md#editable-diagram-sources)

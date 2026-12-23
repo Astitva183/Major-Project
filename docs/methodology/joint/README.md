@@ -1,5 +1,7 @@
 # Joint relation-aware GCN–GMF for student occupation-interest prediction
 
+**Post-release supplement.** [Section 10](#10-objective-matched-supplement) adds combined-loss controls on reused validation data. Sections 1–9 describe the original study.
+
 **Consolidated methodology report** · [Supervisor demonstration](supervisor.md) · [Independent evaluation protocol](independent.md) · [Standalone inference](#8-freeze-and-standalone-reproduction)
 
 **Development experiment on SCIBS** · [Architecture SVG](joint.svg) · [Plan fixed before training](protocol.md) · [All results](results.md) · [Aggregate data](aggregate.json) · [Earlier audit](../README.md)
@@ -462,3 +464,56 @@ HF_HUB_OFFLINE=1 .venv/bin/python -m ml.joint.frozen verify
 The real-edge ordinal model has a small positive average validation contrast, with uncertainty spanning zero. Combined loss improved the joint point estimate, but matched combined-loss null models were not part of this study. The [prospective design](independent.md) specifies them before a new cohort, with a proposed minimum useful gain of **0.020 absolute NDCG@10**. This threshold applies only to future confirmation. Keep the current application and both research candidates unchanged.
 
 Public labels and observations are adapted from [O*NET 31.0](https://www.onetcenter.org/database.html), USDOL/ETA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No endorsement implied. See [SCIBS acquisition and authorization limits](../../../evaluation/acquisition.md).
+
+## 10. Objective-matched supplement
+
+**Exploratory development validation after academic-v1.0.0.** Did the combined-loss model benefit from the correct assignment of occupational neighbors when its controls used exactly the same loss? On 43 reused validation students, the real graph led randomized endpoints by **0.00628 NDCG@10**. Its descriptive paired 95% interval **[0.00154, 0.01137]** lies above zero and below the prospective +0.020 practical margin. This is a small ranking difference in this cohort. The primary practical criterion was unmet. There is no new test estimate.
+
+[Plan committed before fitting](supplement-plan.md) · [All metrics and intervals](supplement.md) · [Aggregate records](supplement.json) · [Analysis source](../../../ml/joint/supplement.py)
+
+![Combined objective means and intervals](supplement-scores.svg)
+
+### Design and checks
+
+The plan at c7331b4 applies the [prospective protocol](independent.md) to a limited development comparison. The original results in Sections 1–9 and the released checkpoints are unchanged. We loaded all three combined-loss states without refitting. We verified the public graph tensors, job ordering, training statistics, checkpoint digest and each seed's four archived validation metrics to within 0.000001. Only the hash-locked development file supplied student data. No test, raw questionnaire, account or fictional inputs entered the comparison.
+
+Each arm uses 12 predictors derived from the same six composites, the same 32-dimensional student encoder architecture, 48 known jobs, GMF interaction and ordered head. Each control resets initialization to the corresponding original seed. Seeds 42, 73 and 101 receive respectively 61, 60 and 62 full-batch Adam updates on 204 training students (9,763 ratings). The objective is half cumulative BCE and half strict-pair softplus as in Section 3. Learning rate 0.01, weight decay 0.0001, no dropout. We completed 66 control fits and 4,026 updates. No sweep or early stopping was allowed. The real graph originally benefited from validation-based epoch selection. Imposing those epochs on controls can favor the real graph.
+
+| Intervention | What the comparison can isolate |
+|---|---|
+| 20 endpoint draws × 3 seeds | Replace concept assignments within relation on all 39,540 eligible edges, retaining job weights and degrees on both sides. Preserve the 14,548 parameters and keep all draws |
+| Fixed graph-free noise × 3 seeds | Replace all public graph inputs with 40 noise slots per job, generator 481. Equal parameter count. This changes several input properties together and still permits job identification |
+| Degree only × 3 seeds | Use actual neighbor counts with coordinate one equal to standardized log(1 + degree) across jobs and the remaining 31 coordinates zero. Identical messages give uniform attention. Freeze 12,480 generator scalars, leaving 2,068 trainable, including head coordinates with zero graph input. This diagnostic is capacity-unmatched |
+
+The swap algorithm attempted 395,400 switches per draw. A separate counter reproduced the endpoint sequences. Accepted counts ranged from 43,793 to 44,257, averaging 43,970.8. The panel retained **73.10%** of the original endpoint pairs on average (72.14–73.82%). Thus randomization disrupted only part of the observed structure. Across draws the three-seed mean NDCG@10 ranged from 0.63966 to 0.65110 (sample SD 0.00276). One draw exceeded the real graph. The real graph led the draw average for every model seed.
+
+### Paired interpretation
+
+All 43 students qualified with at least ten observed ratings and positive ideal gain. All methods produced finite predictions for all 48 jobs. We used the same 2,056 observed ratings for evaluation. Score each fit separately, breaking ties by code. Compute graded NDCG using rating minus one and take MAE and RMSE within each student. Average draws within seed and seeds within student before equally weighting students. For each comparison subtract control from real within student. Use 10,000 whole-student bootstrap resamples with Torch seed 42, common indices across methods and 2.5th and 97.5th percentiles. Intervals condition on these fits and graph draws. They omit selection uncertainty, and secondary contrasts are descriptive without multiplicity correction.
+
+![Real graph minus controls with paired student intervals](supplement-paired.svg)
+
+* Against graph-free noise the real graph gained 0.01456 NDCG@10 [0.00403, 0.02612]. Against degree only the gain was 0.00277 [−0.00578, 0.01158]. The latter comparison cannot separate useful endpoint information from degree with confidence.
+* Degree only led at K=5 (0.63778 versus 0.63608). Randomization slightly lowered RMSE (0.98712 versus 0.98757). Every paired MAE and RMSE interval included zero. The ranking contrast did not translate to a consistent error advantage.
+* On the 37 complete panels the primary difference was 0.00744 [0.00247, 0.01270]. Six partially rated panels were omitted only for this sensitivity check. This subset supplies no independent replication.
+
+The original 44-student partition remains sealed. The practical margin is context for future evaluation. No prospective gates were tested, no control weights were retained and no application change follows. Formal evaluation would require fresh approved data, separately frozen comparators and the remaining same-objective controls.
+
+### Reproduction boundary
+
+Regenerate the tables and charts from public aggregates alone with the research dependencies installed.
+
+```sh
+.venv/bin/python -m ml.joint.supplement_report
+.venv/bin/python -m pytest backend/tests/test_joint_supplement.py
+```
+
+For authorized reproduction only, the exact computation below trains all 66 controls in memory and emits aggregate JSON to a fresh temporary file. It requires the locked development object, public index and original owner-only joint bundle. No training is needed to present the figures.
+
+```sh
+out=$(mktemp)
+HF_HUB_OFFLINE=1 .venv/bin/python -m ml.joint.supplement > "$out" &&
+  cmp "$out" docs/methodology/joint/supplement.json
+```
+
+Exact byte equality depends on the original runtime. Do not change the frozen manifests to accommodate a mismatch.

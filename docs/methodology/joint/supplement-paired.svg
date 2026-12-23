@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 780" font-family="Arial,sans-serif" role="img">
+<title>Real graph minus matched controls</title>
+<rect width="100%" height="100%" fill="#fafcfc"/>
+<text x="32" y="40" font-size="23" fill="#19334a">Real graph minus matched controls</text>
+<text x="32" y="68" font-size="15" fill="#19334a">SCIBS   /   Validation only   ·   43 students   ·   48 provisional occupations</text>
+<text x="32" y="96" font-size="15" fill="#007565">Paired differences   ·   positive favors real for NDCG, negative for errors</text>
+<text x="32" y="140" font-size="18" fill="#19334a">NDCG@5</text>
+<path d="M150.00 136.00L865.00 136.00" stroke="#d4dfe4" stroke-width="1"/>
+<path d="M332.45 147.00L332.45 242.00" stroke="#19334a" stroke-width="1"/>
+<text x="32" y="168" font-size="15" fill="#19334a">Randomized</text>
+<path d="M322.60 163.00L439.96 163.00" stroke="#007565" stroke-width="3"/>
+<circle cx="381.01" cy="163" r="5" fill="#19334a"/>
+<text x="610" y="168" font-size="14" fill="#19334a">0.00852  [-0.00173, 0.01887]</text>
+<text x="32" y="195" font-size="15" fill="#19334a">Graph-free</text>
+<path d="M357.89 190.00L586.00 190.00" stroke="#007565" stroke-width="3"/>
+<circle cx="470.09" cy="190" r="5" fill="#19334a"/>
+<text x="610" y="195" font-size="14" fill="#19334a">0.02415  [0.00446, 0.04449]</text>
+<text x="32" y="222" font-size="15" fill="#19334a">Degree only</text>
+<path d="M204.00 217.00L417.66 217.00" stroke="#007565" stroke-width="3"/>
+<circle cx="322.73" cy="217" r="5" fill="#19334a"/>
+<text x="610" y="222" font-size="14" fill="#19334a">-0.00171  [-0.02254, 0.01495]</text>
+<text x="32" y="291" font-size="18" fill="#19334a">NDCG@10</text>
+<path d="M150.00 287.00L865.00 287.00" stroke="#d4dfe4" stroke-width="1"/>
+<path d="M273.23 298.00L273.23 393.00" stroke="#19334a" stroke-width="1"/>
+<path d="M512.69 298.00L512.69 393.00" stroke="#a34218" stroke-width="2"/>
+<text x="470.68995803978055" y="411" font-size="12" fill="#a34218">+0.020 margin</text>
+<text x="32" y="319" font-size="15" fill="#19334a">Randomized</text>
+<path d="M291.62 314.00L409.33 314.00" stroke="#007565" stroke-width="3"/>
+<circle cx="348.44" cy="314" r="5" fill="#19334a"/>
+<text x="610" y="319" font-size="14" fill="#19334a">0.00628  [0.00154, 0.01137]</text>
+<text x="32" y="346" font-size="15" fill="#19334a">Graph-free</text>
+<path d="M321.44 341.00L586.00 341.00" stroke="#007565" stroke-width="3"/>
+<circle cx="447.57" cy="341" r="5" fill="#19334a"/>
+<text x="610" y="346" font-size="14" fill="#19334a">0.01456  [0.00403, 0.02612]</text>
+<text x="32" y="373" font-size="15" fill="#19334a">Degree only</text>
+<path d="M204.00 368.00L411.83 368.00" stroke="#007565" stroke-width="3"/>
+<circle cx="306.41" cy="368" r="5" fill="#19334a"/>
+<text x="610" y="373" font-size="14" fill="#19334a">0.00277  [-0.00578, 0.01158]</text>
+<text x="32" y="442" font-size="18" fill="#19334a">MAE</text>
+<path d="M150.00 438.00L865.00 438.00" stroke="#d4dfe4" stroke-width="1"/>
+<path d="M421.62 449.00L421.62 544.00" stroke="#19334a" stroke-width="1"/>
+<text x="32" y="470" font-size="15" fill="#19334a">Randomized</text>
+<path d="M367.59 465.00L480.53 465.00" stroke="#007565" stroke-width="3"/>
+<circle cx="421.46" cy="465" r="5" fill="#19334a"/>
+<text x="610" y="470" font-size="14" fill="#19334a">-0.00002  [-0.00710, 0.00775]</text>
+<text x="32" y="497" font-size="15" fill="#19334a">Graph-free</text>
+<path d="M308.25 492.00L427.85 492.00" stroke="#007565" stroke-width="3"/>
+<circle cx="368.78" cy="492" r="5" fill="#19334a"/>
+<text x="610" y="497" font-size="14" fill="#19334a">-0.00695  [-0.01491, 0.00082]</text>
+<text x="32" y="524" font-size="15" fill="#19334a">Degree only</text>
+<path d="M204.00 519.00L586.00 519.00" stroke="#007565" stroke-width="3"/>
+<circle cx="401.94" cy="519" r="5" fill="#19334a"/>
+<text x="610" y="524" font-size="14" fill="#19334a">-0.00259  [-0.02861, 0.02161]</text>
+<text x="32" y="593" font-size="18" fill="#19334a">RMSE</text>
+<path d="M150.00 589.00L865.00 589.00" stroke="#d4dfe4" stroke-width="1"/>
+<path d="M446.79 600.00L446.79 695.00" stroke="#19334a" stroke-width="1"/>
+<text x="32" y="621" font-size="15" fill="#19334a">Randomized</text>
+<path d="M400.20 616.00L501.50 616.00" stroke="#007565" stroke-width="3"/>
+<circle cx="449.74" cy="616" r="5" fill="#19334a"/>
+<text x="610" y="621" font-size="14" fill="#19334a">0.00044  [-0.00697, 0.00819]</text>
+<text x="32" y="648" font-size="15" fill="#19334a">Graph-free</text>
+<path d="M330.68 643.00L448.17 643.00" stroke="#007565" stroke-width="3"/>
+<circle cx="389.28" cy="643" r="5" fill="#19334a"/>
+<text x="610" y="648" font-size="14" fill="#19334a">-0.00861  [-0.01737, 0.00021]</text>
+<text x="32" y="675" font-size="15" fill="#19334a">Degree only</text>
+<path d="M204.00 670.00L586.00 670.00" stroke="#007565" stroke-width="3"/>
+<circle cx="403.83" cy="670" r="5" fill="#19334a"/>
+<text x="610" y="675" font-size="14" fill="#19334a">-0.00643  [-0.03633, 0.02083]</text>
+<text x="32" y="754" font-size="14" fill="#19334a">95% student bootstrap intervals   ·   separate scales per metric   ·   exploratory, reused validation</text>
+</svg>

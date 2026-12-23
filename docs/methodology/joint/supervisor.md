@@ -44,7 +44,7 @@ Keep the student and seed fixed. This second checkpoint used equal ordinal and p
 
 ## 6:15–8:00 · Interpret the controls
 
-Show the [training curves](curves.svg) and [paired differences](ablations.svg). “Real edges led randomized endpoints by .00477 in mean validation NDCG@10. The interval includes zero. The stronger combined-loss variant has no same-loss randomized comparator in this study. The optimized conventional GCN still leads at K=10 under matched inputs.”
+Show the [training curves](curves.svg) and [paired differences](ablations.svg). “Real edges led randomized endpoints by .00477 in mean validation NDCG@10. The interval includes zero. The [post-release combined-loss comparison](supplement.md) found a gain of .00628 over randomized endpoints, with a paired interval of [.00154, .01137]. This remained below the .020 practical margin on reused validation data. The optimized conventional GCN still leads at K=10 under matched inputs.”
 
 Close with the [fresh-cohort design](independent.md). Ask the supervisor to review the proposed .020 margin, questionnaire rights, job mapping and same-objective controls before any new collection.
 

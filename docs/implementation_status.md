@@ -1,5 +1,9 @@
 # Implementation status
 
+## Post-release research supplement
+
+The [combined-loss controls](methodology/joint/README.md#10-objective-matched-supplement) completed 66 prespecified development-only fits. The primary paired NDCG@10 gain of 0.00628 fell below the proposed 0.020 margin. The application, private checkpoints, original held-out results and academic-v1.0.0 remain frozen.
+
 ## Academic 1.0.0 · technical freeze
 
 The [proposed student-conditioned relation-aware GCN–GMF](methodology/joint/README.md) now runs in the main experimental API with both existing seed-42 checkpoints. The [supervisor demonstration](methodology/joint/supervisor.md) follows one public observation and a fictional student through the joint computation. Semantic graph remains the ordinary default. Historical score fusion still equals GMF. The study supports a working implementation and leaves graph superiority unresolved.
