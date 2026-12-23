@@ -114,14 +114,8 @@ def validate_claims(draft, matches):
     return claims
 
 
-def explain(payload, state):
-    settings = state.settings
-    if (
-        settings.llm_provider != "gemini"
-        or not settings.llm_model.strip()
-        or not settings.llm_api_key.get_secret_value().strip()
-    ):
-        raise gemini.GenerationError("unavailable")
+def evidence_for(payload, state):
+    """Reconstruct matched public evidence locally without loading provider credentials."""
     snapshot = state.catalogue.snapshot()
     reasons = ranked_reasons(payload, state, snapshot)
     code = payload.occupation_id
@@ -147,6 +141,19 @@ def explain(payload, state):
     ][:12]
     if not matches:
         raise gemini.GenerationError("insufficient")
+    return snapshot, facts, matches, generations.pop()
+
+
+def explain(payload, state):
+    settings = state.settings
+    if (
+        settings.llm_provider != "gemini"
+        or not settings.llm_model.strip()
+        or not settings.llm_api_key.get_secret_value().strip()
+    ):
+        raise gemini.GenerationError("unavailable")
+    snapshot, facts, matches, generation = evidence_for(payload, state)
+    code = payload.occupation_id
     context = compose(matches, matches[0][2].title)
     draft = gemini.generate(settings, context)
     claims = validate_claims(draft, matches)
@@ -154,7 +161,7 @@ def explain(payload, state):
     return Explanation(
         occupation_id=code,
         generation=payload.generation,
-        index_generation=generations.pop(),
+        index_generation=generation,
         claims=claims,
         source=snapshot.source,
         attribution=snapshot.attribution,

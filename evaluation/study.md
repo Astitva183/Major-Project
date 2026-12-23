@@ -1,5 +1,8 @@
 # Career exploration study · draft for supervisor review
 
+Start with the [supervisor sheet and field instructions](pilot.md) and
+[SCIBS and KGIMCS assessment with unsent email](acquisition.md).
+
 **Recruitment is closed.** Obtain institutional ethics and supervisor approval before contact, collection, transfer or fitting. No approved participant records accompany this document.
 
 ## Dataset search log · 2026-12-23

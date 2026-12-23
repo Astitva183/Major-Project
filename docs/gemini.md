@@ -77,3 +77,23 @@ missing resources/configuration or provider failures 503 and timeouts 504.
 The SDK uses a 20-second HTTP timeout and one attempt. The browser allows
 120 seconds including local model loading. No automatic provider fallback.
 Run `python -m pytest backend/tests/test_explanations.py` for offline checks.
+
+## One-request integration check
+
+From the repository root activate .venv and install the llm extra if missing. The following preflight runs local retrieval only, even when a key is present.
+
+```sh
+source .venv/bin/activate
+HF_HUB_OFFLINE=1 python -m evaluation.gemini_check
+```
+
+1. Confirm an adult-only test setting, permitted region, approved non-personal inputs, project quota and acceptable charges under the [terms](https://ai.google.dev/gemini-api/terms) and [pricing](https://ai.google.dev/gemini-api/docs/pricing). If costs are unauthorized, stay offline unless the project is confirmed free for this request.
+2. Use [AI Studio key management](https://ai.google.dev/gemini-api/docs/api-key) to create a dedicated restricted server credential. Check the project's available [models](https://ai.google.dev/gemini-api/docs/models) against the [structured-output support list](https://ai.google.dev/gemini-api/docs/structured-output). Choose an exact available generateContent model ID. Do not assume a model or billing tier.
+3. Use `(umask 077 && touch .env) && chmod 600 .env` from the root. Edit the ignored file locally with a trusted editor, preserving unrelated settings. Set LLM_PROVIDER to gemini, LLM_MODEL to the chosen ID and LLM_API_KEY to the key. Existing exported variables override the file. Never send the key in chat, commit it, print it or pass it on a command line. Avoid debug logging. Rerun preflight. Populated fields do not prove authentication.
+4. Only after approval, run once. No API server or account is required.
+
+```sh
+HF_HUB_OFFLINE=1 python -m evaluation.gemini_check --live --approved-adult-test-and-cost
+```
+
+The digest-pinned visual arts fixture selects the first supported lexical suggestion. The command calls the production explanation service directly with at most one generation attempt, checks the structured selection against matched facts and rechecks every citation against the canonical corpus. It prints counts and generation only, never the returned text or key. It does not test HTTP consent or human usefulness. A failure ends the run. Do not induce quota exhaustion or timeouts. Record provider errors only if observed. Use `python -m pytest backend/tests/test_explanations.py` for controlled offline error and rejection tests. Clear test credentials and restart any running backend after the authorized window. Revoke a disposable key when done.

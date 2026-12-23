@@ -13,6 +13,7 @@ from backend.app.services.ranking.baseline import profile_inputs
 from evaluation.panel import private_folder, read, require, select
 from ml.prepare_dataset import (
     SPLITS,
+    Exclusions,
     StudentRecord,
     StudyManifest,
     load_dataset,
@@ -71,7 +72,7 @@ def collect(folder, panel):
     return groups, missing
 
 
-def export(folder, snapshot):
+def reviewed_inputs(folder, snapshot):
     require(not (folder / "approval.json").is_symlink())
     approval = json.loads((folder / "approval.json").read_bytes())
     panel = approval.pop("panel")
@@ -90,6 +91,41 @@ def export(folder, snapshot):
     require(approval["catalogue_generation"] == snapshot.generation)
     groups, missing = collect(folder, panel)
     exclusions = approval.pop("excluded_by_reason")
+    Exclusions.model_validate(exclusions)
+    StudyManifest(**approval, schema_version="student-career-judgment-v1", dataset_sha256="0" * 64)
+    require(
+        all(
+            {j.relevant for j in row.judgments} == {0, 1}
+            for rows in groups.values()
+            for row in rows
+        )
+    )
+    return approval, panel, groups, missing, exclusions
+
+
+def pilot_check(folder, snapshot):
+    """Check collection feasibility even when a small pilot cannot support fitting."""
+    _, panel, groups, missing, exclusions = reviewed_inputs(folder, snapshot)
+    students = sum(map(len, groups.values()))
+    require(students)
+    items = {
+        s: {j.occupation_id for row in rows for j in row.judgments} for s, rows in groups.items()
+    }
+    return {
+        "scope": "private feasibility check only",
+        "included": students,
+        "excluded": sum(exclusions.values()),
+        "panel_size": len(panel),
+        "completed_slots": sum(len(row.judgments) for rows in groups.values() for row in rows),
+        "unsure": sum(row["unsure"] for row in missing.values()),
+        "skip": sum(row["skip"] for row in missing.values()),
+        "all_splits_present": all(groups.values()),
+        "train_covers_other_splits": (items["validation"] | items["test"]) <= items["train"],
+    }
+
+
+def export(folder, snapshot):
+    approval, panel, groups, missing, exclusions = reviewed_inputs(folder, snapshot)
     output = folder / "release"
     require(not output.exists())
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
@@ -125,10 +161,15 @@ def export(folder, snapshot):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder")
+    parser.add_argument("--pilot-check", action="store_true")
     args = parser.parse_args()
     try:
         folder = private_folder(args.folder)
-        export(folder, CatalogueRepository(get_settings().catalogue_path).snapshot())
+        snapshot = CatalogueRepository(get_settings().catalogue_path).snapshot()
+        if args.pilot_check:
+            print(json.dumps(pilot_check(folder, snapshot), indent=2))
+            return
+        export(folder, snapshot)
     except (OSError, ValueError, KeyError, TypeError, csv.Error):
         parser.error("Import rejected. Check location, approval, consent, splits and judgments.")
     print("Validated. Share only release/development under approved access controls.")

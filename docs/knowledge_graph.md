@@ -1,5 +1,8 @@
 # Occupational knowledge graph (v1)
 
+For the tested Apple Silicon installation, dedicated lab commands, live
+query results and diagram, see [Neo4j lab](neo4j_lab.md).
+
 The graph builds from the **verified local O*NET 31.0 catalogue**. It is independent
 of the existing stateless application; no Neo4j import or connection on app startup.
 
@@ -109,4 +112,4 @@ catalogue generation and occupation ID; it does not silently use stale data.
 
 The automated tests use a synthetic catalogue and mock the Neo4j driver
 transaction interface. The full-release dry run on 2026-12-23 verified 10,050 entity nodes and 251,592
-relationships. A real Neo4j database import still needs verification.
+relationships. Two live Community imports subsequently passed full verification.

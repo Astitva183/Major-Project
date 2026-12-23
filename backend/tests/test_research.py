@@ -364,3 +364,31 @@ def test_frozen_registry_protects_review_split(tmp_path, snapshot):
     args.registry_sha256 = metrics.sha256(args.registry.read_bytes())
     with pytest.raises(ValueError, match="leaking family"):
         review.validate_registry(args, [task], snapshot)
+
+
+def test_pilot_check_never_exports_partial_splits(forms, tmp_path):
+    people = tmp_path / "participants.csv"
+    rows = people.read_text().splitlines()
+    omitted = next(r.split(",")[0] for r in rows if ",test," in r)
+    for file in (people, tmp_path / "judgments.csv"):
+        file.write_text(
+            "".join(
+                line
+                for line in file.read_text().splitlines(True)
+                if not line.startswith(omitted + ",")
+            )
+        )
+    result = import_study.pilot_check(tmp_path, forms)
+    assert not result["all_splits_present"]
+    assert result["completed_slots"] + result["skip"] == result["included"] * len(forms.offsets)
+    assert "test_only" not in json.dumps(result)
+    with pytest.raises(DataError):
+        import_study.export(tmp_path, forms)
+    assert not (tmp_path / "release").exists()
+
+
+def test_pilot_check_requires_both_permissions(forms, tmp_path):
+    path = tmp_path / "participants.csv"
+    path.write_text(path.read_text().replace(",yes,yes,yes,", ",yes,yes,no,", 1))
+    with pytest.raises(ValueError):
+        import_study.pilot_check(tmp_path, forms)

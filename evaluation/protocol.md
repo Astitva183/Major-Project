@@ -1,5 +1,10 @@
 # Independent evaluation protocol v2
 
+Before considering a definitive release, follow the [pilot run sheet](pilot.md).
+The steward-only `--pilot-check` flag validates included forms, reports
+aggregate feasibility and flags missing splits or insufficient training
+coverage without publishing any release. It does not authorize fitting.
+
 **Proposed, pending approval.** No student quality experiment has run. See the [dataset screen, questionnaire and study design](study.md), [human review rubric](human_review.md) and [software verification](../docs/verification.md). These tools run outside FastAPI and never read account storage.
 
 ## Register the estimand

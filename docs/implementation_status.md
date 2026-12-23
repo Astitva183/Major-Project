@@ -1,5 +1,19 @@
 # Implementation status
 
+## Research readiness and live integrations — 2026-12-23
+
+Verified two full O*NET imports on a dedicated local Neo4j Community
+instance, including source comparison, traversals, constraints and indexes.
+The lab is stopped. This supersedes earlier pending Neo4j entries.
+The Gemini preflight verified local evidence only. Hosted verification
+awaits approved configuration. No external dataset was cleared and no
+student collection or training took place. The next decision is institutional
+review of a distinct feasibility pilot.
+
+[Verification](verification.md) · [Local graph](neo4j_lab.md) ·
+[Dataset and draft request](../evaluation/acquisition.md) ·
+[Supervisor sheet](../evaluation/pilot.md) · [Gemini](gemini.md)
+
 ## Independent evaluation safeguards — 2026-12-23
 
 [Protocol v2](../evaluation/protocol.md) adds reproducible SOC panel selection,

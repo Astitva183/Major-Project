@@ -1,5 +1,9 @@
 # Milestone: GCN, GMF and weighted fusion (offline research)
 
+See the [external data decision](../evaluation/acquisition.md) before
+adapting the feature encoder or loss. SCIBS interest ratings and KGIMCS
+interactions cannot enter the current binary importer as-is.
+
 The architectures and executable research workflow are implemented. No permissioned
 student–career relevance dataset has been supplied; **no trained weights,
 recommendation quality results, or live learned recommendations exist**. The

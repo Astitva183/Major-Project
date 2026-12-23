@@ -1,5 +1,32 @@
 # Implementation verification
 
+## Research readiness and live integrations — 2026-12-23
+
+**Completed.** On Apple Silicon with Temurin 21.0.13.1+2, Neo4j Community
+5.26.20 and Python driver 6.4.1, imported the O*NET 31.0 generation below
+twice into [a new private local lab](neo4j_lab.md). A separate invocation
+after the first process ended could not connect. Restarted the same lab,
+repeated the import and verified it before shutdown. Both successful
+imports passed the full driver comparison against the verified snapshot.
+Each had 10,050 entities plus one generation metadata node and 251,592
+relationships. The generation metadata, source fields, IDs, properties
+and endpoints matched, with unchanged counts after reimport. Both UID
+constraints and backing indexes were online. Traversals for 29-1141.00,
+15-1252.00 and 17-2021.00 matched the complete expected observation ID
+sets. The skill query returned nine edges documented in the lab guide.
+The server logged a clean stop. No application route switched databases.
+
+The offline Gemini preflight selected 27-1013.00 from the reviewed visual
+arts fixture and found two matched facts in the Chroma generation below.
+344 backend tests passed including controlled SDK failures, malformed
+responses, unsupported selections, missing evidence and new pilot and lab
+guards. Ruff lint, format and TypeScript/Vite production build passed.
+
+**Pending.** Model and key absent. No hosted request, live timeout or
+rate-limit observation. No independent human evaluation, approved
+participant records, model fitting, or estimates of real-world quality.
+OSF metadata checks timed out. See the [decision record](../evaluation/acquisition.md).
+
 ## Evaluation protocol v2 checks — 2026-12-23
 
 On main following 82aa578, 338 backend tests passed, including 24 research
