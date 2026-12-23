@@ -1,6 +1,6 @@
 # Data policy and layout
 
-Never commit real student profiles, feedback, identifiers, résumé files, API payload logs, or credentials. Local data folders are ignored by default; keep personal data outside synced folders where possible. This workspace is inside OneDrive, so filesystem storage may also sync externally. Persistence is not implemented and this foundation does not write student data.
+Never commit real student profiles, feedback, identifiers, résumé files, API payload logs, or credentials. Local data folders are ignored by default; keep personal data outside synced folders where possible. Set PROFILE_DB_PATH to a private, unsynced directory for the [optional dashboard](../docs/accounts.md).
 
 | Directory | Intended contents |
 | --- | --- |
@@ -12,7 +12,7 @@ Never commit real student profiles, feedback, identifiers, résumé files, API p
 
 Each directory tracks a `.gitkeep`; data files are ignored. New demo files require an explicit `.gitignore` allowlist entry and review for personal information. The current example illustrates validation and is **not** a real student, a labelled training example, or evaluation data.
 
-`storage/` is for future local SQLite databases, upload staging and Chroma files. `artifacts/` is for model manifests/checkpoints. `evaluation/splits/` and `evaluation/results/` hold private or derived evaluation outputs, never invented metrics. The O*NET 31.0 archive and generated catalogue now exist locally under ignored raw/processed paths; neither is supplied by Git. No embeddings, model weights or student dataset is supplied.
+`storage/` is for local SQLite databases, upload staging and Chroma files. `artifacts/` is for model manifests/checkpoints. `evaluation/splits/` and `evaluation/results/` hold private or derived evaluation outputs, never invented metrics. The O*NET 31.0 archive and generated catalogue now exist locally under ignored raw/processed paths; neither is supplied by Git. No embeddings, model weights or student dataset is supplied.
 
 ## Local occupation catalogue
 

@@ -6,6 +6,16 @@ Final-year major project for student career guidance across disciplines. Profess
 
 Undergraduate students and India pathway guidance are **provisional** product assumptions. They do not restrict accepted disciplines or infer facts about a student. India is a visible, editable suggestion in the form, never an implicit server default.
 
+## Optional student dashboard
+
+Explore anonymously or create a pseudonymous account under **Dashboard**.
+After explicit consent, save and edit a profile, bookmark careers, revisit
+recommendation evidence, save roadmaps and track activities and milestones.
+Evaluation consent and Gemini processing consent are separate choices.
+Install the updated backend dependencies and set `PROFILE_DB_PATH` to a
+private, unsynced location. See [accounts, privacy and deletion](docs/accounts.md)
+and [verification](docs/verification.md). Use fictional data for development.
+
 ## What works
 
 - FastAPI `GET /health`, `POST /profiles/validate`, `GET /careers`, `GET /careers/{occupation_id}`, `POST /recommendations/preview`, and OpenAPI at `/docs`.
@@ -96,7 +106,9 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/profiles/validate -Con
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/profiles/validate -ContentType 'application/json' -Body '{"education":{"level":" ","field_of_study":"Biology"}}'
 ```
 
-Use the browser form to submit education details and observe “Profile validated” and “has not been saved.” Browser data is held only in memory and cleared by refresh; validation and ranking stay local. Optional Gemini explanations share matched occupational facts and input categories only after separate consent. No authentication or production deployment has been implemented. Do not expose this development server publicly.
+Validation and ranking stay local. Refreshing clears unsaved form entries.
+Optional Gemini explanations share matched occupational facts and input
+categories only after separate consent. Keep the development server private.
 
 ## Future dependency groups
 
@@ -111,7 +123,7 @@ Only foundation and developer tooling are installed now. Optional extras in `pyp
 | `resume` | Optional PDF/DOCX parsing; never required for student entry |
 | `training` | PyTorch and PyTorch Geometric GCN/GMF experiments |
 
-These ranges are **not tested combinations or trained artifacts**. Pin and lock them per milestone after checking Python/platform compatibility. Choose PyTorch wheels for the actual CPU/CUDA environment. SQLite uses Python's standard library when persistence is implemented. Do not install every extra to run the foundation.
+These ranges are **not tested combinations or trained artifacts**. Pin and lock them per milestone after checking Python/platform compatibility. Choose PyTorch wheels for the actual CPU/CUDA environment. SQLite uses Python's standard library. Password hashing uses argon2-cffi. Do not install every extra to run the foundation.
 
 ## Project map and next milestone
 

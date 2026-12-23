@@ -1,3 +1,5 @@
-# Local storage (not active yet)
+# Private local storage
 
-Future SQLite databases, temporary uploads and Chroma indexes belong here and are ignored. The foundation creates none of them. Do not put private student data in Git or assume a synced folder is private; design consent, retention and deletion before implementing persistence.
+The default SQLite account database, local Chroma indexes and graph embeddings
+are ignored. Keep student information out of Git and synced folders. Configure
+a private PROFILE_DB_PATH before use. See [accounts](../docs/accounts.md).

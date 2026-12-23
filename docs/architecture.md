@@ -1,5 +1,27 @@
 # Intended architecture
 
+## Student accounts and opt-in persistence
+
+The React account provider bootstraps a cookie session separately from
+anonymous clients. Only /account accepts credentialed CORS. The dashboard
+reads owner-scoped data through FastAPI and the SQLite student repository.
+Authentication, consent, record ownership and writes are checked inside
+transactions. Argon2 verification and costly ranking and planning work run
+outside write transactions. Saves recheck session and consent before commit.
+
+Students own sessions, current consent decisions, a profile and saved items.
+Skills and preferences reference the profile. Saved recommendation snapshots
+use the server's matching result and generation, including source evidence
+and embedding provenance where applicable. Saved plans must match a fresh
+server computation. Progress references one resource per saved step.
+The dashboard flags a plan as historical when its method, occupational
+generation or included resource metadata changes, reviews expire or required
+catalogues become unavailable. Historical snapshots hide course links.
+
+Feedback references an owned snapshot. Cascades erase dependent records on
+removal. Account data never enters model training or automatic recommendation
+scoring. See [the API and privacy guide](accounts.md).
+
 ## Implemented boundary
 
 ```text
@@ -7,7 +29,7 @@ React student form -> typed HTTP client -> FastAPI /profiles/validate
                                        -> Pydantic normalization -> response
 ```
 
-This path is stateless. `/health`, `/profiles/validate`, `/careers`, `/careers/{occupation_id}` and `/recommendations/preview` are registered application routes. FastAPI also exposes its documentation/schema routes. SQLite, Neo4j, Chroma, hosted Gemini, embeddings, and ML packages are neither imported nor contacted on startup. Configuration may mention them without creating clients.
+This path is stateless. `/health`, `/profiles/validate`, `/careers`, `/careers/{occupation_id}` and `/recommendations/preview` are registered application routes. FastAPI also exposes its documentation/schema routes. SQLite is opened only by private account operations. Neo4j, Chroma, hosted Gemini, embeddings, and ML packages are neither imported nor contacted on startup. Configuration may mention them without creating clients.
 
 The frontend collects optional education, subjects, interests, preferred activities, goals, self-reported skill possession/proficiency and work preferences, with no discipline or career whitelist. An omitted education block normalizes to unknown details. Skill absence requires an explicit `does_not_have_skill` statement; unprovided skills do not become gaps. A target jurisdiction is separate from preferred work locations, and India is a visible opt-in suggestion, not a server default. See the [profile contract](profile_gap_review.md).
 
@@ -15,7 +37,6 @@ In-memory state survives navigation within the tab, but not a reload. HTTP error
 
 ## Planned responsibilities
 
-- **SQLite repositories:** consented profiles and feedback; migrations, access controls, retention and deletion before persistence goes live. Python standard library is sufficient initially.
 - **Skill normalizer:** resolve free text to versioned ontology identifiers with ambiguity and confidence; never convert unknown into confirmed skill.
 - **Neo4j graph service:** catalogue-backed occupations, skills, subjects and education relationships, each with source provenance. Cross-disciplinary coverage must be measured.
 - **Ranking baseline:** the lexical exploration baseline is implemented below; independent relevance evaluation and refinements remain planned.

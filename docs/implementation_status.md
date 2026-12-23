@@ -1,5 +1,19 @@
 # Implementation status
 
+## Student accounts, consent and progress — 2026-12-23
+
+Implemented optional pseudonymous accounts, Argon2id authentication,
+expiring sessions, SQLite migrations, explicit storage consent, dashboard
+profile editing, bookmarks, recommendation history, roadmap snapshots,
+progress and historical plan warnings. Optional feedback covers saved
+recommendations, source-match explanations and roadmaps. Consent withdrawal
+and account deletion purge associated data. Public workflows stay anonymous.
+Earlier descriptions of absent persistence refer to previous milestones.
+
+Local development only. Research approval, production hardening, independent
+evaluation and permissioned relevance labels remain open.
+[Account guide](accounts.md) · [Checks](verification.md).
+
 Milestones 1–5: **foundation, profile semantics, offline import, browsing and deterministic recommendation exploration preview implemented** (2026-10-12). Read this file before changing code. The preview is not validated career suitability.
 
 Professor-demo preparation is also complete (2026-10-12): lexical policy v2, 13 reviewed fictional profiles with before/after results, reduced dictionary-definition noise, named-skill preparation, base-occupation deduplication and clearer limitations. No new model or major feature. See [demo guide](professor_demo.md), [qualitative review](demo_evaluation.md), [current formula](recommendation_preview.md) and [new checks](verification.md). Earlier milestone descriptions below record their original behavior; v2 supersedes v1 matching details. Independent relevance evaluation remains unimplemented.
@@ -51,21 +65,20 @@ No learned GCN/GMF, student interaction labels or suitability claims. See
 - Optional `preferred_activities` and `goals` lists added alongside interests; the form groups them in a collapsible section. Subjects describe study exposure, not mastery or interests.
 - Optional `preferences.target_jurisdiction` is separate from preferred work locations. Null booleans stay unknown and explicit false stays negative.
 - Frontend, backend, synthetic fixture and tests updated together. See [profile gap review](profile_gap_review.md) for the current contract, old-payload handling and migration assessment.
-- ResultsPage provides an initial exploration preview; LearningPlanPage remains upcoming. CareerBrowsePage replaces the career-detail placeholder with real search and detail views.
+- ResultsPage provides an initial exploration preview; LearningPlanPage now supports editable objectives and saved plans. CareerBrowsePage replaces the career-detail placeholder with real search and detail views.
 - Privacy-aware validation errors, no-store responses, Git exclusions and a single reviewed synthetic fixture.
 - Backend regression tests and recorded live/browser/build verification (see `verification.md`).
 
 ## Planned, not implemented
 
 - Non-US coverage validation and local educational/entry mapping; O*NET 31.0 occupational import itself is implemented.
-- SQLite profile/feedback persistence, consent, authentication, retention and deletion.
+- Production retention policies, recovery, privacy review and security hardening.
 - Live Neo4j integration verification, evaluated semantic skill mapping and learned ranking.
 - Independent semantic ranking and retrieval quality validation.
 - Independent baseline relevance evaluation, learned routing and trained model artifacts.
 - Suitable student–career labels and independent model evaluation.
 - Live Gemini verification, independent grounding assessment and learning plan evaluation.
 - Résumé parsing; optional throughout.
-- Full recommendation/resource/feedback/résumé APIs beyond the stateless preview.
 - Deployment, production security and observability.
 
 Schemas and future module files do not imply those features work. The lexical preview returns source-supported exploration suggestions; there are no trained models, validated suitability results, student datasets or paid integrations.
@@ -156,5 +169,5 @@ ordered practice steps. The reviewed starter catalogue includes 17 resources
 across 14 canonical skills. Unsupported objectives remain visible. The
 offline importer checks direct links and dependency integrity. This replaces
 earlier learning plan placeholder descriptions. Wider discipline coverage,
-human evaluation of mappings, progress persistence and verified local
+human evaluation of mappings and verified local
 pathways remain open. [Guide](learning_plans.md) · [Verification](verification.md).

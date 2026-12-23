@@ -6,6 +6,7 @@ import {
   type GraphStrategy,
 } from "../api/graphRecommendations";
 import type { StudentProfile } from "../api/types";
+import { Save } from "../components/Account";
 import { SkillGapPanel } from "../components/SkillGapPanel";
 import { ExplanationPanel } from "../components/ExplanationPanel";
 import { EvidencePanel } from "../components/EvidencePanel";
@@ -145,8 +146,8 @@ export function GraphResultsPage({
         </a>
       </div>
       <p className="career-state">
-        Profiles are not saved. Interest alignment and reported preparation stay
-        separate; Indian eligibility has not been assessed.
+        Exploration does not save your profile. Interest alignment and reported
+        preparation stay separate; Indian eligibility has not been assessed.
       </p>
       {!profile ? (
         <p>Validate a profile first, then choose “Explore careers for me.”</p>
@@ -240,6 +241,16 @@ export function GraphResultsPage({
                 />
                 {profile && data.graph_generation && (
                   <>
+                    <Save
+                      path="recommendation"
+                      label="Save recommendation"
+                      body={{
+                        profile,
+                        occupation_id: item.occupation.occupation_id,
+                        strategy: strategy,
+                        generation: data.graph_generation,
+                      }}
+                    />
                     <SkillGapPanel
                       occupationId={item.occupation.occupation_id}
                       generation={data.graph_generation}

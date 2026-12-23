@@ -6,6 +6,7 @@ import type {
   SkillPossession,
   StudentProfile,
 } from "../api/types";
+import { Save } from "../components/Account";
 import { Icon } from "../components/Icon";
 
 const splitList = (value: string) =>
@@ -29,25 +30,38 @@ const stageLabels = {
 };
 
 export function ProfilePage({
+  initial,
   onExplore,
   onInvalidate,
   onValidated,
 }: {
+  initial?: StudentProfile;
   onExplore: (profile: StudentProfile) => void;
   onValidated: (skills: StudentProfile["skills"]) => void;
   onInvalidate: () => void;
 }) {
-  const [skills, setSkills] = useState([
-    {
-      id: 0,
-      name: "",
-      possession: "unknown" as SkillPossession,
-      proficiency: "unknown" as Proficiency,
-    },
-  ]);
-  const [nextSkillId, setNextSkillId] = useState(1);
+  const [skills, setSkills] = useState(
+    initial?.skills.length
+      ? initial.skills.map(({ name, possession, proficiency }, id) => ({
+          id,
+          name,
+          possession,
+          proficiency,
+        }))
+      : [
+          {
+            id: 0,
+            name: "",
+            possession: "unknown" as SkillPossession,
+            proficiency: "unknown" as Proficiency,
+          },
+        ],
+  );
+  const [nextSkillId, setNextSkillId] = useState(initial?.skills.length || 1);
   const [pending, setPending] = useState(false);
-  const [jurisdiction, setJurisdiction] = useState("");
+  const [jurisdiction, setJurisdiction] = useState(
+    initial?.preferences.target_jurisdiction ?? "",
+  );
   const [error, setError] = useState<ApiError | null>(null);
   const [result, setResult] = useState<ProfileValidationResponse | null>(null);
 
@@ -164,6 +178,7 @@ export function ProfilePage({
                     Education level <span className="optional">Optional</span>
                     <input
                       name="level"
+                      defaultValue={initial?.education.level ?? ""}
                       maxLength={120}
                       placeholder="e.g. Secondary school, Bachelor’s"
                       autoComplete="off"
@@ -173,6 +188,7 @@ export function ProfilePage({
                     Field of study <span className="optional">Optional</span>
                     <input
                       name="field_of_study"
+                      defaultValue={initial?.education.field_of_study ?? ""}
                       maxLength={120}
                       placeholder="e.g. Arts, Agriculture — leave blank if undecided"
                       autoComplete="off"
@@ -180,7 +196,10 @@ export function ProfilePage({
                   </label>
                   <label className="full-width">
                     Current stage
-                    <select name="stage" defaultValue="unknown">
+                    <select
+                      name="stage"
+                      defaultValue={initial?.education.stage ?? "unknown"}
+                    >
                       <option value="unknown">
                         Not answered / not sure yet
                       </option>
@@ -194,6 +213,7 @@ export function ProfilePage({
                     <span className="optional">Optional</span>
                     <input
                       name="subjects"
+                      defaultValue={initial?.subjects.join(", ") ?? ""}
                       placeholder="e.g. Biology, Economics, Literature"
                       aria-describedby="subjects-help"
                     />
@@ -224,6 +244,7 @@ export function ProfilePage({
                   Interests <span className="optional">Optional</span>
                   <textarea
                     name="interests"
+                    defaultValue={initial?.interests.join(", ") ?? ""}
                     rows={2}
                     placeholder="e.g. Helping people, Sustainable farming, Visual storytelling"
                     aria-describedby="interests-help"
@@ -240,6 +261,9 @@ export function ProfilePage({
                       Activities you enjoy or want to try
                       <textarea
                         name="preferred_activities"
+                        defaultValue={
+                          initial?.preferred_activities.join(", ") ?? ""
+                        }
                         rows={2}
                         placeholder="e.g. Making things, Working with animals"
                         aria-describedby="exploration-help"
@@ -249,6 +273,7 @@ export function ProfilePage({
                       What would you like to explore or work towards?
                       <textarea
                         name="goals"
+                        defaultValue={initial?.goals.join(", ") ?? ""}
                         rows={2}
                         placeholder="e.g. Explore study options, Learn a practical skill"
                         aria-describedby="exploration-help"
@@ -446,6 +471,9 @@ export function ProfilePage({
                     Work environments
                     <input
                       name="work_environments"
+                      defaultValue={
+                        initial?.preferences.work_environments.join(", ") ?? ""
+                      }
                       placeholder="e.g. Outdoors, A studio, A laboratory"
                       aria-describedby="preferences-help"
                     />
@@ -454,6 +482,9 @@ export function ProfilePage({
                     Preferred locations
                     <input
                       name="locations"
+                      defaultValue={
+                        initial?.preferences.locations.join(", ") ?? ""
+                      }
                       placeholder="Cities, regions, or countries you would consider"
                       aria-describedby="preferences-help"
                     />
@@ -464,7 +495,16 @@ export function ProfilePage({
                   </p>
                   <label>
                     Open to relocating?
-                    <select name="willing_to_relocate" defaultValue="">
+                    <select
+                      name="willing_to_relocate"
+                      defaultValue={
+                        initial?.preferences.willing_to_relocate == null
+                          ? ""
+                          : initial.preferences.willing_to_relocate
+                            ? "yes"
+                            : "no"
+                      }
+                    >
                       <option value="">Not sure yet</option>
                       <option value="yes">Yes</option>
                       <option value="no">No</option>
@@ -472,7 +512,16 @@ export function ProfilePage({
                   </label>
                   <label>
                     Open to further study?
-                    <select name="further_study" defaultValue="">
+                    <select
+                      name="further_study"
+                      defaultValue={
+                        initial?.preferences.further_study == null
+                          ? ""
+                          : initial.preferences.further_study
+                            ? "yes"
+                            : "no"
+                      }
+                    >
                       <option value="">Not sure yet</option>
                       <option value="yes">Yes</option>
                       <option value="no">No</option>
@@ -518,9 +567,14 @@ export function ProfilePage({
                   <h2>Profile validated</h2>
                 </div>
                 <p>
-                  Your entries have been normalized. Your profile has not been
-                  saved, and no recommendations have been generated.
+                  Validation alone does not save changes or generate
+                  recommendations.
                 </p>
+                <Save
+                  path="profile"
+                  body={result.profile}
+                  label="Save profile"
+                />
                 <h3>Your normalized profile</h3>
                 <dl className="profile-summary">
                   <div>
@@ -641,10 +695,10 @@ export function ProfilePage({
           ) : null}
           <p className="privacy-note">
             No name, email, résumé, or work experience needed. Entries stay in
-            this tab and are sent to the backend for validation and, when you
-            choose, an unsaved career exploration preview or skill comparison.
-            Optional Gemini explanations require separate consent on the results
-            page. Refreshing clears them.
+            memory unless you consent and save them. Validation, career
+            exploration and skill comparison use the project backend. Optional
+            Gemini explanations require separate consent on the results page.
+            Refreshing clears unsaved entries.
           </p>
         </form>
 

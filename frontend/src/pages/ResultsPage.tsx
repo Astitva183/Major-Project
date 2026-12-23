@@ -5,6 +5,7 @@ import {
   type RecommendationPreview,
 } from "../api/recommendations";
 import type { StudentProfile } from "../api/types";
+import { Save } from "../components/Account";
 import { SkillGapPanel } from "../components/SkillGapPanel";
 import { ExplanationPanel } from "../components/ExplanationPanel";
 import { EvidencePanel } from "../components/EvidencePanel";
@@ -138,10 +139,10 @@ function LexicalResultsPage({ profile }: { profile: StudentProfile | null }) {
         </a>
       </div>
       <p className="career-state">
-        Your profile is not saved. Interests and activities guide the ordering;
-        studied subjects and skills you say you have break ties. Unanswered
-        skills do not establish gaps. Qualifications and Indian eligibility have
-        not been assessed.
+        Exploration does not save your profile. Interests and activities guide
+        the ordering; studied subjects and skills you say you have break ties.
+        Unanswered skills do not establish gaps. Qualifications and Indian
+        eligibility have not been assessed.
       </p>
       <p className="field-help">
         Words can have different meanings. Check each matched fact and try a
@@ -257,6 +258,16 @@ function LexicalResultsPage({ profile }: { profile: StudentProfile | null }) {
                 ) : null}
                 {profile && data.generation && (
                   <>
+                    <Save
+                      path="recommendation"
+                      label="Save recommendation"
+                      body={{
+                        profile,
+                        occupation_id: item.occupation.occupation_id,
+                        strategy: "lexical",
+                        generation: data.generation,
+                      }}
+                    />
                     <SkillGapPanel
                       occupationId={item.occupation.occupation_id}
                       generation={data.generation}

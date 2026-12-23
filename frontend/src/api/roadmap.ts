@@ -1,3 +1,4 @@
+import type { OccupationSource } from "./careerTypes";
 import type { Analysis, Comparison } from "./skillGaps";
 import type { StudentSkill } from "./types";
 
@@ -18,6 +19,8 @@ interface Resource {
   verified_at: string;
 }
 export interface Roadmap {
+  inputs?: unknown;
+  source: OccupationSource;
   message: string;
   objectives: {
     skill: Comparison;
@@ -47,6 +50,17 @@ export async function createPlan(
 ): Promise<Roadmap> {
   const number = (key: string) =>
     form.get(key) ? Number(form.get(key)) : null;
+  const inputs = {
+    profile: { skills },
+    generation: data.generation,
+    objective_ids: form.getAll("objective"),
+    preferences: {
+      weekly_hours: number("weekly"),
+      target_weeks: number("weeks"),
+      budget_inr: number("budget"),
+      preferred_types: form.getAll("format").filter(Boolean),
+    },
+  };
   const res = await fetch(
     BASE + "/careers/" + encodeURIComponent(data.occupation_id) + "/roadmap",
     {
@@ -55,17 +69,7 @@ export async function createPlan(
       signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
       cache: "no-store",
       credentials: "omit",
-      body: JSON.stringify({
-        profile: { skills },
-        generation: data.generation,
-        objective_ids: form.getAll("objective"),
-        preferences: {
-          weekly_hours: number("weekly"),
-          target_weeks: number("weeks"),
-          budget_inr: number("budget"),
-          preferred_types: form.getAll("format").filter(Boolean),
-        },
-      }),
+      body: JSON.stringify(inputs),
     },
   );
   const body = await res.json();
@@ -86,5 +90,5 @@ export async function createPlan(
     )
   )
     throw new Error("Unexpected learning plan response.");
-  return body;
+  return { ...body, inputs };
 }

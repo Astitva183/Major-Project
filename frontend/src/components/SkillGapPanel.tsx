@@ -5,6 +5,7 @@ import {
   type Comparison,
 } from "../api/skillGaps";
 import type { StudentSkill } from "../api/types";
+import { Save } from "./Account";
 import { SourceNote } from "./SourceNote";
 
 function SkillGroup({
@@ -177,6 +178,11 @@ export function SkillGapPanel({
   }, [open, occupationId, generation, skills, attempt]);
   return (
     <>
+      <Save
+        path="bookmark"
+        label="Bookmark career"
+        body={{ occupation_id: occupationId }}
+      />
       <a className="button plan-link" href={"#learning-plan/" + occupationId}>
         Build a learning plan
       </a>

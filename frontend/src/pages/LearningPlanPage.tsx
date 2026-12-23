@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { compareSkills, type Analysis } from "../api/skillGaps";
 import { createPlan, type Roadmap } from "../api/roadmap";
 import type { StudentSkill } from "../api/types";
+import { Save } from "../components/Account";
 import { SourceNote } from "../components/SourceNote";
 
 function cost(value: number | null) {
@@ -11,7 +12,13 @@ function cost(value: number | null) {
       ? "Free learning"
       : "₹" + value;
 }
-function Results({ plan }: { plan: Roadmap }) {
+export function Results({
+  plan,
+  historical = false,
+}: {
+  plan: Roadmap;
+  historical?: boolean;
+}) {
   const stepNumber = (id: string) =>
     plan.steps.findIndex((s) => s.resource.id === id) + 1;
   return (
@@ -71,9 +78,13 @@ function Results({ plan }: { plan: Roadmap }) {
                   : ""}
               </div>
               <h3>
-                <a href={r.url} target="_blank" rel="noreferrer">
-                  {r.title} ↗
-                </a>
+                {historical ? (
+                  r.title
+                ) : (
+                  <a href={r.url} target="_blank" rel="noreferrer">
+                    {r.title} ↗
+                  </a>
+                )}
               </h3>
               <p>
                 {r.provider} · {r.kind} · {r.difficulty ?? "Level unknown"} ·{" "}
@@ -223,7 +234,21 @@ function Planner({ data, skills }: { data: Analysis; skills: StudentSkill[] }) {
           {error}
         </p>
       )}
-      {result && <Results plan={result} />}
+      {result && (
+        <>
+          <Results plan={result} />
+          {result.steps.length > 0 && (
+            <Save
+              path="roadmap"
+              label="Save roadmap"
+              body={{
+                inputs: result.inputs,
+                plan: { ...result, inputs: undefined },
+              }}
+            />
+          )}
+        </>
+      )}
       <SourceNote source={data.source} />
     </>
   );

@@ -1,5 +1,26 @@
 # Implementation verification
 
+## Accounts and progress — 2026-12-23
+
+- Full backend pytest run passed all 314 tests, including 18 account cases.
+  Temporary SQLite checks covered migration and rollback, unavailable storage,
+  registration, duplicate names, login, cookie settings, logout, expiry,
+  rate limits, CSRF, consent, profile replacement, lexical and graph provenance,
+  tampered plans, progress, stale resources, cross-account isolation,
+  evaluation metadata, withdrawal and deletion.
+- Ruff check and format check passed. pip check reported no broken requirements.
+  The frontend build passed TypeScript checking and Vite production bundling.
+- Headless Chrome with Playwright and the built frontend passed
+  [the account flow](../frontend/tests/accounts.cjs) against an isolated
+  local database, including profile reload for editing, saved source evidence,
+  bookmarking, roadmap revisit, progress across login, rating withdrawal,
+  storage withdrawal and deletion. The expanded dashboard fit widths of
+  1280, 390 and 320 CSS pixels without horizontal overflow.
+- Anonymous browser regression checks passed skill comparisons in lexical,
+  graph and semantic graph results, career detail and the roadmap flow.
+  No live Gemini, production infrastructure, audit or real student study
+  was part of these checks.
+
 ## Semantic embeddings and graph exploration — 2026-12-23
 
 - **192 backend tests passed** with one non-failing pytest plugin deprecation

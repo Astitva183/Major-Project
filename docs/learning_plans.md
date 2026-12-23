@@ -4,7 +4,9 @@ Choose **Build a learning plan** on any recommendation or career detail,
 or **Choose learning objectives** inside **Compare skills**. The Learning
 plan navigation item also links to the two career selection flows. Only a
 career code appears in the URL. Editing the profile invalidates the previous
-skills. Navigating away discards unsaved plan choices.
+skills. Navigating away discards unsaved plan choices. Students can explicitly
+save a generated plan with activities in the [dashboard](accounts.md).
+Progress records never change skill possession or occupational ranking.
 
 ## Stateless API
 

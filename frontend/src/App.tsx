@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { DashboardPage } from "./pages/DashboardPage";
 import { Icon } from "./components/Icon";
 import { CareerBrowsePage } from "./pages/CareerBrowsePage";
 import { LearningPlanPage } from "./pages/LearningPlanPage";
@@ -21,6 +22,7 @@ const navigation = [
     icon: "plan",
     upcoming: false,
   },
+  { id: "dashboard", label: "Dashboard", icon: "profile", upcoming: false },
 ] as const;
 const readPage = () => window.location.hash.slice(1) || "profile";
 
@@ -32,6 +34,10 @@ export default function App() {
   const [validatedSkills, setValidatedSkills] = useState<
     StudentProfile["skills"]
   >([]);
+  const [draft, setDraft] = useState<{
+    profile: StudentProfile;
+    version: number;
+  } | null>(null);
   function explore(profile: StudentProfile) {
     setPreviewProfile({ ...profile });
     window.location.hash = "#results";
@@ -120,6 +126,8 @@ export default function App() {
         <main id="main-content" tabIndex={-1}>
           <div hidden={page !== "profile"}>
             <ProfilePage
+              key={draft?.version ?? 0}
+              initial={draft?.profile}
               onExplore={explore}
               onValidated={setValidatedSkills}
               onInvalidate={() => {
@@ -141,6 +149,16 @@ export default function App() {
               skills={validatedSkills}
             />
           ) : null}
+          {page === "dashboard" && (
+            <DashboardPage
+              edit={(profile) => {
+                setPreviewProfile(null);
+                setValidatedSkills([]);
+                setDraft({ profile, version: Date.now() });
+                location.hash = "#profile";
+              }}
+            />
+          )}
           {!current ? (
             <section className="upcoming-page">
               <h1>Page not found</h1>
