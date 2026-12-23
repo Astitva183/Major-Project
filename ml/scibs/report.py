@@ -7,7 +7,7 @@ from time import perf_counter_ns
 import torch
 
 from evaluation.metrics import interval
-from ml.scibs.mapping import require
+from ml.scibs.mapping import FEATURES, require
 from ml.scibs.models import tensors
 
 METRICS = ("ndcg@5", "ndcg@10", "mae", "rmse", "latency_ms")
@@ -53,11 +53,68 @@ def evaluate(methods, test):
     return dict(students=len(x), observed=int(y.isfinite().sum()), methods=result)
 
 
+def study_details(result):
+    qa, meta = result["qa"], result["frozen"]
+    hp = meta["selection"]
+    jobs = meta["jobs"]
+    slots = jobs * result["students"]
+    lines = [
+        "## Cohort and missingness",
+        f"{qa['rows']} records, {qa['unique_ids']} distinct respondent IDs, "
+        f"{qa['duplicate_ids']} repeated IDs and {qa['duplicate_vectors']} duplicate vectors.",
+        f"Training, validation and test students numbered {meta['training']}, "
+        f"{meta['validation']} and {result['students']} respectively. "
+        f"Across {jobs} retained occupations the test set had {slots - result['observed']} "
+        f"unanswered ratings out of {slots} possible.",
+        "",
+        "| Self-concept | Missing | Min | Median | Max | Mean | Population SD |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for name in FEATURES:
+        col = qa["features"][name]
+        stats = col["stats"]
+        values = [f"{v:.3f}" for v in stats] if stats else ["—"] * 5
+        lines.append(f"| {name} | {col['missing']} | " + " | ".join(values) + " |")
+    counts = qa["ratings"]
+    lines.extend(
+        [
+            "",
+            f"All {len(qa['by_item'])} survey occupations, before mapping exclusions",
+            "",
+            "| Rating | 1 | 2 | 3 | 4 | 5 | Missing |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+            "| Count | "
+            + " | ".join(str(counts[k]) for k in ("1", "2", "3", "4", "5", "missing"))
+            + " |",
+            "",
+            "## Model selection",
+            f"Seed {hp['seed']}. Training students supplied feature means, scales and occupation "
+            "means. Ridge used validation MSE. Neural checkpoints and the fusion weight used "
+            "validation ordinal binary cross-entropy.",
+            f"Selected ridge penalty {hp['ridge_penalty']:g}. "
+            f"Fusion applied {hp['alpha']:g} to GCN logits and {1 - hp['alpha']:g} to GMF logits.",
+            "",
+            "| Model | Epoch | Training loss | Validation loss |",
+            "|---|---:|---:|---:|",
+        ]
+    )
+    for name in ("gcn", "gmf"):
+        epoch = hp[name]["epoch"]
+        training, validation = hp[name]["curve"][epoch - 1]
+        lines.append(f"| {name.upper()} | {epoch} | {training:.5f} | {validation:.5f} |")
+    lines.extend(["", "![Training and validation losses](curves.svg)", "", "## Test results", ""])
+    return lines
+
+
 def report(result):
     lines = [
         "# Held-out SCIBS interest prediction",
+        "",
+        *study_details(result),
         f"{result['students']} students, {result['observed']} observed mapped ratings.",
-        "Student means with 95% bootstrap intervals and contributing counts.",
+        "Student means with 95% bootstrap intervals and contributing counts. "
+        "Higher NDCG and lower error and latency are preferable.",
+        "",
         "| Method | " + " | ".join(METRICS) + " |",
         "|---|" + "---|" * len(METRICS),
     ]
@@ -71,6 +128,18 @@ def report(result):
 
     for name, stats in result["methods"].items():
         lines.append("| " + name + " | " + " | ".join(cell(stats[k]) for k in METRICS) + " |")
+    lines.extend(
+        [
+            "",
+            "![Test means by method](comparison.svg)",
+            "",
+            "NDCG uses rating minus one as gain and omits students with fewer than K observed "
+            "items or zero ideal gain. MAE and RMSE are averaged across students. Latency is "
+            "the student mean of five-call medians. Intervals resample students and are "
+            "conditional on the selected checkpoint and split.",
+            "",
+        ]
+    )
     lines.append(
         "\nSelf-reported interest in a restricted mapped panel only. "
         "No career suitability inference. Missing ratings, mapping exclusions and "

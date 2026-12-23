@@ -1,4 +1,4 @@
-"""Offline SCIBS study. Only map reads documentation without an authorization record."""
+"""Offline SCIBS study. Map and preflight never open participant files."""
 
 import argparse
 import io
@@ -72,10 +72,27 @@ def final(dev, graph, work, digest, fingerprint):
     require(sha256(sealed) == dev["sealed_sha256"])
     bundle = json.loads(sealed)
     result = evaluate(methods, bundle["test"])
-    write(work / "report.json", encode(dict(**result, qa=bundle["qa"], frozen=frozen)))
+    result.update(qa=bundle["qa"], frozen=frozen)
+    write(work / "report.json", encode(result))
     write(work / "report.md", report(result))
     write(work / "comparison.svg", chart(None, result))
     return dict(students=result["students"], observed=result["observed"])
+
+
+def preflight(work, mapping):
+    """Report only fixed gate filenames and counts. Never access survey rows."""
+    required = ("approval.json", "authorization.evidence", "review1.json", "review2.json")
+    missing = [
+        name
+        for name in required
+        if (work / name).is_symlink()
+        or not (work / name).is_file()
+        or not (work / name).stat().st_size
+    ]
+    if missing:
+        return {"status": "blocked", "missing_or_unusable": missing}
+    _, selected = authorize(work, mapping)
+    return {"status": "contracts_checked", "agreed_codes": len(selected)}
 
 
 def run(args):
@@ -107,6 +124,8 @@ def run(args):
             mapping_sha256=sha256(raw),
         )
     require(read(work / "mapping.json") == encode(mapping))
+    if args.action == "preflight":
+        return preflight(work, mapping)
     if args.action == "prepare":
         sizes = prepare(source, work, mapping)
         return dict(**sizes, development_sha256=sha256(read(work / "development.json")))
@@ -125,7 +144,7 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["map", "prepare", "train", "final"])
+    parser.add_argument("action", choices=["map", "preflight", "prepare", "train", "final"])
     parser.add_argument("--source", required=True)
     parser.add_argument("--work", required=True)
     parser.add_argument("--development-sha256")
@@ -133,7 +152,10 @@ def main():
     args = parser.parse_args()
     os.umask(0o077)
     try:
-        print(json.dumps(run(args)))
+        result = run(args)
+        print(json.dumps(result))
+        if result.get("status") == "blocked":
+            parser.exit(1)
     except Exception as exc:
         # Never echo source paths, validation payloads, student IDs or private values.
         if isinstance(exc, DuplicateRecords):

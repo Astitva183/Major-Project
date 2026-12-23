@@ -1,6 +1,6 @@
 # SCIBS offline ordinal interest study
 
-**Status — documentation inspected, participant reuse unverified.** See
+**Status — reuse authorization reported, supporting documents and reviewer decisions pending verification.** See
 [acquisition](acquisition.md). This is a proposed analysis of self-reported
 occupation interest among unseen students within a fixed surveyed panel.
 It cannot measure aptitude, occupational suitability, career success or the
@@ -51,6 +51,25 @@ the public GCN projection. It does not query a live Neo4j database.
   code string if independently supported or JSON null otherwise. Exclusions
   must be null. Keep rationales separately. Reconcile before freezing. Remaining
   disagreements are dropped. At least ten distinct retained codes are needed.
+
+## Documentation preflight
+
+After mapping, run this read-only check with the actual source and audit paths.
+
+```bash
+python -m ml.scibs preflight --source "$source_dir" --work "$run_dir"
+```
+
+This rebuilds the mapping from the pinned workbooks and catalogue and checks
+it against mapping.json. A blocked run exits with status 1. Missing, empty or
+symlinked gate inputs are identified by filename. The four required files are
+approval.json, authorization.evidence, review1.json and review2.json.
+The generated approval.schema.json and blank-review.json are instructions
+for their respective authors. They cannot substitute for completed inputs.
+When all inputs exist, the same authorization and reviewer checks used by
+preparation must pass before an agreed code count is returned. CSV bytes and
+held-out records are never read by preflight. Release digest verification
+occurs during preparation. Keep the two reviewer decisions independent.
 
 ## Steward gate and custody
 
@@ -157,8 +176,10 @@ the fitted model and single split.
 
 Private report.json includes counts, duplicate checks, missingness, feature
 statistics (min, median, max, mean, population SD), all-item and per-item
-rating histograms, model configuration and aggregate metrics. report.md and
-comparison.svg summarize the measured run. Review small cells before releasing
+rating histograms, model configuration and aggregate metrics. The private report.md separates full-cohort
+statistics and rating counts from mapped held-out outcomes. It includes selected
+epochs and losses, ridge and fusion choices, intervals and links to curves.svg
+and comparison.svg. Render these files together after final evaluation. Review small cells before releasing
 any aggregates. Limitations include selection into the survey, ordinal scale
 spacing assumptions for errors, mapping loss, self-report bias, unobserved
 answers and fixed-career coverage. No real study output belongs in Git.

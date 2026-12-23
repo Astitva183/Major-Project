@@ -1,5 +1,18 @@
 # Implementation verification
 
+## SCIBS preflight and reporting checks
+
+The documentation-only preflight reproduced the frozen mapping and returned
+exit 1 for four missing inputs. No participant CSV was read or held-out data
+opened. No real model fit, experimental chart or metric was produced.
+
+The full backend suite passed 403 tests in 6.00 seconds, including 15 SCIBS
+software checks. Tests verified missing gate input reporting and aggregate
+Markdown output on temporary numerical fixtures with neural updates disabled.
+Ruff lint and format checks, TypeScript, Vite and all three offline Chrome
+suites passed. The smoke check verified 39 preview orders and 10,908 evidence
+passages. These checks measure software behavior only.
+
 ## SCIBS integration — 2026-12-23
 
 - 402 backend tests passed in 6.44 s. Ruff check and format check passed

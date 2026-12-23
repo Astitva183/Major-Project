@@ -1,5 +1,13 @@
 # Implementation status
 
+## SCIBS authorization preflight and reporting
+
+The study owner reports authorization. Supporting evidence, the approval
+manifest and independent decisions have yet to pass the [documentation
+preflight](../evaluation/scibs.md#documentation-preflight). Participant
+analysis remains on hold. The private final report now includes cohort,
+selection and held-out summary tables. No production scoring changes.
+
 ## SCIBS integration — 2026-12-23
 
 Implemented [offline ordinal interest prediction](../evaluation/scibs.md).

@@ -140,7 +140,10 @@ def test_ordinal_plumbing_and_final_lock(modules, tmp_path, monkeypatch):
     # Numerical grid for shape, masking, checkpoint and serialization assertions only.
     grid = [[[v] * 6, [1, 2, 3, 4, 5] * 2] for v in [1, 2]]
     dev = {"train": grid, "valid": grid, "codes": list(range(10))}
-    sealed = data.encode(dict(test=grid, qa={}))
+    qa = data.summary(
+        [(f"private-marker-{i}", x, dict(enumerate(y))) for i, (x, y) in enumerate(grid * 3)]
+    )
+    sealed = data.encode(dict(test=grid, qa=qa))
     dev["sealed_sha256"] = sha256(sealed)
     monkeypatch.setattr(torch.optim.Adam, "step", lambda self: None)
     monkeypatch.setattr(cli, "fit", lambda dev, graph: m.fit(dev, graph, epochs=2))
@@ -155,6 +158,12 @@ def test_ordinal_plumbing_and_final_lock(modules, tmp_path, monkeypatch):
         cli.final(dev, graph, tmp_path, "digest", frozen)
     for f in ("curves.svg", "comparison.svg"):
         ElementTree.parse(tmp_path / f)
+    summary = (tmp_path / "report.md").read_text()
+    assert "private-marker" not in summary
+    assert "6 records, 6 distinct respondent IDs" in summary
+    assert "| Count | 12 | 12 | 12 | 12 | 12 | 0 |" in summary
+    assert "Population SD" in summary and "Validation loss" in summary
+    assert "curves.svg" in summary and "comparison.svg" in summary
     report = json.loads((tmp_path / "report.json").read_text())
     assert set(report["methods"]) == {"item_mean", "ridge", "gcn", "gmf", "fusion"}
     logits = m.Ordinal("gmf", graph)(torch.zeros(1, 12), torch.arange(10), graph)
@@ -195,3 +204,15 @@ def test_steward_files(tmp_path, monkeypatch):
     assert json.loads(dev)["sealed_sha256"] == sha256(test)
     assert "qa" not in json.loads(dev) and "test" not in json.loads(dev)
     assert json.loads(test)["qa"]["unique_ids"] == 20
+
+
+def test_preflight_lists_only_required_inputs(modules, tmp_path):
+    from ml.scibs.__main__ import preflight
+
+    (tmp_path / "review1.json").write_text("do-not-echo")
+    (tmp_path / "review2.json").touch()
+    status = preflight(tmp_path, {})
+    assert status == {
+        "status": "blocked",
+        "missing_or_unusable": ["approval.json", "authorization.evidence", "review2.json"],
+    }
