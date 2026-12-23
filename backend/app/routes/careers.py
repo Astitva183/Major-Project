@@ -7,6 +7,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from backend.app.repositories.catalogue import CatalogueUnavailable
 from backend.app.schemas.careers import CareerDetailResponse, CareerListResponse
 from backend.app.schemas.evidence import EvidenceRequest, EvidenceResponse
+from backend.app.schemas.gaps import GapAnalysis, GapRequest
 
 router = APIRouter(prefix="/careers", tags=["careers"])
 
@@ -106,3 +107,32 @@ def career_evidence(request: Request, occupation_id: str, payload: EvidenceReque
                 ),
             },
         ) from exc
+
+
+@router.post("/{occupation_id}/skill-gaps", response_model=GapAnalysis)
+def skill_gaps(request: Request, occupation_id: str, payload: GapRequest):
+    from backend.app.services.gap_service import compare_skills
+    from backend.app.services.graph_service import GRAPH_SCHEMA
+
+    try:
+        snapshot = request.app.state.catalogue.snapshot()
+        if occupation_id not in snapshot.offsets:
+            raise HTTPException(
+                404,
+                detail={"code": "career_not_found", "message": "This occupation ID was not found."},
+            )
+        if payload.generation not in (
+            None,
+            snapshot.generation,
+            f"{GRAPH_SCHEMA}:{snapshot.generation}",
+        ):
+            raise HTTPException(
+                409,
+                detail={
+                    "code": "stale_catalogue",
+                    "message": "The catalogue changed. Refresh this career.",
+                },
+            )
+        return compare_skills(snapshot, occupation_id, payload.profile)
+    except CatalogueUnavailable as exc:
+        raise unavailable(exc) from exc

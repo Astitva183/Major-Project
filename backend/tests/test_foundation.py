@@ -72,6 +72,7 @@ def test_only_implemented_routes_registered(client):
         "/careers",
         "/careers/{occupation_id}",
         "/careers/{occupation_id}/evidence",
+        "/careers/{occupation_id}/skill-gaps",
         "/recommendations/preview",
         "/recommendations/graph",
         "/recommendations/explain",
