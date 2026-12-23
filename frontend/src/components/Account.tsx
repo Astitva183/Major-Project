@@ -3,6 +3,7 @@ import {
   useContext,
   useEffect,
   useState,
+  useRef,
   type ReactNode,
 } from "react";
 import { account, AccountError, type Session } from "../api/account";
@@ -21,14 +22,18 @@ export const AccountContext = createContext<{
 export function AccountProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const latest = useRef(0);
   async function refresh() {
+    const request = ++latest.current;
     try {
-      setSession(await account<Session | null>("session", null));
+      const next = await account<Session | null>("session", null);
+      if (request === latest.current) setSession(next);
     } catch (e) {
+      if (request !== latest.current) return;
       setSession(null);
       if (!(e instanceof AccountError && e.status === 401)) throw e;
     } finally {
-      setLoading(false);
+      if (request === latest.current) setLoading(false);
     }
   }
   useEffect(() => {

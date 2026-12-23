@@ -1,5 +1,23 @@
 # Implementation status
 
+## Application audit and review readiness — 2026-12-23
+
+Ready for a supervised local demonstration. Start at [the walkthrough](professor_demo.md).
+The new home route preserves direct profile links. Navigation, validation focus,
+fallback actions, responsive typography, reviewed-entry highlights, graph paths,
+source disclosures, skill counts and roadmap progress have been refined. The
+private dashboard skips unnecessary reads before consent and ignores superseded
+session responses. All frontend services share a loopback default and reject
+redirects. No ranking policy or skill evidence thresholds changed.
+
+[Extraction evaluation](../evaluation/extraction.md) now supports private,
+manually adjudicated canonical skill sets and separate designed-case tests.
+No permissioned real résumé benchmark or approved student–career training set
+is available. No GCN/GMF training or performance claim. The next milestone is
+supervisor review of independent study plans and, only after approval, a small
+feasibility pilot. See [checks and audit limits](verification.md) and
+[public release gates](deployment.md). Earlier entries are historical.
+
 ## Optional résumé parsing and skill review — 2026-12-23
 
 Implemented local text PDF and DOCX review, bounded parsing workers,

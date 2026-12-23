@@ -67,6 +67,30 @@ function ComparisonResults({ data }: { data: Analysis }) {
         </p>
       ) : (
         <>
+          <dl className="comparison-counts">
+            <div>
+              <dt>Reported present</dt>
+              <dd>
+                {
+                  data.comparisons.filter((row) => row.status === "has_skill")
+                    .length
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>Reported absent</dt>
+              <dd>{absent.length}</dd>
+            </div>
+            <div>
+              <dt>Unknown</dt>
+              <dd>
+                {
+                  data.comparisons.filter((row) => row.status === "unknown")
+                    .length
+                }
+              </dd>
+            </div>
+          </dl>
           <p>
             O*NET rates how important each skill is for the occupation. Your
             answers are self-reported. Open a skill to check its source.

@@ -72,3 +72,5 @@ python -m evaluation.verify --neo4j --database neo4j
 ```
 
 The first two commands use public data and the reviewed demo fixtures. The last requires a configured authorized local direct Bolt connection and a previously imported generation. It is read-only. If an import is separately authorized, use the [graph importer](../docs/knowledge_graph.md). A blocked message means no live verification. For Gemini follow the [provider guide](../docs/gemini.md) only with an eligible adult setting, approved non-personal test context, supported model, credentials and authorized costs. Preserve failures separately from evidence abstention.
+
+See the [separate résumé skill evaluation protocol](extraction.md) for independent document annotation and scoring.

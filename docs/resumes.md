@@ -41,3 +41,5 @@ node frontend/tests/accounts.cjs
 ```
 
 The résumé test constructs non-personal PDF, image-only PDF and DOCX bytes in memory. It uses the actual review API and local catalogue. Stop both servers and discard the disposable account database after testing.
+
+The [offline extraction evaluator](../evaluation/extraction.md) accepts separately permissioned, manually reviewed documents. It has no upload or account integration.

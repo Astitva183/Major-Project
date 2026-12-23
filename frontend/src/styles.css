@@ -276,7 +276,7 @@ svg {
   color: #c3e6d8;
 }
 .nav-label {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1.75px;
   color: #9fb4c1;
   margin: 58px 14px 17px;
@@ -303,15 +303,6 @@ svg {
   color: #f4fffa;
   background: #294b58;
 }
-.nav-soon {
-  margin-left: auto;
-  font-size: 9px;
-  letter-spacing: 0.2px;
-  border: 1px solid #506271;
-  border-radius: 4px;
-  padding: 1px 4px;
-  color: #b6c6cf;
-}
 .active-dot,
 .small-dot {
   width: 6px;
@@ -329,7 +320,7 @@ svg {
   padding: 24px 13px 0;
 }
 .foundation-pill {
-  font-size: 11px;
+  font-size: 13px;
   color: #bbd7d7;
   display: flex;
   align-items: center;
@@ -378,7 +369,7 @@ svg {
   align-items: center;
   gap: 8px;
   color: #60747a;
-  font-size: 11px;
+  font-size: 13px;
 }
 .student-label .small-dot {
   background: #668c7f;
@@ -390,7 +381,7 @@ main {
   outline: none;
 }
 .eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 2.1px;
   font-weight: 700;
   color: #4f695d;
@@ -413,7 +404,7 @@ h1 {
   display: flex;
   gap: 24px;
   margin-top: 20px;
-  font-size: 11px;
+  font-size: 13px;
   color: #4d6c60;
 }
 .provisional-note {
@@ -470,7 +461,7 @@ h2 {
   letter-spacing: -0.35px;
 }
 .small-muted {
-  font-size: 10px;
+  font-size: 12px;
   color: #687985;
 }
 .form-fields {
@@ -493,7 +484,7 @@ h2 {
   background: #eef3f5;
   border: 1px solid #e4ebee;
   border-radius: 7px;
-  font-size: 10px;
+  font-size: 12px;
   color: #586f7b;
   width: 29px;
   height: 29px;
@@ -506,7 +497,7 @@ h3 {
   font-weight: 600;
 }
 .section-heading p {
-  font-size: 11px;
+  font-size: 13px;
   color: #586f7b;
   margin-top: 3px;
   line-height: 1.6;
@@ -524,7 +515,7 @@ label {
   flex-wrap: wrap;
   align-content: flex-start;
   gap: 7px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: #3c5260;
   min-width: 0;
@@ -532,7 +523,7 @@ label {
 .optional {
   font-weight: 400;
   color: #586f7b;
-  font-size: 10px;
+  font-size: 12px;
   margin-left: 2px;
 }
 input,
@@ -553,7 +544,7 @@ textarea {
 input::placeholder,
 textarea::placeholder {
   color: #586f7b;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 400;
 }
 input:hover,
@@ -566,7 +557,7 @@ textarea {
   line-height: 1.7;
 }
 .field-help {
-  font-size: 10px;
+  font-size: 12px;
   color: #586f7b;
   font-weight: 400;
   line-height: 1.6;
@@ -580,7 +571,7 @@ textarea {
   margin-bottom: 3px;
 }
 h4 {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
 }
 .skill-row {
@@ -625,7 +616,7 @@ h4 {
   background: none;
   border: 0;
   padding: 10px 0 0;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: #2f6a83;
 }
@@ -638,12 +629,12 @@ h4 {
   gap: 15px;
 }
 .submit-section p {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
 }
 .submit-section p span {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
   color: #586f7b;
   margin-top: 4px;
@@ -658,7 +649,7 @@ h4 {
   padding: 12px 17px;
   border: 0;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 13px;
   text-decoration: none;
   font-weight: 600;
   white-space: nowrap;
@@ -672,7 +663,7 @@ h4 {
   background: #183f54;
 }
 .privacy-note {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.8;
   color: #586f7b;
   padding: 15px 3px 0;
@@ -687,7 +678,7 @@ h4 {
   overflow: hidden;
 }
 .journey-card .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 1.6px;
 }
 .journey-card h2 {
@@ -697,7 +688,7 @@ h4 {
   margin: 12px 0;
 }
 .journey-card p {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.8;
   color: #4f695d;
 }
@@ -750,7 +741,7 @@ h4 {
   gap: 15px;
 }
 .future-list li {
-  font-size: 10px;
+  font-size: 12px;
   display: flex;
   gap: 11px;
   align-items: flex-start;
@@ -774,11 +765,11 @@ h4 {
   background: #a3b2bb;
 }
 .scope-note h3 {
-  font-size: 11px;
+  font-size: 13px;
   color: #536977;
 }
 .scope-note p {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.8;
   color: #586f7b;
   margin-top: 6px;
@@ -791,7 +782,7 @@ h4 {
   display: flex;
   justify-content: space-between;
   color: #586f7b;
-  font-size: 10px;
+  font-size: 12px;
 }
 .page-footer span:first-child {
   font-weight: 600;
@@ -828,7 +819,7 @@ h4 {
   margin-top: 18px;
 }
 .profile-summary {
-  font-size: 11px;
+  font-size: 13px;
   margin: 10px 0 0;
 }
 .profile-summary > div {
@@ -878,48 +869,6 @@ h4 {
 .upcoming-page {
   min-height: 72vh;
   padding-top: 15px;
-}
-.upcoming-card {
-  border: 1px solid #e0e6e9;
-  border-radius: 14px;
-  background: #fff;
-  max-width: 680px;
-  padding: 36px;
-  margin-top: 35px;
-}
-.upcoming-icon {
-  display: block;
-  color: #558773;
-  margin-bottom: 20px;
-}
-.badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 20px;
-  background: #edf3ef;
-  color: #56786a;
-  font-size: 11px;
-  margin-bottom: 15px;
-}
-.upcoming-card h2 {
-  font-size: 24px;
-  line-height: 1.3;
-  margin-bottom: 14px;
-}
-.upcoming-card p {
-  font-size: 13px;
-  color: #586f7b;
-  line-height: 1.8;
-}
-.upcoming-card h3 {
-  margin-top: 25px;
-}
-.upcoming-card ul {
-  padding-left: 18px;
-  font-size: 12px;
-  line-height: 1.9;
-  color: #586f7b;
-  margin-bottom: 28px;
 }
 .sr-only {
   position: absolute;
@@ -1030,7 +979,7 @@ h4 {
     font-size: 12px;
   }
   .scope-note p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .desktop-break {
     display: none;
@@ -1080,15 +1029,11 @@ h4 {
   .nav-item {
     flex: 0 0 auto;
     padding: 10px 7px;
-    font-size: 11px;
+    font-size: 13px;
     gap: 7px;
   }
   .nav-item > svg {
     width: 15px;
-  }
-  .nav-soon {
-    font-size: 8px;
-    padding: 0 3px;
   }
   .active-dot {
     display: none;
@@ -1100,7 +1045,7 @@ h4 {
   .topbar {
     height: 54px;
     padding: 0 23px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .student-label {
     font-size: 9px;
@@ -1120,7 +1065,7 @@ h4 {
     font-size: 12px;
   }
   .intro-tags {
-    font-size: 10px;
+    font-size: 12px;
     gap: 15px;
   }
   .profile-layout {
@@ -1135,7 +1080,7 @@ h4 {
     padding: 21px;
   }
   .section-heading p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .field-grid {
     gap: 16px;
@@ -1150,7 +1095,7 @@ h4 {
     gap: 7px;
   }
   .skill-row label {
-    font-size: 10px;
+    font-size: 12px;
   }
   .skill-row select {
     font-size: 12px;
@@ -1183,12 +1128,6 @@ h4 {
     margin: 0 22px;
     font-size: 9px;
     gap: 15px;
-  }
-  .upcoming-card {
-    padding: 25px;
-  }
-  .upcoming-card h2 {
-    font-size: 22px;
   }
 }
 @media (max-width: 400px) {
@@ -1421,4 +1360,97 @@ h4 {
     display: block;
     margin-left: 16px;
   }
+}
+
+/* Student journey and evidence hierarchy */
+.sidebar { overflow-y: auto; }
+.sidebar-bottom { padding-top: 1.5rem; }
+summary:focus-visible, h2[tabindex]:focus-visible {
+  outline: 3px solid #287677;
+  outline-offset: 3px;
+}
+.home { max-width: 1080px; margin: auto; }
+.welcome {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  background: linear-gradient(112deg, #f1faf6, #d8efe9);
+  border: 1px solid #c5e2da;
+  border-radius: 22px;
+  padding: clamp(24px, 4vw, 64px);
+}
+.welcome > svg { width: 100%; }
+.welcome h1 { font-size: clamp(34px, 4vw, 62px); letter-spacing: -.045em; line-height: 1.06; }
+.welcome p, .intro { font-size: 16px; line-height: 1.65; color: #415d69; }
+.welcome small { font-size: 13px; }
+.home h2 { margin: 2rem 0 1rem; letter-spacing: -.5px; }
+.home ol, .comparison-counts {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.home li, .comparison-counts div, .strategy-picker {
+  border-radius: 14px;
+  border: 1px solid #d7e3e5;
+  padding: 1.4rem;
+  background: white;
+}
+.home li svg { color: #137368; }
+.home h3 { margin: 12px 0 6px; font-size: 17px; }
+.home li p { line-height: 1.65; color: #435c69; }
+.button {
+  white-space: normal;
+  text-align: center;
+  font-size: 14px;
+  min-height: 44px;
+}
+.button:not(.primary, .danger) { background: white; border: 1px solid #9aafb7; color: #164960; }
+.button:not(.primary, .danger):hover { background: #edf6f4; }
+.primary { background: #10695e; }
+.primary:hover { background: #0b5048; }
+.form-card, .career-results > li, .career-group, .home li {
+  box-shadow: 0 4px 12px #162f3b06;
+}
+.form-fields label, .form-fields input, .form-fields select, .resume-body label, .resume-body, .field-help { font-size: 14px; }
+.form-fields .field-help { font-size: 13px; }
+.resume-review > summary { font-size: 16px; }
+.resume-entry:has(.resume-check input:checked), .plan-goals label:has(:checked) {
+  background: #edf8f4;
+  border-color: #278374;
+}
+.strategy-picker { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.strategy-picker select { margin: 0; width: 100%; }
+.preview-results > li { border-top: 4px solid #36867c; padding: clamp(14px, 2.2vw, 32px); }
+.preview-results h2 { font-size: 23px; }
+.preview-page, .career-page { overflow-wrap: anywhere; }
+.concept-path { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.concept-path > span:not([aria-hidden]) { border-radius: 8px; background: #edf6f4; padding: .45rem .7rem; }
+.concept-path > span:first-child { background: #edf3fa; }
+.evidence-passage details {
+  margin-top: .75rem;
+  border-left: 3px solid #42897b;
+  padding: .65rem 1rem;
+  background: #f3f8f8;
+}
+.evidence-passage summary { cursor: pointer; color: #185469; font-weight: 600; }
+.evidence-passage details p { margin-top: .75rem; line-height: 1.65; }
+.comparison-counts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.comparison-counts div { padding: .85rem; background: #f5f8fa; }
+.comparison-counts dd { margin: 0; font-size: 22px; font-weight: 700; }
+.plan-output article, .activity { border-left: 4px solid #398679; }
+.activity { padding: 1rem; background: #f4f9f9; margin: 1rem 0; }
+@media (max-width: 1000px) {
+  .welcome, .home ol { grid-template-columns: minmax(0, 1fr); }
+  .welcome > svg { display: none; }
+}
+@media (max-width: 700px) {
+  .topbar { display: none; }
+  .sidebar nav { margin-top: .8rem; }
+  .nav-item { min-height: 44px; padding: 6px; }
+  .home .button { width: 100%; }
+  .form-fields input, .form-fields select, .resume-body input,
+  .login-form input, .career-page input, .career-page select { font-size: 16px; }
 }

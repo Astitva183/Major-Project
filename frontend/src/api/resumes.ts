@@ -1,3 +1,4 @@
+import { BASE } from "./base";
 import type { StudentSkill } from "./types";
 
 export const sections = [
@@ -41,10 +42,7 @@ export async function reviewResume(
   file: File,
   signal: AbortSignal,
 ): Promise<Row[]> {
-  const base = (
-    import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
-  ).replace(/\/+$/, "");
-  const api = new URL(base, window.location.origin);
+  const api = new URL(BASE, window.location.origin);
   if (!["localhost", "127.0.0.1", "[::1]"].includes(api.hostname)) {
     throw new Error(
       "Résumé review requires a local backend. Enter your details manually.",
@@ -59,7 +57,7 @@ export async function reviewResume(
     throw new Error("Choose a nonempty PDF or DOCX file.");
   if (file.size > 2 * 1024 * 1024)
     throw new Error("Choose a file up to 2 MiB.");
-  const response = await fetch(base + "/resumes/review", {
+  const response = await fetch(BASE + "/resumes/review", {
     method: "POST",
     body: file,
     signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),

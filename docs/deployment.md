@@ -1,9 +1,33 @@
-# Deployment: later milestone
+# Production release gates
 
-No application is deployed, no paid service is provisioned, and no GitHub push is part of the foundation. The documented servers bind to loopback for local development. No authentication or production storage guarantees exist yet.
+The current target is a supervised local demonstration. Local student accounts,
+owner checks, consent and deletion are implemented. No public deployment or
+paid service has been provisioned. Before any public release, assign owners
+and collect evidence for each item.
 
-A deployment milestone must first decide hosting, secrets delivery, HTTPS, explicit public CORS origins, authentication/authorization, request/upload limits, abuse controls, privacy/consent, retention/deletion, database migrations and backups. Disable unnecessary public docs and ensure proxy/access logs exclude sensitive bodies or query parameters. Separate build-time public frontend configuration from backend secrets.
-
-Plan Neo4j, Chroma, model artifacts and SQLite storage lifecycle only once those modules work locally. Persisted paths must be deliberately configured for the hosting filesystem. Assess SQLite concurrency/backup requirements before choosing a multi-instance topology. Establish health/readiness semantics, migration/rollback procedures, dependency updates, monitoring and cost limits.
-
-Deploy only after independent validation and a separate explicit deployment request. Current `/health` reports process liveness for the foundation, not availability of unimplemented integrations.
+- Define audience, age restrictions, accessibility targets, jurisdictions,
+  privacy notices, retention, withdrawal, backups and deletion propagation.
+  Review O*NET attribution, third-party content, provider processing and
+  institutional approval separately from research participation.
+- Use HTTPS, secure cookies, explicit origins, trusted hosts and proxy settings,
+  authenticated ownership and CSRF tests. Review account recovery, session
+  revocation across devices, shared rate limits, abuse response and audit access.
+  Keep secrets in a server secret store. Rotate them and exclude credentials,
+  bodies, sensitive URLs and personal data from logs, traces and crash reports.
+- Enforce body, time, concurrency and memory limits at ingress and worker level.
+  Keep the loopback-only résumé feature disabled on public origins until an
+  approved isolation design exists. Review parser patching, restricted filesystem
+  and network access, sandboxing and cleanup under adversarial loads.
+- Select storage and locking for expected concurrency. Exercise versioned migrations,
+  rollback, encrypted backups, restore, expiry and deletion. Account for SQLite
+  write contention and per-process caches before adding replicas.
+- Pin and audit runtime dependencies and model artifacts. Verify reproducible
+  builds, release manifests, atomic index updates, resource freshness, licence
+  notices and rollback. Verify catalogue, encoder and Chroma readiness separately
+  from process liveness. Load-test cold starts and failure recovery.
+- Require independent security review, accessibility and assistive technology
+  testing, cross-browser coverage, incident handling, uptime monitoring, redacted
+  telemetry and a tested provider kill switch with quota and cost controls.
+- Review relevance and grounding on permissioned independent data before making
+  quality claims. Keep learned ranking disabled until its separate research gates
+  pass. Obtain explicit authorization for deployment.

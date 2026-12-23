@@ -7,13 +7,14 @@ const assert = require("node:assert/strict");
     headless: true,
   });
   try {
-    const page = await browser.newPage({
+    const context = await browser.newContext({
       viewport: { width: 1280, height: 900 },
     });
+    const page = await context.newPage();
     page.setDefaultTimeout(20000);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    const username = "test_" + require("node:crypto").randomUUID();
+    const username = "e2e_" + require("node:crypto").randomUUID();
     const pass = require("node:crypto").randomUUID(),
       base = "http://127.0.0.1:5173/#";
     const go = (hash) => page.goto(base + hash);
@@ -33,8 +34,14 @@ const assert = require("node:assert/strict");
     page.on("dialog", (d) => d.accept());
 
     await go("dashboard");
+    const other = await page.context().newPage();
+    await other.goto(base + "dashboard");
+    await other
+      .getByRole("button", { name: "Create a student account" })
+      .waitFor();
     await btn("Create a student account");
     await login("Create account");
+    await other.getByRole("heading", { name: username }).waitFor();
     await page.locator(".account-check input").check();
     await btn("Enable storage");
     await wait("Student profile");
@@ -88,8 +95,19 @@ const assert = require("node:assert/strict");
       await page.locator("[name=interests]").inputValue(),
       "agriculture",
     );
+    // A new unsaved exploration must not replace the stored agriculture profile.
+    await page.locator("[name=field_of_study]").fill("Commerce");
+    await page.locator("[name=interests]").fill("accounting, finance");
+    await page.locator("button[type=submit]").click();
+    await page.locator(".explore-action").click();
+    await page.locator(".preview-results > li").first().waitFor();
     await go("dashboard");
+    await page.getByText("Interests · agriculture", { exact: true }).waitFor();
     await btn("Sign out");
+    await other
+      .getByRole("button", { name: "Create a student account" })
+      .waitFor();
+    await other.close();
     await login("Sign in");
     await wait("1 of 1 activities completed");
     await page.getByText(/1 milestones marked/).waitFor();

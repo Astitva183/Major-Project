@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiError, validateProfile } from "../api/client";
 import type {
   ProfileValidationResponse,
@@ -71,6 +71,14 @@ export function ProfilePage({
   );
   const [error, setError] = useState<ApiError | null>(null);
   const [result, setResult] = useState<ProfileValidationResponse | null>(null);
+
+  const outcome = useRef<HTMLHeadingElement>(null);
+  const pendingFocus = useRef(false);
+  useEffect(() => {
+    if (pendingFocus.current && active && (result || error))
+      outcome.current?.focus();
+    if (!active || result || error) pendingFocus.current = false;
+  }, [active, result, error]);
 
   function clearStatus() {
     onInvalidate();
@@ -161,6 +169,7 @@ export function ProfilePage({
       },
     };
     clearStatus();
+    pendingFocus.current = true;
     setPending(true);
     try {
       const validated = await validateProfile(profile);
@@ -181,19 +190,15 @@ export function ProfilePage({
     <>
       <header className="page-intro">
         <span className="eyebrow">A LITTLE ABOUT YOU</span>
-        <h1>
-          Every path starts
-          <br className="desktop-break" /> with a starting point.
-        </h1>
+        <h1>What interests you?</h1>
         <p className="intro">
-          Bring your curiosity. Tell us what you’re studying, what you enjoy,
-          and what you’d like to explore.
+          Start with one or two specific interests. Add subjects or skills if
+          you like. Validate your answers below, then choose “Explore careers
+          for me”.
         </p>
         <p className="field-help provisional-note">
-          Our provisional focus is undergraduate students across disciplines,
-          with India as a starting point for pathway guidance. You can choose
-          another place below. These are project assumptions, not assumptions
-          about you.
+          You can also <a href="#career">browse the catalogue</a> without
+          filling in a profile.
         </p>
         <div className="intro-tags">
           <span>
@@ -660,7 +665,9 @@ export function ProfilePage({
               <section className="success-panel" role="status">
                 <div className="success-heading">
                   <Icon name="check" />
-                  <h2>Profile validated</h2>
+                  <h2 ref={outcome} tabIndex={-1}>
+                    Profile validated
+                  </h2>
                 </div>
                 <p>
                   Validation alone does not save changes or generate
@@ -785,7 +792,9 @@ export function ProfilePage({
           </div>
           {error ? (
             <div className="error-panel" role="alert">
-              <h2>We couldn’t validate your profile</h2>
+              <h2 ref={outcome} tabIndex={-1}>
+                We couldn’t validate your profile
+              </h2>
               <p>{error.message}</p>
               {error.fields.length ? (
                 <ul>
@@ -839,7 +848,7 @@ export function ProfilePage({
           <div className="scope-note">
             <span className="small-dot" />
             <div>
-              <h3>A foundation in progress</h3>
+              <h3>Planning your next step</h3>
               <p>
                 Choose a career to compare skills and build a learning plan.
                 Resource coverage varies by skill.

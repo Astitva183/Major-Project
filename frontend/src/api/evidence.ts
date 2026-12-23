@@ -1,3 +1,4 @@
+import { BASE } from "./base";
 import type { OccupationSource } from "./careerTypes";
 
 export type EvidenceTopic = "overview" | "skills" | "interests" | "activities";
@@ -31,10 +32,6 @@ export interface EvidenceResponse {
   }[];
 }
 
-const BASE = (
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
-).replace(/\/+$/, "");
-
 export async function retrieveEvidence(
   occupationId: string,
   topic: EvidenceTopic,
@@ -51,25 +48,35 @@ export async function retrieveEvidence(
         body: JSON.stringify({ topic, query: query.trim() || null }),
         signal: AbortSignal.any([signal, timeout]),
         cache: "no-store",
+        redirect: "error",
         credentials: "omit",
       },
     );
     const data = await response.json();
     if (!response.ok)
-      throw new Error(data?.detail?.message || "Evidence retrieval is unavailable.");
+      throw new Error(
+        data?.detail?.message || "Evidence retrieval is unavailable.",
+      );
     if (
       data?.method !== "extractive-evidence-v1" ||
       data.persisted !== false ||
       data.occupation_id !== occupationId ||
       !["ready", "insufficient_evidence"].includes(data.status) ||
-      !Array.isArray(data.passages) || !data.source ||
-      data.passages.some((p: EvidenceResponse["passages"][number]) =>
-        p.occupation_id !== occupationId || p.topic !== topic ||
-        !Array.isArray(p.references) || typeof p.excerpt !== "string")
-    ) throw new Error("Unexpected evidence response.");
+      !Array.isArray(data.passages) ||
+      !data.source ||
+      data.passages.some(
+        (p: EvidenceResponse["passages"][number]) =>
+          p.occupation_id !== occupationId ||
+          p.topic !== topic ||
+          !Array.isArray(p.references) ||
+          typeof p.excerpt !== "string",
+      )
+    )
+      throw new Error("Unexpected evidence response.");
     return data as EvidenceResponse;
   } catch (error) {
-    if (timeout.aborted) throw new Error("Evidence retrieval timed out. Try again.");
+    if (timeout.aborted)
+      throw new Error("Evidence retrieval timed out. Try again.");
     throw error;
   }
 }

@@ -1,4 +1,44 @@
-# Intended architecture
+# Application architecture
+
+## Student journey and trust boundaries
+
+```mermaid
+flowchart LR
+  UI[React in tab memory] -->|Optional consent| Worker[Local PDF or DOCX worker]
+  Worker --> Review[Student review]
+  Review -->|Selected self-reports| UI
+  UI -->|Validate and explore| API[FastAPI]
+  API --> Rank[Lexical or graph or semantic graph]
+  Rank --> Results[Matches and source references]
+  Results --> Compare[Skill comparison]
+  Compare --> Plan[Reviewed learning resources]
+  UI -->|Sign in and opt in| Account[Private owner routes]
+  Account --> DB[(SQLite)]
+  Results -->|Optional adult consent| Check[Local evidence selection]
+  Check -->|Public facts and categories| Gemini
+  Gemini --> Validate[Validate selection and citations]
+  Validate -->|Grounded text or abstention| UI
+```
+
+## Offline inputs and research separation
+
+```mermaid
+flowchart TD
+  Archive[O*NET 31.0 ZIP] --> Catalogue[Verified generation]
+  Catalogue --> Graph[Graph projection]
+  Graph --> Neo[Optional Neo4j lab]
+  Graph --> Emb[MiniLM label vectors]
+  Catalogue --> Corpus[Evidence passages]
+  Corpus --> Chroma[Local Chroma index]
+  Catalogue --> Skills[Canonical skills]
+  Skills --> Eval[Offline extraction evaluator]
+  Private[Permissioned documents and independent annotations] --> Eval
+  Eval --> Reports[Aggregate private reports]
+  Study[Separate approved career judgments] --> Splits[Student-disjoint splits]
+  Splits -. approval and evidence required .-> Training[GCN and GMF blocked]
+```
+
+No account, upload or dashboard feedback feeds either study automatically.
 
 ## Optional résumé boundary
 
@@ -66,24 +106,11 @@ The frontend collects optional education, subjects, interests, preferred activit
 
 In-memory state survives navigation within the tab, but not a reload. HTTP errors contain field locations and messages without echoing whole request bodies. Responses use `Cache-Control: no-store`. Operational logging excludes profile bodies and credentials. No persistence was added in the profile-semantics milestone.
 
-## Planned responsibilities
+## Scope
 
-- **Skill normalizer:** resolve free text to versioned ontology identifiers with ambiguity and confidence; never convert unknown into confirmed skill.
-- **Neo4j graph service:** catalogue-backed occupations, skills, subjects and education relationships, each with source provenance. Cross-disciplinary coverage must be measured.
-- **Ranking baseline:** the lexical exploration baseline is implemented below; independent relevance evaluation and refinements remain planned.
-- **Learned ranking/router:** load only evaluated, versioned GCN/GMF/fusion artifacts from a manifest; explicit readiness and fallback policy, no fabricated output. Suitable student–career labels are a prerequisite.
-- **Gap service:** distinguish assessed gaps from unknown skills; do not infer absence from omission.
-- **Sentence Transformers:** offline catalogue/evidence embeddings with a pinned model and source manifest.
-- **Chroma retrieval:** evidence retrieval with source URLs, timestamps, licensing and metadata filters; refuse unsupported statements.
-- **Gemini explanations:** backend-hosted generation grounded in ranked results and retrieved evidence. It does not assign ranking scores. Cite evidence IDs, validate provenance and abstain when support is insufficient.
-- **Resource matcher/learning plan:** verified resource links and prerequisites matched to evidenced needs and student constraints.
-- **Résumé parser:** later, optional enrichment requiring upload validation and consent. Never an entry requirement.
-
-## Planned flow
-
-Catalogue import/validation -> graph -> baseline ranking -> gap assessment -> evidence retrieval -> grounded explanation -> verified resources -> learning plan. Independent evaluation gates learned rankers. Feedback is an observational signal, not automatically an unbiased training label.
-
-Remaining module placeholders are documentation only, have no router or runtime side effects, and are not imported by the live application. The implemented preview is an unvalidated exploration aid, not the future full recommendation/learning-plan system.
+Graph ranking, evidence retrieval, grounded explanations, comparisons and roadmaps
+are independently invoked. A provider outage leaves ranking available. Learned
+rankers remain offline pending approved data and independent evaluation.
 
 ## Implemented offline data boundary
 
@@ -93,7 +120,7 @@ React browse/detail -> typed GET client -> career routes -> lazy `CatalogueRepos
 
 ## Implemented exploration boundary — 2026-10-12
 
-Validated React profile in tab memory -> explicit exploration action -> typed POST `/recommendations/preview` -> existing StudentProfile validation -> deterministic lexical baseline -> cached source facts from the verified catalogue snapshot -> structured matches -> results -> existing career detail. Interest/activity and preparation factors remain separate. No student cache/storage, provider or model. Source-only feature/token indexing adds memory/initial-load work but avoids relationship-file scans on warm preview requests. Future graph, learned ranking, retrieval and generation responsibilities above remain planned. [Full policy and contract](recommendation_preview.md).
+Validated React profile in tab memory -> explicit exploration action -> typed POST `/recommendations/preview` -> existing StudentProfile validation -> deterministic lexical baseline -> cached source facts from the verified catalogue snapshot -> structured matches -> results -> existing career detail. Interest/activity and preparation factors remain separate. No student cache/storage, provider or model. Source-only feature/token indexing adds memory/initial-load work but avoids relationship-file scans on warm preview requests. [Full policy and contract](recommendation_preview.md).
 
 ## Occupational graph construction
 

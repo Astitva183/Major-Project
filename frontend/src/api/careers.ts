@@ -1,8 +1,5 @@
+import { BASE } from "./base";
 import type { CareerDetailResponse, CareerListResponse } from "./careerTypes";
-
-const BASE = (
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
-).replace(/\/+$/, "");
 
 async function get<T>(path: string, signal: AbortSignal): Promise<T> {
   const timeout = AbortSignal.timeout(30_000);
@@ -10,6 +7,7 @@ async function get<T>(path: string, signal: AbortSignal): Promise<T> {
     const response = await fetch(`${BASE}${path}`, {
       signal: AbortSignal.any([signal, timeout]),
       cache: "no-store",
+      redirect: "error",
       credentials: "omit",
     });
     const body = await response.json();

@@ -7,24 +7,25 @@ import { ProfilePage } from "./pages/ProfilePage";
 import { ResultsPage } from "./pages/ResultsPage";
 import type { StudentProfile } from "./api/types";
 
+import { HomePage } from "./pages/HomePage";
+
 const navigation = [
-  { id: "profile", label: "Your profile", icon: "profile", upcoming: false },
+  { id: "home", label: "Home", icon: "compass" },
+  { id: "profile", label: "Your profile", icon: "profile" },
   {
     id: "results",
     label: "Career exploration",
     icon: "results",
-    upcoming: false,
   },
-  { id: "career", label: "Browse careers", icon: "career", upcoming: false },
+  { id: "career", label: "Browse careers", icon: "career" },
   {
     id: "learning-plan",
     label: "Learning plan",
     icon: "plan",
-    upcoming: false,
   },
-  { id: "dashboard", label: "Dashboard", icon: "profile", upcoming: false },
+  { id: "dashboard", label: "Dashboard", icon: "profile" },
 ] as const;
-const readPage = () => window.location.hash.slice(1) || "profile";
+const readPage = () => window.location.hash.slice(1) || "home";
 
 export default function App() {
   const [page, setPage] = useState(readPage);
@@ -51,6 +52,7 @@ export default function App() {
   useEffect(() => {
     const navigate = () => {
       setPage(readPage());
+      document.getElementById("main-content")?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", navigate);
@@ -79,7 +81,7 @@ export default function App() {
         Skip to content
       </a>
       <aside className="sidebar">
-        <a href="#profile" className="brand">
+        <a href="#home" className="brand">
           <span className="brand-symbol">
             <Icon name="compass" size={26} />
           </span>
@@ -98,11 +100,7 @@ export default function App() {
             >
               <Icon name={item.icon} />
               <span>{item.label}</span>
-              {item.upcoming ? (
-                <span className="nav-soon">Soon</span>
-              ) : (
-                <span className="active-dot" />
-              )}
+              {section === item.id && <span className="active-dot" />}
             </a>
           ))}
         </nav>
@@ -115,7 +113,7 @@ export default function App() {
             <br />
             An informed next step.
           </p>
-          <span className="sidebar-version">FOUNDATION · v0.1</span>
+          <span className="sidebar-version">STUDENT EDITION</span>
         </div>
       </aside>
       <div className="main-shell">
@@ -130,6 +128,7 @@ export default function App() {
           </span>
         </header>
         <main id="main-content" tabIndex={-1}>
+          {page === "home" && <HomePage />}
           <div hidden={page !== "profile"}>
             <ProfilePage
               key={draft?.version ?? 0}

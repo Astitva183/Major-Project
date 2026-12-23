@@ -316,7 +316,9 @@ export function DashboardPage({
   const [busy, setBusy] = useState(false);
   useEffect(() => {
     let current = true;
-    if (session)
+    setData(null);
+    setError("");
+    if (session?.storage)
       account<Dashboard>("dashboard", session)
         .then((value) => {
           if (current) setData(value);
@@ -403,7 +405,17 @@ export function DashboardPage({
             <button className="button primary">Enable storage</button>
           </form>
         ) : !data ? (
-          <p>{error ? "Refresh to retry." : "Loading your saved items…"}</p>
+          error ? (
+            <button
+              type="button"
+              className="button"
+              onClick={() => location.reload()}
+            >
+              Reload dashboard
+            </button>
+          ) : (
+            <p role="status">Loading your saved items…</p>
+          )
         ) : (
           <>
             <h2>Student profile</h2>

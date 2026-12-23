@@ -1,3 +1,4 @@
+import { BASE } from "./base";
 import type { EvidenceResponse } from "./evidence";
 import type { GraphStrategy } from "./graphRecommendations";
 import type { StudentProfile } from "./types";
@@ -18,10 +19,6 @@ export interface Explanation {
   }[];
 }
 
-const BASE = (
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
-).replace(/\/+$/, "");
-
 export async function explain(
   { occupationId, profile, strategy, generation }: ExplanationInput,
   consent: boolean,
@@ -40,6 +37,7 @@ export async function explain(
     }),
     credentials: "omit",
     cache: "no-store",
+    redirect: "error",
     signal: AbortSignal.any([signal, AbortSignal.timeout(120_000)]),
   });
   const data = await response.json();

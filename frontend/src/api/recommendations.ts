@@ -1,3 +1,4 @@
+import { BASE } from "./base";
 import type { CareerSummary, OccupationSource } from "./careerTypes";
 import type { StudentProfile } from "./types";
 
@@ -43,10 +44,6 @@ export interface RecommendationPreview {
   browse_url: "/#career";
 }
 
-const BASE = (
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
-).replace(/\/+$/, "");
-
 export async function previewRecommendations(
   profile: StudentProfile,
   signal: AbortSignal,
@@ -59,6 +56,7 @@ export async function previewRecommendations(
       body: JSON.stringify(profile),
       signal: AbortSignal.any([signal, timeout]),
       cache: "no-store",
+      redirect: "error",
       credentials: "omit",
     });
     const body = await response.json();

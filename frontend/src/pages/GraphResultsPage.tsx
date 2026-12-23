@@ -42,14 +42,19 @@ function GraphReasons({ reasons }: { reasons: GraphReason[] }) {
     <ul className="match-reasons">
       {reasons.map((reason, index) => (
         <li key={`${reason.node_uid}-${index}`}>
-          <p>
-            <strong>{labels[reason.input_field] ?? reason.input_field}:</strong>{" "}
-            “{reason.input_text}”
-          </p>
-          <p>
-            Matched graph concept: <strong>{reason.node_name}</strong> (
-            {reason.node_kind}).
-          </p>
+          <div className="concept-path">
+            <span>
+              <strong>
+                {labels[reason.input_field] ?? reason.input_field}:
+              </strong>{" "}
+              “{reason.input_text}”
+            </span>
+            <span aria-hidden="true">→</span>
+            <span>
+              <span className="sr-only">Matched graph concept </span>
+              <strong>{reason.node_name}</strong> ({reason.node_kind})
+            </span>
+          </div>
           <details>
             <summary>Inspect source and ranking factor</summary>
             <p>
@@ -86,7 +91,7 @@ export function GraphResultsPage({
   profile,
   strategy,
 }: {
-  profile: StudentProfile | null;
+  profile: StudentProfile;
   strategy: GraphStrategy;
 }) {
   const [loaded, setLoaded] = useState<{
@@ -97,7 +102,6 @@ export function GraphResultsPage({
   } | null>(null);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    if (!profile) return;
     const controller = new AbortController();
     previewGraphRecommendations(profile, strategy, controller.signal)
       .then((data) => {
@@ -124,7 +128,7 @@ export function GraphResultsPage({
   return (
     <section
       className="career-page preview-page"
-      aria-busy={!!profile && !current}
+      aria-busy={!current}
       aria-labelledby="graph-title"
     >
       <header className="page-intro">
@@ -149,10 +153,7 @@ export function GraphResultsPage({
         Exploration does not save your profile. Interest alignment and reported
         preparation stay separate; Indian eligibility has not been assessed.
       </p>
-      {!profile ? (
-        <p>Validate a profile first, then choose “Explore careers for me.”</p>
-      ) : null}
-      {profile && !current ? (
+      {!current ? (
         <p role="status">
           Loading occupational graph and finding supported matches. Initial
           loading may take a minute.
@@ -239,7 +240,7 @@ export function GraphResultsPage({
                       ),
                   )}
                 />
-                {profile && data.graph_generation && (
+                {data.graph_generation && (
                   <>
                     <Save
                       path="recommendation"

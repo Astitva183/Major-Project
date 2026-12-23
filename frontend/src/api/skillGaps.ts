@@ -1,3 +1,4 @@
+import { BASE } from "./base";
 import type { OccupationSource } from "./careerTypes";
 import type { SkillPossession, StudentSkill } from "./types";
 
@@ -32,10 +33,6 @@ export interface Analysis {
   }[];
 }
 
-const BASE = (
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
-).replace(/\/+$/, "");
-
 export async function compareSkills(
   occupationId: string,
   generation: string | undefined,
@@ -50,6 +47,7 @@ export async function compareSkills(
       body: JSON.stringify({ generation, profile: { skills } }),
       signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
       cache: "no-store",
+      redirect: "error",
       credentials: "omit",
     },
   );

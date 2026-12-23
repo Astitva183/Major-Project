@@ -2,7 +2,9 @@
 
 **Using Knowledge Graphs, Retrieval-Augmented Generation, and Large Language Models.**
 
-Final-year major project for student career guidance across disciplines. Professional experience and a résumé are not required. **This repository implements profile validation, offline O*NET 31.0 import, career browsing and a deterministic exploration preview:** validate an unsaved profile, choose **Explore careers for me**, and inspect source-backed suggestions. This initial baseline is not validated career suitability.
+Career Compass is a local undergraduate career exploration project. Start from an interest or browse occupations without an account, résumé or professional experience. Compare three source-backed ranking methods, inspect evidence, choose learning goals and optionally save progress. Suggestions do not establish career suitability.
+
+**Start here** · [Local setup, feature inventory and three-minute demonstration](docs/professor_demo.md) · [Architecture diagrams](docs/architecture.md) · [Verification](docs/verification.md) · [Production gates](docs/deployment.md)
 
 Undergraduate students and India pathway guidance are **provisional** product assumptions. They do not restrict accepted disciplines or infer facts about a student. India is a visible, editable suggestion in the form, never an implicit server default.
 
@@ -14,7 +16,7 @@ Choose a text-based PDF or DOCX up to 2 MiB and consent to local processing.
 Edit qualifications, projects and certifications, confirm the skills you have
 and add selected entries to your unsaved form. No file is retained or sent to
 Gemini. You can always enter details manually. See [review and privacy
-limits](docs/resumes.md) and [verification](docs/verification.md).
+limits](docs/resumes.md), [skill extraction evaluation](evaluation/extraction.md) and [verification](docs/verification.md).
 
 ## Optional student dashboard
 
@@ -47,7 +49,6 @@ Use **Python 3.11–3.13** (verified on 3.13.1), **Node 24 LTS** (verified on 24
 Open PowerShell at the repository root:
 
 ```powershell
-Set-Location 'C:\Users\Chandu-pc\OneDrive\Desktop\Career Recommendation System'
 python --version
 node --version
 python -m venv .venv
@@ -60,16 +61,6 @@ Pop-Location
 ```
 
 Activation is unnecessary; using the environment's Python avoids PowerShell execution-policy changes. The editable install supports `backend.app.main:app` from the repository root. The lock includes the build backend; optional AI/graph groups are not installed by these commands.
-
-This workspace also has a checksum-verified portable Node 24.21.0 in ignored `.dist/` for local verification. To use it instead of Node 18, run this **in each PowerShell terminal that runs npm**:
-
-```powershell
-Set-Location 'C:\Users\Chandu-pc\OneDrive\Desktop\Career Recommendation System'
-$env:Path = "$(Join-Path (Get-Location) '.dist\node-v24.21.0-win-x64');$env:Path"
-node --version
-```
-
-That runtime is not committed. For a fresh clone, install Node 24 LTS from [nodejs.org](https://nodejs.org/en/download), then use the ordinary commands above.
 
 ## Run the applications
 
@@ -94,9 +85,9 @@ To browse, first obtain and import the ignored **O*NET 31.0** catalogue using [t
 
 Root `.env` is backend-only. `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `NEO4J_URI`, `NEO4J_USERNAME` and `NEO4J_PASSWORD` configure optional integrations. Leave secrets blank for local exploration. `PROFILE_DB_PATH`, `CHROMA_PATH` and `MODEL_MANIFEST_PATH` resolve from the repository root even when the process starts elsewhere. Reading configuration does not create files or connections.
 
-`ALLOWED_ORIGINS` is a JSON array of explicit origins, defaulting to `http://localhost:5173` and `http://127.0.0.1:5173`. No wildcard or credentialed browser requests. Follow the [FastAPI CORS origin rules](https://fastapi.tiangolo.com/tutorial/cors/).
+`ALLOWED_ORIGINS` is a JSON array of explicit origins, defaulting to `http://localhost:5173` and `http://127.0.0.1:5173`. Only private account routes allow credentialed browser requests. Follow the [FastAPI CORS origin rules](https://fastapi.tiangolo.com/tutorial/cors/).
 
-The frontend defaults to `http://127.0.0.1:8000`. Only if changing the backend address, copy `frontend/.env.example` to `frontend/.env.local`, edit `VITE_API_BASE_URL`, and restart Vite. **All `VITE_*` values are public. Never put provider keys there.** Backend credentials never enter the browser bundle.
+The frontend defaults to port 8000 on the matching loopback hostname. Only if changing the backend address, copy `frontend/.env.example` to `frontend/.env.local`, edit `VITE_API_BASE_URL`, and restart Vite. **All `VITE_*` values are public. Never put provider keys there.** Keep backend credentials out of the browser bundle.
 
 ## Verify
 
@@ -120,9 +111,9 @@ Validation and ranking stay local. Refreshing clears unsaved form entries.
 Optional Gemini explanations share matched occupational facts and input
 categories only after separate consent. Keep the development server private.
 
-## Future dependency groups
+## Optional dependency groups
 
-Only foundation and developer tooling are installed now. Optional extras in `pyproject.toml` document future requirements:
+Choose extras in `pyproject.toml` for the workflows you need.
 
 | Extra | Intended milestone |
 | --- | --- |
@@ -133,17 +124,17 @@ Only foundation and developer tooling are installed now. Optional extras in `pyp
 | `resume` | Optional PDF/DOCX parsing; never required for student entry |
 | `training` | PyTorch and PyTorch Geometric GCN/GMF experiments |
 
-These ranges are **not tested combinations or trained artifacts**. Pin and lock them per milestone after checking Python/platform compatibility. Choose PyTorch wheels for the actual CPU/CUDA environment. SQLite uses Python's standard library. Password hashing uses argon2-cffi. Do not install every extra to run the foundation.
+Optional dependency ranges are not a complete platform lock. Pin and lock them per milestone after checking Python/platform compatibility. Choose PyTorch wheels for the actual CPU/CUDA environment. SQLite uses Python's standard library. Password hashing uses argon2-cffi. Do not install every extra to run lexical exploration.
 
 ## Project map and next milestone
 
 - `frontend/`: React + Vite + TypeScript interface.
-- `backend/`: lightweight API, schemas and documented future services.
-- `scripts/`: working occupation importer and documented future utilities; `ml/`: future experiment modules.
+- `backend/`: FastAPI, schemas, services and repositories.
+- `scripts/`: offline data and index builders. `ml/` contains gated research workflows.
 - `data/`, `storage/`, `artifacts/`: data policy and ignored local outputs.
 - `docs/`, `evaluation/`: architecture, decisions, data access, reuse, deployment and evaluation protocol.
 
-See [the repository tree](docs/repository_tree.txt) and [verification record](docs/verification.md).
+See [implementation status](docs/implementation_status.md) and [verification record](docs/verification.md).
 
 **Offline occupation import is implemented:** obtain the official O*NET 31.0 text archive and run:
 
@@ -151,7 +142,7 @@ See [the repository tree](docs/repository_tree.txt) and [verification record](do
 .\.venv\Scripts\python.exe -B -m scripts.import_onet --source-zip data/raw/db_31_0_text.zip --output-dir data/processed/onet-31.0 --retrieved-at 2026-10-11
 ```
 
-Use the actual download date for `--retrieved-at`. Read [the full acquisition/import guide](docs/occupation_import.md) for official URLs, checksum, terms, schema, counts and limitations. [Career browsing](docs/career_browsing.md) and the exploration preview consume this local catalogue. O*NET is a US source, not evidence of Indian entry requirements. Undergraduate audience and India pathway focus remain provisional. Suitable labels, independent ranking evaluation and academic GCN/GMF obligations remain unresolved. No deployment, paid provisioning or push occurred.
+Use the actual download date for `--retrieved-at`. Read [the full acquisition/import guide](docs/occupation_import.md) for official URLs, checksum, terms, schema, counts and limitations. [Career browsing](docs/career_browsing.md) and the exploration preview consume this local catalogue. O*NET is a US source, not evidence of Indian entry requirements. Undergraduate audience and India pathway focus remain provisional. Suitable labels, independent ranking evaluation and academic GCN/GMF obligations remain unresolved. No deployment or paid provisioning is required.
 
 ## Initial career exploration
 
@@ -161,7 +152,7 @@ For a presentation, use the [three-minute professor demo](docs/professor_demo.md
 
 ## Occupational knowledge graph
 
-After importing the catalogue, run `python -m scripts.build_graph` to preview the graph schema and counts without a database. The optional Neo4j import and inspection commands are in [the graph guide](docs/knowledge_graph.md). Full-release graph construction has been verified; live database import remains pending; existing application startup and ranking are unchanged.
+After importing the catalogue, run `python -m scripts.build_graph` to preview the graph schema and counts without a database. The optional Neo4j import and inspection commands are in [the graph guide](docs/knowledge_graph.md). Full-release construction and [local Neo4j import](docs/neo4j_lab.md) were verified. Ranking uses the local catalogue.
 
 ## Canonical skill lookup
 

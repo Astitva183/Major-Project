@@ -87,7 +87,7 @@ function Reasons({
   );
 }
 
-function LexicalResultsPage({ profile }: { profile: StudentProfile | null }) {
+function LexicalResultsPage({ profile }: { profile: StudentProfile }) {
   const [loaded, setLoaded] = useState<{
     profile: StudentProfile;
     data?: RecommendationPreview;
@@ -95,7 +95,6 @@ function LexicalResultsPage({ profile }: { profile: StudentProfile | null }) {
   } | null>(null);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    if (!profile) return;
     const controller = new AbortController();
     previewRecommendations(profile, controller.signal)
       .then((data) => {
@@ -119,7 +118,7 @@ function LexicalResultsPage({ profile }: { profile: StudentProfile | null }) {
     <section
       className="career-page preview-page"
       aria-labelledby="preview-title"
-      aria-busy={!!profile && !current}
+      aria-busy={!current}
     >
       <header className="page-intro">
         <span className="eyebrow">AN INITIAL EXPLORATION</span>
@@ -149,16 +148,7 @@ function LexicalResultsPage({ profile }: { profile: StudentProfile | null }) {
         more specific topic if a result seems unrelated. Some careers require
         further study or licensing that this preview does not check.
       </p>
-      {!profile ? (
-        <div className="career-state">
-          <h2>Start with your profile</h2>
-          <p>
-            Validate your optional details, then choose “Explore careers for
-            me.” Refreshing clears your profile and this preview.
-          </p>
-        </div>
-      ) : null}
-      {profile && !current ? (
+      {!current ? (
         <p role="status">Exploring source-backed career matches…</p>
       ) : null}
       {current?.error ? (
@@ -256,7 +246,7 @@ function LexicalResultsPage({ profile }: { profile: StudentProfile | null }) {
                     <Reasons reasons={item.reported_absence_context} absence />
                   </details>
                 ) : null}
-                {profile && data.generation && (
+                {data.generation && (
                   <>
                     <Save
                       path="recommendation"
@@ -302,6 +292,24 @@ export function ResultsPage({ profile }: { profile: StudentProfile | null }) {
   const [strategy, setStrategy] = useState<"lexical" | GraphStrategy>(
     "lexical",
   );
+  if (!profile)
+    return (
+      <section className="career-page">
+        <h1>Start with your profile</h1>
+        <p>
+          Validate your interests and choose “Explore careers for me” to compare
+          matches.
+        </p>
+        <div className="preview-actions">
+          <a className="button primary" href="#profile">
+            Your profile
+          </a>
+          <a className="button" href="#career">
+            Browse careers
+          </a>
+        </div>
+      </section>
+    );
   return (
     <>
       <div className="career-page strategy-picker">

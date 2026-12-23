@@ -1,3 +1,4 @@
+import { BASE } from "./base";
 import type { OccupationSource } from "./careerTypes";
 import type { StudentProfile } from "./types";
 import type { Roadmap } from "./roadmap";
@@ -57,10 +58,6 @@ export interface Dashboard {
   items: SavedItem[];
 }
 
-const host = location.hostname === "localhost" ? "localhost" : "127.0.0.1";
-const base = (
-  import.meta.env.VITE_API_BASE_URL || "http://" + host + ":8000"
-).replace(/\/+$/, "");
 export class AccountError extends Error {
   constructor(
     message: string,
@@ -74,7 +71,7 @@ export async function account<T = unknown>(
   session: Session | null,
   body?: unknown,
 ): Promise<T> {
-  const response = await fetch(base + "/account/" + path, {
+  const response = await fetch(BASE + "/account/" + path, {
     method: body === undefined ? "GET" : "POST",
     headers: {
       "X-Student-Request": "1",
@@ -84,18 +81,24 @@ export async function account<T = unknown>(
     body: JSON.stringify(body),
     credentials: "include",
     cache: "no-store",
+    redirect: "error",
     signal: AbortSignal.timeout(60000),
   });
-  const data = await response.json();
+  const data = await response.json().catch(() => {
+    throw new AccountError(
+      "Unable to read the account response. Check the dashboard before retrying.",
+      response.status,
+    );
+  });
   if (session && response.status === 401)
     window.dispatchEvent(new Event("private-expired"));
   if (session && response.ok)
     window.dispatchEvent(new Event("private-activity"));
   if (!response.ok)
     throw new AccountError(
-      typeof data.detail === "string"
+      typeof data?.detail === "string"
         ? data.detail
-        : data.detail?.message || "Account request failed.",
+        : data?.detail?.message || "Account request failed.",
       response.status,
     );
   return data;

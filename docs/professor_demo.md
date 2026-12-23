@@ -1,66 +1,121 @@
-# Professor demo — 3 minutes
+# Career Compass project review
 
-Prepared 2026-10-12. Present this as an **unvalidated, deterministic career-exploration MVP**, not an aptitude test or predictor of success. Undergraduate audience and India pathway focus remain provisional. Profiles are fictional and unsaved.
+Demonstrate on loopback with fictional profiles only. Show the source of
+each suggestion and an honest abstention. No cloud provider, live Neo4j
+service or trained student model is required for the core walkthrough.
 
-## Start and preflight
+## Reproduce locally
 
-From the repository root, using the existing installed environment:
+On macOS use Python 3.12, a current supported Node installation (22.12+
+required by the project), npm and Chrome. Run from the repository root.
+For Windows see [PowerShell setup](../README.md#windows-powershell-setup).
+For the complete local check install the résumé, retrieval and embedding
+extras. The optional groups use ranges, so retain the installed package
+versions with any experiment.
 
-```powershell
-# Terminal 1
-.\.venv\Scripts\python.exe -B -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.lock
+python -m pip install --no-build-isolation -e '.[resume,embeddings,retrieval]'
+npm --prefix frontend ci
 ```
 
-```powershell
-# Terminal 2; portable Node exists only in this workspace
-$env:Path = "$(Join-Path (Get-Location) '.dist\node-v24.21.0-win-x64');$env:Path"
-npm.cmd --prefix frontend run dev
+Obtain the exact [O*NET 31.0 text archive](occupation_import.md) under its
+terms and place it at `data/raw/db_31_0_text.zip`. Set the actual download
+date. Skip import and index creation if the matching artifacts already pass
+the smoke check. Building embeddings the first time downloads the pinned
+public encoder. The two evidence commands create local index data.
+
+```bash
+python -m scripts.import_onet --source-zip data/raw/db_31_0_text.zip --output-dir data/processed/onet-31.0 --retrieved-at "${RETRIEVED_AT:?Set RETRIEVED_AT to YYYY-MM-DD}"
+python -m scripts.embed_catalogue --allow-download
+python -m scripts.ingest_evidence
+python -m scripts.build_evidence_index
+HF_HUB_OFFLINE=1 python -m evaluation.verify --smoke
 ```
 
-Fresh clone: follow [README setup](../README.md); Node 24 LTS and installed Python/frontend dependencies are needed. Obtain/import the ignored O*NET catalogue using [the exact import guide](occupation_import.md#obtain-and-import-locally). No AI key, graph service or download during the demo is needed. The local catalogue contains 1,016 O*NET 31.0 occupations.
+Check the [resource review window](learning_plans.md) before demonstrating
+a saved roadmap. The reviewed file ships with the repository. An active local
+file can override it. Review any stale or unreachable links before use.
 
-Before presenting, open <http://127.0.0.1:5173>, then warm/check the catalogue in another terminal:
+### Rehearse before presenting
 
-```powershell
-Invoke-RestMethod http://127.0.0.1:8000/health
-Invoke-RestMethod 'http://127.0.0.1:8000/careers?page=1&page_size=1'
+Stop other listeners on ports 5173 and 8000. The runner rebuilds the frontend,
+starts both loopback servers, disables Gemini, uses temporary SQLite storage
+and cleans up on exit. It expects the full offline preparation above.
+
+```bash
+tools_dir=$(mktemp -d)
+npm install --prefix "$tools_dir" playwright-core@1.66.1
+export NODE_PATH="$tools_dir/node_modules"
+export CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+bash frontend/tests/local.sh
 ```
 
-The second response should show total 1,016 and release 31.0. Health alone does not prove catalogue readiness. If careers returns 503, resolve the import/integrity issue before presenting; there is no demo fallback. Stop servers with Ctrl+C.
+### Start the demonstration
 
-## Two fictional profiles to enter
+In one terminal run the following commands. Keep the temporary directory
+private and discard it after the session. Do not override an existing student
+database. Start with a fresh browser context.
 
-| Field | A: exploring art outside a degree | B: agriculture exploration |
-| --- | --- | --- |
-| Education level | Undergraduate | Undergraduate |
-| Field of study | Computer science | Agriculture |
-| Current stage | Currently studying | Currently studying |
-| Interests | `visual arts, illustration` | `agriculture, plants` |
-| Subjects | Leave blank | Leave blank |
-| Skill | Leave blank | `Writing`: **I do not have this skill**; leave proficiency unrated |
-| Other fields | Leave unanswered | Leave unanswered |
+```bash
+demo_dir=$(mktemp -d)
+PROFILE_DB_PATH="$demo_dir/demo.sqlite3" HF_HUB_OFFLINE=1 LLM_API_KEY='' LLM_MODEL='' \
+  .venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
 
-Always **Validate profile**, then **Explore careers for me**. Editing invalidates the old preview; validate again before exploring. Changing degree alone does not filter careers. Do not accidentally retain subjects or skills when switching examples. For simultaneous comparison, enter A and B in two tabs; otherwise compare sequentially with these notes. There is no saved-history/comparison feature. Refresh clears tab state.
+In a second terminal run `npm --prefix frontend run dev`. Open
+<http://127.0.0.1:5173/>. Confirm that **Browse careers** shows 1,016
+occupations. Stop both servers with Ctrl+C after deleting any demo account.
 
-Expected v2 observations with this catalogue:
+## Three-minute script
 
-- A: 8 results, Fine Artists first, followed by Architects and Art Directors. “visual arts” matches a named source interest; “illustration” matches the explicit illustrator word variant in Fine Artists' title. An absence of preparation matches does not establish missing skills. Adjacent visual professions are exploration possibilities, not equivalent illustration careers.
-- B: 8 results, Agricultural Technicians, Soil and Plant Scientists, then Conservation Scientists. Plant-related agriculture facts contribute; biomass power-plant results no longer occupy the top eight. Writing absence never lowers rank or excludes a career; reflected absence is not an entry requirement.
-- Both: visible O*NET 31.0/USDOL source and US-scope warning; separate interest/activity and preparation sections; inspectable exact facts/source locators; links to real detail pages. Numeric source scales are occupational observations, not student suitability percentages.
+| Time | Action and narration |
+|---|---|
+| 0:00–0:30 | “A student can start with a question, without a résumé or account.” Open **Start with my profile**. Use Undergraduate, Agriculture, interest `agriculture` and Writing marked absent. Leave other skills unanswered. |
+| 0:30–1:10 | **Validate profile** then **Explore careers for me**. Open a match reason. “This is the occupational fact behind the suggestion. The ranking doesn’t predict success.” Switch to graph matching, show a concept and inspect its source row. Return to lexical matching. |
+| 1:10–1:50 | Open **Explore source evidence** and **Find evidence**. Show the excerpt, source reference and ID. “The model can select evidence for an explanation only after separate consent. Ranking stays independent.” Skip live generation in the default demo. |
+| 1:50–2:30 | Expand **Compare skills** on the first lexical result. “Unknown skills stay unknown.” Open **Build a learning plan**, check objectives and create a roadmap. Show a reviewed source and its practice milestone or explain a resource abstention. |
+| 2:30–3:00 | Show a second pre-rehearsed dashboard in a separate browser context, using a disposable account with storage enabled, a saved roadmap and one completed activity. “Progress records practice. It does not certify proficiency.” End with the evidence still needed for research validation. |
 
-## Timed walkthrough
+For a second discipline use a fresh context and the nursing example from
+[the fictional fixtures](../evaluation/fixtures/professor_profiles.json).
+Compare lexical and graph results. Explain why graph matching can abstain.
+For optional upload use only the [fictional software workflow](resumes.md).
+For an authorized adult-only provider demonstration follow the separate
+[Gemini checks](gemini.md). Never expose configuration on screen.
 
-1. **0:00–0:30:** State the problem: students can explore unfamiliar careers without a résumé or experience. Show A's optional form and explain that education does not lock the student into a discipline.
-2. **0:30–1:20:** Validate, then explicitly explore. Point to Fine Artists, the separate preparation section and O*NET release. Expand **Check this match**, read the actual input/fact and source row. Open the career title, show description and source relationships, then **Back to your exploration**.
-3. **1:20–2:20:** Choose **Edit your profile**, replace A with B, validate/explore. Compare the changed leading occupations. Expand a Writing absence reflection where present; explain its zero ranking effect and the difference between unknown and explicitly absent.
-4. **2:20–3:00:** Show the limitations below. If time permits, clear interests and remove the skill, then validate/explore: insufficient information links to browsing rather than producing a generic personalized list. Learning plans are explicitly future work; do not present them as functioning output.
+## Verified feature inventory
 
-## Likely questions and honest answers
+| Capability | Evidence and boundary |
+|---|---|
+| Home, catalogue, profile, validation, navigation | Chrome search, back link, keyboard focus, validation errors and preview invalidation |
+| Optional résumé | Generated PDF and DOCX, consent, rejection, editing and merge in Chrome. No OCR or accuracy claim |
+| Lexical, graph, semantic graph | Browser method changes, graph abstention, offline fixture smoke. See [graph visualization](neo4j_lab.md) for the separately verified database |
+| Retrieval and explanations | Local MiniLM and Chroma source inspection plus separate consented real Gemini browser verification |
+| Skill comparison and learning | Self-report groups, unknowns, resource-backed roadmap and progress checks |
+| Private dashboard | Disposable signup, cross-tab changes, explicit saves, feedback, withdrawal and deletion |
+| Research tooling | [Protocol](../evaluation/protocol.md) and [extraction scoring](../evaluation/extraction.md). No approved population results or trained GCN/GMF models |
 
-- **What is the algorithm?** Versioned lexical baseline v2: all meaningful input words must match one source fact; title 4, description 3, named element 2. Interest/activity sum orders first; subject exposure and self-declared named skills break ties; stable title/code ties. One representative per O*NET base code reduces repeated specializations. See [the exact policy](recommendation_preview.md).
-- **Was it evaluated?** Thirteen fictional debugging profiles, before/after review and 140 source-reason consistency checks are recorded in [demo_evaluation.md](demo_evaluation.md). They informed the fixes and are not held-out labels, accuracy metrics or evidence of student outcomes. See [software verification](verification.md).
-- **Which base paper was reproduced?** No verified base-paper citation or its contents are identified in the current repository. Bring the assigned paper and supervisor-approved proposal before describing a replication or comparing methods, datasets or results. Do not attribute this baseline to an unspecified paper.
-- **Where are GCN/GMF, knowledge graphs, RAG and the LLM?** They are future placeholders/research options, not running models. No training or model accuracy is claimed. Confirm what the actual paper/proposal requires; establish suitable permissioned student–career labels, independent student-level splits and baselines before experiments. O*NET relationships alone are not student preference labels. This MVP's explanations are structured matches, not generated text.
-- **Does this establish Indian eligibility or success?** No. O*NET is US occupational information. India-specific qualification/licensing sources, local coverage review and pathway validation are still needed. Degree details, goals, preferences and proficiency do not affect this baseline.
+See [run records](verification.md), [architecture](architecture.md) and
+[production gates](deployment.md).
 
-Known weaknesses to mention: painting can still match industrial/construction work; exact words miss paraphrases and languages; broad teacher/veterinary matches can be weak; advanced/licensed roles appear without entry checks; related roles with different base codes can still repeat. Small wording changes and alphabetical ties can alter order. At least five distinct supported base occupations and one discriminating term are required, so some valid narrow interests receive insufficient information. No psychometric, fairness or suitability claim is supported.
+## Troubleshooting
+
+- **API offline** — check `/health` at port 8000. A successful response proves
+  process liveness only. Check `/careers?page=1&page_size=1` for catalogue readiness.
+- **Login fails** — use the same loopback hostname in both terminals and the
+  browser. Check explicit origins, cookies and that SQLite is writable. Restart
+  Vite after changing a public API setting. Never put secrets in Vite variables.
+- **No matches** — try specific positive interests, check the selected method
+  and inspect unmatched terms. Editing invalidates previous results.
+- **Semantic or retrieval unavailable** — verify the pinned model cache and
+  matching generation, then rebuild the corresponding local artifacts. Allow
+  for first-request model loading. Lexical exploration is independent.
+- **No plan steps** — check explicit goals, fees, prerequisites, review dates
+  and availability. Do not bypass stale-resource checks.
+- **Upload rejected** — use a text export within 2 MiB, install the parser
+  extra or enter information manually.
+- **Gemini unavailable** — the default rehearsal disables it intentionally.
+  Use the original source panel. Never present a mock as provider output.

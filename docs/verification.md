@@ -1,5 +1,55 @@
 # Implementation verification
 
+## Application audit and review readiness — 2026-12-23
+
+Checks on Apple Silicon with Python 3.12.16 and Node 26.15.0. These are
+integration and designed-case checks. They establish no career relevance,
+extraction accuracy or educational outcomes.
+
+| Check | Observed result |
+|---|---|
+| Full pytest run | 388 passed in 5.96 s, including 12 extraction checks |
+| Ruff check and format check | Passed, 142 files formatted |
+| Dependency consistency | pip check and npm ls --depth=0 passed |
+| TypeScript and Vite | tsc --noEmit with unused locals and parameters checks passed. Production build passed, 42 modules |
+| Offline smoke | 13 fictional profiles per method. Empty results for 2 lexical, 7 graph and 2 semantic graph cases. Verified 10,908 indexed passages and 126 graph label vectors |
+| Chrome journeys | Home, search and return, focus on success and error, commerce, engineering and nursing previews, invalidation after editing, retrieval citations, both graph strategies and explicit nursing graph abstention passed |
+| Chrome résumé | Local generated PDF and DOCX flow, review, corrections, scan and size errors, validation, comparison and roadmap passed |
+| Chrome accounts | Two-tab sign-in and sign-out, consent, agriculture saves, unsaved commerce exploration preserving the stored profile, bookmark, history, progress, feedback, withdrawal and account deletion passed |
+| Separate live Gemini browser test | One authorized Free Tier request for the pinned fictional adult visual arts example. Two provider-selected reasons and one local claim. Rendered excerpts, evidence IDs and file/field/row references matched the response. All eight suggestions retained their order |
+
+The new Chrome suite checked horizontal fit at 1280, 768, 390 and 320 CSS
+pixels. Résumé, account and live explanation checks used 1280, 390 and 320.
+The first graph test incorrectly assumed every profile had results. Comparing
+all fixtures confirmed a legitimate abstention, now asserted. The cross-tab test
+exposed truncation of a 41-character test username at the 40-character field
+limit. The fixture now fits. An early API shutdown via SIGTERM produced a
+Python semaphore cleanup warning. The final offline run used SIGINT and exited
+without the warning. See [reproduction](professor_demo.md) and the separately
+gated [Gemini procedure](gemini.md). The live Neo4j verification below is
+historical. The audit exercised the catalogue projection without modifying a
+database.
+
+### Audit scope and residual risks
+
+- Reviewed application routes, schema boundaries, React state and API clients,
+  storage/consent, local parsing, ranking, evidence, plan generation and offline
+  research entry points. Removed unused upcoming-page code and corrected stale
+  setup and deployment guidance. Learned adapter placeholders remain intentionally
+  unregistered. Optional dependencies remain separated by workflow.
+- Consolidated API host selection and refused redirects on all frontend API
+  requests. Guarded session refresh ordering, avoided dashboard reads without
+  storage consent and improved dashboard failure recovery. Browser tests use
+  isolated accounts. Provider keys, real uploads and study records are excluded.
+- Cold model load, per-process indexes, SQLite write contention and bounded
+  parser capacity remain scaling considerations. No production load test,
+  penetration test, independent dependency vulnerability review, cross-browser
+  certification or screen-reader study was performed. This review cannot
+  establish the absence of defects.
+- Extraction tests exercised scoring arithmetic, approximate alternatives, empty
+  denominators, invalid permissions, hash, vocabulary, generation and duplicate
+  checks, parse failure and private CLI error redaction. No real study was run.
+
 ## Optional résumé review — 2026-12-23
 
 376 backend tests passed with the parser extras installed. Ruff lint and

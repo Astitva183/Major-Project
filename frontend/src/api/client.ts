@@ -1,12 +1,9 @@
+import { BASE } from "./base";
 import type {
   FieldError,
   ProfileValidationResponse,
   StudentProfile,
 } from "./types";
-
-const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
-).replace(/\/+$/, "");
 
 export class ApiError extends Error {
   constructor(
@@ -48,12 +45,13 @@ export async function validateProfile(
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 12_000);
   try {
-    const response = await fetch(`${API_BASE_URL}/profiles/validate`, {
+    const response = await fetch(`${BASE}/profiles/validate`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(profile),
       signal: controller.signal,
       cache: "no-store",
+      redirect: "error",
       credentials: "omit",
     });
     const body: unknown = await response.json().catch(() => null);
