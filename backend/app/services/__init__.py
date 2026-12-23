@@ -1,1 +1,1 @@
-"""Planned domain services, deliberately excluded from application startup."""
+"""Domain services with optional dependencies loaded on demand."""

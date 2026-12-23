@@ -51,7 +51,6 @@ backend/app/services/ranking/__init__.py
 backend/app/services/ranking/baseline.py
 backend/app/services/ranking/graph.py
 backend/app/services/ranking/learned.py
-backend/app/services/ranking/router.py
 backend/app/services/resource_matcher.py
 backend/app/services/resume_parser.py
 backend/app/services/resume_worker.py
@@ -190,6 +189,7 @@ evaluation/templates/judgments.csv
 evaluation/templates/participants.csv
 evaluation/templates/screening.csv
 evaluation/verify.py
+evaluation/verify_joint.py
 frontend/.env.example
 frontend/index.html
 frontend/package-lock.json
@@ -267,6 +267,7 @@ ml/scibs/exploratory.py
 ml/scibs/mapping.py
 ml/scibs/models.py
 ml/scibs/report.py
+ml/scibs/scoring.py
 ml/scibs_dev/__init__.py
 ml/scibs_dev/charts.py
 ml/scibs_dev/data.py

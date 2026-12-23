@@ -11,9 +11,9 @@ from ml.scibs.data import read
 from ml.scibs.exploratory import MAPPING, MODE, RELEASE
 from ml.scibs.mapping import DICTIONARY, FEATURES, ID, require, sheet
 from ml.scibs.models import tensors, transform
+from ml.scibs.scoring import ORDER
 
 DEVELOPMENT = "8a2a4135172003f9bea449bf252525162c93c07f0501394425af156911059c5a"
-ORDER = (2, 4, 5, 3, 1, 0)
 
 
 def development():

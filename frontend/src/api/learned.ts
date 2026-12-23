@@ -4,10 +4,12 @@ import type { GraphReason } from "./graphRecommendations";
 import type { StudentProfile } from "./types";
 
 export const methods = {
-  gcn: "GCN · graph model",
+  joint_ordinal: "Joint GCN–GMF · ordinal",
+  joint_combined: "Joint GCN–GMF · ordinal + ranking",
+  gcn: "Conventional GCN · optimized",
   gmf: "GMF · factor model",
-  fusion: "GCN–GMF fusion",
-  combined: "Fusion + semantic graph · shared matches",
+  fusion: "Legacy score fusion · GMF only",
+  combined: "Legacy GMF + semantic graph · shared ranks",
 };
 export type Learned = keyof typeof methods;
 type Row = {
@@ -63,7 +65,7 @@ export async function predict(
     !data.experimental ||
     data.persisted !== false ||
     data.panel_size !== 48 ||
-    data.gcn_weight !== 0 ||
+    data.gcn_weight !== (inputs.strategy.startsWith("joint_") ? null : 0) ||
     !Array.isArray(data.suggestions) ||
     data.suggestions.length > 48 ||
     (inputs.strategy !== "combined" && data.suggestions.length !== 48) ||

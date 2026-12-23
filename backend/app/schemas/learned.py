@@ -1,6 +1,6 @@
 """Request-scoped academic inputs. Deliberately outside the persisted StudentProfile."""
 
-from typing import Annotated, Literal
+from typing import Annotated, Literal, get_args
 
 from pydantic import Field
 
@@ -12,8 +12,8 @@ from backend.app.schemas.profiles import StudentProfile
 AcademicAnswers = Annotated[
     list[Annotated[int, Field(strict=True, ge=1, le=7)]], Field(min_length=60, max_length=60)
 ]
-LearnedStrategy = Literal["gcn", "gmf", "fusion", "combined"]
-LEARNED = ("gcn", "gmf", "fusion", "combined")
+LearnedStrategy = Literal["gcn", "gmf", "fusion", "combined", "joint_ordinal", "joint_combined"]
+LEARNED = get_args(LearnedStrategy)
 
 
 class LearnedRequest(Schema):
@@ -40,7 +40,7 @@ class LearnedPreview(Schema):
     generation: str
     checkpoint: str
     seed: int
-    gcn_weight: float
+    gcn_weight: float | None
     panel_size: int
     catalogue_size: int
     experimental: Literal[True] = True

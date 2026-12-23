@@ -1,5 +1,22 @@
 # Implementation verification
 
+## Academic 1.0.0 · final offline checks
+
+| Check | Observed result |
+|---|---|
+| Full regression and dependency consistency | 456 tests passed. Ruff lint and format passed for 189 Python files. pip check reported no broken requirements. npm listed the direct frontend dependencies successfully |
+| Public data and smoke | O*NET 31.0 archive SHA-256 matched the importer. Verified 39 preview orders and 10,908 evidence documents |
+| [Read-only verification](../evaluation/verify_joint.py) | Rebuilt 10,050 entities and 251,592 relationships. Recovered 39,540 typed non-software observations and matched all tensors of the 2,082-edge panel, including source row 6464. Checked the pinned aggregate, vector digest, 14,548 parameters and recorded spatial trace |
+| Frozen inference | Six states × three fictional profiles × 48 estimates = 864 outputs. Checked the worked occupation and derivatives for each scenario. All 288 seed-42 API scores agreed exactly at full precision, including all ranking positions |
+| TypeScript, Vite and Chrome | Production build and five local browser groups passed with disposable storage. Profile, résumé, accounts, historical lab and learned career flows ran with fictional inputs. Checked responsive layouts including 320, 390, 768 and 1280 px |
+| Browser comparison | 432 historical predictions and 288 joint predictions checked. All joint ranks agreed. Maximum joint difference 4.97 × 10⁻⁷ against CLI output rounded to six decimals, within 10⁻⁶ absolute tolerance. Saved experimental history excluded answers |
+
+A clean Git tree export without runtime assets passed the same 456 tests using the existing Python environment. Offline npm installation from the lockfile and local cache, TypeScript compilation and the production build succeeded there. This checks source completeness with prepared dependencies. It does not test fresh network downloads. The pre-release archive scan matched all 292 tracked paths and checked ZIP integrity, local documentation file links, forbidden artifact paths and credential patterns.
+
+Run the [release checks](../README.md#verify-and-troubleshoot) on a prepared machine. The full-precision comparison shares model and scoring code. It checks transport, encoding, ordering and integration. The frozen trace provides an archived numerical reference. These checks measure neither accuracy nor generalization. No external provider call, live Neo4j run, training of research models, participant collection or access to the original held-out partition occurred during consolidation.
+
+The records below are historical. Earlier test totals and service observations belong to their respective milestones.
+
 ## Frozen joint consolidation
 
 On the prepared arm64 Mac, all 389 historical pre-update losses, six initial gradient records, selected validation losses and NDCG@10 values matched. The ordinal seed-42 fictional example matched the archived record. Fresh fixed replays produced identical safetensors bytes and aggregate diagnostic JSON. The private file is owner-only and ignored. The [recorded trace](methodology/joint/spatial.json) reproduces the standalone command. All 18 scenario, objective and seed combinations passed analytical gradient checks. Ordinary and gradient-enabled execution agreed on every ordering across 864 estimates (maximum absolute score difference 5.96e-7). The complete regression run passed 453 tests and Ruff lint and format checks. Offline smoke verified 39 preview orders and 10,908 documents. The Neo4j queries are illustrative. Their source examples were checked against the local public catalogue. No fresh live database run or external model call was required.

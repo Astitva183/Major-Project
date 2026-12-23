@@ -157,3 +157,67 @@ def test_cross_origin_blocked_before_inference(client, monkeypatch):
 def test_missing_occupation_cannot_receive_a_prediction(client, fixture_panel, monkeypatch):
     monkeypatch.setattr(learned, "infer", lambda *_: ([{"code": "00-0000.00"}], {}))
     assert client.post(URL, json=BODY).status_code == 503
+
+
+@pytest.mark.parametrize("strategy", ["joint_ordinal", "joint_combined"])
+def test_joint_uses_panel_and_history_without_answers(
+    client, fixture_panel, credentials, monkeypatch, strategy
+):
+    snap, codes = fixture_panel
+    monkeypatch.setattr(learned, "infer", lambda *_: pytest.fail("legacy fallback"))
+
+    def joint(method, answers, generation):
+        assert method == strategy and answers == BODY["answers"] and generation == snap.generation
+        return [{"code": c, method: 4 - i} for i, c in enumerate(codes)], dict(
+            sha256="a" * 64, demo_seed=42, gcn_weight=None
+        )
+
+    monkeypatch.setattr(learned, "infer_joint", joint)
+    body = BODY | dict(strategy=strategy)
+    assert client.post(URL, json=body | dict(answers=None)).status_code == 422
+    assert (
+        client.post(URL, json=body, headers={"Origin": "https://untrusted.example"}).status_code
+        == 403
+    )
+    result = client.post(URL, json=body)
+    assert result.headers["cache-control"] == "no-store"
+    assert result.json()["gcn_weight"] is None
+    assert result.json()["method"] == f"scibs-{strategy}-v1"
+    accounts.sign_in(client, credentials)
+    saved = body | dict(generation=snap.generation, occupation_id=codes[0])
+    assert client.post("/account/recommendation", json=saved).status_code == 403
+    accounts.enable(client)
+    unknown = saved | dict(occupation_id=snap.summaries[-1].occupation_id)
+    assert client.post("/account/recommendation", json=unknown).status_code == 409
+    assert client.post("/account/recommendation", json=saved).is_success
+    dashboard = accounts.dashboard(client)
+    assert "answers" not in str(dashboard)
+    assert dashboard["items"][0]["strategy"] == strategy
+
+
+def test_joint_missing_corrupt_and_warm_cache(client, monkeypatch, tmp_path):
+    pytest.importorskip("torch")
+    pytest.importorskip("safetensors")
+    from ml.joint import frozen
+
+    generation = client.app.state.catalogue.snapshot().generation
+    path = tmp_path / "missing"
+    monkeypatch.setattr(frozen, "BUNDLE", path)
+    monkeypatch.setitem(frozen.LOCK, "catalogue_generation", generation)
+    body = BODY | dict(strategy="joint_ordinal")
+    assert client.post(URL, json=body).status_code == 503
+    path.write_bytes(b"fixture")
+    path.chmod(0o600)
+    monkeypatch.setitem(frozen.LOCK, "sha256", frozen.digest(b"fixture"))
+    index = {"codes": [f"{i:02}" for i in range(48)]}
+    monkeypatch.setattr(learned, "_joint_state", lambda *_: (None, (), index))
+    monkeypatch.setattr(frozen, "encode_answers", lambda *_: None)
+    monkeypatch.setattr(frozen, "ratings", lambda *_: frozen.torch.ones(48))
+    learned.infer_joint("joint_ordinal", body["answers"], generation)
+    with pytest.raises(learned.ModelUnavailable):
+        learned.infer_joint("joint_ordinal", body["answers"], "old")
+    assert client.post(URL, json=body).status_code == 503  # incompatible catalogue codes
+    path.write_bytes(b"changed")
+    with pytest.raises(learned.ModelUnavailable):
+        learned.infer_joint("joint_ordinal", body["answers"], generation)
+    assert client.post("/recommendations/preview", json={}).is_success

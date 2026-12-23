@@ -45,5 +45,6 @@
       "epochs": 62
     }
   ],
-  "sha256": "43c5a2c44482f00199677f0e83fe0ac3862dfa5818ab51d7cd0cea446d860c22"
+  "sha256": "43c5a2c44482f00199677f0e83fe0ac3862dfa5818ab51d7cd0cea446d860c22",
+  "catalogue_generation": "9cbedaf6d58a7e1df82a9f61e0416ccbfb9197aaf99f3dbad4695c2ac515b5bd"
 }

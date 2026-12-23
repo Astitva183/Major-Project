@@ -13,6 +13,7 @@ from safetensors.torch import load, save
 
 from ml.joint.model import Joint, Panel
 from ml.scibs.mapping import require
+from ml.scibs.scoring import score_answers
 
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "docs/methodology/joint"
@@ -34,15 +35,17 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def encode_answers(answers, mu, sd):
+    six, _ = score_answers(answers)
+    require(mu.shape == sd.shape == (6,) and (sd > 0).all())
+    x = torch.cat(((six - mu) / sd, torch.zeros_like(six)), dim=1)
+    require(x.isfinite().all())
+    return x
+
+
 def preset(name, mu, sd):
-    # Uniform agreement prompts. Key positions 4 and 7 exactly once.
-    levels = PRESETS[name]
-    raw = torch.tensor(
-        [[8 - n if i in (3, 6) else n for i in range(10)] for n in levels], dtype=torch.float32
-    )
-    raw[:, [3, 6]] = 8 - raw[:, [3, 6]]
-    six = raw.mean(1)[[5, 4, 0, 3, 1, 2]]
-    return torch.cat(((six - mu) / sd, torch.zeros_like(six)))[None]
+    raw = [8 - n if i in (3, 6) else n for n in PRESETS[name] for i in range(10)]
+    return encode_answers(raw, mu, sd)
 
 
 def pack_text(obj):
@@ -172,7 +175,7 @@ def read_bundle():
     return payload
 
 
-def restore(kind, seed, profile):
+def restore_state(kind, seed):
     tensors = load(read_bundle())
     index = json.loads(bytes(tensors["index"].tolist()))
     data = Panel(**{f.name: tensors[f.name] for f in fields(Panel)})
@@ -181,15 +184,26 @@ def restore(kind, seed, profile):
     model.load_state_dict(
         {k.removeprefix(prefix): v for k, v in tensors.items() if k.startswith(prefix)}
     )
-    x = preset(profile, tensors["mu"], tensors["sd"])
-    return model.eval(), x, index
+    return model.eval(), (tensors["mu"], tensors["sd"]), index
+
+
+def restore(kind, seed, profile):
+    model, encoder, index = restore_state(kind, seed)
+    return model, preset(profile, *encoder), index
+
+
+def ratings(model, x):
+    with torch.no_grad():
+        scores = 1 + model(x)[0].sigmoid().sum(-1)
+    require(
+        scores.shape == (48,) and scores.isfinite().all() and ((scores >= 1) & (scores <= 5)).all()
+    )
+    return scores
 
 
 def predict(kind, seed, profile, limit):
     model, x, index = restore(kind, seed, profile)
-    with torch.no_grad():
-        scores = 1 + model(x)[0].sigmoid().sum(-1)
-    require(scores.shape == (48,) and scores.isfinite().all())
+    scores = ratings(model, x)
     print(
         f"Fictional {profile} | {kind} | seed {seed} | estimated interest 1–5, "
         "no suitability assessment"

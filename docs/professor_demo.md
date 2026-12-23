@@ -1,5 +1,7 @@
 # Career Compass project review
 
+This guide covers the earlier application and historical models. Use the [final joint methodology](methodology/joint/README.md) and [supervisor demonstration](methodology/joint/supervisor.md) for academic review.
+
 For the academic presentation see the [final script](viva.md) and [release setup](../README.md). For the private simulator use the exact original index build described there.
 
 For the separate [research presentation and viva](research_demo.md), the results dashboard and model walkthrough work without study files. Only the fictional simulator requires the private checkpoint service. Include port 8011 in the preflight for a live simulation.

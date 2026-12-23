@@ -4,9 +4,11 @@
 
 **Development experiment on SCIBS** · [Architecture SVG](joint.svg) · [Plan fixed before training](protocol.md) · [All results](results.md) · [Aggregate data](aggregate.json) · [Earlier audit](../README.md)
 
-**Finding.** Joint learning worked. The ordinal model averaged **0.64496 NDCG@10**, versus **0.64019** under degree- and relation-preserving swaps. The paired difference was +0.00477 with a descriptive 95% interval of **[−0.00084, +0.01162]**. The direction favored the graph in all three seed averages, but a benefit of the correct endpoints remains uncertain. The joint model led the equal-parameter graph-free control on two seeds and narrowly trailed on seed 73. The optimized GCN remains the highest mean NDCG@10 in the matched six-composite comparison.
+**Final proposed methodology.** A one-hop relation-aware graph attention layer and a GMF branch share the student encoder and feed one cumulative ordinal head. GCN–GMF here describes the graph and factorization family. The conventional symmetric GCN, standalone GMF and post-training score fusion are historical comparators. Only the historical score blend gives GCN zero weight. The definitive architecture was chosen for the research question, independently of which method topped the validation table.
 
-The outcome is reported occupational interest (1–5). There is no new held-out score, suitability result or change to deployed recommendation logic. The original study's 44-person test partition remained sealed. The training code never loads the raw SCIBS release, application weights or participant accounts. Only the authorized, hash-checked development object and public occupational inputs are read.
+**Finding.** The ordinal model averaged **0.64496 NDCG@10**, versus **0.64019** under degree- and relation-preserving swaps. The paired difference was +0.00477 with a descriptive 95% interval of **[−0.00084, +0.01162]**. The direction favored the graph in all three seed averages, but a benefit of the correct endpoints remains uncertain. The joint model led the equal-parameter graph-free control on two seeds and narrowly trailed on seed 73. The optimized GCN remains the highest mean NDCG@10 in the matched six-composite comparison.
+
+The outcome is reported occupational interest (1–5). There is no new held-out score, suitability result or change to ordinary semantic ranking. The original study's 44-person test partition remained sealed. The training code never loads the raw SCIBS release, application weights or participant accounts. Only the authorized, hash-checked development object and public occupational inputs are read.
 
 ## 1. Experiment boundary
 
@@ -327,7 +329,7 @@ Seed 73's ordinal validation loss rises while training loss continues down. NDCG
 
 This trace was produced from the selected seed-42 ordinal joint model at epoch 45 before releasing it from memory. [`fictional()`](../../../ml/joint/study.py) fixes the Spatial thinker example and Mathematicians (15-2021.00) in advance. There is no corresponding observed student label. It is a different experiment from the [frozen application trace](../trace.md).
 
-1. **Encode.** The keyed domain levels in questionnaire order are (4,3,4,6,7,6). The same [scoring function](../../../ml/scibs_dev/demo.py) reverses raw items 4 and 7 per block, averages and reorders to (6,7,4,6,3,4). Training standardization gives (0.967839, 2.028041, −1.089589, 0.942042, −0.971363, −0.728390) followed by six zero missing flags.
+1. **Encode.** The keyed domain levels in questionnaire order are (4,3,4,6,7,6). The same [scoring function](../../../ml/scibs/scoring.py) reverses raw items 4 and 7 per block, averages and reorders to (6,7,4,6,3,4). Training standardization gives (0.967839, 2.028041, −1.089589, 0.942042, −0.971363, −0.728390) followed by six zero missing flags.
 2. **Share the student vector.** The first six of 32 coordinates of p are (0.860144, 0.322289, −0.699548, 0.165953, 0.861234, −0.024410). Both branches receive this same vector.
 3. **Follow a real edge.** The largest attention coefficient among 35 eligible neighbors goes to Complex Problem Solving, HAS_TRANSFERABLE_SKILL, IM 4/5 = 0.8. The first message coordinates are (1.028492, 0.332621, 0.432898, −0.275147, 0.267672, −0.194079). The full 32-coordinate dot product divided by √32 is 0.249709. Softmax across the 35 neighbors yields 0.068376, compared with uniform 1/35 ≈ 0.028571. Attention is a mixing coefficient and has no causal interpretation.
 4. **Aggregate and interact.** The first six context values are (0.376443, 0.330403, 0.740240, −0.209398, 0.271153, −0.086867). The first graph product is 0.860144 × 0.376443 ≈ 0.323795. The corresponding GMF product is −0.087350. The [aggregate trace](aggregate.json) includes the first six coordinates of both products.
@@ -433,7 +435,15 @@ The single private `private/scibs-joint-v1.safetensors` file (620,521 bytes, mod
 
 All 18 preset/checkpoint combinations ran. Comparing 864 scores with and without gradients enabled gave identical occupation orders and maximum absolute difference 5.96×10⁻⁷. The archived seed-42 spatial trace matched exactly during replay. These are numerical checks on fictional inputs.
 
-**Custodian-only recovery.** The original run environment used Python 3.12.16, Torch 2.10.0, PyG 2.8.1 and arm64 CPU. Use the [pinned environment and catalogue setup](../../../README.md#installation), original public embedding index and authorized private development object. The pinned aggregate is the reference, not a mutable configuration. Other numerical libraries may fail exact checks. Investigate mismatches instead of replacing hashes. Use only the appropriate command below. Neither runs the sweep.
+**Final review, inference only.** The main [ranking service](../../../backend/app/services/ranking/learned.py) loads the seed-42 ordinal or combined checkpoint on demand. It validates the generation and digest, recomputes attention per student and sorts all 48 expected ratings descending with code as tie-break. The API receives complete answers to original demonstration prompts. There are no personal records in the comparison below. With the matching public catalogue and cached MiniLM index, run
+
+```sh
+HF_HUB_OFFLINE=1 .venv/bin/python -m evaluation.verify_joint
+```
+
+This [check](../../../evaluation/verify_joint.py) reconstructs the five typed families and all panel tensors, verifies the numerical example and compares the API with the standalone predictor. The [verification record](../../verification.md) separates software agreement from predictive performance.
+
+**Historical recovery procedure, excluded from release verification.** Both `replay` and `verify` below fit models and require separate authorization. Do not run them for review. The original run environment used Python 3.12.16, Torch 2.10.0, PyG 2.8.1 and arm64 CPU. Use the [pinned environment and catalogue setup](../../../README.md#installation), original public embedding index and authorized private development object. The pinned aggregate is the reference, not a mutable configuration. Other numerical libraries may fail exact checks. Investigate mismatches instead of replacing hashes. Use only the appropriate command below. Neither runs the sweep.
 
 ```sh
 # Create once on a prepared machine only when the private bundle is absent.

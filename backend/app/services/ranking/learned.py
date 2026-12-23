@@ -54,6 +54,37 @@ def infer(answers, generation):
         raise ModelUnavailable from None
 
 
+@lru_cache(maxsize=2)
+def _joint_state(kind, seed):
+    from ml.joint.frozen import restore_state
+
+    return restore_state(kind, seed)
+
+
+def infer_joint(strategy, answers, generation):
+    """Shared seed for both variants. No independent scalar GCN weight exists."""
+    try:
+        from ml.joint import frozen
+
+        seed = 42
+        kind = strategy.removeprefix("joint_")
+        if generation != frozen.LOCK["catalogue_generation"]:
+            raise ModelUnavailable
+        # Revalidate the private artifact even when tensors are already cached.
+        frozen.read_bundle()
+        with _load_lock:
+            model, encoder, index = _joint_state(kind, seed)
+        codes = index["codes"]
+        if len(codes) != 48 or codes != sorted(set(codes)):
+            raise ModelUnavailable
+        x = frozen.encode_answers(answers, *encoder)
+        values = frozen.ratings(model, x).tolist()
+        rows = [{"code": code, strategy: score} for code, score in zip(codes, values, strict=True)]
+        return rows, dict(sha256=frozen.LOCK["sha256"], demo_seed=seed, gcn_weight=None)
+    except Exception:
+        raise ModelUnavailable from None
+
+
 def semantic_panel(profile, state, snapshot, codes):
     index = _graph_index(state.catalogue, snapshot.generation)
     embeddings = read_index(index.graph, state.embedding_path)
@@ -102,7 +133,10 @@ def compare(strategy, predictions, semantic, occupations):
 
 def learned_preview(payload, state):
     snapshot = state.catalogue.snapshot()
-    predictions, lock = infer(payload.answers, snapshot.generation)
+    if payload.strategy in ("joint_ordinal", "joint_combined"):
+        predictions, lock = infer_joint(payload.strategy, payload.answers, snapshot.generation)
+    else:
+        predictions, lock = infer(payload.answers, snapshot.generation)
     occupations = {s.occupation_id: s for s in snapshot.summaries}
     codes = {r["code"] for r in predictions}
     if not codes <= occupations.keys():

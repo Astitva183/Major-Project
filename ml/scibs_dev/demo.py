@@ -15,7 +15,8 @@ from ml.prepare_dataset import sha256
 from ml.scibs.data import read, write
 from ml.scibs.mapping import require
 from ml.scibs.models import expected, fit_encoder, inputs, linear, ridge, tensors, transform
-from ml.scibs_dev.data import DEVELOPMENT, ORDER, development, questionnaire
+from ml.scibs.scoring import score_answers
+from ml.scibs_dev.data import DEVELOPMENT, development, questionnaire
 from ml.scibs_dev.network import Config, Model, adjacency, objective, public_inputs, scorer
 
 LOCK = json.loads(Path(__file__).with_name("freeze.json").read_text())
@@ -26,15 +27,6 @@ def graph():
     g = load_graph()
     require(g.metadata == LOCK["graph"] and DEVELOPMENT == LOCK["development"])
     return g
-
-
-def score_answers(answers):
-    """Raw agreement goes from false to true. Convert to keyed item scores exactly once."""
-    items = torch.tensor(answers, dtype=torch.float32).reshape(1, 6, 10)
-    items[:, :, [3, 6]] = 8 - items[:, :, [3, 6]]
-    six = torch.empty(1, 6)
-    six[:, ORDER] = items.mean(2)
-    return six, items.flatten(1)
 
 
 def build(c, g, indices, means):

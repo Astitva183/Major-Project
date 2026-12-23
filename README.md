@@ -1,8 +1,14 @@
 # Career Compass
 
-[Supervisor walkthrough](docs/methodology/joint/supervisor.md) · [Frozen fictional inference](docs/methodology/joint/README.md#8-freeze-and-standalone-reproduction) · [Future independent evaluation](docs/methodology/joint/independent.md)
+## Proposed methodology · student-conditioned relation-aware GCN–GMF
 
-[Joint GCN–GMF study](docs/methodology/joint/README.md) · [Full development results](docs/methodology/joint/results.md)
+**Can occupational relationships improve the ranking of self-reported interests beyond learned job factors?** A shared student vector queries typed O*NET observations and interacts with learned occupation factors. Both products feed one ordinal head. The two frozen variants differ in training loss. The historical score blend selected GMF alone.
+
+[Start with the complete technical report](docs/methodology/joint/README.md) · [Eight-minute supervisor demonstration](docs/methodology/joint/supervisor.md) · [All comparisons](docs/methodology/joint/results.md) · [Future independent evaluation](docs/methodology/joint/independent.md)
+
+![Joint forward pass](docs/methodology/joint/joint.svg)
+
+The real graph led randomized endpoints by **0.00477 validation NDCG@10** under ordinal loss. The paired descriptive interval includes zero. The experiment leaves the incremental value of graph structure unresolved. Semantic graph remains the ordinary exploration default.
 
 **An explainable career exploration framework for undergraduate students**
 
@@ -23,7 +29,7 @@ Explore occupations from any discipline, inspect source evidence, compare skills
 | Ranking | Deterministic lexical and in-memory graph traversals, MiniLM semantic default and optional frozen SCIBS interest models |
 | Evidence | Local Chroma index and verified O*NET passages. Optional Gemini selection with citation checks |
 | Accounts | SQLite, Argon2id, session cookies, owner-scoped records, consent withdrawal and deletion |
-| Research | Shared predictor with separate loopback simulator, PyTorch, PyG, safetensors, ordinal prediction and numerical baselines |
+| Research | Joint inference in the API and historical models with a separate loopback simulator, PyTorch, PyG, safetensors, ordinal prediction and numerical baselines |
 | Graph lab | Optional Neo4j Community import and Cypher verification. The application uses the in-memory projection |
 
 See [architecture and data boundaries](docs/architecture.md), [database schema](docs/figures/schema.sql) and [project file index](docs/repository_tree.txt). The main implementation lives under `frontend/src`, `backend/app`, `scripts`, `ml` and `evaluation`.
@@ -127,11 +133,11 @@ On macOS without activation use `.venv/bin/python` in place of `python`. Keep th
 
 Use fictional walkthroughs only. In **Your profile** add interests such as writing and mathematics. Open the optional academic questionnaire and choose **Spatial thinker**, **Language enthusiast** or **Sports enthusiast**. Edit any response, validate the profile and explore. This original wording is experimental and has no psychometric validation.
 
-**Recommendation method** starts on semantic graph across 1,016 occupations. Lexical and graph matching remain available. Choose GCN, GMF or GCN–GMF fusion for estimated 1–5 interest within 48 provisional mappings. Validation selected 0% GCN and 100% GMF. Choose **Fusion + semantic graph** to average positions on shared matches only. The [ranking contract](docs/architecture.md#unified-career-exploration) explains coverage and missing inputs. No suitability probability is calculated.
+**Recommendation method** starts on semantic graph across 1,016 occupations. Lexical and graph matching remain available. Choose **Joint GCN–GMF · ordinal** or **Joint GCN–GMF · ordinal + ranking** for estimated 1–5 interest within 48 provisional mappings. Both learn one shared head. Conventional GCN and standalone GMF are comparators. Only legacy score fusion selected 0% GCN and 100% GMF. Choose **Legacy GMF + semantic graph · shared ranks** to average positions on shared matches only. The [ranking contract](docs/architecture.md#unified-career-exploration) explains coverage and missing inputs. No suitability probability is calculated.
 
 ![Combined view with a fictional profile](docs/figures/integration.png)
 
-The main API needs the authorized local `private/scibs-demo-v1.safetensors` and matching graph index for experimental choices. No participant files are required. Use a catalogue strategy when the bundle is absent. Inspect sources, compare skills and build a plan on the same career card. Saving a result with consent retains the prediction and match evidence. Questionnaire answers stay out of saved profiles and history.
+The main API checks the matching catalogue and authorized `private/scibs-joint-v1.safetensors` for joint inference. The historical strategies and simulator use `private/scibs-demo-v1.safetensors` and the matching graph index. Port 8011 is unnecessary for joint predictions. No participant files are required. Use a catalogue strategy when the bundle is absent. Inspect sources, compare skills and build a plan on the same career card. Saving a result with consent retains the prediction and match evidence. Questionnaire answers stay out of saved profiles and history.
 
 ## Research lab and datasets
 
@@ -141,8 +147,9 @@ The main API needs the authorized local `private/scibs-demo-v1.safetensors` and 
 |---|---|---|
 | O*NET 31.0 | 1,016 occupations, 10,050 graph entities and 251,592 observations | US occupational facts and exploration evidence. Local qualification requirements remain unverified |
 | [Original SCIBS comparison](evaluation/scibs_results.md) | 292 source records, 291 after duplicate handling, 48 provisional mappings, 44 held-out students | Ridge led original test NDCG@10 at 0.5830 |
-| [Development comparison](docs/scibs_dev/README.md) | 204 training and 43 validation students, 48 configurations, three seeds | GMF with 66 inputs led validation NDCG@10 at 0.6572. No new test comparison |
-| [Research simulator](docs/research_demo.md) | Fictional questionnaire scenarios, seed 42, six columns of predictions | Demonstrates local model behavior. The selected fusion equals GMF. No assessment or independent evaluation |
+| [Development comparison](docs/scibs_dev/README.md) | 204 training and 43 validation students, 48 configurations, three seeds | GMF with 66 predictors plus 66 missingness flags led validation NDCG@10 at 0.6572. No new test comparison |
+| [Joint study](docs/methodology/joint/results.md) | Same 204 training and 43 reused validation students, six composites, three seeds | Ordinal 0.64496 and combined 0.65055 mean NDCG@10. Optimized conventional GCN reached 0.65272 on these inputs |
+| [Historical research simulator](docs/research_demo.md) | Fictional questionnaire scenarios, seed 42, six columns of predictions | Demonstrates local model behavior. The selected fusion equals GMF. No assessment or independent evaluation |
 
 The [reuse decision](evaluation/acquisition.md) records owner-confirmed exploratory permission. SCIBS records and checkpoints are excluded. No new cohort was recruited. The [separate binary study](evaluation/study.md), [independent evaluation protocol](evaluation/protocol.md) and [résumé benchmark](evaluation/extraction.md) have their own approval and data requirements.
 
@@ -156,9 +163,11 @@ ruff check .
 ruff format --check .
 npm --prefix frontend run build
 HF_HUB_OFFLINE=1 python -m evaluation.verify --smoke
+# Prepared machine with public embedding index and authorized joint bundle only
+HF_HUB_OFFLINE=1 python -m evaluation.verify_joint
 ```
 
-For browser checks stop running servers and follow [Chrome setup](docs/professor_demo.md#rehearse-before-presenting). Run `bash frontend/tests/local.sh` or, on the prepared research Mac, `RESEARCH_DEMO=1 bash frontend/tests/local.sh`. The separate [live browser check](docs/gemini.md#repeat-the-live-browser-regression) requires explicit authorization and does not run by default.
+For browser checks stop running servers and follow [Chrome setup](docs/professor_demo.md#rehearse-before-presenting). Run `bash frontend/tests/local.sh` or, on the prepared research Mac, `JOINT_DEMO=1 RESEARCH_DEMO=1 bash frontend/tests/local.sh`. The separate [live browser check](docs/gemini.md#repeat-the-live-browser-regression) requires explicit authorization and does not run by default.
 
 | Symptom | Action |
 |---|---|

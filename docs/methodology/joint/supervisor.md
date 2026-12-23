@@ -21,7 +21,12 @@ Open [Section 2.1](README.md#21-trace-a-neo4j-relationship-into-a-tensor). If th
 .venv/bin/python -m ml.joint.frozen trace --profile spatial --objective ordinal --seed 42
 ```
 
-Follow the [recorded trace](spatial.json) from the 12 inputs to the 32-dimensional query. Point out `projection_first`, `typed_first`, `message_first` and `normalizer`. Show how 0.249709 becomes attention 0.068376. Show the two 32-dimensional products and eight groups of weighted head terms. Sum the four threshold probabilities and add one to recover 2.944436 for Mathematicians, fifth on the fictional panel.
+Use the [recorded trace](spatial.json) and [worked arithmetic](README.md#6-fictional-numerical-walkthrough) together. Values below are rounded.
+
+1. Spatial thinker has keyed block levels (4,3,4,6,7,6). Reverse prompts 4 and 7 once per raw block. Reorder the means to (6,7,4,6,3,4). Standardize with training statistics to (0.967839, 2.028041, −1.089589, 0.942042, −0.971363, −0.728390) and append six zeros. The shared 12→32 projection starts at 0.860144.
+2. For row 6464, projection coordinate zero is 0.474198. Add the relation to reach 0.815115 and the scaled value to reach 1.028492. Across 32 coordinates the scaled dot product is 0.249709. The masked attention weight is exp(0.249709)/18.773457 = 0.068376.
+3. Sum 35 weighted messages. The graph product starts with 0.860144 × 0.376443 ≈ 0.323795 and the free factor product starts with −0.087350. Concatenate both 32-vectors. The head gives 0.003347 + 1.862335 − 1.934669 = −0.068987.
+4. Subtract the four centered thresholds and apply sigmoid. Expected interest is 1 + 0.788257 + 0.592511 + 0.372868 + 0.190800 = **2.944436**. Mathematicians ranks fifth of 48. Nuclear Engineers leads at 3.192215. There is no corresponding observed student label.
 
 ## 4:15–5:30 · Demonstrate learning
 
@@ -33,10 +38,9 @@ Show the [conditional loss table](README.md#62-numerical-loss-and-backward-pass)
 
 ```sh
 .venv/bin/python -m ml.joint.frozen predict --profile spatial --objective combined --seed 42
-.venv/bin/python -m ml.joint.frozen predict --profile language --objective combined --seed 42
 ```
 
-First change training objective with the same profile and seed. Then change the fictional profile with the checkpoint held fixed. Neither comparison is an accuracy measurement.
+Keep the student and seed fixed. This second checkpoint used equal ordinal and pairwise loss weights. In Career exploration the same Spatial thinker preset and the two Joint GCN–GMF methods reproduce these orders. Legacy score fusion returns GMF alone. This comparison demonstrates execution only.
 
 ## 6:15–8:00 · Interpret the controls
 

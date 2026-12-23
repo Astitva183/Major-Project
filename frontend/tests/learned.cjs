@@ -1,4 +1,18 @@
 // Local disposable account, fictional presets and two independently running inference paths.
+const { execFileSync } = require("node:child_process");
+const joint = process.env.JOINT_DEMO === "1";
+const jointMethods = joint ? ["joint_ordinal", "joint_combined"] : [];
+function reference(strategy, preset) {
+  const profile = preset.split(" ")[0].toLowerCase();
+  const output = execFileSync(".venv/bin/python", [
+    "-m", "ml.joint.frozen", "predict", "--objective", strategy.slice(6),
+    "--profile", profile, "--seed", "42", "--top", "48",
+  ], { encoding: "utf8" });
+  return output.trim().split("\n").slice(1).map((line) => {
+    const [,code, score] = line.trim().split(/\s+/);
+    return { code, [strategy]: Number(score) };
+  });
+}
 const { chromium } = require("playwright-core");
 const { randomUUID } = require("node:crypto");
 const assert = require("node:assert/strict");
@@ -74,6 +88,7 @@ async function main() {
     await page.getByText(/Complete all 60/).waitFor();
     await button("Use full-catalogue semantic matching").click();
     assert.equal(await picker.inputValue(), "semantic_graph");
+    let jointMax = 0, jointCount = 0;
     let max = 0,
       total = 0;
     for (const preset of [
@@ -87,7 +102,7 @@ async function main() {
       await layout();
       await submit();
       let expected, gmf;
-      for (const strategy of ["gcn", "gmf", "fusion", "combined"]) {
+      for (const strategy of ["gcn", "gmf", "fusion", "combined", ...jointMethods]) {
         const result = page.waitForResponse(
           (r) =>
             r.url().endsWith("/recommendations/learned") &&
@@ -107,7 +122,7 @@ async function main() {
           expected = new Map((await ref.json()).map((r) => [r.code, r]));
         }
         const {
-          suggestions: rows,
+          suggestions: rows, gcn_weight, seed,
           catalogue_size,
           panel_size,
         } = await res.json();
@@ -131,12 +146,21 @@ async function main() {
           );
         } else {
           assert.equal(rows.length, 48);
-          const ordered = [...expected.values()].sort(
+          const jointModel = strategy.startsWith("joint_");
+          assert.equal(seed, 42);
+          assert.equal(gcn_weight, jointModel ? null : 0);
+          const ordered = jointModel ? reference(strategy, preset) : [...expected.values()].sort(
             (a, b) => b[strategy] - a[strategy] || a.code.localeCompare(b.code),
           );
+          assert.equal(ordered.length, 48);
           rows.forEach((r, i) => {
             assert.equal(r.occupation.occupation_id, ordered[i].code);
-            max = Math.max(max, Math.abs(r.rating - ordered[i][strategy]));
+            const diff = Math.abs(r.rating - ordered[i][strategy]);
+            if (jointModel) {
+              jointMax = Math.max(jointMax, diff);
+              jointCount++;
+            }
+            max = Math.max(max, diff);
             total++;
           });
           if (strategy === "gmf") gmf = rows;
@@ -191,6 +215,10 @@ async function main() {
       max,
     );
     assert(max < 1e-6);
+    if (joint) {
+      assert.equal(jointCount, 288);
+      console.log("Joint vs 6-decimal CLI", jointCount, "max absolute difference", jointMax);
+    }
     const history = page.waitForResponse(
       (r) =>
         r.url().endsWith("/account/dashboard") &&
@@ -201,7 +229,7 @@ async function main() {
     assert(!JSON.stringify(data).includes('"answers"'));
     assert.equal(
       data.items.filter((i) => i.kind === "recommendation").length,
-      4,
+      4 + jointMethods.length,
     );
     await page
       .getByText("Experimental prediction details", { exact: true })

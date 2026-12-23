@@ -1,3 +1,4 @@
+import { methods, type Learned } from "../api/learned";
 import { SourceNote } from "../components/SourceNote";
 import { useContext, useState, useEffect, type FormEvent } from "react";
 import {
@@ -191,7 +192,7 @@ function SavedCard({ item, update }: { item: SavedItem; update: Update }) {
         <>
           <p>
             Position {item.payload.rank} in your{" "}
-            {item.strategy.replace("_", " ")} preview
+            {methods[item.strategy as Learned] ?? item.strategy.replace("_", " ")} preview
           </p>
           <details>
             <summary>

@@ -1,5 +1,7 @@
 # Milestone: GCN, GMF and weighted fusion (offline research)
 
+This guide covers the earlier application and historical models. Use the [final joint methodology](methodology/joint/README.md) and [supervisor demonstration](methodology/joint/supervisor.md) for academic review.
+
 ## Development-only SCIBS variants
 
 The [architecture study and reproduction instructions](scibs_dev/README.md) cover the separate `ml.scibs_dev` runner, controlled graph ablations, questionnaire scoring and inference caching. The [research simulator](research_demo.md) and [student interface](architecture.md#unified-career-exploration) load the same private demonstration bundle in separate processes. The student interface exposes experimental GCN, GMF and fusion orders plus a shared-panel rank comparison. The sweep has no test evaluation path. Keep the original experiment at `70be67d` frozen.

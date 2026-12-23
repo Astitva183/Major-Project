@@ -39,9 +39,9 @@ The [release check](verification.md) recorded provider errors after a previous s
 ## Request and privacy
 
 `POST /recommendations/explain` accepts the validated `profile`, one
-`occupation_id`, `strategy` (lexical, graph, semantic_graph, gcn, gmf, fusion or combined), `generation`
+`occupation_id`, `strategy` (lexical, graph, semantic_graph, gcn, gmf, fusion, combined, joint_ordinal or joint_combined), `generation`
 (copy the preview's generation or the graph's graph_generation), and strict
-boolean `adult_consent`. The four experimental strategies also require `answers` for local recomputation. True attests to age 18+ and informed permission for
+boolean `adult_consent`. The six experimental strategies also require `answers` for local recomputation. True attests to age 18+ and informed permission for
 one external request. This is self-attestation. No stored consent record,
 profile, prompt or explanation. Responses are marked no-store.
 

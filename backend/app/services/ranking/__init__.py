@@ -1,1 +1,1 @@
-"""Planned scoring strategies, independent of LLM explanation generation."""
+"""Ranking strategies independent of explanation generation."""

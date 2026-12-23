@@ -1,14 +1,28 @@
 # Application architecture
 
+## Proposed research architecture
+
+![Joint message and factor paths](methodology/joint/joint.svg)
+
+The [technical report](methodology/joint/README.md) specifies the graph projection, training and numerical operations. During inference the API loads frozen tensors locally. It never queries student records, trains models or sends questionnaire answers to a provider for ranking.
+
+| Request strategy | Frozen computation at seed 42 |
+|---|---|
+| `joint_ordinal` | Joint typed attention and GMF, single ordinal head, epoch 45 |
+| `joint_combined` | Same architecture, equal ordinal and ranking **training loss**, epoch 61 |
+| `gcn` and `gmf` | Historical optimized conventional GCN and independently trained GMF |
+| `fusion` | Legacy score interpolation at its GMF-only endpoint |
+| `combined` | Mean rank of legacy fusion and semantic evidence on their intersection |
+
 ## Unified career exploration
 
 [Process diagram](figures/01-stack.svg) · [Student workflow](figures/02-journey.svg) · [Explanation sequence](figures/03-evidence.svg) · [Domain classes](figures/04-classes.svg)
 
-The default semantic graph, graph and lexical methods use the regular student profile. Experimental choices call `POST /recommendations/learned` on port 8000 with `profile`, `answers` and `strategy` (gcn, gmf, fusion or combined). The optional onboarding section shares [scoring and fictional presets](research_demo.md) with the lab. Skipping it leaves catalogue methods available. Only the academic inputs drive the frozen estimates. Profile interests and preparation drive the separate semantic comparison.
+The default semantic graph, graph and lexical methods use the regular student profile. Experimental choices call `POST /recommendations/learned` on port 8000 with `profile`, `answers` and `strategy` (see table). The optional onboarding section shares [scoring and fictional presets](research_demo.md) with the lab. Skipping it leaves catalogue methods available. Only the academic inputs drive the frozen estimates. Profile interests and preparation drive the separate semantic comparison.
 
-The API requires 60 integers in 1–7. Missing or invalid input returns 422. On demand it checks the private bundle digest and catalogue generation, loads the locked seed-42 predictor and verifies its graph and vectors. Each process caches fixed models and occupation representations. Each request checks the checkpoint digest, panel membership, 48 distinct codes, finite bounded predictions and equality of fusion and GMF. Incompatible artifacts return 503. The UI offers a change of method and never replaces a model score with a fallback score. Port 8011 serves the independent lab interface only.
+The API requires 60 integers in 1–7. Missing or invalid input returns 422. On demand it checks the private bundle digest and catalogue generation, loads the locked seed-42 predictor and verifies its graph and vectors. The joint checkpoint includes graph tensors and frozen training statistics. Each process caches fixed states. Student-conditioned contexts and attention are recomputed from each request. Each request checks the checkpoint digest, panel membership, 48 distinct codes, finite bounded predictions and, for the historical bundle, equality of fusion and GMF. Joint models expose a null scalar fusion coefficient. Incompatible artifacts return 503. The UI offers a change of method and never replaces a model score with a fallback score. Port 8011 serves the independent lab interface only.
 
-Pure rankings use descending unrounded predicted interest with occupation code as tie-break. The semantic comparison uses full-catalogue specificity filtering, then restricts to supported codes before display limits and specialization grouping. Unmatched entries carry no semantic rank. A missing local text encoder can disable semantic comparisons while the frozen graph vectors remain usable. Combined requires semantic matching. It reranks the intersection in both orders and sorts by ascending mean position then code. An empty intersection yields no combined suggestions.
+Pure rankings use descending unrounded predicted interest with occupation code as tie-break. The semantic comparison uses full-catalogue specificity filtering, then restricts to supported codes before display limits and specialization grouping. Unmatched entries carry no semantic rank. A missing local text encoder can disable semantic comparisons while the frozen graph vectors remain usable. Only `combined` requires semantic matching. It reranks the intersection in both orders and sorts by ascending mean position then code. An empty intersection yields no combined suggestions.
 
 The response identifies method, seed, checkpoint digest, generation, panel and catalogue sizes, fusion coefficient, attribution and experimental status. Occupation IDs connect to existing details, skill comparison, plan, resources, bookmarks and progress. The server recomputes the selected result on explicit history saves and explanation requests. Only the latter can invoke Gemini after consent. [Storage boundaries](accounts.md) and [provider contract](gemini.md) apply.
 
@@ -31,7 +45,7 @@ flowchart LR
   Base --> View
 ```
 
-The lab is lazy-loaded at `#research`. Its separate inference process loads its own copy of the same frozen models used by the main API. It has no connection to the account database, résumé parser, production recommendation API, Gemini or private study rows. The [freeze and demonstration guide](research_demo.md) documents the offline replay boundary and the limits of the questionnaire.
+The lab is lazy-loaded at `#research`. Its separate inference process loads its own copy of the historical frozen models used by the main API. Joint ranking runs exclusively in the main API and standalone research code. It has no connection to the account database, résumé parser, production recommendation API, Gemini or private study rows. The [freeze and demonstration guide](research_demo.md) documents the offline replay boundary and the limits of the questionnaire.
 
 ## Student journey and trust boundaries
 

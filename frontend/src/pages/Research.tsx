@@ -283,7 +283,8 @@ export default function Research() {
       <p className="lab-intro">
         Experimental interest predictions for 48 provisionally mapped
         occupations. These scores do not measure career suitability or recommend
-        employment. Your guidance profile stays separate.
+        employment. This lab shows the earlier models and score fusion.
+        For joint GCN–GMF, use Career exploration. Your guidance profile stays separate.
       </p>
       <div className="lab-actions" role="group" aria-label="Research views">
         {["Results dashboard", "Model walkthrough", "Try a simulation"].map(

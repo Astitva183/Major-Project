@@ -107,7 +107,15 @@ def explain_recommendation(payload: ExplanationRequest, request: Request):
         return explain(payload, request.app.state)
     except CatalogueUnavailable as exc:
         raise unavailable(exc) from exc
-    except (EvidenceUnavailable, EmbeddingsUnavailable, ModelUnavailable):
+    except ModelUnavailable:
+        raise HTTPException(
+            503,
+            detail={
+                "code": "model_unavailable",
+                "message": "Frozen model unavailable. Choose semantic graph or lexical matching.",
+            },
+        ) from None
+    except (EvidenceUnavailable, EmbeddingsUnavailable):
         raise HTTPException(
             503,
             detail={

@@ -1,14 +1,20 @@
 # Implementation status
 
-## Frozen joint research models
+## Academic 1.0.0 · technical freeze
 
-[Consolidated methodology](methodology/joint/README.md) and [supervisor walkthrough](methodology/joint/supervisor.md) cover six fixed replays, private storage, standalone fictional inference and numerical derivatives. The application still uses its previous models. The [future evaluation design](methodology/joint/independent.md) proposes a 0.020 absolute NDCG@10 threshold and objective-matched controls. Independent data and approvals remain outstanding.
+The [proposed student-conditioned relation-aware GCN–GMF](methodology/joint/README.md) now runs in the main experimental API with both existing seed-42 checkpoints. The [supervisor demonstration](methodology/joint/supervisor.md) follows one public observation and a fictional student through the joint computation. Semantic graph remains the ordinary default. Historical score fusion still equals GMF. The study supports a working implementation and leaves graph superiority unresolved.
 
-## Joint relational experiment
+[Final checks](verification.md) and [submission boundaries](release.md) supersede the dated milestones below. No additional fitting, raw respondent access or test evaluation formed part of this integration.
+
+## Historical checkpoint consolidation
+
+[Consolidated methodology](methodology/joint/README.md) and [supervisor walkthrough](methodology/joint/supervisor.md) cover six fixed replays, private storage, standalone fictional inference and numerical derivatives. At that stage the application still used the historical models. The [future evaluation design](methodology/joint/independent.md) proposes a 0.020 absolute NDCG@10 threshold and objective-matched controls. Independent data and approvals remain outstanding.
+
+## Historical joint relational experiment
 
 The [development report](methodology/joint/README.md) documents a separately trained joint model, matched controls and measured comparisons. All 39 fits used the pinned 204/43 development split. Correct graph endpoints led randomized endpoints by 0.00477 validation NDCG@10 with a paired interval crossing zero. The combined-loss joint variant trailed the optimized GCN at K=10. No original test access, model promotion or application changes.
 
-## Integrated experimental rankings
+## Earlier integrated experimental rankings
 
 [Start locally](../README.md#start-and-stop) and use [career exploration](architecture.md#unified-career-exploration) for default semantic matching, lexical or graph search, optional frozen GCN, GMF and fusion, and the shared-panel comparison. The original demonstration questionnaire is optional. Fictional walkthroughs can continue into occupational evidence, bookmarks, history, comparisons, learning plans and progress. The Research lab remains available for controls and archive inspection.
 
@@ -16,7 +22,7 @@ The [development report](methodology/joint/README.md) documents a separately tra
 
 ## Historical academic release candidate
 
-Use the [one-command launcher](../README.md#start-and-stop), [submission guide](release.md), [technical chapters](dissertation.md), [figures](figures/README.md) and [viva script](viva.md). The optional live Gemini release check remains unresolved. Earlier successful Gemini and Neo4j checks are historical observations. The supervised local demonstration remains available offline. No new data collection or model selection occurred.
+Use the [one-command launcher](../README.md#start-and-stop), [submission guide](release.md), [technical chapters](dissertation.md), [figures](figures/README.md) and [viva script](viva.md). The optional live Gemini release check was unresolved at candidate time. Earlier successful Gemini and Neo4j checks are historical observations. The supervised local demonstration remains available offline. No new data collection or model selection occurred.
 
 ## Historical milestone records
 

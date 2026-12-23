@@ -1,5 +1,7 @@
 # Research interpretation and proposed experiment
 
+Historical study design and conventional comparators. The [final report](joint/README.md) supersedes the proposal and documents the implemented joint architecture.
+
 **Subsequent development study.** The [joint GCN–GMF experiment](joint/README.md) implements the one-hop proposal and reports all 39 exploratory fits. The original audit below describes the unchanged application.
 
 [Implementation audit](README.md) · [Fictional numerical walkthrough](trace.md) · [Development runs](../scibs_dev/parameters.csv) · [Archived test report](../../evaluation/scibs_results.md)

@@ -1,4 +1,4 @@
-# An explainable career recommendation framework using knowledge graphs, retrieval and language models
+# Student-conditioned relation-aware GCN–GMF for occupational interest prediction
 
 [Consolidated methodology, archived results and frozen numerical example](methodology/joint/README.md) · [Prospective evaluation protocol](methodology/joint/independent.md)
 
@@ -6,7 +6,7 @@
 
 ## Abstract
 
-Career Compass lets students explore occupations, inspect the evidence behind a suggestion and choose learning objectives without supplying an employment history. Three deterministic ranking strategies operate on public occupational facts. An optional language model selects attributable explanations after ranking. The application also exposes frozen predictors as optional experimental rankings. A separate experiment examined whether academic self-concepts predict self-reported occupation interest. On the original exploratory split, ridge regression achieved the highest mean NDCG@10 (0.5830, 44 held-out respondents). In subsequent development work, generalized matrix factorization using item responses and composites reached 0.6572 on 43 validation respondents. The populations, selection rules and predictors differ. The second estimate cannot establish an improvement on unseen students. A matched ablation left the incremental contribution of graph messages unresolved.
+We investigate whether typed occupational relationships add ranking value beyond learned job factors. Our proposed model shares a student projection between a graph attention layer and a factor interaction, then trains one ordinal head. On 43 reused validation students its ordinal variant led degree-preserving rewiring by 0.00477 NDCG@10. The paired descriptive interval included zero. Career Compass lets students explore occupations, inspect the evidence behind a suggestion and choose learning objectives without supplying an employment history. Three deterministic ranking strategies operate on public occupational facts. An optional language model selects attributable explanations after ranking. The application also exposes frozen predictors as optional experimental rankings. A separate experiment examined whether academic self-concepts predict self-reported occupation interest. On the original exploratory split, ridge regression achieved the highest mean NDCG@10 (0.5830, 44 held-out respondents). In subsequent development work, generalized matrix factorization using item responses and composites reached 0.6572 on 43 validation respondents. The populations, selection rules and predictors differ. The second estimate cannot establish an improvement on unseen students. A matched ablation left the incremental contribution of graph messages unresolved.
 
 ## 1. Problem and objectives
 
@@ -29,13 +29,29 @@ These approaches address different tasks. A citation can establish that an occup
 
 ## 3. Data and ethical boundaries
 
-The [O*NET 31.0 import](occupation_import.md) verifies the source checksum, validates nine tables and records versioned provenance. The full graph has 10,050 entities and 251,592 relationships. Its 1,016 occupations belong to a US taxonomy. The research projection contains 1,142 nodes and 39,540 undirected edges after excluding software and collapsing repeated endpoints. It contains no student nodes.
+The [O*NET 31.0 import](occupation_import.md) verifies the source checksum, validates nine tables and records versioned provenance. The full graph has 10,050 entities and 251,592 relationships. Its 1,016 occupations belong to a US taxonomy. The historical conventional GCN projection contains 1,142 nodes and 39,540 undirected edges after excluding software and collapsing repeated endpoints. It contains no student nodes.
 
 The [SCIBS release audit](../evaluation/scibs_results.md) found 292 unique IDs and 23,876 observed ratings out of 23,944 possible ratings on 82 jobs. There were five missing composite values. The lowest rating accounted for 13,549 responses. This concentration makes prediction of occupation averages an important control. Forty-eight unique provisional occupation mappings were retained. Exclusions may change the difficulty of the task.
 
 One repeated modeled vector was collapsed before student-level splitting. This prevents identical modeled examples crossing partitions but could merge distinct people. Seeded ID ordering assigned 204 training, 43 validation and 44 test representatives. There were 9,763, 2,056 and 2,109 observed ratings respectively in the retained panel. The original study used the owner's [exploratory authorization confirmation](../evaluation/acquisition.md). Independent mapping review and formal documentary verification remain outstanding. Dashboard feedback, profiles, uploaded documents and fictional simulations supplied no training labels.
 
 ## 4. Proposed system and implementation
+
+### Proposed joint representation model
+
+![Proposed model](methodology/joint/joint.svg)
+
+The [implementation](../ml/joint/model.py) projects each standardized six-domain vector with six missingness flags to $p=W_s x+b_s$ of width 32. From 251,592 public observations we retain 39,540 non-software edges in five families. The 48-job intersection selects 2,082 edges. For each job j and real incident edge e, take the frozen 384-dimensional concept vector $E_e$, learned relation vector $t_{r_e}$ and value $v_e$ (interest divided by 7 or importance divided by 5). Compute
+
+$$m_e=UE_e+t_{r_e}+v_e a,\quad \alpha_{je}=\frac{\exp(p^\top m_e/\sqrt{32})}{\sum_{d\in N(j)}\exp(p^\top m_d/\sqrt{32})},\quad h_j=\sum_{e\in N(j)}\alpha_{je}m_e.$$
+
+The message array is 48 × 66 × 32. Mask padding before softmax. For learned job factor $q_j$, the scalar score is
+
+$$s_j=w^\top [p\odot h_j\,\Vert\,p\odot q_j]+b+b_j.$$
+
+A single 64-input head learns both blocks. Center the cumulative sums of three softplus gaps with an initial zero to obtain four ordered thresholds. Decode the cumulative probabilities as in Section 4.3 below. Use either observed ordinal loss alone or the equal-weight average of ordinal and strict-pair ranking losses. Gradient paths through the product and attention meet the GMF gradient at the student projection. The semantic projector, relation vectors, value scale and job factors learn together. Source observations and MiniLM vectors stay fixed. The model contains 14,548 trainable scalars. The [technical report](methodology/joint/README.md) gives the full derivation, controlled interventions, backpropagation and worked example.
+
+### Application context
 
 ![Application processes and trust boundaries](figures/01-stack.svg)
 
@@ -57,7 +73,7 @@ Graph matching replaces the lexical contribution with the strongest eligible pat
 
 A consented request triggers fresh ranking and membership checks. The server retrieves local evidence for the occupation and intersects source references with positively contributing facts. It sends at most twelve supported matches to Gemini. Each selected reason must match its reference, category and exact quotation. The server rejects an inconsistent selection, constructs the final text locally and keeps the original ranking available on failure. A supported extract may still be irrelevant to a student's intent. Independent human judgments are required to evaluate usefulness and clarity.
 
-### 4.3 Numerical predictors and ordinal models
+### 4.3 Historical comparators and common ordinal formulation
 
 Let $x_u$ contain academic predictors and $y_{uj}\in\{1,2,3,4,5\}$ an observed rating. Standardize each input with training mean and population standard deviation, replacing missing standardized values with zero and appending missingness flags. The original six composites yield 12 inputs. The combined representation yields 132 from 60 keyed items plus six means. Training-only checks matched all 1,219 observed composites. The source already reverses negative items. The demonstration instead collects raw agreement and keys positions 4 and 7 once via $8-a$. Its newly authored prompts have no psychometric equivalence claim.
 
@@ -79,13 +95,13 @@ Ordinal loss averages binary cross-entropy for the four exceedance events over o
 
 $$L_{pair}=|T|^{-1}\sum_{(u,j,l)\in T}\log(1+\exp(s_{ul}-s_{uj})).$$
 
-The selected centered GCN uses equal ordinal and pairwise loss weights. Selected GMF uses ordinal loss. Fusion interpolates corresponding logits or expected ratings with GCN coefficient $\alpha$ and GMF coefficient $1-\alpha$. At $\alpha=0$ fusion is exactly GMF.
+The selected centered GCN uses equal ordinal and pairwise loss weights. Selected GMF uses ordinal loss. Legacy score fusion interpolates corresponding logits or expected ratings with GCN coefficient $\alpha$ and GMF coefficient $1-\alpha$. At $\alpha=0$ fusion is exactly GMF.
 
 ### 4.4 Coverage-aware comparison in the student application
 
-The [integrated implementation](architecture.md#unified-career-exploration) separates the academic response vector from the ordinary student profile. Ten responses per domain yield one mean after reversing positions 4 and 7 by subtracting the response from eight. GCN uses six standardized means and six missing indicators. GMF uses the means and 60 keyed responses with corresponding indicators, giving 132 inputs. Frozen training statistics transform the demonstration responses. The new wording has no established measurement equivalence to SCIBS.
+The [integrated implementation](architecture.md#unified-career-exploration) separates the academic response vector from the ordinary student profile. Ten responses per domain yield one mean after reversing positions 4 and 7 by subtracting the response from eight. The conventional GCN and both joint variants use six standardized means and six missing indicators. GMF uses the means and 60 keyed responses with corresponding indicators, giving 132 inputs. Frozen training statistics transform the demonstration responses. The new wording has no established measurement equivalence to SCIBS.
 
-Let P contain the 48 provisionally mapped codes and S contain occupations with eligible semantic matches. The neural scores exist only on P. With validation-selected GCN weight zero, the fused prediction equals GMF. For the optional [comparison view](figures/integration.png), restrict each ordering to C = P ∩ S. For each occupation i in C compute
+Let P contain the 48 provisionally mapped codes and S contain occupations with eligible semantic matches. The neural scores exist only on P. In legacy score fusion only, validation-selected GCN weight zero gives the GMF prediction. For the optional [comparison view](figures/integration.png), restrict each ordering to C = P ∩ S. For each occupation i in C compute
 
 $$B(i) = (r_{fusion,C}(i) + r_{semantic,C}(i))/2.$$
 
@@ -128,7 +144,7 @@ For 43 preprocessed validation rows on Apple Silicon, caching reduced median ful
 
 ### Demonstration and system validation
 
-The main API and simulator agreed exactly on 432 predicted values across three fictional presets, 48 occupations and three model outputs. They share predictor code, so this checks integration consistency only. The simulator uses seed 42 with original fictional scenarios. Its predictions have no observed outcome and therefore no measured accuracy. The [verification record](verification.md) reports execution checks, including failures. Passing a browser or citation consistency check cannot substitute for independent relevance annotation.
+The main API matched all 288 full-precision standalone joint predictions for three fictional presets across both seed-42 checkpoints. For historical methods the main API and simulator agreed exactly on 432 predicted values across three fictional presets, 48 occupations and three model outputs. They share predictor code, so this checks integration consistency only. The simulator uses seed 42 with original fictional scenarios. Its predictions have no observed outcome and therefore no measured accuracy. The [verification record](verification.md) reports execution checks, including failures. Passing a browser or citation consistency check cannot substitute for independent relevance annotation.
 
 ### Joint relational model on reused development data
 

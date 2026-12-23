@@ -82,9 +82,11 @@ export function LearnedResults({
               panel · {data.catalogue_size.toLocaleString("en-US")} in O*NET
             </strong>
             <p>
-              {strategy === "gcn"
-                ? "GCN uses six domain means and the frozen occupational graph."
-                : "GMF uses the 60 keyed answers and six domain means."}{" "}
+              {strategy.startsWith("joint_")
+                ? "The proposed model uses six domain means to weight graph neighbors. It joins the graph and GMF interactions before a single prediction head."
+                : strategy === "gcn"
+                  ? "Conventional GCN uses six domain means and fixed graph representations."
+                  : "Standalone GMF uses the 60 keyed answers and six domain means."}{" "}
               {(strategy === "fusion" || combined) &&
                 "Validation chose 0% GCN and 100% GMF. Fusion therefore gives the same predictions as GMF."}
             </p>

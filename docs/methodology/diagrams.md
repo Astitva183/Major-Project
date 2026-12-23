@@ -1,5 +1,7 @@
 # Methodology figures
 
+Historical study design and conventional comparators. The [final report](joint/README.md) supersedes the proposal and documents the implemented joint architecture.
+
 **Subsequent development study.** The [joint GCN–GMF experiment](joint/README.md) implements the one-hop proposal and reports all 39 exploratory fits. The original audit below describes the unchanged application.
 
 These editable Mermaid sources accompany the [audit](README.md). Each title opens a standalone SVG. Solid paths describe inputs or operations. Dotted paths identify comparisons, optional exports or sealed data. Figure 5 is a proposal only.
