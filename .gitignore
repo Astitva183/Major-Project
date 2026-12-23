@@ -32,6 +32,7 @@ data/raw/*
 data/processed/*
 data/evidence/*
 data/resources/*
+!data/resources/reviewed.json
 data/demo/*
 !data/**/README.md
 !data/**/.gitkeep

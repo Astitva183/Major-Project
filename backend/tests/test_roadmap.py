@@ -1,0 +1,235 @@
+"""Offline policy checks. Mutated metadata exists only in isolated test objects."""
+
+from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
+from unittest.mock import MagicMock
+
+import pytest
+from pydantic import ValidationError
+
+from backend.app.schemas.learning import Preferences, Resource
+from backend.app.services import resource_matcher as matcher
+from backend.tests import test_careers
+from scripts import import_resources
+
+records = test_careers.records
+client = test_careers.client
+URL = "/careers/11-0000.00/roadmap"
+SKILL = "2.A.1.a"
+NOW = datetime(2026, 12, 23, 12, tzinfo=UTC)
+
+
+@pytest.fixture
+def rows():
+    items = matcher.RESOURCES.validate_json(matcher.REVIEWED.read_bytes())
+    return {r.id: r.model_copy(update={"reviewed_at": NOW, "verified_at": NOW}) for r in items}
+
+
+@pytest.fixture
+def local(rows, monkeypatch, tmp_path):
+    path = tmp_path / "active.json"
+    monkeypatch.setattr(matcher, "LOCAL", path)
+    monkeypatch.setattr(matcher, "utc_now", lambda: NOW)
+    item = rows["engl101"].model_copy(update={"skill_ids": [SKILL]})
+    path.write_bytes(matcher.RESOURCES.dump_json([item]))
+    return path
+
+
+def profile(possession):
+    return {"profile": {"skills": [{"name": "Fixture essential skill", "possession": possession}]}}
+
+
+@pytest.mark.parametrize(
+    "body", [{}, profile("unknown"), profile("has_skill"), {"objective_ids": []}]
+)
+def test_no_implicit_objective(client, body):
+    response = client.post(URL, json=body)
+    assert response.headers["cache-control"] == "no-store"
+    data = response.json()
+    assert data["status"] == "insufficient_information"
+    assert not data["steps"] and not data["persisted"] and data["total_hours"] is None
+
+
+def test_personal_goal_preserves_unknown(client, local):
+    data = client.post(URL, json={"objective_ids": [SKILL]}).json()
+    (objective,) = data["objectives"]
+    assert objective["basis"] == "student_choice"
+    assert objective["skill"]["status"] == "unknown"
+    assert objective["skill"]["evidence"]["source_row"] == 2
+    assert data["steps"][0]["resource"]["verified_at"]
+    assert data["timing"] == "unknown" and data["steps"][0]["end_week"] is None
+
+
+@pytest.mark.parametrize("weeks,expect", [(4, "within_target"), (3, "over_target")])
+def test_reported_priorities(client, local, weeks, expect):
+    body = profile("does_not_have_skill") | {
+        "preferences": {"weekly_hours": 11, "target_weeks": weeks, "budget_inr": 0}
+    }
+    data = client.post(URL, json=body).json()
+    assert data == client.post(URL, json=body).json()
+    assert data["status"] == "ready" and data["timing"] == expect
+    assert data["objectives"][0]["basis"] == "reported_need"
+    assert data["total_hours"] == 40 and data["total_cost_inr"] == 0
+    assert data["steps"][0]["end_week"] == 4
+    assert client.post(URL, json=body | {"objective_ids": []}).json()["steps"] == []
+
+
+def test_unavailable_and_no_observations(client, local, records):
+    local.write_text("broken")
+    data = client.post(URL, json=profile("does_not_have_skill")).json()
+    assert data["status"] == "unavailable" and not data["steps"]
+    url = f"/careers/{records[1]['occupation_id']}/roadmap"
+    assert client.post(url, json={}).json()["status"] == "insufficient_evidence"
+
+
+@pytest.mark.parametrize(
+    "prefs",
+    [
+        {"weekly_hours": 0},
+        {"weekly_hours": True},
+        {"weekly_hours": 169},
+        {"target_weeks": -1},
+        {"target_weeks": 1.5},
+        {"budget_inr": -1},
+        {"budget_inr": "0"},
+        {"preferred_types": ["fake"]},
+        {"profile": "hidden"},
+    ],
+)
+def test_invalid_preferences(client, prefs):
+    assert client.post(URL, json={"preferences": prefs}).status_code == 422
+
+
+def test_bad_requests(client):
+    assert client.post(URL, json={"objective_ids": [SKILL, SKILL]}).status_code == 422
+    assert client.post(URL, json={"objective_ids": ["xyz"]}).status_code == 422
+    assert client.post(URL, json={"generation": "old"}).status_code == 409
+    assert client.post("/careers/00-0000.00/roadmap", json={}).status_code == 404
+
+
+def test_order_deduplication_and_unknown_time(rows):
+    skill = rows["mit-data"].skill_ids[0]
+    key, chain, issue = matcher.match(skill, rows, {}, Preferences(), NOW)
+    assert key == "mit-data" and not issue
+    assert [r.id for r in chain] == ["mit-python", "mit-data"]
+    selected = {r.id: r for r in chain}
+    assert matcher.match(skill, rows, selected, Preferences(), NOW)[1] == []
+
+
+def test_preference_and_time_fit(rows):
+    skill = "2.A.1.c"
+    prefs = Preferences(preferred_types=["course"])
+    assert matcher.match(skill, rows, {}, prefs, NOW)[0] == "engl101"
+    prefs = Preferences(preferred_types=["course"], target_weeks=2, weekly_hours=1)
+    assert matcher.match(skill, rows, {}, prefs, NOW)[0] == "google-writing"
+
+
+@pytest.mark.parametrize("cost", [None, 1])
+def test_budget_on_whole_chain(rows, cost):
+    rows["mit-python"].cost_inr = cost
+    assert matcher.match("2.B.2.i", rows, {}, Preferences(budget_inr=0), NOW)[0] is None
+    assert matcher.match("2.B.2.i", rows, {}, Preferences(), NOW)[0] == "mit-data"
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"verified_at": None},
+        {"verified_at": NOW - timedelta(days=91)},
+        {"reviewed_at": NOW - timedelta(days=91)},
+        {"verified_at": NOW + timedelta(days=1)},
+    ],
+)
+def test_unavailable_prerequisites(rows, change):
+    rows["mit-python"] = rows["mit-python"].model_copy(update=change)
+    key, chain, reason = matcher.match("2.B.2.i", rows, {}, Preferences(), NOW)
+    assert not key and chain == [] and "Unavailable" in reason
+
+
+def test_cycles_and_missing_links(rows):
+    rows["mit-python"].requires = ["mit-data"]
+    assert "cycle" in matcher.match("2.B.2.i", rows, {}, Preferences(), NOW)[2]
+    del rows["mit-python"]
+    assert "Missing" in matcher.match("2.B.2.i", rows, {}, Preferences(), NOW)[2]
+
+
+def test_catalogue_integrity(local, rows):
+    row = rows["engl101"]
+    local.write_bytes(matcher.RESOURCES.dump_json([row, row]))
+    assert len(matcher.load_catalogue(local, {"2.A.1.c"})) == 1
+    with pytest.raises(ValueError):
+        matcher.load_catalogue(local, set())
+    for update in [{"id": "alternative"}, {"hours": 1}]:
+        local.write_bytes(matcher.RESOURCES.dump_json([row, row.model_copy(update=update)]))
+        with pytest.raises(ValueError):
+            matcher.load_catalogue(local, {"2.A.1.c"})
+    for url in ["http://learn.saylor.org", "https://learn.saylor.org@localhost/test"]:
+        with pytest.raises(ValidationError):
+            Resource.model_validate(row.model_dump() | {"url": url})
+
+
+def test_verifier_rejects_wrong_page_and_network_failure(monkeypatch, rows):
+    opener = MagicMock()
+    monkeypatch.setattr(import_resources, "build_opener", lambda *_: opener)
+    response = opener.open.return_value.__enter__.return_value
+    response.status = 200
+    response.headers.get_content_type.return_value = "text/html"
+    response.read.return_value = b"<title>Sign in</title>"
+    assert not import_resources.verify(rows["engl101"])
+    response.read.return_value = (
+        b"<title>English Composition I</title>Time: 40 hours Free Certificate"
+    )
+    assert import_resources.verify(rows["engl101"])
+    opener.open.side_effect = TimeoutError
+    assert not import_resources.verify(rows["engl101"])
+
+
+def test_import_disables_failed_links(local, tmp_path, monkeypatch):
+    snapshot = SimpleNamespace(skill_concepts=[SimpleNamespace(element_id=SKILL)])
+    target = tmp_path / "published.json"
+    monkeypatch.setattr(import_resources, "verify", lambda row: False)
+    assert not import_resources.ingest(local, target, snapshot)
+    assert matcher.load_catalogue(target, {SKILL})["engl101"].verified_at is None
+
+
+def test_partial_and_unknown_estimates(client, local, records, tmp_path):
+    row = matcher.RESOURCES.validate_json(local.read_bytes())[0]
+    row.hours = None
+    row.cost_inr = None
+    local.write_bytes(matcher.RESOURCES.dump_json([row]))
+    records[0]["transferable_skills"][0].update(scale_id="IM", value=4.5)
+    test_careers.publish(tmp_path, records)
+    body = {
+        "objective_ids": [SKILL, "2.B.1.a"],
+        "preferences": {"weekly_hours": 4, "target_weeks": 2},
+    }
+    data = client.post(URL, json=body).json()
+    assert data["status"] == "partial"
+    assert data["objectives"][0]["issue"] and data["objectives"][1]["resource_id"] == row.id
+    assert data["steps"][0]["end_week"] is None
+    assert data["total_cost_inr"] is None and data["total_hours"] is None
+    assert data["timing"] == "unknown"
+
+
+def test_import_rejects_cycle_before_publish(local, tmp_path):
+    row = matcher.RESOURCES.validate_json(local.read_bytes())[0]
+    row.requires = [row.id]
+    row.prerequisites = "Cycle test"
+    local.write_bytes(matcher.RESOURCES.dump_json([row]))
+    snapshot = SimpleNamespace(skill_concepts=[SimpleNamespace(element_id=SKILL)])
+    target = tmp_path / "prior.json"
+    target.write_bytes(b"prior")
+    with pytest.raises(ValueError, match="prerequisite"):
+        import_resources.ingest(local, target, snapshot)
+    assert target.read_bytes() == b"prior"
+
+
+def test_total_budget_counts_each_course_once(rows):
+    first = rows["engl101"]
+    first.cost_inr = 10
+    second = rows["comm101"]
+    second.cost_inr = 10
+    selected = {first.id: first}
+    assert matcher.match("2.A.1.d", rows, selected, Preferences(budget_inr=19), NOW)[0] is None
+    assert matcher.match("2.A.1.d", rows, selected, Preferences(budget_inr=20), NOW)[0] == second.id
+    assert matcher.match("2.A.1.c", rows, selected, Preferences(budget_inr=10), NOW)[1] == []

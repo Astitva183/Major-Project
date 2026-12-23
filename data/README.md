@@ -17,3 +17,8 @@ Each directory tracks a `.gitkeep`; data files are ignored. New demo files requi
 ## Local occupation catalogue
 
 See [occupation import](../docs/occupation_import.md) for official acquisition and exact commands. `processed/onet-31.0/CURRENT.json` selects one complete generation containing catalogue JSONL, element/scale references, manifest and coverage report. Never combine generation folders as additional records. Synthetic importer tables live in `backend/tests/fixtures/`, are reviewed/nonpersonal, and are not occupation-relevance labels.
+
+The reviewed exception [resources/reviewed.json](resources/reviewed.json)
+contains public provider metadata, skill mappings and original activities
+only. Generated availability snapshots and candidate imports remain ignored.
+See [review policy](../docs/learning_plans.md).

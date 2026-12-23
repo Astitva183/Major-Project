@@ -1,0 +1,361 @@
+[
+  {
+    "id": "mit-python",
+    "title": "Introduction to Computer Science and Programming in Python",
+    "provider": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/syllabus/",
+    "skill_ids": [
+      "2.B.3.e"
+    ],
+    "kind": "course",
+    "difficulty": "Undergraduate",
+    "prerequisites": null,
+    "requires": [],
+    "access": "Free open course materials. External readings may have separate costs.",
+    "cost_inr": 0,
+    "certification": "unknown",
+    "hours": null,
+    "activity": "Write a script to summarize a small public dataset.",
+    "milestone": "Run the script on three inputs and compare each output with a hand calculation.",
+    "reviewed_at": "2026-12-23T05:12:34.154863Z",
+    "verified_at": "2026-12-23T05:16:43.538989Z"
+  },
+  {
+    "id": "mit-data",
+    "title": "Introduction to Computational Thinking and Data Science",
+    "provider": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/syllabus/",
+    "skill_ids": [
+      "2.B.2.i"
+    ],
+    "kind": "course",
+    "difficulty": "Undergraduate",
+    "prerequisites": "MIT lists 6.0001 or instructor permission. This plan follows the course sequence.",
+    "requires": [
+      "mit-python"
+    ],
+    "access": "Free open course materials. External readings may have separate costs.",
+    "cost_inr": 0,
+    "certification": "unknown",
+    "hours": null,
+    "activity": "Model a decision with two alternative strategies in Python.",
+    "milestone": "Compare both strategies on three scenarios and document one limitation.",
+    "reviewed_at": "2026-12-23T05:12:34.154916Z",
+    "verified_at": "2026-12-23T05:16:43.539079Z"
+  },
+  {
+    "id": "mit-calculus",
+    "title": "Single Variable Calculus",
+    "provider": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/syllabus/",
+    "skill_ids": [
+      "2.A.1.e"
+    ],
+    "kind": "course",
+    "difficulty": "Undergraduate",
+    "prerequisites": "High school algebra and trigonometry.",
+    "requires": [],
+    "access": "Free open course materials. External readings may have separate costs.",
+    "cost_inr": 0,
+    "certification": "unknown",
+    "hours": null,
+    "activity": "Practice differentiation and integration using the problem sets.",
+    "milestone": "Check five worked answers against the solutions and explain one correction.",
+    "reviewed_at": "2026-12-23T05:12:34.154917Z",
+    "verified_at": "2026-12-23T05:16:43.539087Z"
+  },
+  {
+    "id": "python-tutorial",
+    "title": "The Python Tutorial",
+    "provider": "Python Software Foundation",
+    "url": "https://docs.python.org/3/tutorial/",
+    "skill_ids": [
+      "2.B.3.e"
+    ],
+    "kind": "documentation",
+    "difficulty": null,
+    "prerequisites": "Intended for people who already know how to program.",
+    "requires": [],
+    "access": "Free public reading.",
+    "cost_inr": 0,
+    "certification": "unknown",
+    "hours": null,
+    "activity": "Use Python collections and functions to reorganize sample records.",
+    "milestone": "Demonstrate two functions with three passing checks each.",
+    "reviewed_at": "2026-12-23T05:12:34.154918Z",
+    "verified_at": "2026-12-23T05:16:43.539091Z"
+  },
+  {
+    "id": "bus208",
+    "title": "Principles of Management",
+    "provider": "Saylor University",
+    "url": "https://learn.saylor.org/course/bus208",
+    "skill_ids": [
+      "2.B.5.d"
+    ],
+    "kind": "course",
+    "difficulty": null,
+    "prerequisites": null,
+    "requires": [],
+    "access": "Free learning with an account. Check any separate credit or proctoring fees.",
+    "cost_inr": 0,
+    "certification": "free",
+    "hours": 70.0,
+    "activity": "Prepare a team plan for a student project.",
+    "milestone": "Assign three responsibilities and justify two delegation choices.",
+    "reviewed_at": "2026-12-23T05:12:34.154919Z",
+    "verified_at": "2026-12-23T05:16:43.539095Z"
+  },
+  {
+    "id": "phil102",
+    "title": "Introduction to Critical Thinking and Logic",
+    "provider": "Saylor University",
+    "url": "https://learn.saylor.org/course/PHIL102",
+    "skill_ids": [
+      "2.A.2.a"
+    ],
+    "kind": "course",
+    "difficulty": null,
+    "prerequisites": null,
+    "requires": [],
+    "access": "Free learning with an account. Check any separate credit or proctoring fees.",
+    "cost_inr": 0,
+    "certification": "free",
+    "hours": 29.0,
+    "activity": "Analyze an argument in a public article.",
+    "milestone": "Identify the conclusion, two premises and one counterargument.",
+    "reviewed_at": "2026-12-23T05:12:34.154920Z",
+    "verified_at": "2026-12-23T05:16:43.539100Z"
+  },
+  {
+    "id": "comm101",
+    "title": "Principles of Public Speaking",
+    "provider": "Saylor University",
+    "url": "https://learn.saylor.org/course/comm101",
+    "skill_ids": [
+      "2.A.1.d"
+    ],
+    "kind": "course",
+    "difficulty": null,
+    "prerequisites": null,
+    "requires": [],
+    "access": "Free learning with an account. Check any separate credit or proctoring fees.",
+    "cost_inr": 0,
+    "certification": "free",
+    "hours": 22.0,
+    "activity": "Prepare a talk explaining a concept from your field.",
+    "milestone": "Deliver a three-minute talk and note two revisions after listening back.",
+    "reviewed_at": "2026-12-23T05:12:34.154921Z",
+    "verified_at": "2026-12-23T05:16:43.539109Z"
+  },
+  {
+    "id": "engl101",
+    "title": "English Composition I",
+    "provider": "Saylor University",
+    "url": "https://learn.saylor.org/course/view.php?id=1291",
+    "skill_ids": [
+      "2.A.1.c"
+    ],
+    "kind": "course",
+    "difficulty": null,
+    "prerequisites": null,
+    "requires": [],
+    "access": "Free learning with an account. Check any separate credit or proctoring fees.",
+    "cost_inr": 0,
+    "certification": "free",
+    "hours": 40.0,
+    "activity": "Draft a short explanation for a non-specialist reader.",
+    "milestone": "Keep two drafts and annotate three edits that improve clarity.",
+    "reviewed_at": "2026-12-23T05:12:34.154922Z",
+    "verified_at": "2026-12-23T05:16:43.539114Z"
+  },
+  {
+    "id": "prdv227",
+    "title": "Introduction to Business Planning and Strategy",
+    "provider": "Saylor University",
+    "url": "https://learn.saylor.org/course/view.php?id=1298",
+    "skill_ids": [
+      "2.B.1.b"
+    ],
+    "kind": "course",
+    "difficulty": null,
+    "prerequisites": null,
+    "requires": [],
+    "access": "Free learning with an account. Check any separate credit or proctoring fees.",
+    "cost_inr": 0,
+    "certification": "free",
+    "hours": 6.0,
+    "activity": "Map the tasks for a team project.",
+    "milestone": "Identify three handoffs and document the owner of each one.",
+    "reviewed_at": "2026-12-23T05:12:34.154922Z",
+    "verified_at": "2026-12-23T05:16:43.539119Z"
+  },
+  {
+    "id": "bus202",
+    "title": "Principles of Finance",
+    "provider": "Saylor University",
+    "url": "https://learn.saylor.org/course/bus202",
+    "skill_ids": [
+      "2.B.5.b"
+    ],
+    "kind": "course",
+    "difficulty": null,
+    "prerequisites": null,
+    "requires": [],
+    "access": "Free learning with an account. Check any separate credit or proctoring fees.",
+    "cost_inr": 0,
+    "certification": "free",
+    "hours": 33.0,
+    "activity": "Compare two fictional project budgets.",
+    "milestone": "Produce a balanced budget and explain two allocation choices.",
+    "reviewed_at": "2026-12-23T05:12:34.154923Z",
+    "verified_at": "2026-12-23T05:16:43.539123Z"
+  },
+  {
+    "id": "mit-writing",
+    "title": "Science Writing and New Media: Science Writing for the Public",
+    "provider": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/21w-035-science-writing-and-new-media-science-writing-for-the-public-spring-2018/pages/syllabus/",
+    "skill_ids": [
+      "2.A.1.c"
+    ],
+    "kind": "course",
+    "difficulty": "Undergraduate",
+    "prerequisites": "None listed as required by MIT.",
+    "requires": [],
+    "access": "Free open course materials. External readings may have separate costs.",
+    "cost_inr": 0,
+    "certification": "unknown",
+    "hours": null,
+    "activity": "Explain a scientific finding to a general audience.",
+    "milestone": "Write a 300-word summary and check two factual claims against the original source.",
+    "reviewed_at": "2026-12-23T05:12:34.154924Z",
+    "verified_at": "2026-12-23T05:16:43.539127Z"
+  },
+  {
+    "id": "mit-negotiation",
+    "title": "Negotiation and Dispute Resolution in the Public Sector",
+    "provider": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/11-255-negotiation-and-dispute-resolution-in-the-public-sector-spring-2021/pages/syllabus/",
+    "skill_ids": [
+      "2.B.1.d"
+    ],
+    "kind": "course",
+    "difficulty": "Graduate",
+    "prerequisites": "None listed as required by MIT.",
+    "requires": [],
+    "access": "Free open course materials. External readings may have separate costs.",
+    "cost_inr": 0,
+    "certification": "unknown",
+    "hours": null,
+    "activity": "Outline a negotiation around a shared public resource.",
+    "milestone": "List two competing interests and propose two options addressing both.",
+    "reviewed_at": "2026-12-23T05:12:34.154924Z",
+    "verified_at": "2026-12-23T05:16:43.539131Z"
+  },
+  {
+    "id": "google-writing",
+    "title": "Technical Writing One",
+    "provider": "Google for Developers",
+    "url": "https://developers.google.com/tech-writing/one",
+    "skill_ids": [
+      "2.A.1.c"
+    ],
+    "kind": "guide",
+    "difficulty": null,
+    "prerequisites": "Some English writing proficiency.",
+    "requires": [],
+    "access": "Free pre-class material only.",
+    "cost_inr": 0,
+    "certification": "not_offered",
+    "hours": 2.0,
+    "activity": "Work through the pre-class lessons and revise a technical explanation.",
+    "milestone": "Show three before-and-after edits and explain how each improves clarity.",
+    "reviewed_at": "2026-12-23T05:16:28.197638Z",
+    "verified_at": "2026-12-23T05:16:43.539135Z"
+  },
+  {
+    "id": "prdv005",
+    "title": "Time and Stress Management",
+    "provider": "Saylor University",
+    "url": "https://learn.saylor.org/course/prdv005",
+    "skill_ids": [
+      "2.B.5.a"
+    ],
+    "kind": "course",
+    "difficulty": null,
+    "prerequisites": null,
+    "requires": [],
+    "access": "Free learning with an account. Check any separate credit or proctoring fees.",
+    "cost_inr": 0,
+    "certification": "free",
+    "hours": 11.0,
+    "activity": "Track your study sessions and identify distractions.",
+    "milestone": "Compare planned and actual time across five days and adjust one habit.",
+    "reviewed_at": "2026-12-23T05:12:34.154926Z",
+    "verified_at": "2026-12-23T05:16:43.539139Z"
+  },
+  {
+    "id": "bio101",
+    "title": "Introduction to Molecular and Cellular Biology",
+    "provider": "Saylor University",
+    "url": "https://learn.saylor.org/course/bio101?section=0",
+    "skill_ids": [
+      "2.A.1.f"
+    ],
+    "kind": "course",
+    "difficulty": null,
+    "prerequisites": null,
+    "requires": [],
+    "access": "Free learning with an account. Check any separate credit or proctoring fees.",
+    "cost_inr": 0,
+    "certification": "free",
+    "hours": 36.0,
+    "activity": "Choose a cellular process and formulate a testable question about it.",
+    "milestone": "Draw a model labeling three components and describe one testable prediction.",
+    "reviewed_at": "2026-12-23T05:12:34.154927Z",
+    "verified_at": "2026-12-23T05:16:43.539142Z"
+  },
+  {
+    "id": "listening",
+    "title": "Improving Listening Competence",
+    "provider": "Colorado Community Colleges Online",
+    "url": "https://pressbooks.ccconline.org/accinterpersonal/chapter/improving-listening-competence/",
+    "skill_ids": [
+      "2.A.1.b"
+    ],
+    "kind": "guide",
+    "difficulty": null,
+    "prerequisites": null,
+    "requires": [],
+    "access": "Free public reading.",
+    "cost_inr": 0,
+    "certification": "unknown",
+    "hours": null,
+    "activity": "Practice paraphrasing during a conversation with a willing partner.",
+    "milestone": "Check two paraphrases with your partner and note one improvement.",
+    "reviewed_at": "2026-12-23T05:12:34.154927Z",
+    "verified_at": "2026-12-23T05:16:43.539146Z"
+  },
+  {
+    "id": "decisions",
+    "title": "Understanding Decision-Making",
+    "provider": "Colorado Community Colleges Online",
+    "url": "https://pressbooks.ccconline.org/2250organizationalcommunication/chapter/understanding-decision-making/",
+    "skill_ids": [
+      "2.B.4.e"
+    ],
+    "kind": "guide",
+    "difficulty": null,
+    "prerequisites": null,
+    "requires": [],
+    "access": "Free public reading.",
+    "cost_inr": 0,
+    "certification": "unknown",
+    "hours": null,
+    "activity": "Compare possible responses to a team decision.",
+    "milestone": "Write down three options, two criteria and the reasons for your choice.",
+    "reviewed_at": "2026-12-23T05:16:28.197638Z",
+    "verified_at": "2026-12-23T05:16:43.539169Z"
+  }
+]
