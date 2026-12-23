@@ -1,5 +1,11 @@
 # Implementation verification
 
+## Research lab and frozen replay
+
+All nine fixed-epoch training replays matched their recorded terminal training losses. The private safetensors bundle passed digest verification and supplied live local predictions for three fictional presets across all 48 provisional occupations. Chrome checked fusion equality with GMF, mean invariance, changes in each personalized branch, score sorting, reverse keying, reset, local failure handling, chart loading and dashboard agreement with the two published aggregate tables. All five architecture views and the lab passed width checks at 1280, 768, 390 and 320 pixels. Both SVGs also loaded under the Vite development server.
+
+425 pytest tests passed. Ruff lint and format checks passed. Offline verification covered 39 preview orders and 10,908 evidence documents. TypeScript, Vite production build and all four Chrome suites passed with Gemini disabled. Existing journeys cover commerce, engineering, health, résumé handling, account persistence, progress and deletion. No new Gemini or Neo4j live check was performed. These are integration checks. No original test data or new participant responses were used. See [reproduction and limitations](research_demo.md).
+
 ## SCIBS development-only comparison
 
 The [development report](scibs_dev/README.md) records 144 neural fits plus reference models, ridge and occupation means. The private run used the pinned training and validation artifact. No held-out evaluation ran. The shared configuration records reproduced across successive sweep expansions.

@@ -7,8 +7,8 @@ export HF_HUB_OFFLINE=1 LLM_MODEL='' LLM_API_KEY=''
 export VITE_API_BASE_URL=http://127.0.0.1:8000
 npm --prefix frontend run build
 .venv/bin/python - <<'PY'
-import socket
-for port in (8000, 5173):
+import os, socket
+for port in [8000, 5173] + ([8011] if os.getenv("RESEARCH_DEMO")=="1" else []):
     with socket.socket() as sock:
         if sock.connect_ex(("127.0.0.1", port)) == 0:
             raise SystemExit(f"Stop the server on {port} before testing.")
@@ -21,6 +21,10 @@ api=$!
 web=$!
 cleanup() {
   # Allow Python to finalize local model resources on normal shutdown.
+  if [[ -n "${demo_pid:-}" ]]; then
+    kill -INT "$demo_pid" 2>/dev/null || true
+    wait "$demo_pid" 2>/dev/null || true
+  fi
   kill -INT "$api" 2>/dev/null || true
   kill "$web" 2>/dev/null || true
   wait "$api" "$web" 2>/dev/null || true
@@ -32,7 +36,11 @@ for i in {1..40}; do
   if curl -sf http://127.0.0.1:8000/health >/dev/null && curl -sf http://127.0.0.1:5173/ >/dev/null; then break; fi
   sleep .25
 done
-for suite in journeys resumes accounts; do
+if [[ "${RESEARCH_DEMO:-}" == 1 ]]; then
+  .venv/bin/python -m ml.scibs_dev.demo serve &
+  demo_pid=$!
+fi
+for suite in journeys resumes accounts research; do
   kill -0 "$api" "$web"
   node "frontend/tests/$suite.cjs"
 done

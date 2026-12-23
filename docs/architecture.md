@@ -1,5 +1,26 @@
 # Application architecture
 
+## Isolated research demonstration
+
+```mermaid
+flowchart LR
+  Reports[Published aggregates and SVGs] --> Lab[Research lab in React]
+  Lab -->|Fictional simulation only| Local[Loopback service on 8011]
+  Bundle[Private frozen safetensors] --> Local
+  Graph[Public O*NET and MiniLM index] --> Local
+  Local --> Encode[Key 60 items and compute six means]
+  Encode --> GMF[GMF with both inputs]
+  Encode --> GCN[GCN and graph-free control]
+  Encode --> Base[Ridge and occupation means]
+  GMF --> Fusion[Selected fusion equals GMF]
+  Fusion --> View[48 occupation comparisons]
+  GMF --> View
+  GCN --> View
+  Base --> View
+```
+
+The lab is lazy-loaded at `#research`. Its separate inference process owns the weights and cached graph vectors. It has no connection to the account database, résumé parser, production recommendation API, Gemini or private study rows. The [freeze and demonstration guide](research_demo.md) documents the offline replay boundary and the limits of the questionnaire.
+
 ## Student journey and trust boundaries
 
 ```mermaid

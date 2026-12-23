@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { DashboardPage } from "./pages/DashboardPage";
 import { Icon } from "./components/Icon";
 import { CareerBrowsePage } from "./pages/CareerBrowsePage";
@@ -8,6 +8,8 @@ import { ResultsPage } from "./pages/ResultsPage";
 import type { StudentProfile } from "./api/types";
 
 import { HomePage } from "./pages/HomePage";
+
+const Research = lazy(() => import("./pages/Research"));
 
 const navigation = [
   { id: "home", label: "Home", icon: "compass" },
@@ -24,6 +26,7 @@ const navigation = [
     icon: "plan",
   },
   { id: "dashboard", label: "Dashboard", icon: "profile" },
+  { id: "research", label: "Research lab", icon: "results" },
 ] as const;
 const readPage = () => window.location.hash.slice(1) || "home";
 
@@ -129,6 +132,11 @@ export default function App() {
         </header>
         <main id="main-content" tabIndex={-1}>
           {page === "home" && <HomePage />}
+          {page === "research" && (
+            <Suspense fallback={<p role="status">Opening research lab…</p>}>
+              <Research />
+            </Suspense>
+          )}
           <div hidden={page !== "profile"}>
             <ProfilePage
               key={draft?.version ?? 0}

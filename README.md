@@ -6,6 +6,8 @@ Career Compass is a local undergraduate career exploration project. Start from a
 
 **Start here** · [Local setup, feature inventory and three-minute demonstration](docs/professor_demo.md) · [Architecture diagrams](docs/architecture.md) · [Verification](docs/verification.md) · [Production gates](docs/deployment.md)
 
+**Research lab** · [Run the local simulator and prepare for the viva](docs/research_demo.md). Open Research lab in the sidebar for archived results, interactive architecture diagrams and a fictional academic questionnaire. The optional loopback service compares experimental interest predictions across 48 occupations. No research model supplies student guidance.
+
 Undergraduate students and India pathway guidance are **provisional** product assumptions. They do not restrict accepted disciplines or infer facts about a student. India is a visible, editable suggestion in the form, never an implicit server default.
 
 ## Optional résumé review

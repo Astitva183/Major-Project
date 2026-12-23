@@ -1,5 +1,9 @@
 # Implementation status
 
+## Research demonstration and submission
+
+[Research lab](research_demo.md) now separates archived test metrics, development validation and fictional simulations from student guidance. The optimized GMF, centered GCN and matched graph-free control are frozen at three recorded seeds each. The private local service uses seed 42, training-only transforms, occupation means, ridge and the selected GMF-only fusion endpoint. The dashboard and model walkthrough work without research dependencies. Original demonstration prompts have no psychometric validation. No further tuning or test evaluation ran. Independent assessment remains a future milestone.
+
 ## SCIBS development experiments
 
 Completed [48 architecture and objective comparisons](scibs_dev/README.md) across three seeds. Ordinal GMF with items and composites led validation NDCG@10 at 0.6572. Both fusion rules selected GMF alone. The graph contribution remains uncertain. Snapshot caching and endpoint skipping are confined to offline research. A fresh independent cohort is required for generalization claims. The experiment at `70be67d` and production strategies remain unchanged.

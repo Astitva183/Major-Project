@@ -1,5 +1,7 @@
 # Career Compass project review
 
+For the separate [research presentation and viva](research_demo.md), the results dashboard and model walkthrough work without study files. Only the fictional simulator requires the private checkpoint service. Include port 8011 in the preflight for a live simulation.
+
 Demonstrate on loopback with fictional profiles only. Show the source of
 each suggestion and an honest abstention. No cloud provider, live Neo4j
 service or trained student model is required for the core walkthrough.
