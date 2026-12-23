@@ -15,7 +15,12 @@ const navigation = [
     upcoming: false,
   },
   { id: "career", label: "Browse careers", icon: "career", upcoming: false },
-  { id: "learning-plan", label: "Learning plan", icon: "plan", upcoming: true },
+  {
+    id: "learning-plan",
+    label: "Learning plan",
+    icon: "plan",
+    upcoming: false,
+  },
 ] as const;
 const readPage = () => window.location.hash.slice(1) || "profile";
 
@@ -39,7 +44,11 @@ export default function App() {
     window.addEventListener("hashchange", navigate);
     return () => window.removeEventListener("hashchange", navigate);
   }, []);
-  const section = /^career(?:[/?]|$)/.test(page) ? "career" : page;
+  const section = /^career(?:[/?]|$)/.test(page)
+    ? "career"
+    : page.startsWith("learning-plan/")
+      ? "learning-plan"
+      : page;
   const current = navigation.find((item) => item.id === section);
   useEffect(() => {
     document.title = `Career Compass · ${current?.label ?? "Page not found"}`;
@@ -125,7 +134,13 @@ export default function App() {
           {section === "career" ? (
             <CareerBrowsePage route={page} skills={validatedSkills} />
           ) : null}
-          {page === "learning-plan" ? <LearningPlanPage /> : null}
+          {section === "learning-plan" ? (
+            <LearningPlanPage
+              key={page}
+              code={page.split("/")[1]}
+              skills={validatedSkills}
+            />
+          ) : null}
           {!current ? (
             <section className="upcoming-page">
               <h1>Page not found</h1>

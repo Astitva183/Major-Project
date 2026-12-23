@@ -17,6 +17,8 @@ export interface Comparison {
 }
 
 export interface Analysis {
+  title: string;
+  generation: string;
   occupation_id: string;
   status: "ready" | "insufficient_evidence";
   source: OccupationSource;
@@ -36,7 +38,7 @@ const BASE = (
 
 export async function compareSkills(
   occupationId: string,
-  generation: string,
+  generation: string | undefined,
   skills: StudentSkill[],
   signal: AbortSignal,
 ): Promise<Analysis> {
@@ -61,7 +63,9 @@ export async function compareSkills(
     data?.method !== "occupational-skill-comparison-v1" ||
     data.persisted !== false ||
     data.occupation_id !== occupationId ||
-    ![data.generation, data.graph_generation].includes(generation) ||
+    !data.generation ||
+    (generation !== undefined &&
+      ![data.generation, data.graph_generation].includes(generation)) ||
     !data.source ||
     !Array.isArray(data.comparisons) ||
     !Array.isArray(data.learning_need_ids) ||

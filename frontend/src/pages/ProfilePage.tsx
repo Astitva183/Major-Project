@@ -675,15 +675,15 @@ export function ProfilePage({
                 <span>03</span> Verified learning resources
               </li>
             </ul>
-            <span className="planned-label">Planned for future milestones</span>
+            <span className="planned-label">Explore at your own pace</span>
           </div>
           <div className="scope-note">
             <span className="small-dot" />
             <div>
               <h3>A foundation in progress</h3>
               <p>
-                Profile validation, career browsing and an initial exploration
-                preview are available. Learning plans remain upcoming.
+                Choose a career to compare skills and build a learning plan.
+                Resource coverage varies by skill.
               </p>
             </div>
           </div>

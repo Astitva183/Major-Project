@@ -1302,3 +1302,30 @@ h4 {
 .skill-evidence p {
   margin: 0 1rem 0.8rem;
 }
+
+.plan-link { margin-top: 1rem; }
+.learning-page { overflow-wrap: anywhere; }
+.learning-page fieldset { min-width: 0; margin: 1.5rem 0; }
+.learning-page legend { font-weight: 700; font-size: 1.15rem; }
+.plan-goals, .plan-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: .8rem;
+}
+.plan-goals { max-height: 330px; overflow: auto; padding: .3rem; }
+.plan-goals label {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .7rem;
+  border-radius: 8px;
+  border: 1px solid #d7e0e5;
+  cursor: pointer;
+}
+.plan-goals label:has(:checked), .plan-summary { background: #edf6f4; color: #154b48; }
+.plan-goals input { flex: none; width: 18px; height: 18px; accent-color: #154b48; }
+.plan-goals small { display: block; font-weight: 400; }
+.plan-options input, .plan-options select { width: 100%; margin-top: .4rem; }
+.plan-output { margin: 2rem 0; }
+.plan-output li { margin-bottom: .8rem; }
+.plan-summary { padding: 1rem; border-radius: 10px; }

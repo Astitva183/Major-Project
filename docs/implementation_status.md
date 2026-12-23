@@ -63,7 +63,7 @@ No learned GCN/GMF, student interaction labels or suitability claims. See
 - Independent semantic ranking and retrieval quality validation.
 - Independent baseline relevance evaluation, learned routing and trained model artifacts.
 - Suitable student–career labels and independent model evaluation.
-- Live Gemini verification, independent grounding assessment, verified resources and learning plans.
+- Live Gemini verification, independent grounding assessment and learning plan evaluation.
 - Résumé parsing; optional throughout.
 - Full recommendation/resource/feedback/résumé APIs beyond the stateless preview.
 - Deployment, production security and observability.
@@ -147,3 +147,14 @@ possession, explicit absence and uncertainty distinct. Only reported
 absences with qualifying importance enter the ordered learning list.
 Independent assessment, verified learning resources and personalized plans
 remain pending. See [policy and API](skill_gaps.md) and [checks](verification.md).
+
+## Personalized roadmap and verified resources — 2026-12-23
+
+Implemented a local, deterministic roadmap API and React learning plan page.
+Students can revise goals, apply preferences, inspect sources and follow
+ordered practice steps. The reviewed starter catalogue includes 17 resources
+across 14 canonical skills. Unsupported objectives remain visible. The
+offline importer checks direct links and dependency integrity. This replaces
+earlier learning plan placeholder descriptions. Wider discipline coverage,
+human evaluation of mappings, progress persistence and verified local
+pathways remain open. [Guide](learning_plans.md) · [Verification](verification.md).

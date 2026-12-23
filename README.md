@@ -12,7 +12,7 @@ Undergraduate students and India pathway guidance are **provisional** product as
 - Pydantic education, subjects, interests, skills, preferences, evidence, recommendation and feedback contracts.
 - Whitespace normalization, case-insensitive duplicate removal, bounded fields, useful errors, and explicit unknowns. This is textual cleanup, not ontology-based skill matching.
 - Responsive React form with typed API calls, loading/error/success states, and a normalized profile summary.
-- Real occupation title/code search, paginated browsing and sourced detail views; initial exploration results are available and Learning Plan remains upcoming.
+- Real occupation title/code search, paginated browsing and sourced detail views; exploration results link to personalized learning plans.
 - Central backend environment configuration, repository-root path resolution, and explicit development CORS.
 - Incomplete profiles, optional education, explicit unknown study status, separate skill possession/proficiency, optional activities/goals and target jurisdiction. Unanswered preferences remain distinct from explicit “No.”
 
@@ -181,3 +181,12 @@ Open **Compare skills** on a recommendation or career detail. The local
 self-reports with cited O*NET importance ratings. Only explicitly reported
 absences can become possible learning needs. Works without Gemini or a
 running graph database. See [API and interpretation](docs/skill_gaps.md).
+
+## Personalized learning roadmaps
+
+Choose **Build a learning plan** on a recommendation or career detail.
+Confirm or change the suggested objectives and optionally specify weekly
+hours, target weeks, INR budget and preferred resource format. The local
+`POST /careers/{occupation_id}/roadmap` endpoint uses cited skill comparisons
+and a reviewed starter catalogue. No Gemini key is needed. See the
+[roadmap API, verification policy and resource refresh guide](docs/learning_plans.md).

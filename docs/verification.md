@@ -346,3 +346,32 @@ Commands: `python -B -m pytest -p no:cacheprovider`, `python -B -m ruff check --
   profile and no explanation request was made. Test servers stopped.
 - Backend settings had neither a Gemini key nor a model configured.
   Live generation remains unverified. Existing mocked SDK tests passed.
+
+## Learning roadmap and resource verification — 2026-12-23
+
+- Checked provider page titles and direct HTTPS availability. The final
+  reviewed file contains 17 accessible resources from five providers mapped
+  to 14 of the 35 O*NET skill concepts. Two additional BCcampus chapters
+  returned HTTP 403 and were excluded. OpenLearn candidates also blocked
+  automated checks and were omitted. Saylor hours and free certificate
+  labels were checked on the course pages. See [provenance](learning_plans.md).
+- 296 backend tests passed, including 33 roadmap and resource cases.
+  Tests include incomplete profiles, exact and custom objectives, stale
+  links, network failure, duplicate and conflicting records, missing and
+  cyclic prerequisites, total budget, unknown effort, target overruns,
+  missing resources, invalid preferences and publication safeguards.
+  Ruff lint and format checks passed.
+- Full catalogue service smoke selected all rated skills as personal goals
+  with an otherwise empty profile. All 910 occupations with skill evidence
+  yielded partial coverage. The other 106 returned insufficient evidence.
+  Checked for duplicate resources, prerequisite ordering and preservation
+  of unknown skill status. No learning effectiveness or suitability assessment.
+- TypeScript, Vite production build and changed TS/TSX Prettier checks
+  passed. Headless Chrome against the local production bundle and FastAPI
+  verified a fictional agriculture profile with Writing marked absent,
+  automatic preselection, an explicit empty selection, time and budget,
+  the linked writing guide, personal goal selection, prerequisite steps,
+  unknown total time and missing evidence. Checked mobile width at 390px.
+  The comparison regression also passed for all three strategies and career
+  details after waiting for the page transition before resizing. Only skills
+  were sent inside the profile. No Gemini calls or live enrollment tests.

@@ -90,3 +90,13 @@ occupation's in-memory graph neighborhood → exact canonical skill mapping →
 cited comparisons and ordered learning candidate IDs. This path has no
 ranking, provider, vector index or storage dependency. See the
 [skill comparison contract](skill_gaps.md).
+
+## Personalized roadmap
+
+Career selection → local skill comparison → student confirmation or custom
+goals → POST /careers/{occupation_id}/roadmap → recomputed comparison →
+reviewed resource matching and prerequisite ordering → cited goals,
+practice milestones and optional study estimates. Request processing is
+stateless and independent of ranking, vector retrieval and Gemini. Provider
+access occurs only in the offline importer or when a student follows a link.
+See [contracts and policy](learning_plans.md).

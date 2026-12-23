@@ -134,7 +134,10 @@ function ComparisonResults({ data }: { data: Analysis }) {
           this occupation.
         </p>
       )}
-      <a href="#profile">Review your skills</a>
+      <a href="#profile">Review your skills</a> ·{" "}
+      <a href={"#learning-plan/" + data.occupation_id}>
+        Choose learning objectives
+      </a>
       <SourceNote source={data.source} />
     </div>
   );
@@ -173,42 +176,48 @@ export function SkillGapPanel({
     return () => controller.abort();
   }, [open, occupationId, generation, skills, attempt]);
   return (
-    <details
-      className="career-group skill-panel"
-      onToggle={(event) => {
-        if (event.target === event.currentTarget)
-          setOpen(event.currentTarget.open);
-      }}
-    >
-      <summary>
-        Compare skills
-        <span>
-          See possible learning needs and occupational evidence. No Gemini call.
-        </span>
-      </summary>
-      {!skills.length && (
-        <p>
-          No validated skill reports yet.{" "}
-          <a href="#profile">Add skills and validate your profile</a> to
-          personalize this comparison.
-        </p>
-      )}
-      {open && !data && !error && (
-        <p role="status">Checking occupational skill ratings…</p>
-      )}
-      {error && (
-        <p role="alert">
-          {error}{" "}
-          <button
-            className="button"
-            type="button"
-            onClick={() => setAttempt((value) => value + 1)}
-          >
-            Try again
-          </button>
-        </p>
-      )}
-      {data && <ComparisonResults data={data} />}
-    </details>
+    <>
+      <a className="button plan-link" href={"#learning-plan/" + occupationId}>
+        Build a learning plan
+      </a>
+      <details
+        className="career-group skill-panel"
+        onToggle={(event) => {
+          if (event.target === event.currentTarget)
+            setOpen(event.currentTarget.open);
+        }}
+      >
+        <summary>
+          Compare skills
+          <span>
+            See possible learning needs and occupational evidence. No Gemini
+            call.
+          </span>
+        </summary>
+        {!skills.length && (
+          <p>
+            No validated skill reports yet.{" "}
+            <a href="#profile">Add skills and validate your profile</a> to
+            personalize this comparison.
+          </p>
+        )}
+        {open && !data && !error && (
+          <p role="status">Checking occupational skill ratings…</p>
+        )}
+        {error && (
+          <p role="alert">
+            {error}{" "}
+            <button
+              className="button"
+              type="button"
+              onClick={() => setAttempt((value) => value + 1)}
+            >
+              Try again
+            </button>
+          </p>
+        )}
+        {data && <ComparisonResults data={data} />}
+      </details>
+    </>
   );
 }
