@@ -1,0 +1,144 @@
+"""Run the local review stack with a single lifecycle and no automatic downloads."""
+
+import argparse
+import os
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+HOST = "127.0.0.1"
+
+
+def commands(research, gemini):
+    frontend = ROOT / "frontend"
+    vite = frontend / "node_modules/vite/bin/vite.js"
+    node = shutil.which("node")
+    if not node or not vite.is_file():
+        raise SystemExit("Install Node and run npm --prefix frontend ci first.")
+    if research and not (ROOT / "private/scibs-demo-v1.safetensors").is_file():
+        raise SystemExit(
+            "Missing private research bundle. Omit --research. See docs/research_demo.md."
+        )
+    offline = dict(os.environ, HF_HUB_OFFLINE="1", LLM_API_KEY="", LLM_MODEL="")
+    services = {
+        8000: (
+            ROOT,
+            [
+                sys.executable,
+                "-m",
+                "uvicorn",
+                "backend.app.main:app",
+                "--host",
+                HOST,
+                "--port",
+                "8000",
+                "--no-access-log",
+                "--log-level",
+                "warning",
+            ],
+            dict(os.environ, HF_HUB_OFFLINE="1") if gemini else offline,
+        ),
+        5173: (
+            frontend,
+            [node, str(vite), "--host", HOST, "--port", "5173", "--strictPort"],
+            {
+                k: v
+                for k, v in os.environ.items()
+                if k.upper()
+                in {
+                    "PATH",
+                    "HOME",
+                    "USERPROFILE",
+                    "SYSTEMROOT",
+                    "TEMP",
+                    "TMP",
+                    "TMPDIR",
+                    "LANG",
+                    "TERM",
+                    "LOCALAPPDATA",
+                    "APPDATA",
+                }
+            }
+            | {"VITE_API_BASE_URL": f"http://{HOST}:8000"},
+        ),
+    }
+    if research:
+        services[8011] = (ROOT, [sys.executable, "-m", "ml.scibs_dev.demo", "serve"], offline)
+    return services
+
+
+def check_ports(ports):
+    for port in ports:
+        with socket.socket() as sock:
+            if os.name == "posix":
+                sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            try:
+                sock.bind((HOST, port))
+            except OSError:
+                raise SystemExit(
+                    f"Cannot bind {HOST}:{port}. Stop the existing listener first."
+                ) from None
+
+
+def run(services):
+    check_ports(services)
+    children = {}
+    stopping = False
+
+    def stop(*_):
+        nonlocal stopping
+        stopping = True
+
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
+    try:
+        for port, (cwd, args, env) in services.items():
+            children[port] = subprocess.Popen(
+                args, cwd=cwd, env=env, start_new_session=os.name == "posix"
+            )
+        waiting = set(children)
+        deadline = time.monotonic() + 90
+        while not stopping:
+            for port, child in children.items():
+                if child.poll() is not None:
+                    raise SystemExit(f"Service on {port} exited. See README troubleshooting.")
+            if waiting:
+                for port in list(waiting):
+                    with socket.socket() as sock:
+                        sock.settimeout(0.3)
+                        if sock.connect_ex((HOST, port)) == 0:
+                            waiting.remove(port)
+                if not waiting:
+                    print(
+                        f"Career Compass ready at http://{HOST}:5173/ · Ctrl+C stops all services",
+                        flush=True,
+                    )
+                elif time.monotonic() > deadline:
+                    raise SystemExit(f"Startup timed out on {sorted(waiting)}.")
+            time.sleep(0.25)
+    finally:
+        for child in children.values():
+            if child.poll() is None:
+                child.terminate()
+        for child in children.values():
+            try:
+                child.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                child.kill()
+                child.wait()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--research", action="store_true", help="Load private local inference on 8011"
+    )
+    parser.add_argument("--gemini", action="store_true", help="Allow configured adult opt-in calls")
+    args = parser.parse_args()
+    os.umask(0o077)
+    run(commands(args.research, args.gemini))

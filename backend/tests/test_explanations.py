@@ -65,6 +65,8 @@ def test_gates(client, monkeypatch):
         response = client.post(URL, json=body | change)
         assert response.status_code == status
         assert response.headers["cache-control"] == "no-store"
+    for origin in ("null", "https://untrusted.example"):
+        assert client.post(URL, json=body, headers={"Origin": origin}).status_code == 403
     del body["adult_consent"]
     assert client.post(URL, json=body).status_code == 422
 

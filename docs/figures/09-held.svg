@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" font-family="Arial,sans-serif" fill="#173749"><title>Original test NDCG at 10 and 95% bootstrap intervals</title><rect width="100%" height="100%" fill="#f8fbfb"/>
+<text x="32" y="44" font-size="26">How well did the original methods rank reported interests?</text>
+<text x="32" y="77" font-size="17">SCIBS · Exploratory held-out test · 44 students · 48 occupations · Higher NDCG@10 is better</text>
+<path d="M220 117V377" stroke="#cededd"/>
+<text x="210" y="398" font-size="15">0.0</text>
+<path d="M310 117V377" stroke="#cededd"/>
+<text x="300" y="398" font-size="15">0.2</text>
+<path d="M400 117V377" stroke="#cededd"/>
+<text x="390" y="398" font-size="15">0.4</text>
+<path d="M490 117V377" stroke="#cededd"/>
+<text x="480" y="398" font-size="15">0.6</text>
+<path d="M580 117V377" stroke="#cededd"/>
+<text x="570" y="398" font-size="15">0.8</text>
+<path d="M670 117V377" stroke="#cededd"/>
+<text x="660" y="398" font-size="15">1.0</text>
+<text x="702" y="110" font-size="16">Mean and 95% interval</text>
+<text x="32" y="151" font-size="17">Occupation mean</text>
+<path d="M448.96 145H493.915 M448.96 137v16 M493.915 137v16" stroke="#11675c" stroke-width="2"/><circle cx="471.235" cy="145" r="6" fill="#11675c"/>
+<text x="702" y="151" font-size="17">0.5583 [0.5088, 0.6087]</text>
+<text x="32" y="203" font-size="17">Ridge</text>
+<path d="M450.715 197H507.955 M450.715 189v16 M507.955 189v16" stroke="#11675c" stroke-width="2"/><circle cx="482.35" cy="197" r="6" fill="#11675c"/>
+<text x="702" y="203" font-size="17">0.5830 [0.5127, 0.6399]</text>
+<text x="32" y="255" font-size="17">GCN</text>
+<path d="M300.595 249H364.0 M300.595 241v16 M364.0 241v16" stroke="#11675c" stroke-width="2"/><circle cx="331.015" cy="249" r="6" fill="#11675c"/>
+<text x="702" y="255" font-size="17">0.2467 [0.1791, 0.3200]</text>
+<text x="32" y="307" font-size="17">GMF</text>
+<path d="M443.245 301H499.54 M443.245 293v16 M499.54 293v16" stroke="#11675c" stroke-width="2"/><circle cx="471.19" cy="301" r="6" fill="#11675c"/>
+<text x="702" y="307" font-size="17">0.5582 [0.4961, 0.6212]</text>
+<text x="32" y="359" font-size="17">GCN–GMF fusion</text>
+<path d="M443.245 353H499.54 M443.245 345v16 M499.54 345v16" stroke="#11675c" stroke-width="2"/><circle cx="471.19" cy="353" r="6" fill="#11675c"/>
+<text x="702" y="359" font-size="17">0.5582 [0.4961, 0.6212]</text>
+<text x="32" y="431" font-size="16">Equal-student means · 1,000 student resamples · The selected fusion used GMF alone.</text>
+</svg>

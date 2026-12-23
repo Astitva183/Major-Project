@@ -45,7 +45,7 @@ def generate(settings, context):
             api_key=settings.llm_api_key.get_secret_value(),
             vertexai=False,
             http_options=types.HttpOptions(
-                timeout=20000, retry_options=types.HttpRetryOptions(attempts=1)
+                timeout=45000, retry_options=types.HttpRetryOptions(attempts=1)
             ),
         ) as client:
             response = client.models.generate_content(

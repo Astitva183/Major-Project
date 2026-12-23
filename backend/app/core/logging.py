@@ -5,3 +5,6 @@ import logging
 
 def configure_logging() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    # Keep provider transports out of application logs, including request URLs.
+    for name in ("google.genai", "httpx", "httpcore"):
+        logging.getLogger(name).setLevel(logging.CRITICAL + 1)

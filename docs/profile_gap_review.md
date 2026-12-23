@@ -1,5 +1,7 @@
 # Profile semantics and gap review
 
+Historical design record. See [current capabilities](../README.md) and [release verification](verification.md) for subsequent implementation.
+
 Initial review: 2026-10-02. **Updated after implementation: 2026-10-11.** This document records actual profile behavior, compatibility and remaining gaps. The original review's `present`/`absent` names were draft proposals; the implemented values are `has_skill`/`does_not_have_skill`/`unknown` as requested for this milestone.
 
 The [product definition](product_definition_draft.md) remains a draft for the wider recommendation product. **Undergraduate students across disciplines and India pathway guidance are provisional assumptions**, not eligibility filters or facts inferred about a student. This review records the profile milestone. Subsequent milestones added offline occupation import and [read-only career browsing](career_browsing.md), independently of profiles, then a stateless [exploration preview](recommendation_preview.md) using the same validated profile contract. No profile semantics or migration changed. Learned ranking, training and deployment remain unimplemented.
@@ -124,7 +126,7 @@ The matrix covers all possession states against omitted, unknown and each rated 
 - Audience and India focus remain provisional; confirm pilot recruitment, geographical/source scope and cross-disciplinary coverage before making population claims.
 - No canonical skill/interest/place mappings exist. Preserve raw text and expose ambiguity in a later milestone. Add qualification history, year, budget, time or language only for an approved feature needing them.
 - Ranking objective, minimum signals, factors/weights, preference filtering and score display remain unresolved. Interest-led exploration is still a proposal. Empty valid profiles must not produce fabricated recommendations.
-- The planned [recommendation schema](../backend/app/schemas/recommendations.py) has a single score without structured factors/separate assessments. Future ranking must distinguish interest alignment, preparation and entry requirements and explain factors actually used.
+- The speculative single-score schema was retired. The [live preview](../backend/app/schemas/preview.py) separates alignment and preparation.
 - Planned `SkillGap.status: confirmed_gap` lacks a link to a student assertion. A career requirement cannot establish a student deficit. Resolve wording/provenance separately; explicit absence here remains self-reported.
 - Prerequisites need required/typical/helpful distinctions and source/jurisdiction applicability. A self-described degree is not verified eligibility.
 - Evidence/resource fields are not working citation or resource-verification processes. No pathway or learning catalogue is supplied by this milestone.

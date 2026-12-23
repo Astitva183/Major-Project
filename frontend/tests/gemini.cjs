@@ -64,6 +64,17 @@ let stage = "reviewed fixture";
     await button.click();
     const response = await pending;
     stage = "HTTP " + response.status();
+    if (!response.ok()) {
+      const failure = await response.json();
+      const code = failure?.detail?.code;
+      if (["insufficient", "invalid", "limited", "unavailable", "timeout", "evidence_unavailable"].includes(code))
+        stage += " (" + code + ")";
+      await panel.getByRole("alert").waitFor();
+      assert(await panel.getByRole("button", { name: "Try again" }).isDisabled());
+      assert.deepEqual(await titles.allTextContents(), before);
+      assert.equal(requests.length, 1);
+      stage += " · safe error, renewed consent gate and unchanged ranking verified";
+    }
     assert.equal(response.status(), 200);
     assert.equal(response.headers()["cache-control"], "no-store");
     assert.equal(requests.length, 1);

@@ -5,6 +5,8 @@ Open **Why this career?** on one result, review the disclosure, and opt in for
 that request. A failed request leaves the original ranking and evidence explorer
 available. Each retry needs fresh consent.
 
+The [release check](verification.md) recorded provider errors after a previous successful demonstration. The launcher disables Gemini unless explicitly started with `--gemini`. The API rejects untrusted browser origins. Local clients still require a trusted machine.
+
 ## Local setup
 
 1. Follow the [catalogue](occupation_import.md), [encoder](semantic_graph_recommendations.md)
@@ -74,7 +76,7 @@ eligibility.
 False consent returns 403, stale or absent suggestions 409, invalid requests
 or insufficient support 422, rate limits 429, rejected generation 502,
 missing resources/configuration or provider failures 503 and timeouts 504.
-The SDK uses a 20-second HTTP timeout and one attempt. The browser allows
+The SDK uses a 45-second HTTP timeout and one attempt. The browser allows
 120 seconds including local model loading. No automatic provider fallback.
 Run `python -m pytest backend/tests/test_explanations.py` for offline checks.
 

@@ -2,7 +2,7 @@
 
 ## Development-only SCIBS variants
 
-The [architecture study and reproduction instructions](scibs_dev/README.md) cover the separate `ml.scibs_dev` runner, controlled graph ablations, questionnaire scoring and inference caching. It has no application integration or test evaluation path. Keep the original experiment at `70be67d` frozen.
+The [architecture study and reproduction instructions](scibs_dev/README.md) cover the separate `ml.scibs_dev` runner, controlled graph ablations, questionnaire scoring and inference caching. The [research simulator](research_demo.md) serves frozen checkpoints separately from guidance. The sweep has no test evaluation path. Keep the original experiment at `70be67d` frozen.
 
 ## Separate SCIBS ordinal pipeline
 

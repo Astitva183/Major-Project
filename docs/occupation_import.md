@@ -1,6 +1,6 @@
 # O*NET® occupation import and validation
 
-Implemented 2026-10-11. The import milestone was offline and added no career API or frontend feature. The subsequent [career browsing milestone](career_browsing.md) now consumes its CURRENT generation read-only. Ranking, graph, model and evidence retrieval remain unimplemented.
+Implemented 2026-10-11. The import milestone was offline and added no career API or frontend feature. The subsequent [career browsing milestone](career_browsing.md) now consumes its CURRENT generation read-only. Ranking, graph export and evidence retrieval now use the verified catalogue.
 
 ## Exact source and reuse record
 

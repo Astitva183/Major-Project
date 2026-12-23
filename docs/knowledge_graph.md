@@ -84,7 +84,7 @@ The command writes uniqueness constraints first, then imports the generation
 in one managed transaction using parameterized batches and stable IDs. The
 generation is isolated from previous ones; reruns merge the same IDs, and
 no old generations or unrelated nodes are deleted. Large imports require
-sufficient transaction memory. The application is not yet wired to this graph.
+sufficient transaction memory. The application traverses the corresponding in-memory graph without opening a Neo4j connection.
 
 ### Inspect in Neo4j Browser
 

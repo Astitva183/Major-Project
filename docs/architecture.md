@@ -145,7 +145,7 @@ Validated React profile in tab memory -> explicit exploration action -> typed PO
 
 ## Occupational graph construction
 
-The offline graph builder consumes a verified catalogue snapshot and preserves source observations in versioned occupation–skill/interest/activity/software edges. The explicit Neo4j importer and generation-scoped query helper are implemented but not yet verified against a live database. Existing ranking remains lexical. See [graph guide](knowledge_graph.md).
+The offline graph builder consumes a verified catalogue snapshot and preserves source observations in versioned occupation–skill/interest/activity/software edges. The separate [live Neo4j lab](neo4j_lab.md) verified the import. Application ranking uses the in-memory graph or lexical matching. See [graph guide](knowledge_graph.md).
 
 ## Canonical skill mapping
 

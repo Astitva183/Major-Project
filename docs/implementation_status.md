@@ -1,5 +1,13 @@
 # Implementation status
 
+## Academic release candidate
+
+Use the [one-command launcher](../README.md#start-and-stop), [submission guide](release.md), [technical chapters](dissertation.md), [figures](figures/README.md) and [viva script](viva.md). The optional live Gemini release check remains unresolved. Earlier successful Gemini and Neo4j checks are historical observations. The supervised local demonstration remains available offline. No new data collection or model selection occurred.
+
+## Historical milestone records
+
+The sections below preserve decisions at each milestone. Statements about pending work are relative to the milestone in which they appear. The current verification record takes precedence.
+
 ## Research demonstration and submission
 
 [Research lab](research_demo.md) now separates archived test metrics, development validation and fictional simulations from student guidance. The optimized GMF, centered GCN and matched graph-free control are frozen at three recorded seeds each. The private local service uses seed 42, training-only transforms, occupation means, ridge and the selected GMF-only fusion endpoint. The dashboard and model walkthrough work without research dependencies. Original demonstration prompts have no psychometric validation. No further tuning or test evaluation ran. Independent assessment remains a future milestone.
@@ -139,7 +147,7 @@ over the verified catalogue, plus an opt-in Neo4j importer and explicit-generati
 query helper. Source observations, missingness and versioned IDs are preserved.
 No application route, ranking, student storage, model or frontend change.
 Full-release graph counts are now verified (10,050 entities and 251,592
-relationships); live Neo4j import remains **not yet verified**. See
+relationships). The later Neo4j lab verified both imports. See
 [graph schema and instructions](knowledge_graph.md).
 
 ## Canonical skill mapping milestone — 2026-12-23
@@ -183,25 +191,25 @@ No learned GCN/GMF, student interaction labels or suitability claims. See
 - Privacy-aware validation errors, no-store responses, Git exclusions and a single reviewed synthetic fixture.
 - Backend regression tests and recorded live/browser/build verification (see `verification.md`).
 
-## Planned, not implemented
+## Remaining work after subsequent milestones
 
 - Non-US coverage validation and local educational/entry mapping; O*NET 31.0 occupational import itself is implemented.
 - Production retention policies, recovery, privacy review and security hardening.
-- Live Neo4j integration verification, evaluated semantic skill mapping and learned ranking.
+- Independent evaluation of semantic skill mapping and learned ranking.
 - Independent semantic ranking and retrieval quality validation.
-- Independent baseline relevance evaluation, learned routing and trained model artifacts.
+- Independent baseline relevance evaluation and production learned routing.
 - Suitable student–career labels and independent model evaluation.
-- Live Gemini verification, independent grounding assessment and learning plan evaluation.
+- Reliable hosted generation, independent grounding assessment and learning plan evaluation.
 - OCR and independent assessment of résumé extraction quality.
 - Deployment, production security and observability.
 
-Schemas and future module files do not imply those features work. The lexical preview returns source-supported exploration suggestions; there are no trained models, validated suitability results, student datasets or paid integrations.
+Schemas and future module files do not imply those features work. The lexical preview returns source-supported exploration suggestions; trained SCIBS interest models are confined to separate research demonstrations.
 
 ## Compatibility and verification
 
 The endpoint and unsaved response envelope are unchanged. A legacy rated skill without possession now receives 422 rather than an inferred possession claim. Legacy name-only/unknown-proficiency skills remain accepted as unknown. The old frontend may send its preselected `studying` value as an explicit answer; serve the updated client with the backend and ask students to review any reused old payload. No profile storage exists in this checkout, and the configured profile database does not exist; no data migration was needed.
 
-The profile-semantics test/build/browser evidence is recorded separately in [verification](verification.md). Health, profile validation, career browsing and `/recommendations/preview` are registered. Optional integrations and learned ranking remain unimplemented. Planned recommendation output schema classes exist, but their features and factor/provenance design are unfinished.
+The profile-semantics test/build/browser evidence is recorded separately in [verification](verification.md). Health, profile validation, career browsing and `/recommendations/preview` are registered. The release uses separate preview, graph, explanation and learning contracts.
 
 ## Career browsing milestone — 2026-10-11
 
@@ -260,9 +268,7 @@ Local validation binds each to a positive reason and the retrieved source.
 The UI shows personalized reasons and a separate self-reported/unknown
 skill comparison. No confirmed gaps or eligibility assessments.
 The full local MiniLM Chroma build now passes, superseding the previous
-unfinished build checkpoint. Live Gemini output, independent retrieval
-and grounding quality, live Neo4j, permissioned labels and trained models
-remain unverified or unavailable. See [Gemini](gemini.md) and
+unfinished build checkpoint. Later checks covered live Gemini, Neo4j and private SCIBS inference. Independent quality evaluation remains open. See [Gemini](gemini.md) and
 [verification](verification.md).
 
 ## Evidence-based skill comparison — 2026-12-23

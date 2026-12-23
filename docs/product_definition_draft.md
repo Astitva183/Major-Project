@@ -1,5 +1,7 @@
 # Product definition draft
 
+Historical design record. See [current capabilities](../README.md) and [release verification](verification.md) for subsequent implementation.
+
 Status: **profile semantics, import, browsing and deterministic exploration preview implemented; wider recommendation product remains a draft**. Initial review 2026-10-02; updated 2026-10-12.
 
 This draft defines student career exploration and learning guidance. The profile semantics milestone is implemented under the user's provisional assumptions; catalogue import, ranking, training and deployment are outside that milestone. The companion [profile gap review](profile_gap_review.md) records the actual schema, affected tests and API compatibility implications.
@@ -23,7 +25,7 @@ The following labels distinguish evidence from intent throughout this document:
 
 **Observed:** [AGENTS.md](../AGENTS.md), [README](../README.md), [implementation status](implementation_status.md), [architecture](architecture.md) and the [profile endpoint](../backend/app/routes/profiles.py) describe stateless profile validation. The [profile form](../frontend/src/pages/ProfilePage.tsx) sends a profile and displays a normalized response, explicitly without saving it. [Read-only browsing](career_browsing.md) now supports title/code search and sourced occupation details without a profile. Results now displays a deterministic, source-backed exploration preview; Learning Plan remains a placeholder. This baseline is not validated suitability.
 
-**Observed:** the [schemas](../backend/app/schemas/recommendations.py) describe future recommendation/evidence contracts; their existence does not implement scoring, retrieval, or resource verification. [Data access](data_access.md), [reuse](reuse.md) and the [evaluation protocol](../evaluation/protocol.md) document future data requirements, not acquired student–career labels or measured recommendation performance. The [verification report](verification.md) records foundation and profile-semantics software checks, not career-relevance evaluation.
+**Observed:** the original single-score draft was retired in favor of [preview contracts](../backend/app/schemas/preview.py); their existence does not implement scoring, retrieval, or resource verification. [Data access](data_access.md), [reuse](reuse.md) and the [evaluation protocol](../evaluation/protocol.md) document future data requirements, not acquired student–career labels or measured recommendation performance. The [verification report](verification.md) records foundation and profile-semantics software checks, not career-relevance evaluation.
 
 **Required direction:** maintain broad coverage across disciplines; keep experience and résumés optional; distinguish interests, preparation and entry requirements; preserve unknowns; explain actual ranking factors using sourced career information. Do not claim career-success prediction or call an unvalidated questionnaire an aptitude or psychometric assessment. GCN/GMF remain unresolved, despite their planned files and optional dependencies.
 

@@ -1,5 +1,7 @@
 # Initial career exploration preview
 
+Historical design record. See [current capabilities](../README.md) and [release verification](verification.md) for subsequent implementation.
+
 Implemented 2026-10-12. This is a deterministic, **unvalidated exploration baseline**, not an assessment, career assignment, suitability percentage or prediction of success. Undergraduate students across disciplines and India for future pathway guidance remain **provisional** product assumptions. The preview uses US O*NET occupational facts; it cannot establish Indian entry requirements or individual eligibility.
 
 ## Run and student journey
@@ -31,7 +33,7 @@ The [preview response contract](../backend/app/schemas/preview.py) contains:
 
 If no positive usable terms remain, the endpoint returns insufficient information **before reading the catalogue**, with null source/generation/attribution. For usable terms it needs the catalogue: missing or corrupt source data returns the same structured 503 `catalogue_missing`/`catalogue_corrupt` errors as browsing. No fallback data or fabricated recommendations. Profile validation and health still work independently.
 
-The existing richer `schemas/recommendations.py` contracts remain future resource/evidence-generation contracts. They are not the MVP response: this milestone does not create educational prerequisites, learning resources or LLM explanations. The new route is additive; the profile and browsing contracts are unchanged. No persistence migration is needed.
+The original speculative recommendation contract was retired during release review. They are not the MVP response: this milestone does not create educational prerequisites, learning resources or LLM explanations. The new route is additive; the profile and browsing contracts are unchanged. No persistence migration is needed.
 
 ## Exact baseline v2 policy
 

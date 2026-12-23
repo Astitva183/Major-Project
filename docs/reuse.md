@@ -15,7 +15,7 @@ Official references consulted for implementation:
 
 The compass icon/illustration and CSS are local project assets. There are no remote font/image requests. `data/demo/profile.example.json` is a deliberately synthetic, non-personal validation fixture created for this repository.
 
-## Future assets — not acquired
+## Reuse checks by asset type
 
 | Asset | Required record before use |
 | --- | --- |
@@ -24,7 +24,7 @@ The compass icon/illustration and CSS are local project assets. There are no rem
 | Student–career labels | Consent/access approval, provenance, protected storage location, label protocol |
 | GCN/GMF reference code | Original paper and code, exact revision, license, modifications |
 
-Optional dependency names are plans, not evidence that models or datasets were obtained or evaluated. This scaffolding is not derived from a trained recommender.
+The [pinned encoder](semantic_graph_recommendations.md), [reviewed resource metadata](learning_plans.md), [SCIBS authorization record](../evaluation/acquisition.md) and [literature review](dissertation.md) document the distinct uses. The study data and trained weights remain private. The academic figures use original Mermaid sources rendered with Mermaid 11 and browser screenshots of the project.
 
 ## Incorporated data: O*NET® 31.0 Database
 

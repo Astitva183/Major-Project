@@ -1,5 +1,7 @@
 # Career Compass research demonstration and viva guide
 
+On the prepared Mac, start the offline stack with `.venv/bin/python -m scripts.start --research`. Stop with Ctrl+C. The individual commands below are available for troubleshooting. See [current verification](verification.md) before enabling external generation.
+
 ## Submission claim
 
 Career Compass supports undergraduate exploration using occupational evidence, optional profile and résumé inputs, skill comparisons and learning plans. Gemini can explain retrieved evidence separately from ranking. The [application diagram](architecture.md) and [guided student walkthrough](professor_demo.md) cover these features.

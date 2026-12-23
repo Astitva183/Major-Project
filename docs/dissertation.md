@@ -1,0 +1,125 @@
+# An explainable career recommendation framework using knowledge graphs, retrieval and language models
+
+## Abstract
+
+Career Compass lets students explore occupations, inspect the evidence behind a suggestion and choose learning objectives without supplying an employment history. Three deterministic ranking strategies operate on public occupational facts. An optional language model selects attributable explanations after ranking. A separate experiment examined whether academic self-concepts predict self-reported occupation interest. On the original exploratory split, ridge regression achieved the highest mean NDCG@10 (0.5830, 44 held-out respondents). In subsequent development work, generalized matrix factorization using item responses and composites reached 0.6572 on 43 validation respondents. The populations, selection rules and predictors differ. The second estimate cannot establish an improvement on unseen students. A matched ablation left the incremental contribution of graph messages unresolved.
+
+## 1. Problem and objectives
+
+An undergraduate may know which subjects they enjoy yet lack the vocabulary to describe an occupation. Requiring a completed résumé would exclude students at precisely this stage. A second difficulty is distinguishing an unfamiliar skill from a reported weakness. A ranking alone gives little guidance on either issue.
+
+The engineering objectives were to support incomplete profiles across disciplines, connect each suggestion to a source, preserve uncertainty, offer actionable learning steps and make persistence optional. The research objectives were to compare ordinal interest prediction against simple numerical baselines for unseen students, isolate the effect of graph propagation and check whether a fusion model improves the chosen ranking objective. Career suitability, hiring outcomes and the educational effect of a roadmap were outside the measured outcomes.
+
+## 2. Literature and design rationale
+
+| Primary source | Relevant idea and adaptation |
+|---|---|
+| [Xu and Gao, A knowledge graph-integrated recommendation method for college student career planning](https://link.springer.com/article/10.1007/s44163-026-00996-9) | The motivating KGIMCS study combines graph convolution and factorization. Our experiment uses a different population, supervision and fusion interface. A numerical head-to-head comparison would confound those differences. |
+| [Kipf and Welling, Semi-Supervised Classification with Graph Convolutional Networks](https://arxiv.org/abs/1609.02907) | Normalized neighborhood aggregation motivates the occupation encoder. Holding trainable dimensions fixed while removing neighbor propagation tests whether edges help. |
+| [He et al., Neural Collaborative Filtering](https://arxiv.org/abs/1708.05031) | Learned interactions motivate the GMF branch. A feature projection replaces a student lookup so the model can score a new respondent without a rating history. |
+| [Reimers and Gurevych, Sentence-BERT](https://arxiv.org/abs/1908.10084) | Sentence-level embeddings make similarity search practical. The implementation uses a [pinned MiniLM encoder](semantic_graph_recommendations.md) and retains the original graph observation for inspection. Similarity alone cannot verify a skill. |
+| [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) | Retrieving external evidence motivates the explanation boundary. Here the generator selects constrained extracts and the application renders verified claims. We do not train a joint retriever-generator. |
+| [Signorella and Liben, Perceptions of Skills Needed for STEM Jobs](https://www.mdpi.com/2079-3200/12/7/63) | The SCIBS responses provide ordinal interest outcomes. The separate job-skill-rating sample describes perceived demands. Its respondents cannot be joined to students by row. |
+
+These approaches address different tasks. A citation can establish that an occupation has a recorded attribute. It cannot establish that the student would enjoy it. Accordingly, the system separates source verification, ranking evaluation and self-reported interest prediction.
+
+## 3. Data and ethical boundaries
+
+The [O*NET 31.0 import](occupation_import.md) verifies the source checksum, validates nine tables and records versioned provenance. The full graph has 10,050 entities and 251,592 relationships. Its 1,016 occupations belong to a US taxonomy. The research projection contains 1,142 nodes and 39,540 undirected edges after excluding software and collapsing repeated endpoints. It contains no student nodes.
+
+The [SCIBS release audit](../evaluation/scibs_results.md) found 292 unique IDs and 23,876 observed ratings out of 23,944 possible ratings on 82 jobs. There were five missing composite values. The lowest rating accounted for 13,549 responses. This concentration makes prediction of occupation averages an important control. Forty-eight unique provisional occupation mappings were retained. Exclusions may change the difficulty of the task.
+
+One repeated modeled vector was collapsed before student-level splitting. This prevents identical modeled examples crossing partitions but could merge distinct people. Seeded ID ordering assigned 204 training, 43 validation and 44 test representatives. There were 9,763, 2,056 and 2,109 observed ratings respectively in the retained panel. The original study used the owner's [exploratory authorization confirmation](../evaluation/acquisition.md). Independent mapping review and formal documentary verification remain outstanding. Dashboard feedback, profiles, uploaded documents and fictional simulations supplied no training labels.
+
+## 4. Proposed system and implementation
+
+![Application processes and trust boundaries](figures/01-stack.svg)
+
+React holds unsaved input in tab memory. FastAPI validates structured input. A bounded subprocess parses text PDFs and DOCX files. A student reviews proposed fields, resolves ambiguous canonical skills and decides what to merge. A résumé-derived declaration remains self-reported. The comparison service distinguishes reported possession, explicit absence and unknown status. Only sufficiently important explicitly absent skills become default learning objectives.
+
+The public catalogue loads lazily. A generation identifier binds ranking, evidence and plan requests to consistent data. Reviewed learning resources are matched to canonical goals. The planner orders prerequisites, counts shared material once, respects known fee constraints and uses time preferences as soft criteria. It exposes missing coverage. An optional SQLite repository stores owner-scoped profiles and snapshots after consent. Composite foreign keys bind progress and feedback to the same owner's item. The [figure register](figures/README.md) contains UML sequences, schema definitions and workflows.
+
+### 4.1 Exploration scoring
+
+For student $u$, occupation $j$ and distinct term $t$, let $b(t,j)$ be the best eligible lexical match. Its value is 4 for a title, 3 for a description, 2 for a relationship name and 0 when unsupported. Let $I_u$ denote interests and preferred activities and $P_u$ denote subjects and reported skills.
+
+$$A_{uj}=\sum_{t\in I_u} b(t,j),\qquad P_{uj}=\sum_{t\in P_u} b(t,j).$$
+
+The service sorts by descending alignment and then preparation, resolving ties by title and code. Suppressed observations are excluded. A lexical preview needs five supported base occupations and discriminating input. Without sufficient evidence the student can revise the profile or browse.
+
+Graph matching replaces the lexical contribution with the strongest eligible path weight. For a matched concept $c$, the contribution is $m(t,c)r_{jc}/R_c$, with $R_c=7$ for occupational interest and $5$ for importance. Exact software examples use unit observation weight. Exact and token matches have strengths 1 and 0.85. Semantic mode also permits cosine similarity of at least 0.55 for eligible text fields. Skills require confirmed exact mapping. The thresholds are engineering choices. See the [full policy](semantic_graph_recommendations.md#ranking-and-explanations).
+
+### 4.2 Retrieval and explanation
+
+A consented request triggers fresh ranking and membership checks. The server retrieves local evidence for the occupation and intersects source references with positively contributing facts. It sends at most twelve supported matches to Gemini. Each selected reason must match its reference, category and exact quotation. The server rejects an inconsistent selection, constructs the final text locally and keeps the original ranking available on failure. A supported extract may still be irrelevant to a student's intent. Independent human judgments are required to evaluate usefulness and clarity.
+
+### 4.3 Numerical predictors and ordinal models
+
+Let $x_u$ contain academic predictors and $y_{uj}\in\{1,2,3,4,5\}$ an observed rating. Standardize each input with training mean and population standard deviation, replacing missing standardized values with zero and appending missingness flags. The original six composites yield 12 inputs. The combined representation yields 132 from 60 keyed items plus six means. Training-only checks matched all 1,219 observed composites. The source already reverses negative items. The demonstration instead collects raw agreement and keys positions 4 and 7 once via $8-a$. Its newly authored prompts have no psychometric equivalence claim.
+
+The occupation mean uses observed training ratings per job. Ridge minimizes the following objective independently per occupation, leaving the intercept unpenalized and clipping predictions to the rating range.
+
+$$\min_{b_j,w_j}\sum_{u:(u,j)\in\Omega_{train}}(y_{uj}-b_j-x_u^T w_j)^2+\lambda\lVert w_j\rVert_2^2.$$
+
+For graph adjacency $A$, add self-loops and normalize using the corresponding degree matrix $D$.
+
+$$S=D^{-1/2}(A+I)D^{-1/2}.$$
+
+The centered development GCN starts with $H_1=SXW_1+b_1$ and computes $H_2=H_1+S\,\mathrm{Dropout}(\mathrm{ReLU}(H_1))W_2+b_2$. The node matrix $X$ combines 384 concept coordinates and four type flags. Occupations initially have zero semantic coordinates. For the 48 occupations, subtract the panel mean of the resulting vectors and add trainable occupation factors. The matched control substitutes $I$ for $S$. The GMF branch uses learned occupation factors directly.
+
+For a projected student vector $p_u$ and job vector $q_j$, let $s_{uj}=w^T(p_u\odot q_j)+b+b_j$. The original models omit the per-job bias. Four ordered thresholds $c_k$ define the cumulative probabilities.
+
+$$P(y_{uj}>k)=\sigma(s_{uj}-c_k),\qquad \hat y_{uj}=1+\sum_{k=1}^{4}P(y_{uj}>k).$$
+
+Ordinal loss averages binary cross-entropy for the four exceedance events over observed pairs. For observed strict preferences $T=\{(u,j,l):y_{uj}>y_{ul}\}$, ranking loss is
+
+$$L_{pair}=|T|^{-1}\sum_{(u,j,l)\in T}\log(1+\exp(s_{ul}-s_{uj})).$$
+
+The selected centered GCN uses equal ordinal and pairwise loss weights. Selected GMF uses ordinal loss. Fusion interpolates corresponding logits or expected ratings with GCN coefficient $\alpha$ and GMF coefficient $1-\alpha$. At $\alpha=0$ fusion is exactly GMF.
+
+## 5. Experimental protocol and results
+
+For each student, rank observed candidates by expected rating with stable occupation-code ties. Define $DCG@K=\sum_{r=1}^K(y_r-1)/\log_2(r+1)$ and divide by the ideal DCG. Require at least $K$ observations and a positive ideal. Compute MAE as the mean absolute residual and RMSE as the square root of mean squared residual for each student, then average student metrics equally. A rank score does not encode a percentage of correct career decisions.
+
+### Original exploratory evaluation
+
+The original networks used Adam, learning rate 0.01, weight decay 0.0001, seed 42 and 60 epochs. Validation loss selected both final epochs, ridge penalty 1 and the GMF-only fusion endpoint. The table reproduces the [archived report](../evaluation/scibs_results.md#held-out-comparison). No test records were reopened for this submission.
+
+| Method | NDCG@5 | NDCG@10 | MAE | RMSE |
+|---|---:|---:|---:|---:|
+| Mean | 0.5503 | 0.5583 | 0.8787 | 1.1034 |
+| Ridge | 0.5609 | 0.5830 | 0.8604 | 1.0887 |
+| GCN | 0.1906 | 0.2467 | 0.9044 | 1.1416 |
+| GMF | 0.5139 | 0.5582 | 0.8776 | 1.0978 |
+| Fusion | 0.5139 | 0.5582 | 0.8776 | 1.0978 |
+
+![Original held-out NDCG intervals](figures/09-held.svg)
+
+Ridge led on all four point estimates. The paired fusion-minus-ridge NDCG@10 difference was −0.0248 with a 95% percentile interval of −0.0491 to −0.0009 from 1,000 student resamples. The comparison is exploratory, with one cohort and multiple unadjusted contrasts.
+
+### Development validation
+
+The [subsequent sweep](scibs_dev/README.md) compared 48 configurations with seeds 42, 73 and 101. Selection used peak validation NDCG@10 per seed, normally with patience 30 and a 140-epoch limit. These 43 respondents repeatedly informed selection. Seeds are not independent student samples.
+
+| Candidate | NDCG@5 | NDCG@10 | MAE | RMSE |
+|---|---:|---:|---:|---:|
+| Six-composite ridge, penalty 0.1 | 0.6170 | 0.6410 | 0.7812 | 1.0000 |
+| Centered GCN | 0.6318 | 0.6527 | 0.7661 | 0.9945 |
+| Matched graph-free control | 0.6372 | 0.6517 | 0.7697 | 0.9970 |
+| GMF with both inputs and selected fusion | 0.6260 | 0.6572 | 0.7763 | 0.9960 |
+
+Original second-layer occupation cosine averaged 0.9996, consistent with compression of job representations. Adding learned factors improved development ranking. Removing edges from the selected GCN changed mean NDCG@10 by only 0.0010, with different directions across seeds. GMF led ranking while the centered GCN had lower MAE. This distinction matters when deciding whether the intended task prioritizes ordering or rating calibration.
+
+For 43 preprocessed validation rows on Apple Silicon, caching reduced median full GCN logit time from 0.6627 to 0.0170 ms. Selected fusion went from 0.6685 to 0.0182 ms with caching and branch skipping. These measurements exclude startup and browser transport. See [comparison](scibs_dev/comparison.svg), [curves](scibs_dev/curves.svg) and [frozen configurations](../ml/scibs_dev/freeze.json).
+
+### Demonstration and system validation
+
+The simulator uses seed 42 with original fictional scenarios. Its predictions have no observed outcome and therefore no measured accuracy. The [verification record](verification.md) reports execution checks, including failures. Passing a browser or citation consistency check cannot substitute for independent relevance annotation.
+
+## 6. Limitations, future work and conclusion
+
+Self-report, overlapping constructs, the skewed rating distribution and provisional crosswalk restrict interpretation. The official occupation taxonomy cannot supply unverified local licensing requirements. The résumé extractor lacks OCR and a permissioned real-world accuracy benchmark. Course mappings require ongoing review. An external provider can time out, and exact citation checks cannot measure educational usefulness.
+
+Future evaluation should preregister the primary metric, minimum meaningful difference, precision target, seed aggregation and missing-data policy. Obtain institutional approval, instrument rights, independent occupation review and fresh respondents before measuring the frozen candidates. Separately, evaluate student-facing ranking with independently reviewed relevance labels, retrieval with evidence judgments, explanations with blinded human ratings and extraction with consented annotations. The [study protocol](../evaluation/study.md) and [production requirements](deployment.md) describe distinct gates.
+
+The strongest evidence is that traceable guidance can operate locally and that simple baselines remain competitive on this particular interest task. Neither a graph advantage nor independent generalization of the optimized candidates has been established.

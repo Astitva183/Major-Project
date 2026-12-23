@@ -1,180 +1,253 @@
-Career Recommendation System/
-(Source/documentation tree; ignored .git, .dist, .venv, caches, node_modules and build output omitted.)
-|-- artifacts/
-|   `-- README.md
-|-- backend/
-|   |-- app/
-|   |   |-- core/
-|   |   |   |-- __init__.py
-|   |   |   |-- config.py
-|   |   |   `-- logging.py
-|   |   |-- prompts/
-|   |   |   `-- __init__.py
-|   |   |-- repositories/
-|   |   |   |-- __init__.py
-|   |   |   |-- catalogue.py
-|   |   |   `-- occupation_facts.py
-|   |   |-- routes/
-|   |   |   |-- __init__.py
-|   |   |   |-- careers.py
-|   |   |   |-- feedback.py
-|   |   |   |-- health.py
-|   |   |   |-- profiles.py
-|   |   |   |-- recommendations.py
-|   |   |   |-- resources.py
-|   |   |   `-- resumes.py
-|   |   |-- schemas/
-|   |   |   |-- __init__.py
-|   |   |   |-- careers.py
-|   |   |   |-- common.py
-|   |   |-- evidence.py
-|   |   |   |-- feedback.py
-|   |   |   |-- graph_preview.py
-|   |   |   |-- profiles.py
-|   |   |   |-- preview.py
-|   |   |   `-- recommendations.py
-|   |   |-- services/
-|   |   |   |-- ranking/
-|   |   |   |   |-- __init__.py
-|   |   |   |   |-- baseline.py
-|   |   |   |   |-- graph.py
-|   |   |   |   |-- learned.py
-|   |   |   |   `-- router.py
-|   |   |   |-- __init__.py
-|   |   |   |-- embeddings.py
-|   |   |-- evidence_corpus.py
-|   |   |   |-- explanations.py
-|   |   |   |-- gap_service.py
-|   |   |   |-- graph_service.py
-|   |   |   |-- learning_plan.py
-|   |   |   |-- resource_matcher.py
-|   |   |   |-- resume_parser.py
-|   |   |   |-- retrieval.py
-|   |   |   `-- skill_normalizer.py
-|   |   |-- __init__.py
-|   |   `-- main.py
-|   |-- tests/
-|   |   |-- __init__.py
-|   |   |-- fixtures/
-|   |   |   |-- README.md
-|   |   |   `-- onet31_synthetic.json
-|   |   |-- test_embeddings.py
-|   |   |-- test_evidence.py
-|   |   |-- test_foundation.py
-|   |   |-- test_graph.py
-|   |   |-- test_graph_ranking.py
-|   |   |-- test_learned_models.py
-|   |   |-- test_careers.py
-|   |   |-- test_import_onet.py
-|   |   `-- test_recommendations.py
-|   `-- __init__.py
-|-- data/
-|   |-- demo/
-|   |   `-- profile.example.json
-|   |-- evidence/
-|   |   `-- .gitkeep
-|   |-- processed/
-|   |   `-- .gitkeep
-|   |-- raw/
-|   |   `-- .gitkeep
-|   |-- resources/
-|   |   `-- .gitkeep
-|   `-- README.md
-|-- docs/
-|   |-- architecture.md
-|   |-- career_browsing.md
-|   |-- data_access.md
-|   |-- decisions.md
-|   |-- evidence_retrieval.md
-|   |-- deployment.md
-|   |-- demo_evaluation.md
-|   |-- implementation_status.md
-|   |-- knowledge_graph.md
-|   |-- learned_models.md
-|   |-- occupation_import.md
-|   |-- product_definition_draft.md
-|   |-- profile_gap_review.md
-|   |-- professor_demo.md
-|   |-- recommendation_preview.md
-|   |-- repository_tree.txt
-|   |-- reuse.md
-|   |-- semantic_graph_recommendations.md
-|   |-- skill_normalization.md
-|   `-- verification.md
-|-- evaluation/
-|   |-- fixtures/
-|   |   `-- professor_profiles.json
-|   |-- results/
-|   |   `-- .gitkeep
-|   |-- splits/
-|   |   `-- .gitkeep
-|   |-- __init__.py
-|   |-- cold_start.py
-|   |-- protocol.md
-|   `-- run_metrics.py
-|-- frontend/
-|   |-- public/
-|   |   `-- compass.svg
-|   |-- src/
-|   |   |-- api/
-|   |   |   |-- careers.ts
-|   |   |   |-- graphRecommendations.ts
-|   |   |   |-- careerTypes.ts
-|   |   |   |-- evidence.ts
-|   |   |   |-- client.ts
-|   |   |   |-- recommendations.ts
-|   |   |   `-- types.ts
-|   |   |-- components/
-|   |   |   |-- Icon.tsx
-|   |   |   |-- OccupationDetails.tsx
-|   |   |   |-- EvidencePanel.tsx
-|   |   |   |-- SourceNote.tsx
-|   |   |   `-- UpcomingPage.tsx
-|   |   |-- pages/
-|   |   |   |-- CareerBrowsePage.tsx
-|   |   |   |-- GraphResultsPage.tsx
-|   |   |   |-- LearningPlanPage.tsx
-|   |   |   |-- ProfilePage.tsx
-|   |   |   `-- ResultsPage.tsx
-|   |   |-- App.tsx
-|   |   |-- main.tsx
-|   |   `-- styles.css
-|   |-- .env.example
-|   |-- index.html
-|   |-- package-lock.json
-|   |-- package.json
-|   |-- tsconfig.json
-|   `-- vite.config.ts
-|-- ml/
-|   |-- configs/
-|   |   `-- README.md
-|   |-- models/
-|   |   |-- __init__.py
-|   |   |-- fusion.py
-|   |   |-- gcn_ranker.py
-|   |   `-- gmf.py
-|   |-- __init__.py
-|   |-- experiment.py
-|   |-- export_graph.py
-|   |-- features.py
-|   |-- infer.py
-|   |-- prepare_dataset.py
-|   `-- train.py
-|-- scripts/
-|   |-- __init__.py
-|   |-- build_evidence_index.py
-|   |-- build_graph.py
-|   |-- embed_catalogue.py
-|   |-- import_onet.py
-|   |-- import_resources.py
-|   |-- ingest_evidence.py
-|   |-- refresh_evidence.py
-|   `-- review_demo.py
-|-- storage/
-|   `-- README.md
-|-- .env.example
-|-- .gitignore
-|-- AGENTS.md
-|-- pyproject.toml
-|-- README.md
-`-- requirements-dev.lock
+Career Compass | tracked source and documentation
+Regenerate the file list with git ls-files from the repository root.
+.env.example
+.gitignore
+AGENTS.md
+README.md
+artifacts/README.md
+backend/__init__.py
+backend/app/__init__.py
+backend/app/core/__init__.py
+backend/app/core/config.py
+backend/app/core/logging.py
+backend/app/main.py
+backend/app/repositories/__init__.py
+backend/app/repositories/catalogue.py
+backend/app/repositories/occupation_facts.py
+backend/app/repositories/student.py
+backend/app/routes/__init__.py
+backend/app/routes/accounts.py
+backend/app/routes/careers.py
+backend/app/routes/feedback.py
+backend/app/routes/health.py
+backend/app/routes/profiles.py
+backend/app/routes/recommendations.py
+backend/app/routes/resources.py
+backend/app/routes/resumes.py
+backend/app/routes/skills.py
+backend/app/schemas/__init__.py
+backend/app/schemas/accounts.py
+backend/app/schemas/careers.py
+backend/app/schemas/common.py
+backend/app/schemas/evidence.py
+backend/app/schemas/explanations.py
+backend/app/schemas/feedback.py
+backend/app/schemas/gaps.py
+backend/app/schemas/graph_preview.py
+backend/app/schemas/learning.py
+backend/app/schemas/preview.py
+backend/app/schemas/profiles.py
+backend/app/schemas/skills.py
+backend/app/services/__init__.py
+backend/app/services/embeddings.py
+backend/app/services/evidence_corpus.py
+backend/app/services/explanations.py
+backend/app/services/gap_service.py
+backend/app/services/gemini.py
+backend/app/services/graph_service.py
+backend/app/services/learning_plan.py
+backend/app/services/ranking/__init__.py
+backend/app/services/ranking/baseline.py
+backend/app/services/ranking/graph.py
+backend/app/services/ranking/learned.py
+backend/app/services/ranking/router.py
+backend/app/services/resource_matcher.py
+backend/app/services/resume_parser.py
+backend/app/services/resume_worker.py
+backend/app/services/retrieval.py
+backend/app/services/skill_normalizer.py
+backend/tests/__init__.py
+backend/tests/fixtures/README.md
+backend/tests/fixtures/onet31_synthetic.json
+backend/tests/test_accounts.py
+backend/tests/test_careers.py
+backend/tests/test_embeddings.py
+backend/tests/test_evidence.py
+backend/tests/test_explanations.py
+backend/tests/test_extraction.py
+backend/tests/test_foundation.py
+backend/tests/test_graph.py
+backend/tests/test_graph_ranking.py
+backend/tests/test_import_onet.py
+backend/tests/test_launcher.py
+backend/tests/test_learned_models.py
+backend/tests/test_live_readiness.py
+backend/tests/test_recommendations.py
+backend/tests/test_research.py
+backend/tests/test_resumes.py
+backend/tests/test_roadmap.py
+backend/tests/test_scibs.py
+backend/tests/test_scibs_demo.py
+backend/tests/test_scibs_dev.py
+backend/tests/test_skill_gaps.py
+backend/tests/test_skill_normalizer.py
+data/README.md
+data/demo/profile.example.json
+data/evidence/.gitkeep
+data/processed/.gitkeep
+data/raw/.gitkeep
+data/resources/.gitkeep
+data/resources/reviewed.json
+docs/accounts.md
+docs/architecture.md
+docs/career_browsing.md
+docs/data_access.md
+docs/decisions.md
+docs/demo_evaluation.md
+docs/deployment.md
+docs/dissertation.md
+docs/evidence_retrieval.md
+docs/figures/01-stack.svg
+docs/figures/02-journey.svg
+docs/figures/03-evidence.svg
+docs/figures/04-classes.svg
+docs/figures/05-consent.svg
+docs/figures/06-data.svg
+docs/figures/07-graph.svg
+docs/figures/08-study.svg
+docs/figures/09-held.svg
+docs/figures/README.md
+docs/figures/gcn.png
+docs/figures/home.png
+docs/figures/research.png
+docs/figures/schema.sql
+docs/gemini.md
+docs/implementation_status.md
+docs/knowledge_graph.md
+docs/learned_models.md
+docs/learning_plans.md
+docs/neo4j_lab.md
+docs/occupation_import.md
+docs/product_definition_draft.md
+docs/professor_demo.md
+docs/profile_gap_review.md
+docs/recommendation_preview.md
+docs/release.md
+docs/repository_tree.txt
+docs/research_demo.md
+docs/resumes.md
+docs/reuse.md
+docs/scibs_dev/README.md
+docs/scibs_dev/comparison.svg
+docs/scibs_dev/curves.svg
+docs/scibs_dev/parameters.csv
+docs/scibs_dev/sweep.md
+docs/semantic_graph_recommendations.md
+docs/skill_gaps.md
+docs/skill_normalization.md
+docs/verification.md
+docs/viva.md
+evaluation/__init__.py
+evaluation/acquisition.md
+evaluation/cold_start.py
+evaluation/compare.py
+evaluation/extraction.md
+evaluation/extraction.py
+evaluation/fixtures/professor_profiles.json
+evaluation/gemini_check.py
+evaluation/human_review.md
+evaluation/import_study.py
+evaluation/metrics.py
+evaluation/panel.py
+evaluation/pilot.md
+evaluation/protocol.md
+evaluation/results/.gitkeep
+evaluation/review.py
+evaluation/run_metrics.py
+evaluation/scibs.md
+evaluation/scibs_results.md
+evaluation/splits/.gitkeep
+evaluation/study.md
+evaluation/templates/approval.json
+evaluation/templates/judgments.csv
+evaluation/templates/participants.csv
+evaluation/templates/screening.csv
+evaluation/verify.py
+frontend/.env.example
+frontend/index.html
+frontend/package-lock.json
+frontend/package.json
+frontend/public/compass.svg
+frontend/src/App.tsx
+frontend/src/api/account.ts
+frontend/src/api/base.ts
+frontend/src/api/careerTypes.ts
+frontend/src/api/careers.ts
+frontend/src/api/client.ts
+frontend/src/api/evidence.ts
+frontend/src/api/explanations.ts
+frontend/src/api/graphRecommendations.ts
+frontend/src/api/recommendations.ts
+frontend/src/api/resumes.ts
+frontend/src/api/roadmap.ts
+frontend/src/api/skillGaps.ts
+frontend/src/api/types.ts
+frontend/src/components/Account.tsx
+frontend/src/components/EvidencePanel.tsx
+frontend/src/components/ExplanationPanel.tsx
+frontend/src/components/Icon.tsx
+frontend/src/components/OccupationDetails.tsx
+frontend/src/components/ResumeReview.tsx
+frontend/src/components/SkillGapPanel.tsx
+frontend/src/components/SourceNote.tsx
+frontend/src/main.tsx
+frontend/src/pages/CareerBrowsePage.tsx
+frontend/src/pages/DashboardPage.tsx
+frontend/src/pages/GraphResultsPage.tsx
+frontend/src/pages/HomePage.tsx
+frontend/src/pages/LearningPlanPage.tsx
+frontend/src/pages/ProfilePage.tsx
+frontend/src/pages/Research.tsx
+frontend/src/pages/ResultsPage.tsx
+frontend/src/pages/Simulator.tsx
+frontend/src/pages/research.css
+frontend/src/styles.css
+frontend/tests/accounts.cjs
+frontend/tests/gemini.cjs
+frontend/tests/journeys.cjs
+frontend/tests/local.sh
+frontend/tests/research.cjs
+frontend/tests/resumes.cjs
+frontend/tsconfig.json
+frontend/vite.config.ts
+ml/__init__.py
+ml/configs/README.md
+ml/experiment.py
+ml/export_graph.py
+ml/features.py
+ml/infer.py
+ml/models/__init__.py
+ml/models/fusion.py
+ml/models/gcn_ranker.py
+ml/models/gmf.py
+ml/prepare_dataset.py
+ml/scibs/__init__.py
+ml/scibs/__main__.py
+ml/scibs/data.py
+ml/scibs/exploratory.py
+ml/scibs/mapping.py
+ml/scibs/models.py
+ml/scibs/report.py
+ml/scibs_dev/__init__.py
+ml/scibs_dev/charts.py
+ml/scibs_dev/data.py
+ml/scibs_dev/demo.py
+ml/scibs_dev/experiment.py
+ml/scibs_dev/freeze.json
+ml/scibs_dev/local.py
+ml/scibs_dev/network.py
+ml/train.py
+pyproject.toml
+requirements-dev.lock
+scripts/__init__.py
+scripts/build_evidence_index.py
+scripts/build_graph.py
+scripts/embed_catalogue.py
+scripts/import_onet.py
+scripts/import_resources.py
+scripts/ingest_evidence.py
+scripts/neo4j_lab.py
+scripts/refresh_evidence.py
+scripts/review_demo.py
+scripts/start.py
+storage/README.md

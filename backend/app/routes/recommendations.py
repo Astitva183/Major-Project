@@ -47,6 +47,9 @@ def graph_preview(payload: GraphPreviewRequest, request: Request):
 
 @router.post("/explain", response_model=Explanation)
 def explain_recommendation(payload: ExplanationRequest, request: Request):
+    origin = request.headers.get("origin")
+    if origin is not None and origin not in request.app.state.settings.allowed_origins:
+        raise HTTPException(403, detail={"code": "origin", "message": "Untrusted origin."})
     if not payload.adult_consent:
         raise HTTPException(
             403, detail={"code": "consent_required", "message": "Adult consent required."}

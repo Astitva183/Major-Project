@@ -1,5 +1,13 @@
 # Implementation verification
 
+## Academic release candidate
+
+The prepared Apple Silicon workspace passed 427 pytest tests, Ruff lint and formatting, TypeScript compilation, Vite production build and all four Chrome suites. The offline check verified 39 preview orders and 10,908 evidence passages. Browser coverage included multi-discipline profiles, PDF and DOCX review, scan and oversize rejection, edit and discard, all three ranking modes, abstention, source evidence, skill comparison, learning plans, account consent, persistence, feedback, withdrawal and deletion. The local checkpoint service returned all 48 occupations for three fictional simulations. Chrome verified dashboard values against archived aggregates and checked widths down to 320 pixels.
+
+**Live provider exception.** The authorized fictional-adult Free Tier browser checks returned HTTP 504, 503 and 504 in sequence. The first timeout used the original 20-second setting. The later checks used 45 seconds. The final check confirmed a visible error, unchanged ranking, one submission and renewed consent required. A separate model lookup confirmed generation support and the offline preflight found two matching facts for 27-1013.00. No fresh successful provider generation or citation render was verified. The previous successful run remains historical. Do not tag this candidate as fully verified.
+
+**Reproduction.** A separate local Git clone and new Python 3.12.16 environment installed the core lock, frontend lock and tested extras. The public archive and cached MiniLM encoder rebuilt the catalogue, embeddings, corpus and Chroma index. With Torch 2.10.0 the largest absolute vector difference versus the original index was 2.24 × 10⁻⁷. An isolated Torch 2.16.0 embedding build reproduced the frozen SHA-256 exactly. No frozen digest was relaxed. The [release audit](release.md) describes scope and exclusions.
+
 ## Research lab and frozen replay
 
 All nine fixed-epoch training replays matched their recorded terminal training losses. The private safetensors bundle passed digest verification and supplied live local predictions for three fictional presets across all 48 provisional occupations. Chrome checked fusion equality with GMF, mean invariance, changes in each personalized branch, score sorting, reverse keying, reset, local failure handling, chart loading and dashboard agreement with the two published aggregate tables. All five architecture views and the lab passed width checks at 1280, 768, 390 and 320 pixels. Both SVGs also loaded under the Vite development server.
