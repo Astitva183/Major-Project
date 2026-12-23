@@ -6,7 +6,7 @@ from backend.app.repositories.catalogue import CatalogueUnavailable, Snapshot
 from backend.app.schemas.gaps import GapAnalysis, SkillComparison, SkillEvidence
 from backend.app.schemas.profiles import StudentProfile
 from backend.app.services.graph_service import RELATIONSHIPS, graph_from_snapshot
-from backend.app.services.skill_normalizer import map_skill
+from backend.app.services.skill_normalizer import reported_mapping
 
 SKILL_EDGES = {RELATIONSHIPS["essential_skills"], RELATIONSHIPS["transferable_skills"]}
 
@@ -22,7 +22,7 @@ def compare_skills(snapshot: Snapshot, occupation_id: str, profile: StudentProfi
     reports = {}
     unresolved = []
     for skill in profile.skills:
-        mapping = map_skill(skill.name, snapshot.skill_concepts)
+        mapping = reported_mapping(skill, snapshot.skill_concepts)
         if mapping.status != "exact":
             unresolved.append(mapping)
         else:

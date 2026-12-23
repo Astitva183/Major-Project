@@ -1,5 +1,11 @@
 # Student dashboard and privacy
 
+The optional [résumé review](resumes.md) does not access account storage.
+Saving a validated profile includes any accepted qualifications, projects,
+certifications and skill origins. Migration 3 preserves previous self-reports.
+Review and remove private details before saving. Withdrawing storage consent
+also removes these fields. Original documents never enter SQLite.
+
 ## Try it locally
 
 Install the updated backend dependencies using the [setup guide](../README.md).

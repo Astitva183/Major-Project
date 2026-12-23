@@ -1,5 +1,38 @@
 # Implementation verification
 
+## Optional résumé review — 2026-12-23
+
+376 backend tests passed with the parser extras installed. Ruff lint and
+format checks, TypeScript and the Vite production build passed. Tests used
+generated, non-personal documents and disposable databases. Coverage includes
+text PDF and DOCX, blank and image-only input, mismatched signatures,
+malformed documents, declared and streamed size limits, encryption, active
+PDF content, hostile ZIP paths, expansion limits, XML declarations and
+external references. Worker cleanup on timeout used a controlled test double.
+Tests checked ambiguity, stale IDs, profile provenance, account ownership,
+consent refusal, authorized round trip and withdrawal.
+
+Both Chrome integration suites passed against local servers with Gemini
+disabled. The résumé flow checked review consent, scanned and oversized
+files, discard, approximate confirmation, editing, atomic duplicate refusal,
+keeping an existing reported absence, validation, lexical exploration,
+comparison and roadmap creation. The browser sent confirmed skills and
+excluded the three free-text context lists from the preview. No explanation
+or account write request occurred in that flow. The separate account suite
+checked saved records, edits, progress, feedback, withdrawal and deletion.
+Both checked horizontal fit at 1280, 390 and 320 CSS pixels.
+
+An additional API smoke check used a generated DOCX with a Programming
+mention, then supplied its exact concept as a test self-report. On the
+installed O*NET 31.0 snapshot and local MiniLM index, lexical, graph and
+semantic graph each returned eight suggestions with the selected skill ID
+in every preparation trace. A mixed interest and skill PDF check also reached
+all three methods. Other inputs can outrank skill matches. These are wiring
+checks only. No real student files, research judgments, external generation,
+OCR, extraction accuracy estimates or GCN/GMF fitting were involved.
+
+[Repeat the checks](resumes.md#repeat-browser-verification).
+
 ## Live Gemini and browser verification — 2026-12-23
 
 **Passed on the user-confirmed Free Tier project.** The configured model was

@@ -9,7 +9,7 @@ from backend.app.services.graph_service import GRAPH_SCHEMA
 from backend.app.services.ranking.baseline import preview
 from backend.app.services.ranking.graph import preview_graph
 from backend.app.services.retrieval import retrieve
-from backend.app.services.skill_normalizer import map_skill
+from backend.app.services.skill_normalizer import reported_mapping
 
 LABELS = {
     "interests": "interest",
@@ -54,7 +54,7 @@ def supports(reason, fact):
 def skill_context(profile, snapshot, facts):
     reports = {}
     for skill in profile.skills:
-        mapping = map_skill(skill.name, snapshot.skill_concepts)
+        mapping = reported_mapping(skill, snapshot.skill_concepts)
         if mapping.status == "exact":
             reports.setdefault(mapping.canonical_element_id, set()).add(skill.possession)
     claims = {}

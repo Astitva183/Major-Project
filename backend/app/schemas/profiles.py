@@ -18,7 +18,8 @@ class Skill(Schema):
     possession: Literal["has_skill", "does_not_have_skill", "unknown"] = "unknown"
     proficiency: Literal["unknown", "beginner", "intermediate", "advanced"] = "unknown"
     # A student's declaration is not independent verification.
-    source: Literal["self_reported"] = "self_reported"
+    source: Literal["self_reported", "resume_self_reported"] = "self_reported"
+    canonical_element_id: ShortText | None = Field(None, exclude_if=lambda v: v is None)
 
     @model_validator(mode="after")
     def check_proficiency(self) -> "Skill":
@@ -56,6 +57,9 @@ def deduplicate(values: list[str]) -> list[str]:
 
 class StudentProfile(Schema):
     education: Education = Field(default_factory=Education)
+    qualifications: list[ShortText] = Field(default_factory=list, max_length=15)
+    projects: list[ShortText] = Field(default_factory=list, max_length=15)
+    certifications: list[ShortText] = Field(default_factory=list, max_length=15)
     subjects: list[ShortText] = Field(default_factory=list, max_length=50)
     interests: list[ShortText] = Field(default_factory=list, max_length=50)
     preferred_activities: list[ShortText] = Field(default_factory=list, max_length=50)
@@ -63,7 +67,15 @@ class StudentProfile(Schema):
     skills: list[Skill] = Field(default_factory=list, max_length=50)
     preferences: Preferences = Field(default_factory=Preferences)
 
-    @field_validator("subjects", "interests", "preferred_activities", "goals")
+    @field_validator(
+        "qualifications",
+        "projects",
+        "certifications",
+        "subjects",
+        "interests",
+        "preferred_activities",
+        "goals",
+    )
     @classmethod
     def unique_values(cls, values: list[str]) -> list[str]:
         return deduplicate(values)
@@ -77,9 +89,11 @@ class StudentProfile(Schema):
             if key in seen and (
                 seen[key].possession != skill.possession
                 or seen[key].proficiency != skill.proficiency
+                or seen[key].source != skill.source
+                or seen[key].canonical_element_id != skill.canonical_element_id
             ):
                 raise ValueError(
-                    "Duplicate skill entries have conflicting possession or proficiency"
+                    "Skills have conflicting possession, proficiency, source or concept"
                 )
             seen.setdefault(key, skill)
         return list(seen.values())

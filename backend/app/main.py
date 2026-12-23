@@ -19,6 +19,7 @@ from backend.app.routes import (
     profiles,
     recommendations,
     resources,
+    resumes,
     skills,
 )
 
@@ -37,7 +38,7 @@ class ScopedCORS:
             app,
             allow_origins=origins,
             allow_methods=["GET", "POST"],
-            allow_headers=["Content-Type"],
+            allow_headers=["Content-Type", "X-Resume-Consent"],
         )
         self.private = CORSMiddleware(
             app,
@@ -96,6 +97,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(feedback.router)
     application.include_router(health.router)
     application.include_router(profiles.router)
+    application.include_router(resumes.router)
     application.include_router(careers.router)
     application.include_router(recommendations.router)
     application.include_router(skills.router)

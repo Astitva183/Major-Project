@@ -164,3 +164,25 @@ def test_semantic_api_returns_real_graph_trace(tmp_path, graph_snapshot, monkeyp
     assert body["method"] == "semantic-graph-exploration-v1"
     assert body["embedding_model"] == "sentence-transformers/all-MiniLM-L6-v2"
     assert body["suggestions"][0]["reasons"][0]["match"] == "semantic"
+
+
+@pytest.mark.parametrize("semantic", [False, True])
+def test_selected_resume_concept_only_scores_matching_skill(graph_snapshot, tmp_path, semantic):
+    snapshot, graph = graph_snapshot
+    options = {}
+    if semantic:
+        build_index(graph, tmp_path, FixtureEncoder())
+        options = {"embedding_index": read_index(graph, tmp_path), "encoder": FixtureEncoder()}
+    index = GraphIndex.build(graph)
+    report = dict(
+        name="Fixture essential skill",
+        source="resume_self_reported",
+        possession="has_skill",
+        canonical_element_id="2.A.1.a",
+    )
+    profile = StudentProfile(skills=[report])
+    result = rank_graph(profile, snapshot, index, **options)
+    assert result.suggestions[0].reasons[0].element_id == "2.A.1.a"
+    for change in ({"canonical_element_id": "2.B.1.a"}, {"possession": "unknown"}):
+        profile = StudentProfile(skills=[report | change])
+        assert not rank_graph(profile, snapshot, index, **options).suggestions

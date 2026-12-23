@@ -109,8 +109,8 @@ function ComparisonResults({ data }: { data: Analysis }) {
         <>
           <h4>Check these names</h4>
           <p>
-            Only unique exact matches count. Review these entries in your
-            profile.
+            Use a unique exact name or confirm a matching concept. Review these
+            entries in your profile.
           </p>
           <ul>
             {data.unresolved.map((row) => (

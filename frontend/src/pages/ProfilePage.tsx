@@ -6,6 +6,8 @@ import type {
   SkillPossession,
   StudentProfile,
 } from "../api/types";
+import { ResumeReview } from "../components/ResumeReview";
+import { sections, type Additions } from "../api/resumes";
 import { Save } from "../components/Account";
 import { Icon } from "../components/Icon";
 
@@ -31,29 +33,34 @@ const stageLabels = {
 
 export function ProfilePage({
   initial,
+  active,
   onExplore,
   onInvalidate,
   onValidated,
 }: {
   initial?: StudentProfile;
+  active: boolean;
   onExplore: (profile: StudentProfile) => void;
   onValidated: (skills: StudentProfile["skills"]) => void;
   onInvalidate: () => void;
 }) {
-  const [skills, setSkills] = useState(
+  const [context, setContext] = useState({
+    qualifications: initial?.qualifications?.join("\n") ?? "",
+    projects: initial?.projects?.join("\n") ?? "",
+    certifications: initial?.certifications?.join("\n") ?? "",
+  });
+  const [skills, setSkills] = useState<
+    (StudentProfile["skills"][number] & { id: number })[]
+  >(
     initial?.skills.length
-      ? initial.skills.map(({ name, possession, proficiency }, id) => ({
-          id,
-          name,
-          possession,
-          proficiency,
-        }))
+      ? initial.skills.map((skill, id) => ({ ...skill, id }))
       : [
           {
             id: 0,
             name: "",
-            possession: "unknown" as SkillPossession,
-            proficiency: "unknown" as Proficiency,
+            possession: "unknown",
+            proficiency: "unknown",
+            source: "self_reported",
           },
         ],
   );
@@ -71,6 +78,45 @@ export function ProfilePage({
     setError(null);
   }
 
+  const lines = (value: string) =>
+    value
+      .split("\n")
+      .map((s) => s.trim())
+      .filter(Boolean);
+  function merge(changes: Additions) {
+    const next = { ...context };
+    const key = (s: string) =>
+      s.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
+    for (const section of sections) {
+      const existing = lines(context[section]);
+      const seen = new Set(existing.map(key));
+      for (const value of changes[section]) {
+        if (!seen.has(key(value))) existing.push(value);
+        seen.add(key(value));
+      }
+      if (existing.length > 15)
+        throw new Error("Keep at most 15 entries per section.");
+      next[section] = existing.join("\n");
+    }
+    const merged = changes.skills.length
+      ? skills.filter((s) => s.name.trim() || s.possession !== "unknown")
+      : [...skills];
+    let id = nextSkillId;
+    for (const skill of changes.skills) {
+      if (merged.some((s) => key(s.name) === key(skill.name))) {
+        throw new Error(
+          "A selected skill already appears in the form or selection. Uncheck its duplicate. Existing answers were kept.",
+        );
+      }
+      merged.push({ ...skill, id: id++ });
+    }
+    if (merged.length > 50) throw new Error("Keep at most 50 skills.");
+    clearStatus();
+    setContext(next);
+    setSkills(merged);
+    setNextSkillId(id);
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
@@ -82,18 +128,30 @@ export function ProfilePage({
         field_of_study: optionalText(text("field_of_study")),
         stage: text("stage") as StudentProfile["education"]["stage"],
       },
+      qualifications: lines(context.qualifications),
+      projects: lines(context.projects),
+      certifications: lines(context.certifications),
       subjects: splitList(text("subjects")),
       interests: splitList(text("interests")),
       preferred_activities: splitList(text("preferred_activities")),
       goals: splitList(text("goals")),
       skills: skills
         .filter((skill) => skill.name.trim() || skill.possession !== "unknown")
-        .map(({ name, possession, proficiency }) => ({
-          name,
-          possession,
-          proficiency,
-          source: "self_reported",
-        })),
+        .map(
+          ({
+            name,
+            possession,
+            proficiency,
+            source,
+            canonical_element_id,
+          }) => ({
+            name,
+            possession,
+            proficiency,
+            source,
+            canonical_element_id,
+          }),
+        ),
       preferences: {
         work_environments: splitList(text("work_environments")),
         locations: splitList(text("locations")),
@@ -147,6 +205,7 @@ export function ProfilePage({
         </div>
       </header>
 
+      {active && <ResumeReview merge={merge} disabled={pending} />}
       <div className="profile-layout">
         <form
           onSubmit={handleSubmit}
@@ -286,6 +345,34 @@ export function ProfilePage({
                     </p>
                   </div>
                 </details>
+                <details
+                  className="career-group profile-context"
+                  open={
+                    sections.some((field) => context[field].length > 0) ||
+                    undefined
+                  }
+                >
+                  <summary>Qualifications, projects and certifications</summary>
+                  <p className="field-help">
+                    Optional self-reports for your profile. Add one per line, up
+                    to 15 per section and 120 characters each. These entries do
+                    not establish skills or affect ranking. Enter studied
+                    subjects above separately.
+                  </p>
+                  {sections.map((field) => (
+                    <label key={field}>
+                      {field[0].toUpperCase() + field.slice(1)}
+                      <textarea
+                        name={field}
+                        rows={2}
+                        value={context[field]}
+                        onChange={(e) =>
+                          setContext({ ...context, [field]: e.target.value })
+                        }
+                      />
+                    </label>
+                  ))}
+                </details>
                 <div className="skills-heading">
                   <h4>
                     Skills <span className="optional">Optional</span>
@@ -311,7 +398,12 @@ export function ProfilePage({
                           setSkills(
                             skills.map((item) =>
                               item.id === skill.id
-                                ? { ...item, name: event.target.value }
+                                ? {
+                                    ...item,
+                                    name: event.target.value,
+                                    source: "self_reported",
+                                    canonical_element_id: undefined,
+                                  }
                                 : item,
                             ),
                           )
@@ -383,6 +475,9 @@ export function ProfilePage({
                       className="field-help skill-rating-help"
                       id={`proficiency-help-${skill.id}`}
                     >
+                      {skill.source === "resume_self_reported" && (
+                        <strong>Résumé · self-reported. </strong>
+                      )}
                       Rate only a skill you say you have. Your own rating is
                       optional, not independently verified. Changing to “No” or
                       “Not sure” clears it.
@@ -412,6 +507,7 @@ export function ProfilePage({
                       ...skills,
                       {
                         id: nextSkillId,
+                        source: "self_reported",
                         name: "",
                         possession: "unknown",
                         proficiency: "unknown",
@@ -586,6 +682,15 @@ export function ProfilePage({
                       · {stageLabels[result.profile.education.stage]}
                     </dd>
                   </div>
+                  {sections.map(
+                    (field) =>
+                      result.profile[field]?.length > 0 && (
+                        <div key={field}>
+                          <dt>{field[0].toUpperCase() + field.slice(1)}</dt>
+                          <dd>{result.profile[field].join("; ")}</dd>
+                        </div>
+                      ),
+                  )}
                   <div>
                     <dt>Subjects</dt>
                     <dd>
@@ -615,7 +720,7 @@ export function ProfilePage({
                       {result.profile.skills
                         .map(
                           (skill) =>
-                            `${skill.name}: ${possessionLabels[skill.possession]} (${skill.proficiency === "unknown" ? "proficiency not rated" : skill.proficiency}; self-reported)`,
+                            `${skill.name}: ${possessionLabels[skill.possession]} (${skill.proficiency === "unknown" ? "proficiency not rated" : skill.proficiency}; ${skill.source === "resume_self_reported" ? "résumé · " : ""}self-reported)`,
                         )
                         .join("; ") ||
                         "Not provided — no skill absence inferred"}

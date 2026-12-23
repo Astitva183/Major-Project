@@ -65,3 +65,22 @@ def normalize_skills(names, snapshot):
         attribution=snapshot.attribution,
         mappings=[map_skill(name, snapshot.skill_concepts) for name in names],
     )
+
+
+def reported_mapping(skill, concepts):
+    """A chosen ID disambiguates only a current exact label. It never verifies possession."""
+    mapping = map_skill(skill.name, concepts)
+    selected = skill.canonical_element_id
+    if selected is None:
+        return mapping
+    for concept in concepts:
+        if concept.element_id == selected and _key(concept.name) == _key(skill.name):
+            choice = _candidate(concept, "exact_name")
+            return SkillMapping(
+                input=skill.name, status="exact", canonical_element_id=selected, candidates=[choice]
+            )
+    return SkillMapping(
+        input=skill.name,
+        status="candidates" if mapping.candidates else "unmapped",
+        candidates=mapping.candidates,
+    )

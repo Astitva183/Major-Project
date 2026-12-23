@@ -6,7 +6,8 @@ export interface StudentSkill {
   name: string;
   possession: SkillPossession;
   proficiency: Proficiency;
-  source: "self_reported";
+  source: "self_reported" | "resume_self_reported";
+  canonical_element_id?: string;
 }
 
 export interface StudentProfile {
@@ -15,6 +16,9 @@ export interface StudentProfile {
     field_of_study: string | null;
     stage: "unknown" | "studying" | "completed" | "exploring";
   };
+  qualifications: string[];
+  projects: string[];
+  certifications: string[];
   subjects: string[];
   interests: string[];
   preferred_activities: string[];

@@ -64,10 +64,18 @@ def _key(text):
     return " ".join(normalize("NFKC", text).casefold().split())
 
 
-def _concepts(term, graph_index, semantic_scores):
+def _concepts(term, graph_index, semantic_scores, selected=None):
     field, text, options = term
     result = []
     query = _key(text)
+    if field == "skills" and selected is not None:
+        return [
+            (1.0, uid, "exact", None)
+            for uid in graph_index.incoming
+            if graph_index.nodes[uid]["kind"] == "Skill"
+            and graph_index.nodes[uid]["element_id"] == selected
+            and graph_index.label_keys[uid] == query
+        ]
     if field == "skills":
         exact = [
             node
@@ -108,6 +116,7 @@ def graph_order(profile, snapshot, graph_index, *, embedding_index=None, encoder
     )
     semantic_rows = iter(vectors)
     matches = defaultdict(list)
+    chosen = {s.name: s.canonical_element_id for s in profile.skills}
     for term in positives:
         field, text, _ = term
         scores = (
@@ -116,7 +125,9 @@ def graph_order(profile, snapshot, graph_index, *, embedding_index=None, encoder
             else {}
         )
         best = {}
-        for strength, uid, method, similarity in _concepts(term, graph_index, scores):
+        for strength, uid, method, similarity in _concepts(
+            term, graph_index, scores, chosen.get(text)
+        ):
             node = graph_index.nodes[uid]
             for edge in graph_index.incoming[uid]:
                 occupation = graph_index.nodes[edge["source_uid"]]["occupation_id"]

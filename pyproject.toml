@@ -22,7 +22,7 @@ dev = ["pytest==9.1.1", "httpx==0.28.1", "ruff==0.16.10", "setuptools==84.0.0"]
 embeddings = ["sentence-transformers>=5,<7", "numpy>=1.24,<3"]
 graph = ["neo4j>=6,<7"]
 retrieval = ["chromadb>=1,<2"]
-resume = ["pypdf>=6,<7", "python-docx>=1.2,<2", "python-multipart>=0.0.20,<1"]
+resume = ["pypdf==6.21.4", "defusedxml==0.7.1", "psutil>=7.2,<8"]
 llm = ["google-genai==2.34.0"]
 training = ["torch>=2.8,<3", "torch-geometric>=2.6,<3"]
 

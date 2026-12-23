@@ -1352,3 +1352,73 @@ h4 {
 .account-page progress { width: 100%; height: 1.1rem; accent-color: #154b48; }
 .account-page .danger { color: #902621; border: 1px solid #902621; }
 .save-hint { display: inline-block; margin: .65rem .85rem .65rem 0; font-size: .92rem; }
+
+.resume-review {
+  margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+.resume-review > summary {
+  cursor: pointer;
+  padding: 18px 24px;
+  background: #f1f8f7;
+  color: #155b54;
+  font-size: 14px;
+  font-weight: 600;
+}
+.resume-review > summary span {
+  margin-left: 8px;
+  font-weight: 400;
+  font-size: 12px;
+}
+.resume-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: clamp(14px, 3vw, 26px);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.resume-body button {
+  justify-self: start;
+  max-width: 100%;
+  white-space: normal;
+}
+.resume-body label {
+  font-size: 13px;
+}
+.resume-check {
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+.resume-check input {
+  min-height: 0;
+  width: 17px;
+  height: 17px;
+  flex: none;
+  accent-color: #156c60;
+}
+.resume-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  gap: 16px;
+  align-items: center;
+  border-top: 1px solid #e0e6e9;
+  padding: 14px 0;
+}
+.resume-entry .field-help, .profile-context label {
+  margin-top: 8px;
+}
+.profile-context {
+  margin-block: 20px;
+}
+@media (max-width: 640px) {
+  .resume-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .resume-review > summary span {
+    display: block;
+    margin-left: 16px;
+  }
+}

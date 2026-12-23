@@ -39,7 +39,13 @@ export default function App() {
     version: number;
   } | null>(null);
   function explore(profile: StudentProfile) {
-    setPreviewProfile({ ...profile });
+    // These free-text notes are for validation and optional owner storage only.
+    setPreviewProfile({
+      ...profile,
+      qualifications: [],
+      projects: [],
+      certifications: [],
+    });
     window.location.hash = "#results";
   }
   useEffect(() => {
@@ -128,6 +134,7 @@ export default function App() {
             <ProfilePage
               key={draft?.version ?? 0}
               initial={draft?.profile}
+              active={page === "profile"}
               onExplore={explore}
               onValidated={setValidatedSkills}
               onInvalidate={() => {

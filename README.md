@@ -6,6 +6,16 @@ Final-year major project for student career guidance across disciplines. Profess
 
 Undergraduate students and India pathway guidance are **provisional** product assumptions. They do not restrict accepted disciplines or infer facts about a student. India is a visible, editable suggestion in the form, never an implicit server default.
 
+## Optional résumé review
+
+After importing the local catalogue, install `python -m pip install -e '.[resume]'`
+in the backend environment. Open **Your profile → Start with a résumé**.
+Choose a text-based PDF or DOCX up to 2 MiB and consent to local processing.
+Edit qualifications, projects and certifications, confirm the skills you have
+and add selected entries to your unsaved form. No file is retained or sent to
+Gemini. You can always enter details manually. See [review and privacy
+limits](docs/resumes.md) and [verification](docs/verification.md).
+
 ## Optional student dashboard
 
 Explore anonymously or create a pseudonymous account under **Dashboard**.

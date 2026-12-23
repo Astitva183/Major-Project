@@ -1,5 +1,18 @@
 # Implementation status
 
+## Optional résumé parsing and skill review — 2026-12-23
+
+Implemented local text PDF and DOCX review, bounded parsing workers,
+student-controlled merging, explicit canonical choice and self-report
+provenance. Manual entry remains available. Profile context and skill
+origins survive authorized account saves. Skill matching, comparison and
+roadmaps respect a confirmed name and ID. This supersedes earlier references
+to planned résumé parsing. No OCR, independent credential verification,
+relevance measurements or model training. Next step is a supervisor-reviewed
+feasibility pilot with a separate extraction quality review.
+
+[Operation and limits](resumes.md) · [Verification](verification.md)
+
 ## Live Gemini verification — 2026-12-23
 
 Live structured generation, source grounding and frontend citation display
@@ -126,7 +139,7 @@ No learned GCN/GMF, student interaction labels or suitability claims. See
 - Independent baseline relevance evaluation, learned routing and trained model artifacts.
 - Suitable student–career labels and independent model evaluation.
 - Live Gemini verification, independent grounding assessment and learning plan evaluation.
-- Résumé parsing; optional throughout.
+- OCR and independent assessment of résumé extraction quality.
 - Deployment, production security and observability.
 
 Schemas and future module files do not imply those features work. The lexical preview returns source-supported exploration suggestions; there are no trained models, validated suitability results, student datasets or paid integrations.

@@ -331,3 +331,31 @@ def check_graph_save(client, credentials):
     saved = dashboard(client)["items"][0]
     assert saved["strategy"] == "graph" and saved["payload"]["source"] == preview["source"]
     assert saved["payload"]["reasons"] == first["reasons"]
+
+
+def test_resume_claim_requires_explicit_owner_save(client, credentials, settings):
+    profile = {
+        "skills": [
+            {
+                "name": "Writing",
+                "source": "resume_self_reported",
+                "possession": "has_skill",
+                "canonical_element_id": "2.A.1.a",
+            }
+        ],
+        "projects": ["Print layout"],
+        "certifications": ["Design workshop"],
+    }
+    checked = client.post("/profiles/validate", json=profile).json()["profile"]
+    assert client.post("/account/profile", json=checked).status_code in {401, 403}
+    sign_in(client, credentials)
+    assert client.post("/account/profile", json=checked).status_code == 403
+    enable(client)
+    assert dashboard(client)["profile"] is None
+    assert client.post("/account/profile", json=checked).is_success
+    assert dashboard(client)["profile"] == checked
+    with new_client(settings) as other:
+        sign_in(other, credentials | {"username": "OtherStudent"})
+        assert dashboard(other)["profile"] is None
+    assert client.post("/account/consent", json={"enabled": False}).is_success
+    assert dashboard(client)["profile"] is None

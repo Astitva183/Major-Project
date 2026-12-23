@@ -1,5 +1,26 @@
 # Intended architecture
 
+## Optional résumé boundary
+
+The profile page sends a consented raw PDF or DOCX to the loopback
+`POST /resumes/review` endpoint. A bounded stream feeds a short-lived
+interpreter over pipes. Optional PDF, hardened XML and process-monitoring
+dependencies load only on demand. The backend extracts section entries and
+calls the existing catalogue skill normalizer. It returns proposals with line
+numbers for transient review. There is no file store or profile write here.
+
+The student selects and edits individual entries. React merges them into the
+unsaved form atomically and invalidates prior results. A chosen concept ID
+must match its name for lexical, graph, semantic graph, comparison and local
+explanation matching. The roadmap uses the same comparison. Qualifications,
+projects and certifications are separate bounded context lists omitted from
+browser ranking requests. No eligibility or mastery inference is made.
+
+Only the existing owner-scoped profile save writes confirmed data. SQLite
+migration 3 adds skill source and optional canonical ID. Existing rows default
+to ordinary self-reports. Review consent is separate from storage, Gemini
+and research permissions. See [parser limits and workflow](resumes.md).
+
 ## Offline research boundary
 
 The research steward produces disjoint development and controlled full

@@ -56,7 +56,7 @@ def profile_inputs(profile):
     return positives, absences, notices
 
 
-def best_match(occupation_id, facts, supplied, *, contribution=True):
+def best_match(occupation_id, facts, supplied, *, contribution=True, selected=None):
     field, text, options = supplied
     best = None
     for fact in facts:
@@ -64,6 +64,12 @@ def best_match(occupation_id, facts, supplied, *, contribution=True):
             "essential_skills.name",
             "transferable_skills.name",
         }:
+            continue
+        if (
+            field == "skills"
+            and selected is not None
+            and (fact.element_id != selected or fact.text.casefold() != text.casefold())
+        ):
             continue
         for term, words, method in options:
             if words <= fact.words and (best is None or fact.points > best.contribution):
@@ -104,7 +110,8 @@ def preview(profile, repository):
             "have, then try again. You can also browse careers without a profile.",
         )
     snapshot = repository.snapshot()
-    distinct, candidates, discriminating, ready = lexical_order(snapshot, supplied, notices)
+    chosen = {s.name: s.canonical_element_id for s in profile.skills}
+    distinct, candidates, discriminating, ready = lexical_order(snapshot, supplied, notices, chosen)
     suggestions = distinct[:8] if ready else []
     for rank, item in enumerate(suggestions, 1):
         item.rank = rank
@@ -114,6 +121,7 @@ def preview(profile, repository):
                 snapshot.facts[item.occupation.occupation_id],
                 absence,
                 contribution=False,
+                selected=chosen.get(absence[1]),
             )
             if context:
                 item.reported_absence_context.append(context)
@@ -140,14 +148,15 @@ def preview(profile, repository):
     )
 
 
-def lexical_order(snapshot, supplied, notices):
+def lexical_order(snapshot, supplied, notices, chosen=None):
     """Shared full order before the UI limit. Apply the same sufficiency rule offline."""
+    chosen = chosen or {}
     candidates, match_counts = [], [0] * len(supplied)
     for occupation in snapshot.summaries:
         alignment, preparation = [], []
         facts = snapshot.facts[occupation.occupation_id]
         for index, term in enumerate(supplied):
-            match = best_match(occupation.occupation_id, facts, term)
+            match = best_match(occupation.occupation_id, facts, term, selected=chosen.get(term[1]))
             if match:
                 match_counts[index] += 1
                 target = (

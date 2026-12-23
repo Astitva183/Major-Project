@@ -66,6 +66,10 @@ CREATE TABLE feedback (
  FOREIGN KEY(owner,item) REFERENCES saved(owner,id) ON DELETE CASCADE
 );
 """,
+    """
+ALTER TABLE skills ADD COLUMN source TEXT NOT NULL DEFAULT 'self_reported';
+ALTER TABLE skills ADD COLUMN canonical_element_id TEXT;
+""",
 )
 
 
@@ -193,11 +197,13 @@ class Student:
         self.execute("INSERT INTO preferences VALUES(?,?)", json.dumps(preferences))
         for pos, skill in enumerate(skills):
             self.execute(
-                "INSERT INTO skills VALUES(?,?,?,?,?)",
+                "INSERT INTO skills VALUES(?,?,?,?,?,?,?)",
                 pos,
                 skill["name"],
                 skill["possession"],
                 skill["proficiency"],
+                skill["source"],
+                skill.get("canonical_element_id"),
             )
 
     def profile(self):
@@ -209,9 +215,10 @@ class Student:
             self.execute("SELECT details FROM preferences WHERE owner=?").fetchone()[0]
         )
         data["skills"] = [
-            dict(r, source="self_reported")
+            {k: v for k, v in dict(r).items() if v is not None}
             for r in self.execute(
-                "SELECT name,possession,proficiency FROM skills WHERE owner=? ORDER BY position"
+                "SELECT name,possession,proficiency,source,canonical_element_id "
+                "FROM skills WHERE owner=? ORDER BY position"
             )
         ]
         return data

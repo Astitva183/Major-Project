@@ -46,8 +46,10 @@ not-relevant and level-only observations are excluded. Software examples
 lack comparable importance ratings. No eligible observations yields HTTP 200
 with `insufficient_evidence` and empty comparisons and priorities.
 
-Only a [unique normalized exact name](skill_normalization.md) establishes
-a match. Approximate, ambiguous and unmatched names go to `unresolved`
+A [unique normalized exact name](skill_normalization.md) establishes a match.
+An explicitly selected catalogue ID can resolve an ambiguous name only when
+its current name also matches exactly. See [résumé review](resumes.md).
+Stale IDs, approximate, unresolved ambiguous and unmatched names go to `unresolved`
 for review. `outside_evidence` lists exact canonical names without a usable
 rating for this career. Neither group proves absence. The comparison status
 retains has_skill, does_not_have_skill or unknown. Its basis distinguishes

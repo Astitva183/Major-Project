@@ -270,3 +270,21 @@ def test_fewer_than_five_base_occupations_are_not_padded(tmp_path, catalogue):
 
 def test_teaching_and_mathematics_variants_are_symmetric():
     assert tokens("teaching mathematics") == tokens("mathematical teachers")
+
+
+def test_resume_selection_and_context_are_not_extra_ranking_signals(client):
+    base = {"interests": ["agriculture"]}
+    context = dict(
+        projects=["illustration"], qualifications=["Nursing"], certifications=["Writing"]
+    )
+    assert post(client, base) == post(client, base | context)
+    skill = dict(
+        name="Writing",
+        possession="has_skill",
+        source="resume_self_reported",
+        canonical_element_id="2.A.1.a",
+    )
+    first = post(client, base | {"skills": [skill]})["suggestions"][0]
+    assert first["existing_preparation"][0]["element_id"] == "2.A.1.a"
+    skill["canonical_element_id"] = "stale"
+    assert not post(client, base | {"skills": [skill]})["suggestions"][0]["existing_preparation"]

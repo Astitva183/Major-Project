@@ -421,12 +421,28 @@ export function DashboardPage({
                 <p>
                   Interests · {profile.interests.join(", ") || "Unspecified"}
                 </p>
+                {(
+                  ["qualifications", "projects", "certifications"] as const
+                ).map(
+                  (field) =>
+                    profile[field]?.length > 0 && (
+                      <p key={field}>
+                        {field[0].toUpperCase() + field.slice(1)} ·{" "}
+                        {profile[field].join("; ")}
+                      </p>
+                    ),
+                )}
                 <p>
                   Skills ·{" "}
                   {profile.skills
                     .map(
                       (s) =>
-                        s.name + " (" + s.possession.replaceAll("_", " ") + ")",
+                        s.name +
+                        " (" +
+                        s.possession.replaceAll("_", " ") +
+                        (s.source === "resume_self_reported"
+                          ? ", résumé self-report)"
+                          : ")"),
                     )
                     .join(", ") || "Unreported"}
                 </p>

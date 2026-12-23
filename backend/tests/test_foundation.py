@@ -51,7 +51,8 @@ from backend.app.main import create_app
 
 with TestClient(create_app(Settings(_env_file=None))) as client:
     assert client.get("/health").status_code == 200
-for module in ["neo4j", "chromadb", "sentence_transformers", "torch", "google.genai"]:
+for module in ["neo4j", "chromadb", "sentence_transformers", "torch", "google.genai",
+               "pypdf", "defusedxml", "psutil"]:
     assert module not in sys.modules
 allowed = {"backend.app.services.ranking", "backend.app.services.ranking.baseline"}
 assert not any(
@@ -84,6 +85,7 @@ def test_only_implemented_routes_registered(client):
         "/account/feedback/withdraw",
         "/health",
         "/profiles/validate",
+        "/resumes/review",
         "/careers",
         "/careers/{occupation_id}",
         "/careers/{occupation_id}/evidence",

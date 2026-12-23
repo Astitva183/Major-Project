@@ -39,7 +39,9 @@ def ordered(pool, values):
 def public_methods(snapshot, index, embeddings, encoder, prior):
     def lexical(profile, pool):
         supplied, _, notices = profile_inputs(profile)
-        rows, _, _, ready = lexical_order(snapshot, supplied, notices)
+        rows, _, _, ready = lexical_order(
+            snapshot, supplied, notices, {s.name: s.canonical_element_id for s in profile.skills}
+        )
         return (
             [r.occupation.occupation_id for r in rows if r.occupation.occupation_id in pool]
             if ready
