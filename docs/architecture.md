@@ -54,3 +54,13 @@ The verified catalogue index also retains unique canonical skill labels and IDs.
 ## Graph and semantic exploration
 
 A separate explicit ranking endpoint traverses the same validated graph as the Neo4j importer. Optional local Sentence Transformer concept retrieval supplies semantic candidates through a versioned embedding index; graph paths and source rows explain counted contributions. No learned model, external generation, profile storage or fallback. See [semantic graph contract](semantic_graph_recommendations.md).
+
+## Offline learned model research
+
+Public O*NET graph + pinned semantic concept index → graph tensors →
+two-layer GCN occupation embeddings. The same fixed encoder yields profile
+features for the GCN interaction head and feature-conditioned GMF.
+Permissioned explicit judgments and preassigned student-disjoint splits
+gate offline training. Validation selects checkpoints and fusion; independent
+test evaluation is separate. See [learned model architecture](learned_models.md).
+No Torch/PyG import or checkpoint load occurs on API startup.

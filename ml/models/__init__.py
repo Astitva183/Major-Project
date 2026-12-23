@@ -1,1 +1,1 @@
-"""Future model definitions; no Torch imports or trained models supplied."""
+"""Optional PyTorch research model definitions; no weights bundled."""

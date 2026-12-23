@@ -1,3 +1,6 @@
-# Future experiment configurations
+# Experiment configurations
 
-Track reviewed, non-secret experiment configurations only after the task, suitable labels and evaluation splits are defined. Reference local data/artifact paths without embedding personal data or credentials. There are no runnable training experiments in this milestone.
+The offline training CLI defines default and bounded hyperparameters. Each
+local run records its actual configuration, source hashes, validation and
+split metadata in its ignored artifact manifest. See docs/learned_models.md.
+Track reviewed non-secret settings only; no private datasets or weights.

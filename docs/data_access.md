@@ -14,3 +14,12 @@ Before acquiring or training on labels:
 - Review licensing and terms for evidence documents, pretrained models and resource descriptions independently.
 
 Synthetic fixtures can test parsing and contracts but cannot support claims of recommendation quality. Do not fabricate a dataset, citations, labels or evaluation metrics to complete a demonstration. If suitable labels are unavailable, report that limitation and implement an evidence-based baseline whose claims match the available evaluation.
+
+## Student–career relevance data
+
+The O*NET graph is a source of occupation facts, not student relevance
+labels. No approved student–career label dataset is currently available.
+KGIMCS data are described as available from the corresponding author upon
+reasonable request, not as a bundled public dataset. See the [base paper](https://doi.org/10.1007/s44163-026-00996-9)
+and [local research data contract](learned_models.md). Confirm permission,
+consent, deidentification, objective and split strategy before training.

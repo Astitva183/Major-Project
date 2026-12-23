@@ -23,4 +23,4 @@ Evaluate evidence relevance, citation correctness, claim support, abstention und
 
 Cold-start evaluation should distinguish unseen students, sparse/unknown skills, no résumé, unseen careers and underrepresented disciplines. Report cohort coverage and limitations; do not infer protected attributes. Conduct a separate privacy/consent review before recruiting students.
 
-`splits/` and `results/` are local ignored outputs. `run_metrics.py` and `cold_start.py` are documentation-only placeholders until datasets and the protocol are ready.
+`splits/` and `results/` are local ignored outputs. `run_metrics.py` now implements offline held-out judged-candidate metrics; `cold_start.py` remains a placeholder. See [learned model guide](../docs/learned_models.md) for the implemented protocol and limitations. No relevance study has been run.

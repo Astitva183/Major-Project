@@ -97,3 +97,17 @@ Full release: 1,016 occupations; all rows from nine selected tables imported; ze
 ## Deterministic exploration MVP — 2026-10-12
 
 Implemented `POST /recommendations/preview` over existing StudentProfile semantics and the lazy validated catalogue. Source facts are indexed during the existing load; no startup I/O or student caching. Lexical matching uses finite variants/whole-input alternatives and documented relevance thresholds. Interest/activity contributions order first; studied subjects and self-reported possession break ties. Unknowns and explicit absence never penalize or exclude. At least five supported occupations and one discriminating input are required; otherwise return helpful insufficient information. The UI adds a separate action after validation, 5–8 results, source-checkable reasons, preparation/absence context, retry, editing and detail/back navigation. Profiles remain unsaved; no profile API changes or migration. [Formula, API and known failures](recommendation_preview.md), [actual checks/examples](verification.md). No Neo4j, learned models, RAG, LLM, resume parser, accounts, resources or deployment were added. Broader ranking policy and independent relevance evaluation remain open.
+
+## Semantic graph and learned ranking milestones
+
+The graph and semantic graph exploration methods are implemented alongside
+the lexical baseline (see [semantic graph recommendations](semantic_graph_recommendations.md)).
+The next milestone implements offline GCN and GMF model architectures,
+weighted fusion, validated study-data ingestion, training/checkpoint scripts,
+and independent held-out ranking metrics and research-only inference. See
+[learned-model guide](learned_models.md). These supersede earlier placeholder
+statements about GCN/GMF architecture and evaluation code, not the outstanding
+need for permissioned labels and independent quality assessment. No model
+has been trained or evaluated on real student judgments; no learned method
+is registered in the API or frontend. RAG, grounded explanations and learning
+paths remain future work.

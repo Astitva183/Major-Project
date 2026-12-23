@@ -1,7 +1,21 @@
-"""Planned generalized matrix factorization experiment.
+"""Cold-student, feature-conditioned generalized matrix factorization."""
 
-Inputs: labelled student-career interactions and sampled candidates. Outputs:
-interaction scores. Requires sufficient permissioned labels, a justified sampling
-policy and a documented cold-start limitation. Missing interactions are not
-automatically negative labels. No model is implemented or trained.
-"""
+from torch import nn
+
+
+class GMF(nn.Module):
+    """Replace ID-only student factors with a learned profile projection.
+
+    Known occupation factors are learned from explicit student-career judgments.
+    Elementwise latent product and a linear head implement generalized MF.
+    """
+
+    def __init__(self, profile_dim, occupation_count, latent_dim=32):
+        super().__init__()
+        self.student = nn.Linear(profile_dim, latent_dim)
+        self.career = nn.Embedding(occupation_count, latent_dim)
+        self.head = nn.Linear(latent_dim, 1)
+
+    def forward(self, profiles, occupation_indices):
+        interaction = self.student(profiles) * self.career(occupation_indices)
+        return self.head(interaction).squeeze(-1)

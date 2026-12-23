@@ -1,1 +1,1 @@
-"""Future ML experiments; documentation only until appropriate data exists."""
+"""Offline research modules; not imported by the API."""

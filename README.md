@@ -148,3 +148,11 @@ After importing the catalogue, run `python -m scripts.build_graph` to preview th
 ## Graph and semantic career exploration
 
 `POST /recommendations/graph` adds explicit graph-only and semantic graph strategies while preserving the existing lexical preview. See [setup and ranking contract](docs/semantic_graph_recommendations.md) for the local pinned encoder, index build and actual graph reasons. Choose a method in the Career exploration page; the lexical baseline remains the default.
+
+## Learned ranking research: GCN and GMF
+
+Offline PyTorch/PyG model architectures, explicit-label data validation,
+training, validation-selected fusion, held-out metrics and research-only
+inference are implemented. See [the learned-model guide](docs/learned_models.md).
+No permissioned relevance dataset or trained model is available yet;
+existing recommendation endpoints remain the supported exploration methods.

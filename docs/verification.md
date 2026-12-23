@@ -257,3 +257,23 @@ Fresh checks for the offline milestone (not recommendation-quality evaluation):
 - Git diff whitespace check and tracked-file exclusions reviewed. Application/profile/frontend source and dependency configurations are unchanged from baseline. Raw ZIP and generated catalogue/manifest/reports are ignored. No graph, model, ranking, deployment or push occurred.
 
 Commands: `python -B -m pytest -p no:cacheprovider`, `python -B -m ruff check --no-cache .`, `python -B -m ruff format --check --no-cache .`, and the import command in the guide. Use `.venv/Scripts/python.exe` in this checkout. The frontend check used portable Node 24.21.0 with `tsc --noEmit` and Vite's build API (`write: false`) against the unchanged config.
+
+## Offline GCN/GMF milestone — 2026-12-23
+
+- Full public graph export: 1,142 nodes (1,016 occupations + 126 concept
+  nodes), 39,540 unique eligible undirected connections, 79,080 directed
+  message-passing edges. Node tensor [1142, 388] and edge tensor [2, 79080].
+- CPU PyTorch 2.10.0 / PyG 2.8.1: untrained fusion forward pass using the
+  actual pinned local encoder and full graph produced 1,016 finite logits.
+  No scores saved/reported and no model weights persisted.
+- Model unit tests: output shape, finite gradients, exact weighted fusion,
+  explicit profile inputs, graph export and ranking metric arithmetic;
+  strict dataset gates for duplicates, permission, checksum, label types,
+  split presence and career coverage. Toy tensors/contract fixtures test
+  software only, not career ranking quality.
+- Full regression suite: 207 passed; a subsequent additional strict boolean
+  attestation test passed with the 12 dataset-gate tests after hardening.
+  Ruff check and format for changed Python files passed. Existing
+  anyio/pytest deprecation warning remains. No frontend changes.
+- No approved relevance labels, training run, trained checkpoint, external
+  quality evaluation, deployed model or learned recommendation route.

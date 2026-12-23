@@ -60,6 +60,7 @@ Career Recommendation System/
 |   |   |-- test_foundation.py
 |   |   |-- test_graph.py
 |   |   |-- test_graph_ranking.py
+|   |   |-- test_learned_models.py
 |   |   |-- test_careers.py
 |   |   |-- test_import_onet.py
 |   |   `-- test_recommendations.py
@@ -85,6 +86,7 @@ Career Recommendation System/
 |   |-- demo_evaluation.md
 |   |-- implementation_status.md
 |   |-- knowledge_graph.md
+|   |-- learned_models.md
 |   |-- occupation_import.md
 |   |-- product_definition_draft.md
 |   |-- profile_gap_review.md
@@ -146,7 +148,9 @@ Career Recommendation System/
 |   |   |-- gcn_ranker.py
 |   |   `-- gmf.py
 |   |-- __init__.py
+|   |-- experiment.py
 |   |-- export_graph.py
+|   |-- features.py
 |   |-- infer.py
 |   |-- prepare_dataset.py
 |   `-- train.py
