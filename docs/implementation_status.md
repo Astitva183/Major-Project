@@ -1,5 +1,9 @@
 # Implementation status
 
+## Isolated occupation cold-start extension
+
+[CC-OC1](cold_start/README.md) completed 126 prespecified development fits with eight unseen jobs per fold. The inductive graph improved mean NDCG@5 over rewiring but missed the practical confidence bound and trailed both text controls. No application integration, frozen test access or release change.
+
 ## Final audit of a8fe132
 
 The [independent review](final_audit.md) corrected colon-prefixed résumé statements, canonical skill normalization, an input-width label and documentation. Frozen models, measured results and the original academic tag remain unchanged.
