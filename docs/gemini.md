@@ -1,5 +1,7 @@
 # Optional Gemini explanations
 
+Current profile and hybrid requests recompute the selected ranking and require a matched observation in retrieved evidence. The description-only fallback below applies to isolated learned comparisons. Run `HF_HUB_OFFLINE=1 .venv/bin/python -m evaluation.guidance_check` to verify both modes without contacting Google.
+
 ## Evidence on experimental interest results
 
 **Explain occupational evidence** requires the same adult opt-in. The main API checks membership by rerunning the selected method locally. It separates supported profile matches from neural predictions. Only public evidence and associated selection metadata enter the provider request. Questionnaire responses, scores and ranks stay local. Without matching profile evidence, an exactly supported occupational description may be used. Otherwise the explanation abstains. A cited fact cannot explain a latent neural factor. Provider failure leaves the order intact.

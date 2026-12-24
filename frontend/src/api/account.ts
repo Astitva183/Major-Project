@@ -40,6 +40,10 @@ export type SavedItem = Saved &
         payload: {
           rank: number;
           rating?: number;
+          profile_points?: number;
+          profile_rank?: number;
+          profile_percent?: number;
+          interest_rank?: number;
           mean_rank?: number | null;
           candidates?: number;
           checkpoint?: string;

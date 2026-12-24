@@ -62,6 +62,9 @@ async function check() {
         r.url().endsWith("/recommendations/learned"),
     );
     await page.locator(".explore-action").click();
+    await page.getByRole("heading", { name: "Your career matches" }).waitFor();
+    assert.equal(await page.locator("#recommendation-strategy").count(),0);
+    await page.getByRole("button", { name: "Research comparisons" }).click();
     const ranked = await ranking;
     assert.equal(ranked.status(), 200);
     const inputs = ranked.request().postDataJSON();
@@ -70,7 +73,7 @@ async function check() {
     const initial = await ranked.json();
     assert.equal(initial.strategy, "joint_kg_weighted");
     assert.equal(initial.suggestions.length, 48);
-    assert.equal(await page.locator("#recommendation-strategy").count(), 0);
+    assert.equal(await page.locator("#recommendation-strategy").inputValue(), "joint_kg_weighted");
     const cards = page.locator(".learned .preview-results > li");
     const card = cards.first();
     await card.waitFor();

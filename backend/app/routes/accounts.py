@@ -22,6 +22,7 @@ from backend.app.schemas.accounts import (
     SaveRecommendation,
     SaveRoadmap,
 )
+from backend.app.schemas.guidance import GuidancePreview
 from backend.app.schemas.learned import LearnedPreview
 from backend.app.schemas.profiles import StudentProfile
 
@@ -246,6 +247,17 @@ def save_recommendation(payload: SaveRecommendation, request: Request):
                     gcn_weight=data.gcn_weight,
                     panel_size=data.panel_size,
                     candidates=len(data.suggestions),
+                )
+            elif isinstance(data, GuidancePreview):
+                if result.rating is None:
+                    saved.pop("rating")
+                saved.update(
+                    candidates=data.candidates,
+                    profile_percent=data.profile_percent,
+                    seed=data.seed,
+                    checkpoint=data.checkpoint,
+                    embedding_revision=data.embedding_revision,
+                    graph_generation=data.graph_generation,
                 )
             elif payload.strategy != "lexical":
                 saved["embedding_revision"] = data.embedding_revision

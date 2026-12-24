@@ -44,7 +44,7 @@ export function LearnedResults({ strategy, profile, answers }: Inputs) {
     <section className="career-page learned">
       <div className="eyebrow">
         {primary
-          ? "STEP 3 OF 3 · GCN–GMF INTEREST PREDICTION"
+          ? "RESEARCH ONLY · GCN–GMF INTEREST PREDICTION"
           : "RESEARCH COMPARISON"}
       </div>
       <h1>
@@ -93,7 +93,7 @@ export function LearnedResults({ strategy, profile, answers }: Inputs) {
             <p>
               {strategy.startsWith("joint_kg_")
                 ? strategy === "joint_kg_weighted"
-                  ? "Only your six academic scores determine rank. Select a title for details, inspect the evidence or compare skills to plan your next step."
+                  ? "Only your six academic scores determine this research order. Select a title for details, inspect the evidence or compare skills to plan your next step."
                   : strategy === "joint_kg_generated"
                     ? "Both branches use two-hop graph inputs or generated factors. This variant ranked substantially lower in development."
                     : "Two-hop relation weighting with Word2Vec-initialized TransE. Graph and GMF products are concatenated. Inferred links are not evidence."

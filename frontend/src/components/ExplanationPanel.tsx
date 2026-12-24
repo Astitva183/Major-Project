@@ -106,7 +106,7 @@ export function ExplanationPanel(input: ExplanationInput) {
               : "Why this appeared"}
           </h4>
           <p className="field-help">
-            Gemini selected the matches below. The backend verified their
+            Gemini selected the occupational matches below. The backend verified their
             sources and added your answers locally. This does not establish
             suitability.
           </p>

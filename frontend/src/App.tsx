@@ -16,7 +16,7 @@ const navigation = [
   { id: "profile", label: "Your profile", icon: "profile" },
   {
     id: "results",
-    label: "Interest ranking",
+    label: "Career matches",
     icon: "results",
   },
   { id: "career", label: "Browse careers", icon: "career" },

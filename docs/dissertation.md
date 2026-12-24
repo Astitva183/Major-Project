@@ -1,10 +1,10 @@
-# Student-conditioned relation-aware GCN–GMF for occupational interest prediction
+# Profile-first career exploration with optional student-conditioned GCN–GMF interest prediction
 
 [Authoritative report and primary diagram](methodology_audit.md) · [Numerical walkthrough](methodology_audit.md#4-rehearsal-with-actual-parameters) · [Full comparison](methodology/joint/translation/results.md)
 
 ## Abstract
 
-Career Compass ranks self-reported occupational interests using student-conditioned graph aggregation and generalized matrix factorization. Word2Vec initializes TransE on typed O*NET triples. Two Sum layers personalize a sampled neighborhood. A shared academic projection interacts with both the propagated root and a learned occupation factor. The model averages these interaction vectors before a single ordinal head. It was trained jointly with ordinal and pairwise supervision.
+Career Compass ranks occupations from student-confirmed profile evidence, with an optional academic interest component. The system matches canonical skills and study-related text to observed O*NET relationships. Complete academic answers enable a second order on shared candidates. Word2Vec initializes TransE for the neural component. Two student-conditioned Sum layers and learned GMF factors interact with the same student vector. Their equal-weight vector average feeds an ordinal head trained with ordinal and pairwise losses. The new profile and hybrid policies have no independent relevance estimates.
 
 The weighted model averaged 0.63629 NDCG@10 on 43 reused development students. A matched one-hop MiniLM reference reached 0.64423. The final integration prioritizes methodological alignment with KGIMCS. It establishes neither superior ranking nor career suitability. The 44-person held-out study evaluated earlier models only. Reconstructing the graph corruption stream found 3,896 of 3,954 withheld public test links among sampled negatives. Filtered recovery estimates must be interpreted under this exposure policy.
 
@@ -107,7 +107,19 @@ $$L_{pair}=|T|^{-1}\sum_{(u,j,l)\in T}\log(1+\exp(s_{ul}-s_{uj})).$$
 
 The selected centered GCN uses equal ordinal and pairwise loss weights. Selected GMF uses ordinal loss. Legacy score fusion interpolates corresponding logits or expected ratings with GCN coefficient $\alpha$ and GMF coefficient $1-\alpha$. At $\alpha=0$ fusion is exactly GMF.
 
-### 4.4 Coverage-aware comparison in the student application
+### 4.4 Profile relevance and optional rank fusion
+
+A reviewed résumé claim and a manual possession declaration use the same skill rule. Subjects and field of study convey exposure. Qualification strings, certificates and project descriptions remain unscored. MiniLM can relate a non-skill term to a concept. Skills require exact resolution. For eligible distinct observations $e$ of occupation $j$, sum $P_j=\sum_e m_e w_e$, where $m_e$ is match strength and $w_e$ is IM/5, OI/7 or one for exact software evidence. The [policy and data flow](profile_guidance.md) specify thresholds and duplicate handling. No positive paths means abstention.
+
+Without complete answers, order supported jobs by decreasing $P_j$. Otherwise intersect those jobs with the neural panel before truncation. With $N>1$ common codes let $u(r)=(N-r)/(N-1)$ for descending midrank $r$. A singleton receives one. Rank by
+
+$$H_j=0.70u(r_{P,j})+0.30u(r_{interest,j}).$$
+
+Break ties by profile points then code. The coefficients express an exploration preference. They were fixed without a search on validation students. Equal weighting within the neural architecture operates on interaction vectors, independently of this policy. The historical score fusion below is a third distinct operation.
+
+In a [fictional DOCX test](profile_guidance.md#numerical-walkthrough), confirming Programming raised Physicists from 0.90 to 1.65 profile points. Among 24 shared jobs, its profile rank moved from third to first. With interest rank nine fixed, its hybrid index rose from 0.834783 to 0.895652. This demonstrates software sensitivity only. The experiments in section 5 evaluate interest predictors and cannot validate profile relevance, the new policy or real-world suitability.
+
+### 4.5 Historical comparison interface
 
 The [integrated implementation](architecture.md#unified-career-exploration) separates the academic response vector from the ordinary student profile. Ten responses per domain yield one mean after reversing positions 4 and 7 by subtracting the response from eight. The conventional GCN and both joint variants use six standardized means and six missing indicators. GMF uses the means and 60 keyed responses with corresponding indicators, giving 132 inputs. Frozen training statistics transform the demonstration responses. The new wording has no established measurement equivalence to SCIBS.
 

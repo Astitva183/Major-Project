@@ -1,5 +1,7 @@
 # Academic figure register
 
+**Current figures** · [Application architecture](../architecture.md#profile-first-application) · [Data flow and example](../profile_guidance.md#data-flow) · [Desktop](hybrid-desktop.png) · [Mobile](hybrid-mobile.png). Earlier UI plates predate profile-first guidance.
+
 [Student workflow, verification and before/after captures](../frontend_audit.md). The guided questionnaire and current research dashboard supersede earlier interface screenshots. Frozen scoring is unchanged.
 
 **Primary reference.** [Executed methodology diagram](../methodology_audit.md#1-executed-architecture) and [primary frozen calculation](../methodology_audit.md#4-rehearsal-with-actual-parameters). Read earlier diagrams within their individual study boundaries.

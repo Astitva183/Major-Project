@@ -1,0 +1,47 @@
+"""Student-facing ranking contracts, independent of the research comparison API."""
+
+from typing import Literal
+
+from pydantic import Field
+
+from backend.app.schemas.careers import OccupationSource
+from backend.app.schemas.common import Schema
+from backend.app.schemas.graph_preview import GraphSuggestion
+from backend.app.schemas.learned import AcademicAnswers
+from backend.app.schemas.preview import InputNotice
+from backend.app.schemas.profiles import StudentProfile
+
+GuidanceStrategy = Literal["profile", "hybrid"]
+
+
+class GuidanceRequest(Schema):
+    profile: StudentProfile
+    answers: AcademicAnswers | None = None
+
+
+class GuidanceRow(GraphSuggestion):
+    profile_points: float
+    profile_rank: float
+    interest_rank: float | None = None
+    rating: float | None = Field(None, ge=1, le=5)
+    fusion_index: float | None = Field(None, ge=0, le=1)
+
+
+class GuidancePreview(Schema):
+    strategy: GuidanceStrategy
+    method: str
+    generation: str
+    graph_generation: str
+    embedding_model: str
+    embedding_revision: str
+    source: OccupationSource
+    attribution: str
+    persisted: Literal[False] = False
+    catalogue_size: int
+    supported: int
+    candidates: int
+    profile_percent: int
+    checkpoint: str | None = None
+    seed: int | None = None
+    suggestions: list[GuidanceRow] = Field(max_length=8)
+    input_notices: list[InputNotice]

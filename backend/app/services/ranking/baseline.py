@@ -31,9 +31,10 @@ def alternatives(text):
     return result, None if result else "too_broad"
 
 
-def profile_inputs(profile):
+def profile_inputs(profile, *, skills_first=False):
     positives, absences, notices, seen = [], [], [], set()
-    for field in ["interests", "preferred_activities", "subjects", "skills"]:
+    preparation = ["skills", "subjects"] if skills_first else ["subjects", "skills"]
+    for field in ["interests", "preferred_activities", *preparation]:
         for item in getattr(profile, field):
             text = item.name if field == "skills" else item
             if field == "skills" and item.possession != "has_skill":

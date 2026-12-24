@@ -198,19 +198,19 @@ export function ProfilePage({
   return (
     <>
       <header className="page-intro">
-        <span className="eyebrow">STEP 1 OF 3 · STUDENT PROFILE</span>
+        <span className="eyebrow">YOUR STUDENT PROFILE</span>
         <h1>Plan your career exploration</h1>
         <p className="intro">
-          Skills help shape your learning plan. Interests can help explain
-          occupational evidence. Only your academic questionnaire answers
-          determine the interest ranking. You can validate a blank profile.
+          Add skills manually or confirm suggestions from a résumé. Your
+          reported skills, interests, preferred activities, subjects and field
+          of study help rank careers. No academic questionnaire is required.
         </p>
         <div className="preview-actions">
-          <button className="button primary" onClick={showQuestions}>
-            Academic questionnaire · {count}/60 <Icon name="arrow" />
+          <button className="button" onClick={showQuestions}>
+            Academic questionnaire · optional · {count}/60 <Icon name="arrow" />
           </button>
           <a className="button" href="#career">
-            Browse without a questionnaire
+            Browse the catalogue
           </a>
         </div>
       </header>
@@ -304,8 +304,8 @@ export function ProfilePage({
                   <div>
                     <h3 id="interests-heading">What draws you in?</h3>
                     <p>
-                      Classroom learning, personal projects, and everyday
-                      interests all count.
+                      List specific interests and activities. Project notes
+                      alone do not affect the ranking.
                     </p>
                   </div>
                 </div>
@@ -403,7 +403,7 @@ export function ProfilePage({
                         required={skill.possession !== "unknown"}
                         value={skill.name}
                         aria-describedby="skills-help"
-                        placeholder="e.g. Writing, Lab techniques"
+                        placeholder="e.g. Programming or Writing"
                         onChange={(event) =>
                           setSkills(
                             skills.map((item) =>
@@ -788,26 +788,27 @@ export function ProfilePage({
                 </details>
                 <button
                   type="button"
-                  className="button primary"
-                  onClick={
-                    count === 60
-                      ? () => onExplore(result.profile, answers)
-                      : showQuestions
-                  }
+                  className="button primary profile-matches"
+                  onClick={() => onExplore(result.profile, answers)}
                 >
                   {count === 60
-                    ? "View my ranking"
+                    ? "View combined matches"
+                    : "Find career matches"}
+                </button>
+                <button
+                  type="button"
+                  className="button"
+                  onClick={showQuestions}
+                >
+                  {count === 60
+                    ? "Review academic answers"
                     : "Continue to questionnaire"}
                 </button>
-                {count < 60 && (
-                  <button
-                    type="button"
-                    className="button baseline-access"
-                    onClick={() => onExplore(result.profile, answers)}
-                  >
-                    Research only · access comparison methods
-                  </button>
-                )}
+                <p>
+                  {count === 60
+                    ? "Your combined view is limited to the 48-occupation panel. Wider matches remain available."
+                    : "Your profile works on its own. Partial questionnaire answers are ignored."}
+                </p>
               </section>
             ) : null}
           </div>
@@ -840,19 +841,20 @@ export function ProfilePage({
         <aside className="profile-aside" aria-label="About this project">
           <div className="journey-card">
             <span className="eyebrow">YOUR NEXT STEPS</span>
-            <h2>From answers to a plan</h2>
+            <h2>From skills to a plan</h2>
             <p>
-              Validate the profile even if you leave the optional fields blank.
+              Start with a specific subject, interest or skill. Only skills you
+              say you have can add skill points.
             </p>
             <ul className="future-list">
               <li>
-                <span>01</span> Check your optional profile
+                <span>01</span> Review your profile
               </li>
               <li>
-                <span>02</span> Answer 6 sets of 10 prompts
+                <span>02</span> Explore evidence for matches
               </li>
               <li>
-                <span>03</span> Review 48 ranked occupations
+                <span>03</span> Compare skills and plan study
               </li>
             </ul>
           </div>
@@ -872,14 +874,14 @@ export function ProfilePage({
         className="career-group research academic-entry"
         aria-labelledby="questionnaire-title"
       >
-        <span className="eyebrow">STEP 2 OF 3 · EXPERIMENTAL</span>
+        <span className="eyebrow">OPTIONAL · EXPERIMENTAL</span>
         <h2 id="questionnaire-title" tabIndex={-1} ref={questions}>
           Academic questionnaire
         </h2>
         <p>
-          Answer all 60 prompts to rank 48 occupations. These original prompts
-          follow SCIBS scoring conventions and have not been validated as an
-          assessment.
+          Complete 60 prompts to add predicted interest to matching careers
+          within a 48-occupation panel. These original prompts follow SCIBS
+          scoring conventions and have not been validated as an assessment.
         </p>
         <p className="field-help">
           Answers stay in this tab until cleared or reloaded and go to the local
@@ -901,6 +903,15 @@ export function ProfilePage({
               ? "All six domains complete"
               : 60 - count + " answers remaining"}
           </strong>
+          {result && count < 60 && (
+            <button
+              type="button"
+              disabled={pending}
+              onClick={() => onExplore(result.profile, answers)}
+            >
+              Use profile only
+            </button>
+          )}
           {result ? (
             <button
               type="button"
@@ -908,7 +919,7 @@ export function ProfilePage({
               disabled={count !== 60 || pending}
               onClick={() => onExplore(result.profile, answers)}
             >
-              Explore careers for me
+              View combined matches
             </button>
           ) : (
             <button

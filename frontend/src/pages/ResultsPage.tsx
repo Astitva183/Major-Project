@@ -10,6 +10,7 @@ import { SkillGapPanel } from "../components/SkillGapPanel";
 import { ExplanationPanel } from "../components/ExplanationPanel";
 import { EvidencePanel } from "../components/EvidencePanel";
 import { SourceNote } from "../components/SourceNote";
+import { Guidance } from "./Guidance";
 import { LearnedResults } from "./LearnedResults";
 import { methods, PRIMARY, type Learned } from "../api/learned";
 import { GraphResultsPage } from "./GraphResultsPage";
@@ -298,17 +299,15 @@ export function ResultsPage({
   answers: number[];
 }) {
   type Strategy = "lexical" | GraphStrategy | Learned;
-  const [comparison, setComparison] = useState<Strategy | null>(
-    profile && answers.includes(0) ? PRIMARY : null,
-  );
+  const [comparison, setComparison] = useState<Strategy | null>(null);
   const strategy = comparison ?? PRIMARY;
   if (!profile)
     return (
       <section className="career-page">
         <h1>Start with your profile</h1>
         <p>
-          Validate your profile and complete the academic questionnaire to rank
-          48 occupations.
+          Add interests, study areas or skills and validate your profile.
+          Academic answers are optional.
         </p>
         <div className="preview-actions">
           <a className="button primary" href="#profile">
@@ -333,7 +332,7 @@ export function ResultsPage({
         >
           {comparison === null
             ? "Research comparisons"
-            : "Return to interest ranking"}
+            : "Return to career matches"}
         </button>
         {comparison !== null && (
           <>
@@ -366,7 +365,9 @@ export function ResultsPage({
           </>
         )}
       </div>
-      {strategy === "lexical" ? (
+      {comparison === null ? (
+        <Guidance profile={profile} answers={answers} />
+      ) : strategy === "lexical" ? (
         <LexicalResultsPage profile={profile} />
       ) : strategy === "graph" || strategy === "semantic_graph" ? (
         <GraphResultsPage

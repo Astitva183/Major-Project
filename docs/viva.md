@@ -2,8 +2,11 @@
 
 ## Defending the audited computation
 
-- **What actually changes my score?** Only the 60 answers through six standardized means and flags. Skills can change guidance and contextual evidence. The model uses no résumé or account history.
-- **Where is retrieval used?** MiniLM and Chroma supply public passages after ranking. The 384-dimensional retrieval vectors are independent of the model’s 32-dimensional TransE vectors.
+- **What actually changes the order?** Supported profile paths add points. The optional questionnaire changes only the neural input and can change the combined order. Confirming a résumé skill changes profile points without altering the raw neural prediction.
+- **Why two weights?** The neural head averages interaction vectors equally. Separately, profile and interest midranks get 70/30 by design. There was no search for those coefficients.
+- **Why limit the combined view?** Unsupported occupations lack learned factors. Re-rank the common candidates before fusion, and retain the wider list separately.
+- **What evidence do we have?** [The fictional example](profile_guidance.md#numerical-walkthrough) verifies arithmetic. SCIBS measured interest. A new blinded relevance study would be required to evaluate recommendation quality.
+- **Where is retrieval used?** MiniLM maps profile text to concepts before ranking. MiniLM and Chroma also supply public passages after ranking. The 384-dimensional retrieval vectors are independent of the model’s 32-dimensional TransE vectors.
 - **Which processes are required?** The browser development server and FastAPI. The historical simulator requires `--research`. Optional provider requests require `--gemini` and per-request consent in the launcher workflow.
 
 - **Which checkpoint should I explain?** `joint_kg_weighted`, seed 42. Follow [Mathematicians through the primary computation](methodology_audit.md#4-rehearsal-with-actual-parameters).
@@ -18,7 +21,7 @@
 - **How does the student affect a neighbor?** The student's 32-vector is dotted with its signed relation vector. Softmax runs across eight sampled slots. Two neighbors of the same type get equal weight. Existing MiniLM attention can additionally distinguish content and observation values.
 - **What are the two meanings of Concat?** Equation 7 concatenates self and neighbor representations within a layer. The joint prediction head can separately concatenate both student interaction vectors. Equation 10 instead adds weighted interaction vectors. The weighted option uses half of each and one ordinal head.
 - **Did the architecture win?** No. Weighted Sum averaged 0.63629 NDCG@10 versus 0.64423 for matched MiniLM Joint. The preregistered contrast tested concatenated Sum. Choosing the weighted demonstration did not change that protocol.
-- **How do I demonstrate this?** Submit the spatial preset. Mathematicians ranks second with predicted interest 3.090495. The 3.309670 example belongs to concatenated Sum.
+- **How do I demonstrate this?** Open Research comparisons after submitting the spatial preset. Mathematicians ranks second with predicted interest 3.090495. The 3.309670 example belongs to concatenated Sum.
 
 Use the [single supervisor demonstration](methodology/joint/supervisor.md). Present the graph observation and fictional student first. Keep the [complete technical report](methodology_audit.md) open for detailed questions.
 

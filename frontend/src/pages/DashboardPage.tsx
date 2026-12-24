@@ -214,6 +214,14 @@ function SavedCard({ item, update }: { item: SavedItem; update: Update }) {
                 This does not assess suitability.
               </p>
             )}
+            {item.payload.profile_points != null && (
+              <p>
+                Profile points {item.payload.profile_points.toFixed(3)} ·
+                profile rank {item.payload.profile_rank}
+                {item.strategy === "hybrid" &&
+                  ` · ${item.payload.profile_percent}% profile weight · interest rank ${item.payload.interest_rank}`}
+              </p>
+            )}
             <ul>
               {(
                 item.payload.reasons ?? [

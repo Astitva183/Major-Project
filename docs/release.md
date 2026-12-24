@@ -1,6 +1,6 @@
 # Final submission · academic 1.0.0 with research supplement
 
-The latest local source package is `artifacts/Career-Compass-frontend-review.zip` with companion `Career-Compass-frontend-review.zip.sha256`. It includes the [frontend review and captures](frontend_audit.md), [system audit](system_audit.md) and the [consolidated weighted model implementation](methodology_audit.md), original studies and fictional trace. Verify from `artifacts` with `shasum -a 256 -c Career-Compass-frontend-review.zip.sha256`. Earlier archives remain separate.
+The latest local source package is `artifacts/Career-Compass-profile-guidance.zip` with companion `Career-Compass-profile-guidance.zip.sha256`. It includes [profile-first guidance](profile_guidance.md), the [frontend review and captures](frontend_audit.md), [system audit](system_audit.md) and the [consolidated weighted model implementation](methodology_audit.md), original studies and fictional trace. Verify from `artifacts` with `shasum -a 256 -c Career-Compass-profile-guidance.zip.sha256`. Earlier archives remain separate.
 
 The final ZIP includes the [cold-start study](cold_start/README.md), [numerical audit](verification.md#targeted-corrective-audit) and Unicode correction in addition to the [audited application](final_audit.md) with corrections to résumé review, label matching and the displayed GMF input dimension, plus the [locked plan](methodology/joint/supplement-plan.md) at `c7331b4`, [aggregate research results](methodology/joint/supplement.md) at `b57a256`, their analysis source and updated academic documents. The original tag `academic-v1.0.0` still identifies `c5bdf5a`. Its separate ZIP has SHA-256 `8ff472ef79d3246503225a3f4f3304e830a0e07aab9dca90f5b914f4cdbbd19c`.
 
@@ -20,12 +20,12 @@ Read the [dissertation](dissertation.md#objective-matched-controls-for-combined-
 
 ## Reproduce the source package
 
-Use the frontend review commit for the combined submission. The ZIP comment records its Git revision. From a checkout of that commit, write a new archive outside the working tree.
+Use the profile guidance commit for the combined submission. The ZIP comment records its Git revision. From a checkout of that commit, write a new archive outside the working tree.
 
 ```sh
-git archive --format=zip --prefix=Career-Compass/ -o ../Career-Compass-frontend-review.zip HEAD
-unzip -tq ../Career-Compass-frontend-review.zip
-shasum -a 256 ../Career-Compass-frontend-review.zip
+git archive --format=zip --prefix=Career-Compass/ -o ../Career-Compass-profile-guidance.zip HEAD
+unzip -tq ../Career-Compass-profile-guidance.zip
+shasum -a 256 ../Career-Compass-profile-guidance.zip
 ```
 
 Inspect the tracked [inventory](repository_tree.txt) before sharing. Keep the ZIP local. Exclude real environment files, credentials, uploads, study records, weights, databases, raw datasets, generated indexes and dependency caches. Blank configuration examples, annotation templates, public resource metadata, synthetic tests, aggregate reports and fictional traces are intentional. [Installation](../README.md#installation) covers public prerequisites. Reproducing live predictions requires the separately authorized private checkpoint. Without it present the archived trace explicitly as recorded evidence. No private artifact is distributed with the archive.

@@ -1,5 +1,7 @@
 # Career Compass · definitive methodology and execution audit
 
+**Scope update.** [Profile-first guidance](profile_guidance.md) supersedes the single-ranking workflow below. This audit documents the preserved neural component and the application at its earlier freeze. Its 48 ratings remain directly inspectable under Research comparisons.
+
 **One recommendation pipeline.** The main API serves the existing [CC-KG1 weighted checkpoint](../ml/joint/kg_lock.json), seed 42. It uses Word2Vec-initialized TransE, two student-conditioned Sum layers and equal vector fusion with GMF. [Frozen walkthrough](#4-rehearsal-with-actual-parameters) · [Measured comparisons](methodology/joint/translation/results.md) · [Supervisor script](methodology/joint/supervisor.md) · [Source inventory](file_audit.md)
 
 ## Decision for the project guide

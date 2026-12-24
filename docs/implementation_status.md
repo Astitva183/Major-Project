@@ -1,5 +1,7 @@
 # Implementation status
 
+**Profile-first guidance is current.** [Policy and walkthrough](profile_guidance.md). Confirmed profile paths rank occupations without a questionnaire. Complete answers add the weighted model on the supported intersection. Earlier freezes describe historical workflows.
+
 [Student workflow, verification and before/after captures](frontend_audit.md). The guided questionnaire and current research dashboard supersede earlier interface screenshots. Frozen scoring is unchanged.
 
 **Implementation frozen for academic review.** [System audit](system_audit.md) and [one executed pipeline](methodology_audit.md#1-executed-architecture). Only `--research` launches the optional historical simulator. The weighted checkpoint remains primary. Older milestone descriptions below are historical.

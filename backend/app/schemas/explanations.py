@@ -7,6 +7,7 @@ from pydantic import Field, StrictBool
 from backend.app.schemas.careers import OccupationSource
 from backend.app.schemas.common import Schema, ShortText
 from backend.app.schemas.evidence import RetrievedPassage
+from backend.app.schemas.guidance import GuidanceStrategy
 from backend.app.schemas.learned import AcademicAnswers, LearnedStrategy
 from backend.app.schemas.profiles import StudentProfile
 
@@ -14,7 +15,7 @@ from backend.app.schemas.profiles import StudentProfile
 class ExplanationRequest(Schema):
     profile: StudentProfile
     occupation_id: ShortText
-    strategy: Literal["lexical", "graph", "semantic_graph"] | LearnedStrategy
+    strategy: Literal["lexical", "graph", "semantic_graph"] | LearnedStrategy | GuidanceStrategy
     answers: AcademicAnswers | None = None
     generation: ShortText
     adult_consent: StrictBool

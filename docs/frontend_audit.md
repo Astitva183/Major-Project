@@ -1,5 +1,7 @@
 # Frontend review and demonstration guide
 
+Historical frontend at `a164f87`. For current navigation and ranking see [profile guidance](profile_guidance.md).
+
 The comparison starts at `ad2b209`. This revision changes the browser experience, documentation and browser checks. The API clients, server, model bundles, research results and release tags are unchanged.
 
 ## Rehearse the primary journey

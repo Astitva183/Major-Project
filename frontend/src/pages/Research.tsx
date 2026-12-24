@@ -87,7 +87,9 @@ function Findings() {
         </p>
         <details>
           <summary>Training curves · CC-KG1</summary>
-          <p className="chart-hint">Scroll sideways within wide charts and tables to see all values.</p>
+          <p className="chart-hint">
+            Scroll sideways within wide charts and tables to see all values.
+          </p>
           <div
             className="research-scroll"
             role="region"
@@ -258,7 +260,7 @@ function Architecture() {
   const [title, center, ...rest] = steps[active];
   return (
     <section>
-      <small>Primary model · fictional Spatial thinker</small>
+      <small>Interest component alone · fictional Spatial thinker</small>
       <h2>How Mathematicians ranked second</h2>
       <ol className="trace">
         <li>
@@ -365,9 +367,10 @@ export default function Research() {
       <p className="lab-intro">
         Experimental interest predictions for 48 provisionally mapped
         occupations. These scores do not measure career suitability or recommend
-        employment. The student ranking uses the weighted joint model. The
-        optional simulator compares earlier models using separate fictional
-        answers.
+        employment. The student workflow starts with profile evidence. Complete
+        answers optionally add weighted joint interest predictions by rank
+        fusion. SCIBS results below evaluate interest models only. The optional
+        simulator compares earlier models using separate fictional answers.
       </p>
       <div className="lab-actions" role="group" aria-label="Research views">
         {["Results dashboard", "Model walkthrough", "Try a simulation"].map(

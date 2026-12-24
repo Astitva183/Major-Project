@@ -41,10 +41,10 @@ async function main() {
     page.on("dialog", (d) => d.accept());
     page.on("request", (r) => {
       if (r.method() !== "POST") return;
-      if (!r.url().startsWith("http://127.0.0.1:8000/"))
+      if (!r.url().startsWith("http://127.0.0.1:" + (process.env.TEST_API_PORT || 8000) + "/"))
         errors.push("nonlocal post");
       if (
-        !/\/(learned|recommendation|explain)$/.test(r.url()) &&
+        !/\/(learned|guidance|recommendation|explain)$/.test(r.url()) &&
         r.postData()?.includes('"answers"')
       )
         errors.push("unexpected questionnaire transfer");
@@ -88,11 +88,23 @@ async function main() {
     await page
       .locator(".skill-possession select")
       .selectOption("does_not_have_skill");
+    let savedHybrid = false;
     const submit = async () => {
       await page.locator("button[type=submit]").click();
       await page.locator(".explore-action").click();
+      await page.getByRole("heading", { name: "Your career matches" }).waitFor();
+      assert.equal(await page.locator("#recommendation-strategy").count(),0);
+      if (kgMethods.length) {
+        await page.locator(".guidance .preview-results > li").first().waitFor();
+        await layout();
+        if (!savedHybrid) {
+          await save("Save recommendation");
+          savedHybrid = true;
+        }
+      }
+      await button("Research comparisons").click();
       await page.getByRole("heading", { name: "Your occupational interest ranking" }).waitFor();
-      assert.equal(await picker.count(), 0);
+      assert.equal(await picker.inputValue(), "joint_kg_weighted");
     };
     const entry = page.locator(".academic-entry");
     await page.getByRole("button", { name: /^Academic questionnaire/ }).press("Enter");
@@ -115,7 +127,7 @@ async function main() {
     await button("Clear answers").click();
     await entry.getByText("0 / 60 answered").waitFor();
     await page.locator("button[type=submit]").click();
-    await page.locator(".baseline-access").waitFor();
+    await page.locator(".profile-matches").waitFor();
     assert(await page.locator(".explore-action").isDisabled());
     await button("Continue to questionnaire").click();
     for (let section = 0; section < 6; section++) {
@@ -133,7 +145,8 @@ async function main() {
     assert(await page.locator(".explore-action").isEnabled());
     await button("Clear answers").click();
     assert(await page.locator(".explore-action").isDisabled());
-    await page.locator(".baseline-access").click();
+    await page.locator(".profile-matches").click();
+    await page.getByRole("button", { name: "Research comparisons" }).click();
     await page.getByText(/Complete all 60/).waitFor();
     await picker.selectOption("semantic_graph");
     await page.locator(".concept-path").first().waitFor({ timeout: 120000 });
@@ -181,10 +194,9 @@ async function main() {
           await page.locator(".plan-output").waitFor();
           await nav("results");
           await top.waitFor();
-          assert.equal(await picker.count(), 0);
+          assert.equal(await picker.inputValue(), "joint_kg_weighted");
         }
       }
-      await button("Research comparisons").click();
       let expected, gmf;
       for (const strategy of ["gcn", "gmf", "fusion", "combined", ...jointMethods, ...kgMethods]) {
         const result = page.waitForResponse(
@@ -319,10 +331,14 @@ async function main() {
     );
     await nav("dashboard");
     const data = await (await history).json();
+    if (kgMethods.length) {
+      const saved = data.items.find(item => item.strategy === "hybrid");
+      assert(saved && saved.payload.profile_points > 0 && saved.payload.rating >= 1);
+    }
     assert(!JSON.stringify(data).includes('"answers"'));
     assert.equal(
       data.items.filter((i) => i.kind === "recommendation").length,
-      4 + jointMethods.length + kgMethods.length,
+      4 + jointMethods.length + kgMethods.length + Number(savedHybrid),
     );
     await page
       .getByText("Experimental prediction details", { exact: true })

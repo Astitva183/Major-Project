@@ -100,8 +100,17 @@ def _concepts(term, graph_index, semantic_scores, selected=None):
     return result[:MAX_CONCEPTS]
 
 
-def graph_order(profile, snapshot, graph_index, *, embedding_index=None, encoder=None, panel=None):
-    positives, _, notices = profile_inputs(profile)
+def graph_order(
+    profile,
+    snapshot,
+    graph_index,
+    *,
+    embedding_index=None,
+    encoder=None,
+    panel=None,
+    guidance=False,
+):
+    positives, _, notices = profile_inputs(profile, skills_first=guidance)
     semantic = embedding_index is not None
     semantic_inputs = [term[1] for term in positives if term[0] != "skills"]
     vectors = (
@@ -170,6 +179,13 @@ def graph_order(profile, snapshot, graph_index, *, embedding_index=None, encoder
         # Keep catalogue-wide broadness checks. Restrict before specialization collapse.
         if panel is not None and occupation not in panel:
             continue
+        if guidance:
+            unique = {}
+            for reason in reasons:
+                priority = (reason.input_field == "skills", reason.contribution)
+                if reason.node_uid not in unique or priority > unique[reason.node_uid][0]:
+                    unique[reason.node_uid] = (priority, reason)
+            reasons = [r for _, r in unique.values()]
         alignment = {"interests", "preferred_activities"}
         suggestions.append(
             GraphSuggestion(
@@ -192,7 +208,7 @@ def graph_order(profile, snapshot, graph_index, *, embedding_index=None, encoder
             row.occupation.occupation_id,
         )
     )
-    if panel is not None:
+    if guidance or panel is not None:
         return suggestions, notices
     seen, distinct = set(), []
     for row in suggestions:

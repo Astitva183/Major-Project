@@ -1,6 +1,27 @@
 # Application architecture
 
-The [primary architecture diagram and execution ledger](methodology_audit.md#1-executed-architecture) describe the single default engine. On port 8000 the weighted Sum checkpoint reads fixed Word2Vec-initialized TransE features and sampled indices. The two graph layers and GMF share a student vector. Only their fused representation feeds the ordinal head. No link prediction is inserted into the fact store.
+## Profile-first application
+
+```mermaid
+flowchart LR
+  A[Review résumé or enter profile] --> B[Canonical skills and study context]
+  B --> C[Semantic O*NET paths]
+  C --> D[Profile ranking]
+  D --> E[Wider results]
+  D --> H[Intersection and midrank fusion]
+  Q[Complete optional questionnaire] --> G[Frozen GCN–GMF]
+  G --> H
+  E --> R[Career details]
+  H --> R
+  R --> T[Verified evidence and optional Gemini]
+  R --> S[Skills and roadmap]
+```
+
+[Policy, data flow and verified numbers](profile_guidance.md). The ordinary endpoint accepts a profile without answers. The catalogue and local semantic index are required for ranking. Use the wider view if the optional checkpoint is missing.
+
+## Frozen interest component
+
+The [neural execution ledger](methodology_audit.md#1-executed-architecture) describes the optional interest component. Fixed Word2Vec-initialized TransE features and sampled indices feed two layers sharing a student projection with GMF. No predicted link enters the fact store.
 
 ## Occupation cold start research only
 
@@ -25,7 +46,7 @@ The [inductive experiment](cold_start/README.md) derives both products from avai
 
 ## Research comparison registry
 
-Only the weighted row below serves ordinary interest ranking. Other methods require an explicit comparison request. The offline cold-start experiment has no API route.
+Only the weighted row below contributes optional neural predictions to guidance. Other methods require an explicit comparison request. The offline cold-start experiment has no API route.
 
 | Request strategy | Frozen computation at seed 42 |
 |---|---|
@@ -42,11 +63,11 @@ Only the weighted row below serves ordinary interest ranking. Other methods requ
 
 [Process diagram](figures/01-stack.svg) · [Student workflow](figures/02-journey.svg) · [Explanation sequence](figures/03-evidence.svg) · [Domain classes](figures/04-classes.svg)
 
-Submit `profile` and `answers` to `POST /recommendations/learned`. The browser omits `strategy` in the ordinary path and checks the returned identifier. The default never invokes a semantic ranker. Research comparisons can send an explicit strategy, including legacy models, or call the existing graph and lexical routes. Opening comparisons alone does not change the ranking.
+Submit `profile` to `POST /recommendations/guidance` for profile matching. Adding a complete `answers` array selects hybrid mode. Partial arrays are omitted by the UI and rejected if sent directly. Both views return the top eight, counts, traceable reasons, method and generation. History and explanations recompute the relevant mode. Research comparisons retain the original `POST /recommendations/learned` contract described below.
 
-The API requires 60 integers in 1–7. Missing or invalid input returns 422. On demand it checks the private bundle digest and catalogue generation, loads the locked seed-42 predictor and verifies its graph and vectors. The joint checkpoint includes graph tensors and frozen training statistics. Each process caches fixed states. Student-conditioned contexts and attention are recomputed from each request. Each request checks the checkpoint digest, panel membership, 48 distinct codes, finite bounded predictions and, for the historical bundle, equality of fusion and GMF. Joint models expose a null scalar fusion coefficient. Incompatible artifacts return 503. The UI offers retry and browsing without substituting scores. Port 8011 serves the independent lab interface only.
+The learned comparison API requires 60 integers in 1–7. Missing or invalid input returns 422. On demand it checks the private bundle digest and catalogue generation, loads the locked seed-42 predictor and verifies its graph and vectors. The joint checkpoint includes graph tensors and frozen training statistics. Each process caches fixed states. Student-conditioned contexts and attention are recomputed from each request. Each request checks the checkpoint digest, panel membership, 48 distinct codes, finite bounded predictions and, for the historical bundle, equality of fusion and GMF. Joint models expose a null scalar fusion coefficient. Incompatible artifacts return 503. The UI offers retry and browsing without substituting scores. Port 8011 serves the independent lab interface only.
 
-Pure rankings use descending unrounded predicted interest with occupation code as tie-break. The semantic comparison uses full-catalogue specificity filtering, then restricts to supported codes before display limits and specialization grouping. Unmatched entries carry no semantic rank. A missing local text encoder can disable semantic comparisons while the frozen graph vectors remain usable. Only `combined` requires semantic matching. It reranks the intersection in both orders and sorts by ascending mean position then code. An empty intersection yields no combined suggestions.
+Pure rankings use descending unrounded predicted interest with occupation code as tie-break. The semantic comparison uses full-catalogue specificity filtering, then restricts to supported codes before display limits and specialization grouping. Unmatched entries carry no semantic rank. A missing local text encoder can disable semantic comparisons while the frozen graph vectors remain usable. Among learned comparison strategies only `combined` requires semantic matching. It reranks the intersection in both orders and sorts by ascending mean position then code. An empty intersection yields no combined suggestions.
 
 The response identifies method, seed, checkpoint digest, generation, panel and catalogue sizes, fusion coefficient, attribution and experimental status. Occupation IDs connect to existing details, skill comparison, plan, resources, bookmarks and progress. The server recomputes the selected result on explicit history saves and explanation requests. Only the latter can invoke Gemini after consent. [Storage boundaries](accounts.md) and [provider contract](gemini.md) apply.
 
@@ -182,7 +203,7 @@ In-memory state survives navigation within the tab, but not a reload. HTTP error
 ## Scope
 
 Graph ranking, evidence retrieval, grounded explanations, comparisons and roadmaps
-are independently invoked. A provider outage leaves ranking available. The weighted model is primary. Catalogue methods require explicit research selection.
+are independently invoked. A provider outage leaves ranking available. Profile matching is primary. The frozen weighted model is optional.
 
 ## Implemented offline data boundary
 

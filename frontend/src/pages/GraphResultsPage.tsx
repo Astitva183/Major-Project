@@ -19,7 +19,7 @@ const labels: Record<string, string> = {
   skills: "Self-reported skill",
 };
 
-const notices: Record<string, string> = {
+export const notices: Record<string, string> = {
   broad_match:
     "This input connects to more than half the catalogue and was excluded from graph scoring.",
   no_supported_match: "No supported, unambiguous graph match was found.",

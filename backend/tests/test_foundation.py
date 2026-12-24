@@ -95,6 +95,7 @@ def test_only_implemented_routes_registered(client):
         "/recommendations/preview",
         "/recommendations/graph",
         "/recommendations/learned",
+        "/recommendations/guidance",
         "/recommendations/explain",
         "/skills/normalize",
     }

@@ -22,6 +22,17 @@ LABELS = {
 
 
 def ranked_reasons(payload, state, snapshot):
+    if payload.strategy in ("profile", "hybrid"):
+        from backend.app.services.ranking.guidance import guidance
+
+        if (payload.answers is not None) != (payload.strategy == "hybrid"):
+            raise gemini.GenerationError("stale")
+        result = guidance(payload, state)
+        if result.generation == payload.generation == snapshot.generation:
+            for row in result.suggestions:
+                if row.occupation.occupation_id == payload.occupation_id:
+                    return row.reasons
+        raise gemini.GenerationError("stale")
     if payload.strategy in LEARNED:
         if not payload.answers or payload.generation != snapshot.generation:
             raise gemini.GenerationError("stale")

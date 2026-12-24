@@ -1,5 +1,11 @@
 # Implementation verification
 
+## Profile-first verification
+
+[Policy, screenshots and arithmetic](profile_guidance.md). On the prepared Mac all 510 backend tests passed without skips, including the exact registered route set updated for guidance. Ruff checks, unused TypeScript checks and Vite passed. The offline Chrome harness used a disposable database on port 8027 because 8000 was occupied. Set `TEST_API_PORT=8027 KG_DEMO=1 JOINT_DEMO=1 RESEARCH_DEMO=1` for `bash frontend/tests/local.sh` with the documented Chrome paths. Widths checked were 1280, 768, 390 and 320 CSS pixels.
+
+The seven suites include confirmation gating for a fictional Programming DOCX, profile matching with incomplete answers, changed interests and presets, wider-list recovery, retrieval, skill comparison, roadmap controls, history and deletion. The independent frozen verifier checked 720 ratings with maximum absolute error 3.57 × 10⁻⁷. Explicit research comparisons preserved all 144 primary ratings and positions exactly across three presets. The broader 1,440 comparison checks differed by at most 4.97 × 10⁻⁷ against references including rounded CLI output. `evaluation.guidance_check` verified both new responses before and after locally validated explanations with the SDK transport intercepted. No live Gemini, new training, private study reads or independent effectiveness evaluation took place.
+
 [Student workflow, verification and before/after captures](frontend_audit.md). The guided questionnaire and current research dashboard supersede earlier interface screenshots. Frozen scoring is unchanged.
 
 ## Final offline guidance check
