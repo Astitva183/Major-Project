@@ -98,12 +98,12 @@ def project():
 
 def corrupt(edges, known, count):
     t = edges[:, 2, None].expand(-1, count)
-    jobs = torch.randint(J, t.shape)
+    jobs = torch.randint(len(known), t.shape)
     for _ in range(20000):
         bad = known[jobs, t]
         if not bad.any():
             return jobs
-        jobs[bad] = torch.randint(J, (int(bad.sum()),))
+        jobs[bad] = torch.randint(len(known), (int(bad.sum()),))
     raise ValueError("No unobserved job")
 
 
