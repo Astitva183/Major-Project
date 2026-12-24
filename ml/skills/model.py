@@ -26,7 +26,7 @@ class Ranker(nn.Module):
         p = torch.tanh(self.project((e * a[:, :, None]).sum(1)))
         # Linearity allows averaging reverse messages before applying W.
         base, back = self.means.chunk(2, -1)
-        h = self.forward_map(torch.tanh(base + self.reverse(back)))
+        h = self.forward_map(torch.tanh(base + self.reverse(back))) * self.present[:, :, None]
         w = (p @ self.relation.T).softmax(1)
         z = w @ self.present.T
         root = self.entity[:jobs]

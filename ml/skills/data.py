@@ -15,7 +15,7 @@ from backend.app.services.ranking.graph import GraphIndex
 
 ROOT = Path(__file__).resolve().parents[2]
 DOC = ROOT / "docs/skill_model"
-WORK = ROOT / "private/cc-sk1"
+WORK = ROOT / "private/cc-sk1/masked"
 REL = list(RELATIONSHIPS.values())
 
 
