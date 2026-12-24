@@ -1,5 +1,7 @@
 # Academic figure register
 
+**CC-KG1.** [Graph completion, propagation and fusion data flow](../methodology/joint/translation/README.md#relation-to-the-paper) and [Word2Vec, TransE and 12 student model loss curves](../methodology/joint/translation/loss.svg) accompany [public link and student results](../methodology/joint/translation/results.md). Graph test ranks and student validation rankings measure different tasks.
+
 **Inductive research plates.** [Branch and head comparison](../architecture.md#occupation-cold-start-research-only), [fold isolation and tensor flow](../cold_start/README.md#design-and-information-boundary) and [paired NDCG@5 intervals and training curves](../cold_start/comparison.svg) accompany the [six-fold tables](../cold_start/results.md). These figures use eight unseen occupations per fold and 43 reused validation students. They are separate from the deployed local model diagrams below.
 
 **Supplement after v1.0.0.** [Combined-loss means](../methodology/joint/supplement-scores.svg) and [paired contrasts](../methodology/joint/supplement-paired.svg) show exploratory validation only, with [tables and intervals](../methodology/joint/supplement.md).

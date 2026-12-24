@@ -1,5 +1,27 @@
 # Application architecture
 
+## Sampled relation-aware path in the main API
+
+```mermaid
+flowchart LR
+  O[Verified public graph] --> P[Training triples]
+  O --> W[Word2Vec on entity descriptions]
+  W --> T[TransE]
+  P --> T
+  T --> L[Filtered graph evaluation only]
+  T --> K[Sampled neighbors and relation vectors]
+  X[Questionnaire] --> U[Shared encoder]
+  U --> M[Two propagation layers]
+  K --> M
+  M --> J[Graph product and GMF product]
+  U --> J
+  J --> F[Concatenate or weight]
+  F --> R[Ordinal ratings on existing learned route]
+  O --> E[Verified evidence only]
+```
+
+See the [mathematics and numerical example](methodology/joint/translation/README.md). Public training and student fitting are offline. Inference loads compact frozen tensors only. The optional `joint_kg_generated` strategy removes free job parameters but uses the same 48-job application boundary. The earlier occupation-holdout experiment below remains offline.
+
 ## Occupation cold start research only
 
 ```mermaid
@@ -29,6 +51,9 @@ The [technical report](methodology/joint/README.md) specifies the graph projecti
 
 | Request strategy | Frozen computation at seed 42 |
 |---|---|
+| `joint_kg_sum`, `joint_kg_concat`, `joint_kg_neighbor` | Word2Vec-initialized TransE, two sampled layers, concatenated products |
+| `joint_kg_weighted` | Sum with equal vector weights before the head |
+| `joint_kg_generated` | Sum with generated GMF factors and shared bias |
 | `joint_ordinal` | Joint typed attention and GMF, single ordinal head, epoch 45 |
 | `joint_combined` | Same architecture, equal ordinal and ranking **training loss**, epoch 61 |
 | `gcn` and `gmf` | Historical optimized conventional GCN and independently trained GMF |

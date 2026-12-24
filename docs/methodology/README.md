@@ -1,5 +1,7 @@
 # What does the graph contribute to occupation-interest prediction?
 
+**KGIMCS implementation.** [Word2Vec and TransE through weighted joint prediction](joint/translation/README.md) documents the existing application's additional research strategies, graph split, equation choices, negative findings and independent numerical checks.
+
 **Separate inductive question.** The [cold-start study](../cold_start/README.md) removed all occupation parameters. The graph ranked unseen jobs better than rewiring by 0.05248 NDCG@5, with a lower bound of 0.01253 below the 0.020 criterion. Both text controls ranked higher. See [audit scope](../verification.md#targeted-corrective-audit).
 
 **Submission summary.** The final model shares a student encoder across typed graph attention and GMF, then concatenates their interactions before one ordinal head. In the [combined-loss supplement](joint/README.md#10-objective-matched-supplement), real edges led rewired edges by 0.00628 NDCG@10 [0.00154, 0.01137] on 43 reused validation students. This fell below the proposed 0.020 margin. The [paired comparisons](joint/supplement.md) leave the added value beyond degree uncertain.

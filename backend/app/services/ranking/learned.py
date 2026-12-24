@@ -54,11 +54,19 @@ def infer(answers, generation):
         raise ModelUnavailable from None
 
 
-@lru_cache(maxsize=2)
-def _joint_state(kind, seed):
-    from ml.joint.frozen import restore_state
+def _joint_module(kind):
+    if kind.startswith("kg_"):
+        from ml.joint import kg_frozen
 
-    return restore_state(kind, seed)
+        return kg_frozen
+    from ml.joint import frozen
+
+    return frozen
+
+
+@lru_cache(maxsize=7)
+def _joint_state(kind, seed):
+    return _joint_module(kind).restore_state(kind, seed)
 
 
 def infer_joint(strategy, answers, generation):
@@ -68,10 +76,11 @@ def infer_joint(strategy, answers, generation):
 
         seed = 42
         kind = strategy.removeprefix("joint_")
-        if generation != frozen.LOCK["catalogue_generation"]:
+        bundle = _joint_module(kind)
+        if generation != bundle.LOCK["catalogue_generation"]:
             raise ModelUnavailable
         # Revalidate the private artifact even when tensors are already cached.
-        frozen.read_bundle()
+        bundle.read_bundle()
         with _load_lock:
             model, encoder, index = _joint_state(kind, seed)
         codes = index["codes"]
@@ -80,7 +89,7 @@ def infer_joint(strategy, answers, generation):
         x = frozen.encode_answers(answers, *encoder)
         values = frozen.ratings(model, x).tolist()
         rows = [{"code": code, strategy: score} for code, score in zip(codes, values, strict=True)]
-        return rows, dict(sha256=frozen.LOCK["sha256"], demo_seed=seed, gcn_weight=None)
+        return rows, dict(sha256=bundle.LOCK["sha256"], demo_seed=seed, gcn_weight=None)
     except Exception:
         raise ModelUnavailable from None
 
@@ -133,7 +142,7 @@ def compare(strategy, predictions, semantic, occupations):
 
 def learned_preview(payload, state):
     snapshot = state.catalogue.snapshot()
-    if payload.strategy in ("joint_ordinal", "joint_combined"):
+    if payload.strategy.startswith("joint_"):
         predictions, lock = infer_joint(payload.strategy, payload.answers, snapshot.generation)
     else:
         predictions, lock = infer(payload.answers, snapshot.generation)

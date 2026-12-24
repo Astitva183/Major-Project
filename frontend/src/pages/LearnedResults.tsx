@@ -82,7 +82,13 @@ export function LearnedResults({
               panel · {data.catalogue_size.toLocaleString("en-US")} in O*NET
             </strong>
             <p>
-              {strategy.startsWith("joint_")
+              {strategy.startsWith("joint_kg_")
+                ? strategy === "joint_kg_weighted"
+                  ? "Two-hop relation weighting with equal graph and GMF interaction weights before the ordinal head."
+                  : strategy === "joint_kg_generated"
+                    ? "Both branches use two-hop graph inputs or generated factors. This variant ranked substantially lower in development."
+                    : "Two-hop relation weighting with Word2Vec-initialized TransE. Graph and GMF products are concatenated. Inferred links are not evidence."
+                : strategy.startsWith("joint_")
                 ? "The proposed model uses six domain means to weight graph neighbors. It joins the graph and GMF interactions before a single prediction head."
                 : strategy === "gcn"
                   ? "Conventional GCN uses six domain means and fixed graph representations."

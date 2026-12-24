@@ -1,5 +1,11 @@
 # Implementation verification
 
+## KGIMCS methodology integration
+
+The final regression run passed 496 tests with no skips. Ruff lint and format passed for 215 Python files. The [experiment record](methodology/joint/translation/README.md) separates public link evaluation from reused development students. On the prepared Mac, `.venv/bin/python -m evaluation.verify_translation` regenerated the split hashes and filtered ranks, rebuilt sampled neighborhoods and checked all five additional predictors on three fictional inputs. Independent float64 NumPy arithmetic agreed with 720 frozen ratings to within 3.57 × 10⁻⁷. The API matched frozen values and independent ordering. Regression tests cover corruption, tie-aware filtering, sampling, both fusion paths, gradients, generated factors for a new root, digest failures and report regeneration.
+
+With the [Chrome setup](professor_demo.md#rehearse-before-presenting), `KG_DEMO=1 JOINT_DEMO=1 RESEARCH_DEMO=1 bash frontend/tests/local.sh` passed all five suites, including 1,440 frozen parity comparisons (maximum difference 4.97 × 10⁻⁷), history, privacy and responsive checks. TypeScript and Vite passed. The prior joint verifier matched 288 API scores exactly, the historical NumPy audit passed and offline smoke verified 10,908 evidence records. No live provider request or Neo4j database write was needed.
+
 ## Targeted corrective audit
 
 Local arm64 Mac, Python 3.12 virtual environment, offline inference and fictional application inputs. The original [audit](final_audit.md) and prior release records below remain historical.

@@ -1,5 +1,9 @@
 # Implementation status
 
+## KGIMCS methodology integration
+
+The [locked comparison](methodology/joint/translation/README.md) trained public representations and evaluated 12 arms on the same SCIBS development split. Five verified seed-42 two-hop variants are optional in the existing learned recommendation flow. No variant replaces the frozen MiniLM joint model. No inferred link is written into the catalogue, Neo4j or citation corpus. The original student test and release artifacts remain untouched.
+
 ## Targeted résumé correction
 
 Review now recognizes common private-use PDF bullets and discretionary soft hyphens. Known words can be reconstructed from split fragments. Unknown fragments retain a boundary and other unsafe controls still exclude a line. Regression fixtures cover PDF character maps, DOCX, contact filters, negation and size limits.

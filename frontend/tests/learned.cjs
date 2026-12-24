@@ -2,8 +2,20 @@
 const { execFileSync } = require("node:child_process");
 const joint = process.env.JOINT_DEMO === "1";
 const jointMethods = joint ? ["joint_ordinal", "joint_combined"] : [];
+const kgMethods = process.env.KG_DEMO === "1"
+  ? ["sum", "concat", "neighbor", "weighted", "generated"].map((m) => "joint_kg_" + m)
+  : [];
+const kgReferences = new Map();
 function reference(strategy, preset) {
   const profile = preset.split(" ")[0].toLowerCase();
+  if (strategy.startsWith("joint_kg_")) {
+    if (!kgReferences.has(profile)) {
+      kgReferences.set(profile, JSON.parse(execFileSync(".venv/bin/python", [
+        "-m", "ml.joint.kg_frozen", profile,
+      ], { encoding: "utf8" })));
+    }
+    return kgReferences.get(profile)[strategy];
+  }
   const output = execFileSync(".venv/bin/python", [
     "-m", "ml.joint.frozen", "predict", "--objective", strategy.slice(6),
     "--profile", profile, "--seed", "42", "--top", "48",
@@ -102,7 +114,7 @@ async function main() {
       await layout();
       await submit();
       let expected, gmf;
-      for (const strategy of ["gcn", "gmf", "fusion", "combined", ...jointMethods]) {
+      for (const strategy of ["gcn", "gmf", "fusion", "combined", ...jointMethods, ...kgMethods]) {
         const result = page.waitForResponse(
           (r) =>
             r.url().endsWith("/recommendations/learned") &&
@@ -215,8 +227,8 @@ async function main() {
       max,
     );
     assert(max < 1e-6);
-    if (joint) {
-      assert.equal(jointCount, 288);
+    if (joint || kgMethods.length) {
+      assert.equal(jointCount, (jointMethods.length + kgMethods.length) * 144);
       console.log("Joint vs 6-decimal CLI", jointCount, "max absolute difference", jointMax);
     }
     const history = page.waitForResponse(
@@ -229,7 +241,7 @@ async function main() {
     assert(!JSON.stringify(data).includes('"answers"'));
     assert.equal(
       data.items.filter((i) => i.kind === "recommendation").length,
-      4 + jointMethods.length,
+      4 + jointMethods.length + kgMethods.length,
     );
     await page
       .getByText("Experimental prediction details", { exact: true })

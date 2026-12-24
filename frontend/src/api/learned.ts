@@ -6,6 +6,11 @@ import type { StudentProfile } from "./types";
 export const methods = {
   joint_ordinal: "Joint GCN–GMF · ordinal",
   joint_combined: "Joint GCN–GMF · ordinal + ranking",
+  joint_kg_sum: "TransE joint · Sum",
+  joint_kg_concat: "TransE joint · Concat",
+  joint_kg_neighbor: "TransE joint · Neighbor",
+  joint_kg_weighted: "TransE joint · Sum with weighted fusion",
+  joint_kg_generated: "TransE joint · Sum with generated factors",
   gcn: "Conventional GCN · optimized",
   gmf: "GMF · factor model",
   fusion: "Legacy score fusion · GMF only",

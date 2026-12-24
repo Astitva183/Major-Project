@@ -1,5 +1,7 @@
 # Career Compass
 
+**KGIMCS methodology update.** The [new joint comparison](docs/methodology/joint/translation/README.md) uses Word2Vec, TransE, personalized two-hop propagation and optional weighted fusion. Word2Vec initialization improved filtered link MRR in this run. The primary Sum variant did not improve development NDCG@10. The original models remain available and semantic exploration stays the default. With the separate owner-only `private/scibs-kg1.safetensors` installed, use the existing questionnaire and select a TransE joint variant. [Measured results](docs/methodology/joint/translation/results.md) · [Verification](docs/verification.md#kgimcs-methodology-integration)
+
 [Final audit and limitations](docs/final_audit.md) · [Submission package](docs/release.md)
 
 ## Proposed methodology · student-conditioned relation-aware GCN–GMF

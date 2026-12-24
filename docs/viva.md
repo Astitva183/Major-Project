@@ -1,5 +1,14 @@
 # Project review script and viva bank
 
+## Explaining the integrated KGIMCS comparison
+
+- **Which graph did you complete?** We held out existing typed O*NET links and ranked their missing heads and tails. Filtered evaluation removes other true answers. The predictions never become facts or citations.
+- **Why Word2Vec before TransE?** Text supplies initial entity positions. TransE then minimizes a translation ranking loss. MRR rose from 0.074591 to 0.082883 on one public graph test. This alone says nothing about student interest.
+- **How does the student affect a neighbor?** The student's 32-vector is dotted with its signed relation vector. Softmax runs across eight sampled slots. Two neighbors of the same type get equal weight. Existing MiniLM attention can additionally distinguish content and observation values.
+- **What are the two meanings of Concat?** Equation 7 concatenates self and neighbor representations within a layer. The joint prediction head can separately concatenate both student interaction vectors. Equation 10 instead adds weighted interaction vectors. The weighted option uses half of each and one ordinal head.
+- **Did the new architecture win?** Sum trailed the matched existing Joint by 0.00072 NDCG@10 on 43 development students. The interval crossed zero. Neighbor narrowly led the table, without evidence supporting replacement. The 44-person student test remained sealed.
+- **How do I demonstrate this?** Use the fictional spatial profile and TransE joint Sum in the ordinary strategy picker. Compare Mathematicians with the [recorded calculation](methodology/joint/translation/README.md#2-joint-propagation-and-optimization). Its 3.309670 rating is predicted interest only.
+
 Use the [single supervisor demonstration](methodology/joint/supervisor.md). Present the graph observation and fictional student first. Keep the [complete technical report](methodology/joint/README.md) open for detailed questions.
 
 ## Defending occupation cold start

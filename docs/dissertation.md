@@ -12,6 +12,8 @@ With combined ordinal and pairwise loss, the real graph scored 0.65055 NDCG@10 a
 
 A separate inductive experiment held out eight occupations at a time. Replacing the free job parameters with a shared generator made inference possible for unrated occupations. The personalized graph exceeded the rewired average but missed the prespecified improvement criterion and trailed both text controls.
 
+A further experiment incorporated Word2Vec, TransE, multi-hop aggregation and weighted vector fusion into the same system. Initialization from text improved public link recovery in one split. It did not establish improved prediction of student interests.
+
 ## 1. Problem and objectives
 
 An undergraduate may know which subjects they enjoy yet lack the vocabulary to describe an occupation. Requiring a completed résumé would exclude students at precisely this stage. A second difficulty is distinguishing an unfamiliar skill from a reported weakness. A ranking alone gives little guidance on either issue.
@@ -202,6 +204,18 @@ Population ordering | 0.45118 | 0.54562 | 0.91441 | 1.08941
 The primary paired NDCG@5 gain over randomized endpoints was +0.05248 [0.01253, 0.09296]. The lower 95% bound missed +0.020. Resampling occupation blocks as well as students widened the interval to [0.00626, 0.10182]. The remaining contrasts are descriptive. Individualization helped relative to averaging predictions over training profiles (+0.07881). Degree alone was close (+0.00900 difference, interval spanning zero). Descriptions ranked highest on average. The study supports the feasibility of predicting interest without item-specific parameters. It does not demonstrate that a graph is preferable to simpler content features.
 
 The [fold tables](cold_start/results.md) document varying eligibility and paired intervals. Eight-candidate NDCG@5 cannot be compared directly with 48-candidate NDCG@10. The separate fictional coverage check produced finite values for 923 of 1,016 occupations. The 875 scored beyond the panel have no validation evidence. No independent test was conducted for this extension.
+
+### Incorporating KGIMCS into the existing architecture
+
+Following [Xu and Gao, sections 2–3](https://doi.org/10.1007/s44163-026-00996-9), we separated graph link recovery from preference prediction. We compared random initialization to Word2Vec means for TransE. The 39,540 typed O*NET observations yielded 31,632 training triples and 3,954 each for validation and test. For a positive triple and its corrupted counterpart the hinge objective is $[1+d^+-d^-]_+$ with $d=\|E_h+R_r-E_t\|_1$. Filtered ranking removes other known positives. Pooled graph-test Hits@1, Hits@10 and MRR changed from 0.028326, 0.146687 and 0.074591 to 0.037430, 0.156677 and 0.082883. Only the public graph was tested. Inferred links never become occupational evidence.
+
+Each sampled layer assigns neighbor slot $e$ weight $\operatorname{softmax}_e(p_i^\top r_{ve})$. Reverse traversal negates the relation. For the weighted neighbor mean $m$ and current vector $v$, Sum, Concat and Neighbor apply an affine transformation followed by sigmoid to $v+m$, $[v;m]$ or $m$. Two layers of eight sampled slots give a 32-dimensional personalized job vector. We compared a 64-input concatenated head to Eq. 10 with equal coefficients on 32-dimensional graph and GMF products. Our adaptation uses the shared academic projection, four ordinal logits and pairwise loss in place of a binary interaction target. The [model derivation](methodology/joint/translation/README.md) includes tensor dimensions and the worked prediction.
+
+The [prespecified comparison](methodology/joint/translation/protocol.md) used three seeds, 50 full-batch updates per arm, 204 training students and 43 reused development students. All models used identical supervised objectives and six predictors with missing flags. On NDCG@10, two-hop Sum scored 0.64351 against 0.64423 for the corresponding 50-step MiniLM joint reference. The paired difference was −0.00072 [−0.00929, 0.00750]. The lower bound missed +0.020. Neighbor scored 0.64521, Concat 0.63980, and weighted Sum 0.63629. The self-only control scored 0.64347 and a degree-preserving randomized graph scored 0.64471. Generating factors without job intercepts scored 0.48872. This last comparison changes two components and cannot isolate their individual effects.
+
+![Training curves for the public and supervised stages](methodology/joint/translation/loss.svg)
+
+The [complete results](methodology/joint/translation/results.md) include the standalone models and paired intervals. Public representation learning and supervised prediction need separate validation. The different public graph subsets, fixed sampling realization, varying capacity and reuse of validation students limit attribution. We retained the original models and exposed the sampled alternatives for academic comparison without promotion.
 
 ## 6. Limitations, future work and conclusion
 

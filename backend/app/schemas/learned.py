@@ -12,7 +12,19 @@ from backend.app.schemas.profiles import StudentProfile
 AcademicAnswers = Annotated[
     list[Annotated[int, Field(strict=True, ge=1, le=7)]], Field(min_length=60, max_length=60)
 ]
-LearnedStrategy = Literal["gcn", "gmf", "fusion", "combined", "joint_ordinal", "joint_combined"]
+LearnedStrategy = Literal[
+    "gcn",
+    "gmf",
+    "fusion",
+    "combined",
+    "joint_ordinal",
+    "joint_combined",
+    "joint_kg_sum",
+    "joint_kg_concat",
+    "joint_kg_neighbor",
+    "joint_kg_weighted",
+    "joint_kg_generated",
+]
 LEARNED = get_args(LearnedStrategy)
 
 
