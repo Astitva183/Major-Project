@@ -32,7 +32,7 @@ The [combined-loss controls](methodology/joint/README.md#10-objective-matched-su
 
 ## Academic 1.0.0 · technical freeze
 
-The [proposed student-conditioned relation-aware GCN–GMF](methodology/joint/README.md) now runs in the main experimental API with both existing seed-42 checkpoints. The [supervisor demonstration](methodology/joint/supervisor.md) follows one public observation and a fictional student through the joint computation. Semantic graph remains the ordinary default. Historical score fusion still equals GMF. The study supports a working implementation and leaves graph superiority unresolved.
+The [proposed student-conditioned relation-aware GCN–GMF](methodology/joint/README.md) now runs in the main experimental API with both existing seed-42 checkpoints. The [supervisor demonstration](methodology/joint/supervisor.md) follows one public observation and a fictional student through the joint computation. Semantic matching was the default in that release. The current default is `joint_kg_weighted`. Historical score fusion still equals GMF. The study supports a working implementation and leaves graph superiority unresolved.
 
 [Final checks](verification.md) and [submission boundaries](release.md) supersede the dated milestones below. No additional fitting, raw respondent access or test evaluation formed part of this integration.
 
@@ -46,7 +46,7 @@ The [development report](methodology/joint/README.md) documents a separately tra
 
 ## Earlier integrated experimental rankings
 
-[Start locally](../README.md#start-and-stop) and use [career exploration](architecture.md#unified-career-exploration) for default semantic matching, lexical or graph search, optional frozen GCN, GMF and fusion, and the shared-panel comparison. The original demonstration questionnaire is optional. Fictional walkthroughs can continue into occupational evidence, bookmarks, history, comparisons, learning plans and progress. The Research lab remains available for controls and archive inspection.
+Earlier releases opened on semantic matching. These baselines are now under **Research comparisons**. The current primary ranking requires 60 questionnaire responses. Independent browsing remains available. Fictional walkthroughs can continue into occupational evidence, bookmarks, history, comparisons, learning plans and progress. The Research lab remains available for controls and archive inspection.
 
 [Latest checks](verification.md) include a successful live GMF evidence request. The historical candidate below predates that run. No tuning, training or test reopening occurred. Participant use of the questionnaire and real-world suitability claims remain unsupported.
 

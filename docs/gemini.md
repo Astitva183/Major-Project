@@ -6,6 +6,8 @@
 
 For a separately authorized live check on the prepared machine, verify Free Tier for the configured project, use the [Chrome dependencies](professor_demo.md#rehearse-before-presenting), start with `.venv/bin/python -m scripts.start --gemini` and run `node frontend/tests/learned-gemini.cjs --confirmed-free-tier-adult-test` from the root. This sends one fictional-adult explanation request for the top weighted-model result, Aerospace Engineers. The regular regression suite runs offline.
 
+For offline regression on the prepared machine, run `HF_HUB_OFFLINE=1 .venv/bin/python -m evaluation.gemini_check --weighted-offline`. This command prints the fixed fictional request and validated response for the browser test. It uses the installed weighted checkpoint, local MiniLM and ChromaDB and intercepts the SDK HTTP transport with a deterministic selection and a corrupted citation. It cannot be combined with live flags. The [offline Chrome runner](../frontend/tests/local.sh) includes the response replay when `KG_DEMO=1`. This checks validation and display, without measuring Gemini output quality.
+
 The original lexical, graph and semantic graph results work without Gemini.
 Open **Why this career?** on one result, review the disclosure, and opt in for
 that request. A failed request leaves the original ranking and evidence explorer

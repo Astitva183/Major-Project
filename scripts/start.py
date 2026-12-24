@@ -89,7 +89,7 @@ def check_ports(ports):
 def run(services):
     check_ports(services)
     print(
-        "Primary ranking on 8000: frozen TransE Sum + weighted GMF (60 answers, 48 occupations).",
+        "Default on 8000: joint_kg_weighted (frozen TransE Sum + GMF, 60 answers, 48 occupations).",
         flush=True,
     )
     children = {}

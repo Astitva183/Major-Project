@@ -79,11 +79,133 @@ def check(live):
     raise gemini.GenerationError("insufficient")
 
 
+def weighted_offline():
+    """Prepared-machine regression. Simulate only the SDK transport, never Google."""
+    from unittest.mock import patch
+
+    import httpx
+    from fastapi.testclient import TestClient
+
+    from backend.app.core.config import Settings
+    from backend.app.main import create_app
+    from ml.scibs.mapping import require
+
+    settings = Settings(
+        _env_file=None, llm_provider="gemini", llm_model="offline", llm_api_key="offline"
+    )
+    app = create_app(settings)
+    trace = json.loads((PROJECT_ROOT / "docs/executed_trace.json").read_bytes())
+    answers = trace["answers"]
+    profile = dict(interests=["writing", "mathematics", "biology", "teaching"])
+    rank = "/recommendations/learned"
+    explain = "/recommendations/explain"
+    with TestClient(app) as client:
+
+        def ranking(fields):
+            return (
+                client.post(rank, json=dict(profile=fields, answers=answers))
+                .raise_for_status()
+                .json()
+            )
+
+        before = ranking(profile)
+        code = before["suggestions"][0]["occupation"]["occupation_id"]
+        require(code == "17-2011.00" and before["strategy"] == "joint_kg_weighted")
+        require(len(before["suggestions"]) == 48)
+        generation = before["generation"]
+        canonical = {
+            p.evidence_id: p.model_dump(mode="json")
+            for p in occupation_passages(app.state.catalogue.snapshot(), code)
+        }
+        # Changing reviewed skills affects comparison and planning, never the ranking.
+        for status, source in [
+            ("has_skill", "resume_self_reported"),
+            ("does_not_have_skill", "self_reported"),
+        ]:
+            fields = profile | dict(skills=[dict(name="Writing", possession=status, source=source)])
+            require(ranking(fields) == before)
+            request = dict(profile=fields, generation=generation)
+            gaps = (
+                client.post(f"/careers/{code}/skill-gaps", json=request).raise_for_status().json()
+            )
+            writing = next(r for r in gaps["comparisons"] if r["name"] == "Writing")
+            require(writing["status"] == status and writing["basis"] == "self_reported")
+            plan = client.post(f"/careers/{code}/roadmap", json=request).raise_for_status().json()
+            needs = [r["skill"]["element_id"] for r in plan["objectives"]]
+            require(
+                needs == gaps["learning_need_ids"] == ([] if status == "has_skill" else ["2.A.1.c"])
+            )
+
+        body = dict(
+            profile=profile,
+            answers=answers,
+            occupation_id=code,
+            generation=generation,
+            strategy=before["strategy"],
+            adult_consent=True,
+        )
+        calls = []
+
+        def transport(_, request):
+            payload = json.loads(request.content)
+            context = json.loads(payload["contents"][0]["parts"][0]["text"])
+            calls.append(context)
+            selection = context["matches"][0].copy()
+            selection.pop("category")
+            selection["focus"] = "interest"
+            if len(calls) == 2:
+                selection["citation"] = "unverified"
+            part = {"text": json.dumps({"claims": [selection]})}
+            return httpx.Response(
+                200,
+                json={
+                    "candidates": [
+                        {"finishReason": "STOP", "content": {"role": "model", "parts": [part]}}
+                    ]
+                },
+            )
+
+        with patch.object(httpx.HTTPTransport, "handle_request", transport):
+            require(client.post(explain, json=body | {"adult_consent": False}).status_code == 403)
+            require(not calls)
+            response = client.post(explain, json=body).raise_for_status()
+            require(response.headers["cache-control"] == "no-store" and len(calls) == 1)
+            data = response.json()
+            require(
+                set(calls[0]) == {"career", "matches"}
+                and calls[0]["career"] == "Aerospace Engineers"
+            )
+            for option in calls[0]["matches"]:
+                require(set(option) == {"category", "reason_id", "quote", "citation"})
+                require(
+                    option["category"] == "interests"
+                    and option["quote"] in ("Science", "Mathematics")
+                )
+                require(option["quote"] in canonical[option["citation"]]["excerpt"].split("; "))
+            require(data["occupation_id"] == code and data["claims"][0]["kind"] == "reason")
+            for claim in data["claims"]:
+                citation = claim["citation"].copy()
+                citation.pop("similarity")
+                require(citation == canonical[citation["evidence_id"]])
+            require(ranking(profile) == before)
+            bad = client.post(explain, json=body)
+            require(bad.status_code == 502 and bad.json()["detail"]["code"] == "invalid")
+            require(len(calls) == 2 and ranking(profile) == before)
+        # Only the fixed fictional case is exported for the offline Chrome check.
+        return {"request": body, "response": data}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--approved-adult-test-and-cost", action="store_true")
+    parser.add_argument("--weighted-offline", action="store_true")
     args = parser.parse_args()
+    if args.weighted_offline:
+        if args.live or args.approved_adult_test_and_cost:
+            parser.error("Weighted offline verification cannot use live flags")
+        print(json.dumps(weighted_offline(), allow_nan=False))
+        return
     if args.live != args.approved_adult_test_and_cost:
         parser.error("Live mode requires explicit test and cost approval")
     try:

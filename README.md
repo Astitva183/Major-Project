@@ -27,7 +27,7 @@ Explore occupations from any discipline, inspect source evidence, compare skills
 | Student UI | React 19, TypeScript, Vite, responsive forms, explicit consent and source inspection |
 | Local API | Python, FastAPI, Pydantic, validated requests, no-store responses and optional isolated PDF/DOCX parsing |
 | Ranking | Frozen Word2Vec–TransE joint GCN–GMF on the main FastAPI server. Alternative methods require an explicit research comparison |
-| Evidence | Local Chroma index and verified O*NET passages. Optional Gemini selection with citation checks |
+| Evidence | [MiniLM and ChromaDB vector retrieval](docs/evidence_retrieval.md) over verified O*NET facts. Gemini can select evidence after consent. Neo4j is outside the retrieval path |
 | Accounts | SQLite, Argon2id, session cookies, owner-scoped records, consent withdrawal and deletion |
 | Research | Joint inference in the API and historical models with a separate loopback simulator, PyTorch, PyG, safetensors, ordinal prediction and numerical baselines |
 | Graph lab | Optional Neo4j Community import and Cypher verification. The application uses the in-memory projection |

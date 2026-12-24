@@ -47,3 +47,6 @@ done
 if [[ "${RESEARCH_DEMO:-}" == 1 ]]; then
   node frontend/tests/learned.cjs
 fi
+if [[ "${KG_DEMO:-}" == 1 ]]; then
+  node frontend/tests/learned-gemini.cjs --offline
+fi

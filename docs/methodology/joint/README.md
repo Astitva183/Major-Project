@@ -16,7 +16,7 @@
 
 **Original ordinal finding.** The ordinal model averaged **0.64496 NDCG@10**, versus **0.64019** under degree- and relation-preserving swaps. The paired difference was +0.00477 with a descriptive 95% interval of **[−0.00084, +0.01162]**. The direction favored the graph in all three seed averages, but a benefit of the correct endpoints remains uncertain. The joint model led the equal-parameter graph-free control on two seeds and narrowly trailed on seed 73. The optimized GCN remains the highest mean NDCG@10 in the matched six-composite comparison.
 
-The outcome is reported occupational interest (1–5). There is no new held-out score, suitability result or change to ordinary semantic ranking. The original study's 44-person test partition remained sealed. The training code never loads the raw SCIBS release, application weights or participant accounts. Only the authorized, hash-checked development object and public occupational inputs are read.
+The outcome is reported occupational interest (1–5). That historical study did not change the then-current semantic ranking or establish a new held-out score or suitability result. The original study's 44-person test partition remained sealed. The training code never loads the raw SCIBS release, application weights or participant accounts. Only the authorized, hash-checked development object and public occupational inputs are read.
 
 ## 1. Experiment boundary
 

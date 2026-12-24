@@ -1,9 +1,8 @@
 # Evidence retrieval and grounded source extracts
 
-This milestone provides the retrieval/context portion of RAG and an
-extractive, citation-linked presentation of the retrieved facts. The evidence endpoint makes no hosted calls. Recommendation
-scoring stays separate. The lexical, graph and semantic graph previews
-continue to work without this optional service.
+Career Compass uses **vector retrieval over source-backed O*NET facts**. MiniLM embeds a query locally. ChromaDB searches the selected occupation and topic. The backend checks the returned IDs and text against canonical catalogue passages. The evidence browser makes no hosted calls. The separately consented [Gemini workflow](gemini.md) selects evidence from validated options and the backend renders the cited sentences.
+
+The system does not run live Neo4j GraphRAG. Neo4j mirrors the public graph for inspection. Frozen graph tensors support the primary ranking. An in-memory graph match can supply separate profile context, but retrieval queries target ChromaDB. Neither retrieval nor Gemini revises the ranking.
 
 ## Source and scope
 

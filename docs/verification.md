@@ -1,6 +1,14 @@
 # Implementation verification
 
-## System freeze
+## Final offline guidance check
+
+With the frozen bundle and local index installed, run `.venv/bin/python -m evaluation.gemini_check --weighted-offline`. The default request omitted the strategy and returned 48 weighted predictions. MiniLM and Chroma retrieved source-backed occupational facts for Aerospace Engineers (17-2011.00). This path uses vector retrieval and does not query live Neo4j. The Gemini SDK used a simulated HTTP response. Missing consent returned 403, supported evidence passed source and excerpt checks, and an unverified citation returned 502. The complete ranking payload stayed identical after explanation checks.
+
+The same fictional academic answers produced identical ratings when Writing was reported through résumé review or explicitly marked absent. The former remained self-reported. Only the latter added Writing to the learning objectives.
+
+All 502 backend tests passed without skips. Ruff lint and formatting, TypeScript and the production build passed. Frozen inference matched 720 ratings within 3.57 × 10⁻⁷. All six offline Chrome suites passed with `KG_DEMO=1 JOINT_DEMO=1 RESEARCH_DEMO=1 bash frontend/tests/local.sh`. The explanation suite replayed the validated API response for the matching fictional request and checked all 48 occupation codes, ranks and displayed ratings before and after citations rendered. Across 1,440 browser comparisons the maximum absolute difference was 4.97 × 10⁻⁷. No live provider call was made in this pass.
+
+## Earlier system freeze
 
 [Final audit and verification record](system_audit.md). The primary weighted live Gemini run is separate from the offline checks below.
 

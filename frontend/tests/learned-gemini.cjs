@@ -1,8 +1,10 @@
-// Explicitly authorized, fictional adult only. One consented provider request.
+// Offline replays a checked TestClient response. Live mode requires separate authorization.
+const { execFileSync } = require("node:child_process");
 const { chromium } = require("playwright-core");
 const assert = require("node:assert/strict");
-if (process.argv.slice(2).join(" ") !== "--confirmed-free-tier-adult-test")
-  process.exit(2);
+const mode = process.argv.slice(2).join(" ");
+const offline = mode === "--offline";
+if (!offline && mode !== "--confirmed-free-tier-adult-test") process.exit(2);
 let stage = "startup";
 async function check() {
   const browser = await chromium.launch({
@@ -11,6 +13,37 @@ async function check() {
   try {
     const page = await browser.newPage();
     page.setDefaultTimeout(120000);
+    if (offline) {
+      stage = "offline model, retrieval and SDK transport regression";
+      const fixture = JSON.parse(
+        execFileSync(
+          ".venv/bin/python",
+          ["-m", "evaluation.gemini_check", "--weighted-offline"],
+          {
+            encoding: "utf8",
+            env: {
+              ...process.env,
+              HF_HUB_OFFLINE: "1",
+              LLM_API_KEY: "",
+              LLM_MODEL: "",
+            },
+          },
+        ),
+      );
+      await page.route("**/recommendations/explain", async (route) => {
+        const body = route.request().postDataJSON();
+        const { profile, ...context } = fixture.request;
+        assert.deepEqual(body.profile.interests, profile.interests);
+        assert.deepEqual({ ...body, profile }, { ...context, profile });
+        await route.fulfill({
+          json: fixture.response,
+          headers: {
+            "Cache-Control": "no-store",
+            "Access-Control-Allow-Origin": "http://127.0.0.1:5173",
+          },
+        });
+      });
+    }
     let calls = 0;
     page.on("request", (r) => {
       if (r.method() === "POST" && r.url().endsWith("/explain")) calls++;
@@ -23,31 +56,70 @@ async function check() {
       .locator("[name=interests]")
       .fill("writing, mathematics, biology, teaching");
     await page.locator("button[type=submit]").click();
+    const ranking = page.waitForResponse(
+      (r) =>
+        r.request().method() === "POST" &&
+        r.url().endsWith("/recommendations/learned"),
+    );
     await page.locator(".explore-action").click();
+    const ranked = await ranking;
+    assert.equal(ranked.status(), 200);
+    const inputs = ranked.request().postDataJSON();
+    assert(!("strategy" in inputs));
+    assert.equal(inputs.answers.length, 60);
+    const initial = await ranked.json();
+    assert.equal(initial.strategy, "joint_kg_weighted");
+    assert.equal(initial.suggestions.length, 48);
+    assert.equal(await page.locator("#recommendation-strategy").count(), 0);
     const cards = page.locator(".learned .preview-results > li");
     const card = cards.first();
     await card.waitFor();
     assert.equal(await card.getAttribute("data-code"), "17-2011.00");
-    const before = await cards.locator("h2").allTextContents();
+    while ((await cards.count()) < 48) {
+      const count = await cards.count();
+      await page.getByRole("button", { name: "Show more occupations" }).click();
+      await cards.nth(count).waitFor();
+    }
+    const verifyOrder = async () => {
+      const visible = await cards.evaluateAll((items) =>
+        items.map((item) => [
+          item.dataset.code,
+          item.querySelector(".learned-metrics strong").textContent,
+          item.querySelector(".learned-metrics span").textContent,
+        ]),
+      );
+      assert.deepEqual(
+        visible,
+        initial.suggestions.map((r, i) => [
+          r.occupation.occupation_id,
+          "Predicted interest · #" + (i + 1),
+          r.rating.toFixed(2) + " / 5",
+        ]),
+      );
+    };
+    await verifyOrder();
     await card.getByText(/Explain occupational evidence/).click();
     const button = card.getByRole("button", { name: "Explain this match" });
     assert((await button.isDisabled()) && calls === 0);
     await card.locator(".explanation-consent input").check();
-    stage = "live request";
+    stage = offline ? "offline replay" : "live request";
     const pending = page.waitForResponse(
       (r) => r.request().method() === "POST" && r.url().endsWith("/explain"),
     );
     await button.click();
     const response = await pending;
-    assert.equal(response.request().postDataJSON().strategy, "joint_kg_weighted");
+    assert.equal(
+      response.request().postDataJSON().strategy,
+      "joint_kg_weighted",
+    );
     stage = "HTTP " + response.status();
     assert.equal(calls, 1);
-    assert.deepEqual(await cards.locator("h2").allTextContents(), before);
     if (!response.ok()) {
       await card.getByRole("alert").waitFor();
       assert(
         await card.getByRole("button", { name: "Try again" }).isDisabled(),
       );
+      await verifyOrder();
       stage += " · safe error and ranking preservation verified";
       throw Error();
     }
@@ -74,8 +146,12 @@ async function check() {
         c.citation.excerpt,
       );
     }
+    await verifyOrder();
+    assert.equal(calls, 1);
     console.log(
-      "One live weighted joint evidence explanation verified, claims:",
+      offline
+        ? "Offline weighted evidence replay, claims:"
+        : "Live weighted evidence, claims:",
       data.claims.length,
     );
   } finally {
