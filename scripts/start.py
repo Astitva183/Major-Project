@@ -167,5 +167,15 @@ if __name__ == "__main__":
     )
     parser.add_argument("--gemini", action="store_true", help="Allow configured adult opt-in calls")
     args = parser.parse_args()
+    parser_check = subprocess.run(
+        [sys.executable, "-IB", "-c", "import defusedxml, pypdf, psutil"],
+        capture_output=True,
+    )
+    if parser_check.returncode:
+        print(
+            "Optional résumé parsing unavailable. Install .[resume] inside this virtual "
+            "environment. The isolated worker ignores user-site packages.",
+            file=sys.stderr,
+        )
     os.umask(0o077)
     run(commands(args.research, args.gemini))

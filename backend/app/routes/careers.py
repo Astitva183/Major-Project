@@ -147,8 +147,18 @@ def preparation(occupation_id: str, request: Request):
         snap = request.app.state.catalogue.snapshot()
         if snap.generation != GEN or occupation_id not in snap.offsets:
             raise HTTPException(404, "Context unavailable for this catalogue or code")
+        from backend.app.services.context_graph import zone_reference
+
         items = []
+        reference = None
+        related = []
         for r, n in unique(graph(), occupation_id):
+            if n["kind"] == "JobZone":
+                reference = zone_reference(r, n)
+            if n["kind"] == "Occupation" and len(related) < 3:
+                related.append(
+                    dict(code=r["key"].split(":")[1], name=n["name"], row=r["source_row"])
+                )
             if n["kind"] in ("Knowledge", "JobZone", "Task", "Education"):
                 items.append(
                     dict(
@@ -161,6 +171,12 @@ def preparation(occupation_id: str, request: Request):
                         date=r["date"],
                     )
                 )
-        return dict(generation=GEN, observations=items, attribution=snap.attribution)
+        return dict(
+            generation=GEN,
+            observations=items,
+            attribution=snap.attribution,
+            zone=reference,
+            related=related,
+        )
     except (CatalogueUnavailable, ValueError, OSError):
         raise HTTPException(503, "Verified context pack unavailable") from None

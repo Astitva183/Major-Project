@@ -99,6 +99,7 @@ def test_only_implemented_routes_registered(client):
         "/recommendations/context",
         "/careers/{occupation_id}/context",
         "/recommendations/skills",
+        "/recommendations/skills/inspect",
         "/recommendations/explain",
         "/skills/normalize",
     }
@@ -449,3 +450,13 @@ def test_old_unknown_skill_and_literal_undecided_remain_uninterpreted(client):
     assert profile["education"]["field_of_study"] == "Undecided"
     assert profile["education"]["stage"] == "unknown"
     assert profile["skills"][0]["possession"] == "unknown"
+
+
+def test_inspection_origin(client):
+    response = client.post(
+        "/recommendations/skills/inspect",
+        headers={"Origin": "https://example.org"},
+        json=minimal_profile(),
+    )
+    assert response.status_code == 403
+    assert response.headers["cache-control"] == "no-store"

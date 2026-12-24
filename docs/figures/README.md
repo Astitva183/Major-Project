@@ -1,5 +1,7 @@
 # Academic figure register
 
+[Deployed CC-SK4 training and serving diagrams](../primary_methodology.md#two-stages-of-one-system) · [Full fictional score decomposition](../skill_model/primary_trace.json)
+
 [SK8 data flow](../skill_model/sk8/README.md#architecture-and-objective) · [Loss histories](../skill_model/sk8/loss.svg) · [Graded and masked comparisons](../skill_model/sk8/tables.md) · [Fictional traces](../skill_model/sk8/walk.json)
 
 [CC-SK7 architecture](../skill_model/sk7/README.md#architecture-and-objective) · [Strict retrieval and curves](../skill_model/sk7/study.svg) · [Methods and SOC tables](../skill_model/sk7/tables.md) · [Six attribute-only traces](../skill_model/sk7/walk.json)

@@ -1,5 +1,12 @@
 # Career Compass project review
 
+## Three-minute primary demonstration
+
+1. Run `.venv/bin/python -m evaluation.primary_trace` in the prepared checkout. Show [the projection](primary_methodology.md#numerical-review) from Transferable Skills.txt row 6274 to Programming, entity 988. Use the saved trace if private assets are unavailable and identify it as recorded output.
+2. Launch `.venv/bin/python -m scripts.start`. Confirm Programming, Python and SQL. Under context confirm “Design software applications.” as preferred activity and “Computers and Electronics” as field. No questionnaire is needed.
+3. Open **Inspect score calculation** for Blockchain Engineers. Show how 16.09949 and −.70594 become 2.10343 after panel standardization. Add 30.06997 and 7.812 once. Explain the gradient check and the separate source overlaps.
+4. Review US group preparation, technical examples and the distinction between unknown and absent skills. Choose a learning goal. Use the offline evidence browser. Explain why the live generation rejection left the ranking unchanged. Stop the launcher with Ctrl+C. Keep the SK8 comparison below separate.
+
 ## Current review · SK4 deployment and SK8 investigation
 
 Start with the [SK4 workflow](skill_model/sk4/README.md). Confirm manual or résumé preparation and optionally select an activity. Explain that retrieval supports the explanation after ranking. Then open the [SK8 walkthrough](skill_model/sk8/README.md#numerical-demonstration-and-reproducibility). Follow Programming, Python and SQL from typed concept IDs through both interactions to 16.77075. Compare the no-context ranking. Show the mechanical and electrical counterexample and the [masked comparison](skill_model/sk8/tables.md). Close with the decision to keep SK4. SK8 runs offline only.

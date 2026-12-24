@@ -68,3 +68,26 @@ class SkillPreview(Schema):
     source: OccupationSource
     attribution: str
     persisted: Literal[False] = False
+
+
+class ScoreTrace(Schema):
+    occupation_id: str
+    concepts: list[str]
+    pool: list[float]
+    student: list[float]
+    root: list[float]
+    attention: dict[str, float]
+    neighborhood: list[float]
+    gcn: float
+    gmf: float
+    raw: float
+    mean: float
+    std: float
+    standardized: float
+    features: list[float]
+    coefficients: list[float]
+    gate: float
+    evidence: float
+    context: float
+    score: float
+    reconstructed: float

@@ -1,5 +1,7 @@
 # Implementation status
 
+**CC-SK4 interpretability · review pending.** [Authoritative methodology](primary_methodology.md) and [verification](verification.md). Score inspection, US Job Zone guidance, terminal lineage and index checks are available. Frozen predictions are unchanged. Live Gemini returned an invalid response in this audit. Offline citation validation passed. SK5–SK8 remain offline.
+
 **CC-SK8 · 24 December 2026.** [Graded relevance experiment](skill_model/sk8/README.md) completed offline. All 54 corrected fits replayed. Coverage, branch participation and warm latency passed. Ranking and robustness gates failed. Keep SK4 and its existing demo assets.
 
 **CC-SK7 · 24 December 2026.** [Fully inductive occupation scoring](skill_model/sk7/README.md). Shared projections generated GCN roots and GMF factors without fitted job vectors. Four gates failed. CC-SK4 remains deployed with its original 920 candidates.

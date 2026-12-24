@@ -39,7 +39,17 @@ def parse(data, kind):
                     break
                 except subprocess.TimeoutExpired:
                     data = None
-                    if monotonic() > deadline or monitor.memory_info().rss > 256 * 1024 * 1024:
+                    if monotonic() > deadline:
+                        raise InvalidDocument from None
+                    try:
+                        rss = monitor.memory_info().rss
+                    except psutil.NoSuchProcess:
+                        # The worker can exit between the pipe timeout and RSS sampling.
+                        # Drain its pipes only after Popen independently confirms exit.
+                        if proc.poll() is None:
+                            raise InvalidDocument from None
+                        continue
+                    if rss > 256 * 1024 * 1024:
                         raise InvalidDocument from None
             if proc.returncode == 3:
                 raise ImportError

@@ -9,7 +9,10 @@ type Observation = {
   value: number | null;
   date: string;
 };
-type Data = { observations: Observation[]; attribution: string };
+type Data = {
+  zone?: { education: string; training: string; experience: string; row: number };
+  related?: { code: string; name: string; row: number }[];
+  observations: Observation[]; attribution: string };
 const reading: Record<string, [string, string, string]> = {
   Mechanical: [
     "Classical Mechanics",
@@ -84,8 +87,8 @@ export function Preparation({ code }: { code: string }) {
       {data && (
         <>
           <p>
-            US occupational observations only. These are neither entry rules nor
-            conclusions about your skills.
+            US occupational observations only. A skill match does not establish
+            eligibility. Check Indian education and licensing rules separately.
           </p>
           {obs
             .filter((r) => r.kind === "JobZone")
@@ -94,6 +97,19 @@ export function Preparation({ code }: { code: string }) {
                 {r.name} · {r.file}, row {r.row}
               </p>
             ))}
+          {data.zone && (
+            <>
+              <p><strong>Typical education</strong> · {data.zone.education}</p>
+              <p><strong>Training</strong> · {data.zone.training}</p>
+              <p><strong>Experience</strong> · {data.zone.experience}</p>
+              <small>US group guidance · Job Zone Reference.txt, row {data.zone.row}</small>
+            </>
+          )}
+          {data.related?.map((r) => (
+            <p key={r.code}>
+              Related occupation · {r.name} · {r.code} · Related Occupations.txt, row {r.row}
+            </p>
+          ))}
           {prep && Number(prep.value) > 0 && (
             <p>
               Largest published education response share shown here ·{" "}

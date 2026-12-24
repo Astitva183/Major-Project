@@ -1,5 +1,7 @@
 # Career Compass
 
+**Start with the [deployed methodology](docs/primary_methodology.md)** for the two data-flow diagrams, KGIMCS equation comparison, checkpoint provenance, numerical walkthrough and verification limits. Select **Inspect score calculation** on a match or run `.venv/bin/python -m evaluation.primary_trace` with the prepared SK4 assets.
+
 [CC-SK8](docs/skill_model/sk8/README.md) tested multiple plausible occupations per constructed profile. It fell behind the matched SK7 refit on hidden activity recovery. SK4 stays in service.
 
 **Career Compass uses CC-SK4.** Confirm skills manually or from a locally reviewed résumé. Optionally confirm study areas, knowledge or career direction. The frozen CC-SK3 GCN–GMF score receives one bounded adjustment from verified O*NET knowledge and task relationships. No academic questionnaire is required.
@@ -62,9 +64,11 @@ npm --prefix frontend ci --no-audit --no-fund
 This core setup runs profile validation, accounts, the static research dashboard and the UI. Add the catalogue for career workflows. For the complete release environment install the optional groups below. For a lightweight setup choose just the groups you need. The core lock and npm lock do not pin every optional transitive package.
 
 ```bash
-python -m pip install --no-build-isolation -e '.[resume,embeddings,retrieval,llm,training,graph]' chromadb==1.5.9 sentence-transformers==6.3.0 transformers==5.27.1
+python -m pip install --no-build-isolation -e '.[resume,embeddings,retrieval,llm,training,graph]'
 python -m pip check
 ```
+
+On Apple Silicon with Python 3.12 the [tested constraints](constraints-macos-arm64.txt) can be applied with `python -m pip install -c constraints-macos-arm64.txt '.[dev,training,embeddings,retrieval,llm,graph,resume]'` in a fresh virtual environment. Transformers 5.27.1 declares Tokenizers ≥0.23.1 and <0.24.0. The embeddings extra pins 0.23.3. Check the worker with `python -IB -c "import pypdf, defusedxml, psutil"`. User-site packages are excluded. See [restoration](docs/skill_model/restore.md).
 
 ### Windows PowerShell setup
 

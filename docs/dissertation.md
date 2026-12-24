@@ -1,5 +1,11 @@
 # Skills-driven occupational exploration with a shared GCN–GMF encoder
 
+## Deployed methodology and interpretation
+
+The [methodology chapter](primary_methodology.md) defines the deployed system and maps each KGIMCS equation to code. The main study adapts occupational retrieval to students who may lack an interaction history. It uses self-reported, confirmed preparation to construct a shared latent representation. A relation-conditioned graph interaction and a job-specific multiplicative interaction share one projection. A separately trained gate scales direct evidence. Confirmed knowledge and activity choices then adjust the ranking. US preparation guidance remains separate.
+
+For Blockchain Engineers, the [fictional numerical example](skill_model/primary_trace.json) gives 2.10343 standardized neural units, 30.06997 gated evidence units and 7.812 context units. Both branches have nonzero gradients but direct evidence dominates this score. On 408 constructed SK4 probes, source MRR rose from .77386 to .93268 after adding visible context. This identifies a useful source-matching effect within the catalogue. Assessing outcomes for real students requires independent judgments. Subsequent extension results below describe separate experiments.
+
 ## Graded alternatives and masked activity recovery
 
 A unique source code is a poor definition of the only relevant occupation. We constructed partial preparation profiles with separate optional knowledge and task preferences. Among 2,369 proposed fitting queries in the first fold, 2,116 admitted at least one other occupation under the graded proxy. We therefore assigned gains to multiple occupations and sampled conservative lower-support comparisons. The joint network generated both occupation vectors from eight typed relation means, shared a student encoder and minimized the mean of listwise cross-entropy and a relevance-weighted pairwise loss.

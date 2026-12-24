@@ -1,5 +1,19 @@
 # Project review script and viva bank
 
+## Deployed model questions
+
+**What is the graph convolution here?** The [actual equations](primary_methodology.md#training-lineage-and-mathematics) use cached reverse job means, typed forward messages and student-conditioned attention. There is no runtime neighbor sampler.
+
+**Does GMF read the graph?** It uses the same graph-pretrained student encoding as GCN and an independently learned factor per known code. Generated job factors belong to later offline studies.
+
+**Why can raw GCN exceed the displayed neural term?** Both raw branch logits enter one population z-score. Adding them again would double count. The example's evidence gate is .99523, not a success probability.
+
+**Why retain Neo4j?** It supports repeatable graph inspection, import checks and queries. Local tensors serve ranking. MiniLM and Chroma retrieve source-backed passages.
+
+**Does a high score qualify a student?** No. Job Zone guidance describes US preparation groups. Education, experience and licensing require separate review.
+
+**What happens if Gemini changes a quote?** Validation rejects the selection. No provider response changes a rank.
+
 ## CC-SK8 · Why keep SK4?
 
 **How can NDCG@5 be .96377 and .25446?** The first target reuses visible inputs. The second removes the origin and counts shared activities hidden throughout fitting. Both are occupational proxies.

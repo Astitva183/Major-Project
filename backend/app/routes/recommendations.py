@@ -7,7 +7,7 @@ from backend.app.routes.careers import unavailable
 from backend.app.schemas.common import Schema, ShortText
 from backend.app.schemas.explanations import Explanation, ExplanationRequest
 from backend.app.schemas.graph_preview import GraphPreview, GraphPreviewRequest
-from backend.app.schemas.guidance import GuidancePreview, GuidanceRequest, SkillPreview
+from backend.app.schemas.guidance import GuidancePreview, GuidanceRequest, ScoreTrace, SkillPreview
 from backend.app.schemas.learned import LearnedPreview, LearnedRequest
 from backend.app.schemas.preview import RecommendationPreview
 from backend.app.schemas.profiles import StudentProfile
@@ -119,13 +119,26 @@ def context_search(payload: ContextSearch, request: Request):
 
 @router.post("/skills", response_model=SkillPreview)
 def skills(profile: StudentProfile, request: Request):
+    return _skills(profile, request)
+
+
+@router.post("/skills/inspect", response_model=list[ScoreTrace])
+def inspect_scores(profile: StudentProfile, request: Request):
+    traces = []
+    _skills(profile, request, traces)
+    return traces
+
+
+def _skills(profile, request, traces=None):
     from backend.app.services.ranking.skills import ModelUnavailable, skills_preview
 
     origin = request.headers.get("origin")
     if origin is not None and origin not in request.app.state.settings.allowed_origins:
         raise HTTPException(403, "Untrusted origin.")
     try:
-        return skills_preview(profile, request.app.state)
+        if traces is None:
+            return skills_preview(profile, request.app.state)
+        return skills_preview(profile, request.app.state, diagnostics=traces)
     except CatalogueUnavailable as exc:
         raise unavailable(exc) from exc
     except ModelUnavailable:

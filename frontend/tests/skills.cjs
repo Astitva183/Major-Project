@@ -66,6 +66,13 @@ const assert = require("node:assert/strict");
       ),
       data.suggestions.map((r) => [r.occupation.occupation_id, r.score]),
     );
+    await cards.first().getByText("Inspect score calculation").click();
+    await cards.first().getByText(/Standardized neural/).waitFor();
+    await cards.first().getByText("Vectors and attention weights").click();
+    const trace = JSON.parse(await cards.first().locator("pre").innerText());
+    assert.equal(trace.score, data.suggestions[0].score);
+    assert(Math.abs(trace.reconstructed - trace.score) < 1e-5);
+    assert.equal(trace.student.length, 32);
     for (const width of [1280, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 844 });
       assert(
@@ -133,6 +140,8 @@ const assert = require("node:assert/strict");
     await first.locator(".skill-panel > summary").click();
     await first.getByText("Knowledge, tasks and typical preparation").click();
     await first.getByText(/US occupational observations only/).waitFor();
+    await first.getByText(/Job Zone Reference.txt/).waitFor();
+    await first.getByText(/Related Occupations.txt/).first().waitFor();
     assert(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

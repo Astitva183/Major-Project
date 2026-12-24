@@ -1,3 +1,4 @@
+import { ScoreInspection } from "../components/ScoreInspection";
 import { useContext, useEffect, useState } from "react";
 import { BASE } from "../api/base";
 import type { StudentProfile } from "../api/types";
@@ -164,6 +165,7 @@ export function SkillResults({ profile }: { profile: StudentProfile }) {
                         patterns.
                       </p>
                     )}
+                    <ScoreInspection key={score} profile={profile} code={code} score={score} />
                     <EvidencePanel occupationId={code} />
                     <ExplanationPanel {...context} occupationId={code} />
                     <SkillGapPanel

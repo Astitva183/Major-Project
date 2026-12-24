@@ -19,9 +19,9 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest==9.1.1", "httpx==0.28.1", "ruff==0.16.10", "setuptools==84.0.0"]
 # Optional groups; install only when required by a milestone.
-embeddings = ["sentence-transformers>=5,<7", "numpy>=1.24,<3"]
+embeddings = ["sentence-transformers==6.3.0", "transformers==5.27.1", "tokenizers==0.23.3", "numpy>=1.24,<3"]
 graph = ["neo4j>=6,<7"]
-retrieval = ["chromadb>=1,<2"]
+retrieval = ["chromadb==1.5.9"]
 resume = ["pypdf==6.21.4", "defusedxml==0.7.1", "psutil>=7.2,<8"]
 llm = ["google-genai==2.34.0"]
 training = ["defusedxml==0.7.1", "safetensors==0.8.0", "torch==2.10.0", "torch-geometric==2.8.1"]
@@ -40,3 +40,6 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.setuptools.package-data]
+"backend.app.services" = ["job_zones.json"]

@@ -1,5 +1,7 @@
 # Restoring the CC-SK4 demonstration
 
+For the [current methodology](../primary_methodology.md) use the current checkout plus the verified offline assets. The archived source ZIP predates inspection. A clean Apple Silicon installation can use the [version constraints](../../constraints-macos-arm64.txt) with the full extras command in the [README](../../README.md). Keep the worker isolated. Install pypdf, defusedxml and psutil inside the same virtual environment as the API and run `python -IB -c "import pypdf, defusedxml, psutil"`. The launcher warns if these imports fail. Transformers 5.27.1 rejects Tokenizers 1.0.1. The tested pin is 0.23.3. Run `python -m pip check` before starting services. The constraints list describes the tested Mac and does not guarantee another platform's wheel availability.
+
 The GitHub source and source ZIP **cannot rank by themselves**. Keep the separately authorized asset ZIP local. It is a runtime data pack, not a self-contained installer or a transfer of SCIBS permissions. Use a fresh folder to avoid merging generations or overwriting work.
 
 ## Two filesets

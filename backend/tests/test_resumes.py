@@ -370,3 +370,24 @@ def test_soft_hyphen_contact_heading_ends_project_section():
         "Projects\nCon\u00adtact: name@example.invalid\nPrivate line", []
     )
     assert not result["projects"]
+
+
+def test_worker_exits_between_timeout_and_memory_sample(monkeypatch, parsers):
+    import subprocess
+    from unittest.mock import MagicMock
+
+    import psutil
+
+    worker = MagicMock()
+    worker.__enter__.return_value = worker
+    worker.poll.return_value = worker.returncode = 0
+    worker.communicate.side_effect = [
+        subprocess.TimeoutExpired("worker", 0.05),
+        (b'"Skills"', None),
+    ]
+    monitor = MagicMock()
+    monitor.memory_info.side_effect = psutil.NoSuchProcess(1)
+    monkeypatch.setattr(subprocess, "Popen", MagicMock(return_value=worker))
+    monkeypatch.setattr(psutil, "Process", MagicMock(return_value=monitor))
+    assert resume_parser.parse(b"test only", "pdf") == "Skills"
+    worker.kill.assert_not_called()

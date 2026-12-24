@@ -1,5 +1,7 @@
 # Application architecture
 
+**Active architecture.** [Training and inference diagrams](primary_methodology.md#two-stages-of-one-system) show the skills path. The optional POST /recommendations/skills/inspect reuses the ordinary profile, origin check and scoring function. It verifies each displayed total and returns no-store mathematical diagnostics. The career context endpoint adds source-linked group education, training, experience and related jobs outside scoring.
+
 [SK8 research architecture](skill_model/sk8/README.md#architecture-and-objective) uses typed graph means to generate both occupation vectors and combines normalized GCN and GMF interactions with scaled evidence. This offline experiment has no API route, startup dependency or effect on the SK4 ranking, explanations or plans.
 
 [SK7 offline diagram and tensor equations](skill_model/sk7/README.md#architecture-and-objective) describe dynamic candidate construction, two shared occupation projections and a strict training split. The application continues to use the verified SK4 pipeline below.

@@ -85,3 +85,20 @@ def facts(snapshot, code):
             0,
             frozenset(),
         )
+
+
+def zone_reference(row, node):
+    """O*NET 31.0 Job Zone Reference, USDOL/ETA CC BY 4.0. See docs/reuse.md."""
+    from pathlib import Path
+
+    raw = Path(__file__).with_name("job_zones.json").read_bytes()
+    if (
+        sha256(raw).hexdigest()
+        != "4d8360cb8f0161049ff5b63055f841fefc44546a27978d16125a4807a0255206"
+    ):
+        raise ValueError("Unverified Job Zone reference")
+    label = row["label_row"]
+    zone = json.loads(raw).get(str(label))
+    if not zone or zone["name"] != node["name"]:
+        raise ValueError("Inconsistent Job Zone")
+    return dict(**zone, row=label)

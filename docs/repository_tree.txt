@@ -50,11 +50,13 @@ backend/app/services/explanations.py
 backend/app/services/gap_service.py
 backend/app/services/gemini.py
 backend/app/services/graph_service.py
+backend/app/services/job_zones.json
 backend/app/services/learning_plan.py
 backend/app/services/ranking/__init__.py
 backend/app/services/ranking/baseline.py
 backend/app/services/ranking/graph.py
 backend/app/services/ranking/guidance.py
+backend/app/services/ranking/inspection.py
 backend/app/services/ranking/learned.py
 backend/app/services/ranking/skills.py
 backend/app/services/resource_matcher.py
@@ -85,6 +87,7 @@ backend/tests/test_launcher.py
 backend/tests/test_learned_integration.py
 backend/tests/test_learned_models.py
 backend/tests/test_live_readiness.py
+backend/tests/test_primary_trace.py
 backend/tests/test_recommendations.py
 backend/tests/test_research.py
 backend/tests/test_resumes.py
@@ -104,6 +107,7 @@ backend/tests/test_skill_model.py
 backend/tests/test_skill_normalizer.py
 backend/tests/test_technical.py
 backend/tests/test_translation.py
+constraints-macos-arm64.txt
 data/README.md
 data/demo/profile.example.json
 data/evidence/.gitkeep
@@ -251,6 +255,7 @@ docs/methodology/trace.md
 docs/methodology_audit.md
 docs/neo4j_lab.md
 docs/occupation_import.md
+docs/primary_methodology.md
 docs/product_definition_draft.md
 docs/professor_demo.md
 docs/profile_gap_review.md
@@ -276,6 +281,7 @@ docs/skill_model/invalid/lock.json
 docs/skill_model/invalid/results.json
 docs/skill_model/lock.json
 docs/skill_model/objective_audit.md
+docs/skill_model/primary_trace.json
 docs/skill_model/protocol.md
 docs/skill_model/restore.md
 docs/skill_model/results.json
@@ -366,6 +372,9 @@ evaluation/import_study.py
 evaluation/metrics.py
 evaluation/panel.py
 evaluation/pilot.md
+evaluation/primary_index.py
+evaluation/primary_trace.py
+evaluation/primary_workflow.py
 evaluation/protocol.md
 evaluation/results/.gitkeep
 evaluation/review.py
@@ -414,6 +423,7 @@ frontend/src/components/Icon.tsx
 frontend/src/components/OccupationDetails.tsx
 frontend/src/components/Preparation.tsx
 frontend/src/components/ResumeReview.tsx
+frontend/src/components/ScoreInspection.tsx
 frontend/src/components/SkillGapPanel.tsx
 frontend/src/components/SourceNote.tsx
 frontend/src/main.tsx

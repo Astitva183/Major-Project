@@ -104,7 +104,7 @@ def overlaps(code, graph, nodes, found):
             break
 
 
-def skills_preview(profile, state):
+def skills_preview(profile, state, *, diagnostics=None):
     snap = state.catalogue.snapshot()
     model, d, checkpoint = bundle(snap.generation)
     found, excluded = features(profile, d["nodes"])
@@ -131,7 +131,12 @@ def skills_preview(profile, state):
         import torch
 
         with torch.inference_mode():
-            scores = model(torch.tensor([list(found)]))[0]
+            x = torch.tensor([list(found)])
+            if diagnostics is None:
+                scores = model(x)[0]
+            else:
+                trace = {}
+                scores = model(x, trace)[0]
             points = torch.zeros_like(scores)
             if choices:
                 try:
@@ -146,6 +151,22 @@ def skills_preview(profile, state):
         jobs = {s.occupation_id: s for s in snap.summaries}
         for rank, j in enumerate(order, 1):
             code = d["codes"][j]
+            if diagnostics is not None:
+                from backend.app.services.ranking.inspection import decompose
+
+                with torch.inference_mode():
+                    diagnostics.append(
+                        decompose(
+                            model,
+                            trace,
+                            d["nodes"],
+                            found,
+                            code,
+                            j,
+                            points[j].item(),
+                            scores[j].item(),
+                        )
+                    )
             reasons = list(overlaps(code, graph, d["nodes"], found))
             for (role, key_id), label in choices.items():
                 strength, r = supported[key_id].get(code, (0, None))
