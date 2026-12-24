@@ -1,5 +1,7 @@
 # Application architecture
 
+[CC-SK5 research architecture](skill_model/sk5/README.md#architecture-and-mathematics) moves context into both neural paths. It failed the adoption comparison and stays outside application imports.
+
 ## Primary route · CC-SK4
 
 [Architecture diagram, graph projection and tensor operations](skill_model/sk4/README.md#architecture-and-equations). POST /recommendations/context performs optional local concept search. The student confirms the role, key and canonical text. POST /recommendations/skills computes the unchanged SK3 skill score plus a bounded context adjustment and returns one order. GET /careers/{occupation_id}/context supplies occupational preparation and tasks. A separate, generation-scoped v3 evidence index supports local citations. Gemini remains downstream. The deployed checkpoint is unchanged, the method identifier is cc-sk4-context.

@@ -1,5 +1,9 @@
 # Implementation verification
 
+## CC-SK5 · 24 December 2026
+
+[Decision and restoration](skill_model/sk5/README.md). 544 pytest tests passed, zero skips and two Torch deprecation warnings. Ruff, pip check, npm ls, TypeScript and Vite passed. Chrome local.sh ran with the optional research, joint and KG checks, including résumé, account, roadmap, responsive and historical inference workflows. Reconstructed 10,050/251,592 base and 20,995/102,450 overlay nodes/edges offline, checked all 68,308 direct observations, projection isolation, frozen development parity and 14 fictional traces. The SK4 verification replay used real local retrieval and offline Gemini transport, reproduced workflow.json byte-for-byte in a temporary directory and checked unchanged recommendations. No live Gemini call or fresh Neo4j import. SK5 failed selection and has no API. Prior packages and release tag remain unchanged.
+
 ## CC-SK4 · 24 December 2026
 
 540 backend tests passed with no skips and two TorchScript deprecation warnings. Ruff, TypeScript/Vite and offline Chrome suites passed, including review of context, mobile results, typical preparation, résumé, skill comparison, roadmap, research parity and account deletion. Local launcher returned 200 for UI and health and preserved the six-skill first score 30.785724639892578. Two local Neo4j imports verified all overlay edge identities and provenance and retained the original counts. Offline smoke verified 30,782 Chroma passages. [Paired API diagnostics](skill_model/sk4/workflow.json) checked 50 top-five scores and source paths, field-only absence parity, unsupported and unconfirmed selections, real local retrieval, consent, validated citations and ranking stability. No live provider request. [Restoration](skill_model/restore.md).

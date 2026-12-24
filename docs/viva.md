@@ -1,5 +1,12 @@
 # Project review script and viva bank
 
+## Why retain SK4 after training SK5?
+
+- **Where does context enter?** SK4 uses reviewed evidence after its frozen neural calculation. In the [SK5 experiment](skill_model/sk5/README.md), a role-modulated context vector also changes the student vector before relation attention and GMF multiplication.
+- **How can we show both branches worked?** First-batch gradient norms for the two head slices were .395 and .388. With skills fixed, changing one activity changed both interactions. Removing GMF improved retrieval, so participation does not establish benefit.
+- **Why was SK5 rejected?** MRR fell .05409. Context support, absent-context retrieval and one discipline safeguard also failed. The comparison uses public source queries and learned global evidence weights. The protocol had described those weights as fixed.
+- **How did you hide activity evidence?** Collapse all task paths to each occupation–activity pair, remove 368 pairs before embeddings and scoring, then reject known positives during corruption. The activity-only SK4 reference ties after filtering. It is a weak benchmark.
+
 ## Present CC-SK4 first
 
 Follow the [paired demonstration and worked example](skill_model/sk4/README.md#demonstration). Hold the skills fixed, change a confirmed activity and inspect the documented path and numeric adjustment. Then remove context and recover the original SK3 scores.

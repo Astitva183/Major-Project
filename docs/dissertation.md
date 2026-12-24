@@ -1,5 +1,11 @@
 # Skills-driven occupational exploration with a shared GCN–GMF encoder
 
+## Experimental extension · Learned student context
+
+We tested whether changing the shared latent representation improves occupational source recovery beyond explicit context matching. The [technical supplement](skill_model/sk5/README.md) derives the typed skip-gram and TransE projection, student-conditioned graph aggregation, GMF, training gradients and residual evidence equations. In a connected projection of 11,762 nodes and 94,405 edges we removed 368 task-linked activity pairs before fitting. We trained on 3,066 constructed queries, selected on 135 development origins and compared on 206 additional visible origins. The protocol described fixed evidence coefficients. The implementation learned global coefficients, a qualification on the comparison.
+
+Both neural paths changed with confirmed context. Against the fixed operational SK4 reference on these same queries, MRR fell from .90598 to .85189 (paired change −.05409, 95% interval −.08077 to −.02827). Removing GMF increased the candidate's MRR to .9014. The [comparison](skill_model/sk5/tables.md) supports retaining SK4. These catalogue-derived results cannot establish student suitability. The earlier 408-origin experiment below has different queries and masking.
+
 ## Definitive method · Context-aware occupational exploration
 
 Career Compass investigates whether explicit context can distinguish occupational directions for students with similar skills. The [methodology chapter](skill_model/sk4/README.md) presents the graph construction, frozen neural equations, selection protocol, comparison design, limitations and worked numerical example. The graph adds 20,995 nodes and 102,450 relationships with source-row provenance. We selected a bounded output adjustment over confirmed knowledge and detailed work activities. The original 920-code neural model remains unchanged. Educational preparation supplies guidance and never eligibility constraints.

@@ -1,5 +1,7 @@
 # Implementation status
 
+**CC-SK5 · 24 December 2026.** [Research decision](skill_model/sk5/README.md). The context-conditioned model failed four promotion checks. CC-SK4 remains the single student-facing method.
+
 **CC-SK4 · 24 December 2026.** [Current application and release decision](skill_model/sk4/README.md). The primary endpoint uses the original SK3 network with an optional reviewed knowledge and task adjustment. The graph now covers 31,045 nodes and 354,042 relationships. The v3 Chroma index contains 30,782 passages. Historical releases and scoring records below remain scoped to their original dates.
 
 **24 December 2026 · CC-SK3 deployed locally.** [Protocol, model, diagnostics and limitations](skill_model/sk3/README.md). The single skills route uses the frozen joint SK1 backbone plus a learned gated residual from verified O*NET attributes. All prospective adoption criteria passed. Masked performance remains weak. See [restoration](skill_model/restore.md).

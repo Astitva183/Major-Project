@@ -2,6 +2,8 @@
 
 **Career Compass uses CC-SK4.** Confirm skills manually or from a locally reviewed résumé. Optionally confirm study areas, knowledge or career direction. The frozen CC-SK3 GCN–GMF score receives one bounded adjustment from verified O*NET knowledge and task relationships. No academic questionnaire is required.
 
+[CC-SK5 research findings](docs/skill_model/sk5/README.md) explain why the context-conditioned neural candidate was evaluated offline and CC-SK4 retained.
+
 [Current methodology](docs/skill_model/sk4/README.md) · [Results](docs/skill_model/sk4/tables.md) · [Worked example](docs/skill_model/sk4/workflow.json) · [Supervisor demonstration](docs/skill_model/sk4/README.md#demonstration) · [Restore the local assets](docs/skill_model/restore.md)
 
 On 408 constructed public occupational queries, mean reviewed context support at five rose from .39354 to .67836. Skill support moved from .77010 to .76777. The test uses visible facts and does not validate real student suitability. Without reviewed context, ordinary scores match SK3. The source ZIP requires the separate local runtime pack.
