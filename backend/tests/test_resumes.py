@@ -27,7 +27,7 @@ LINES = [
 ]
 
 
-def pdf(lines=LINES, *, scan=False, encrypted=False, script=False, pages=1):
+def pdf(lines=LINES, *, scan=False, encrypted=False, script=False, pages=1, unicode_map=False):
     from pypdf import PdfWriter
     from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject, NumberObject
 
@@ -43,6 +43,14 @@ def pdf(lines=LINES, *, scan=False, encrypted=False, script=False, pages=1):
             NameObject("/BaseFont"): NameObject("/Helvetica"),
         }
     )
+    if unicode_map:
+        # Map two ASCII fixture bytes to the glyphs returned by PDF text extraction.
+        cmap = DecodedStreamObject()
+        cmap.set_data(
+            b"1 begincodespacerange\n<00> <FF>\nendcodespacerange\n"
+            b"2 beginbfchar\n<7E> <F0B7>\n<5E> <00AD>\nendbfchar\n"
+        )
+        font[NameObject("/ToUnicode")] = writer._add_object(cmap)
     resources[NameObject("/Font")] = DictionaryObject({NameObject("/F1"): font})
     stream = DecodedStreamObject()
     if scan:
@@ -298,3 +306,67 @@ def test_recognize_label_before_proficiency_without_inferring_level():
     concepts = [SkillConcept("1", "Writing", None)]
     result = resume_parser.proposals("Skills\nWriting: beginner", concepts)
     assert [r["mapping"].input for r in result["skills"]] == ["Writing"]
+
+
+def test_pdf_list_markers_and_discretionary_hyphens():
+    concepts = [SkillConcept("1", "Writing", None), SkillConcept("2", "Reading", None)]
+    for divider in ("\uf0b7", "\uf0a7", "\uf0d8", "\u00ad"):
+        data = resume_parser.proposals(
+            f"\uf0b7 Skil\u00adls\n\uf0b7 Writ\u00ading{divider}Reading", concepts
+        )
+        assert [(v["line"], v["mapping"].input, v["mapping"].status) for v in data["skills"]] == [
+            (2, "Writing", "exact"),
+            (2, "Reading", "exact"),
+        ]
+
+
+def test_unicode_document_review(client, parsers):
+    lines = [
+        "Skills",
+        "\uf0b7Fixture essen\u00adtial skill",
+        "Projects",
+        "\uf0b7 Print\u00adlayout",
+    ]
+    response = send(client, docx(lines))
+    assert response.status_code == 200
+    result = response.json()
+    assert result["skills"][0]["mapping"]["status"] == "exact"
+    assert result["projects"] == [{"text": "Print layout", "line": 4}]
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "N\u00adot Writing",
+        "No\u00adWriting",
+        "www\u00ad.example.org Writing",
+        "Writing\u202e",
+        "Writing\x00",
+        "Writing\ue123",
+        "Writing" + "\u00ad" * 500,
+    ],
+)
+def test_unicode_cleanup_preserves_exclusions(line):
+    assert not resume_parser.proposals("Skills\n" + line, [SkillConcept("1", "Writing", None)])[
+        "skills"
+    ]
+
+
+def test_pdf_unicode_map_review(client, parsers):
+    document = pdf(
+        ["~Skills", "~Fixture essen^tial skill", "~Projects", "~Print layout"], unicode_map=True
+    )
+    extracted = resume_parser.parse(document, "pdf")
+    assert "\uf0b7" in extracted and "\u00ad" in extracted
+    response = send(client, document, PDF)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["skills"][0]["mapping"]["status"] == "exact"
+    assert result["projects"] == [{"text": "Print layout", "line": 4}]
+
+
+def test_soft_hyphen_contact_heading_ends_project_section():
+    result = resume_parser.proposals(
+        "Projects\nCon\u00adtact: name@example.invalid\nPrivate line", []
+    )
+    assert not result["projects"]

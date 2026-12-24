@@ -1,5 +1,9 @@
 # Implementation status
 
+## Targeted résumé correction
+
+Review now recognizes common private-use PDF bullets and discretionary soft hyphens. Known words can be reconstructed from split fragments. Unknown fragments retain a boundary and other unsafe controls still exclude a line. Regression fixtures cover PDF character maps, DOCX, contact filters, negation and size limits.
+
 ## Isolated occupation cold-start extension
 
 [CC-OC1](cold_start/README.md) completed 126 prespecified development fits with eight unseen jobs per fold. The inductive graph improved mean NDCG@5 over rewiring but missed the practical confidence bound and trailed both text controls. No application integration, frozen test access or release change.

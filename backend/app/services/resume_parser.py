@@ -115,7 +115,46 @@ HEADINGS = {
 }
 SECTIONS = {name: key for key, names in HEADINGS.items() for name in names}
 CONTACT = re.compile(r"@|https?://|www\.|(?:\d[ ()+.-]*){8}|linkedin\.|github\.", re.I)
-NEGATION = re.compile(r"\b(no|not|lack|lacking|without|learning to|not yet|never)\b", re.I)
+NEGATIONS = ("no", "not", "lack", "lacking", "without", "learning to", "not yet", "never")
+NEGATION = re.compile(r"\b(?:" + "|".join(NEGATIONS) + r")\b", re.I)
+
+
+# Common Symbol/Wingdings list markers. Keep separators inside skill lists.
+PDF_BULLETS = str.maketrans(dict.fromkeys("\uf0b7\uf0a7\uf0d8", "•"))
+SOFT_WORD = re.compile(r"\w+(?:\u00ad+\w+)+")
+
+
+def review_line(raw, words):
+    line = " ".join(normalize("NFKC", raw).translate(PDF_BULLETS).split()).strip("•·▪*- ")
+    if len(line) > 500:
+        return ""
+    if "\u00ad" in line:
+        # Recover known words (including headings and negations). For unknown splits
+        # preserve a boundary rather than silently inventing a compound token.
+        def restore(match):
+            parts = re.split("\u00ad+", match[0])
+            tokens = []
+            start = 0
+            while start < len(parts):
+                end = start + 1
+                word = parts[start]
+                while word.casefold() not in words and end < len(parts) and len(word) < 120:
+                    word += parts[end]
+                    end += 1
+                if word.casefold() not in words:
+                    word, end = parts[start], start + 1
+                tokens.append(word)
+                start = end
+            return " ".join(tokens)
+
+        compact = line.replace("\u00ad", "")
+        # Keep contact headings visible to section handling and contact filters.
+        line = (
+            compact
+            if CONTACT.search(compact)
+            else " ".join(SOFT_WORD.sub(restore, line).replace("\u00ad", " ").split())
+        )
+    return "" if any(category(ch).startswith("C") for ch in line) else line
 
 
 def proposals(text, concepts):
@@ -124,6 +163,7 @@ def proposals(text, concepts):
     section = "other"
     labels = sorted({c.name for c in concepts}, key=len, reverse=True)
     label_keys = {label_key(label) for label in labels}
+    words = {w.casefold() for name in (*labels, *SECTIONS, *NEGATIONS) for w in name.split()}
     pattern = (
         re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, labels)) + r")(?!\w)", re.I)
         if labels
@@ -131,8 +171,8 @@ def proposals(text, concepts):
     )
     attempts = 0
     for number, raw in enumerate(text.splitlines(), 1):
-        line = " ".join(normalize("NFKC", raw).split()).strip("•·▪*- ")
-        if not line or len(line) > 500 or any(category(ch).startswith("C") for ch in line):
+        line = review_line(raw, words)
+        if not line:
             continue
         heading, colon, rest = line.partition(":")
         key = heading.strip().casefold().replace("&", "and")
