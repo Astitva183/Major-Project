@@ -1,5 +1,13 @@
 # Project review script and viva bank
 
+## CC-SK7 · Generating both occupation representations
+
+- **What was still fixed in SK6?** Its GCN needed a pretrained occupation root. SK7 C computes both root and GMF factor from eight typed neighbor means using separate shared matrices.
+- **How strict was the split?** We excluded 92 development and 138 final occupations from graph fitting, corruption, recommendation optimization and training normalization. At evaluation we supplied only supported attributes. New concept IDs remain unsupported.
+- **Why do candidate sets matter?** Standardization, IDF and degree discounts depend on membership. Reversing order changed scores by less than four millionths. Adding a candidate can legitimately change other scores.
+- **What did we establish?** Six [numerical traces](skill_model/sk7/README.md#walkthrough-and-external-coverage) replayed without a root table. Strict MRR .61840 did not reliably exceed evidence or GCN with evidence. Two additional careers lacked matched learning resources. SK4 remains the application model.
+- **What limits the evidence?** O*NET ratings describe occupations. A low importance observation can still identify a source. Strict exclusion of job IDs does not turn these observations into student relevance judgments.
+
 ## CC-SK6 · Can GMF generalize to occupations without training queries?
 
 - **What changed?** A shared linear map transforms eight 32-dimensional neighborhood means into one 32-dimensional occupation factor. GMF still multiplies that factor coordinate by coordinate with the shared student vector.

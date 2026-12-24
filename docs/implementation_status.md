@@ -1,5 +1,7 @@
 # Implementation status
 
+**CC-SK7 · 24 December 2026.** [Fully inductive occupation scoring](skill_model/sk7/README.md). Shared projections generated GCN roots and GMF factors without fitted job vectors. Four gates failed. CC-SK4 remains deployed with its original 920 candidates.
+
 **CC-SK6 · 24 December 2026.** [Graph-generated GMF study](skill_model/sk6/README.md). All 29 fits and the locked evaluation are complete. Standalone GMF improved on cold origins. Joint gains and masked recovery fell short of promotion criteria. The application continues to serve CC-SK4.
 
 **CC-SK5 · 24 December 2026.** [Research decision](skill_model/sk5/README.md). The context-conditioned model failed four promotion checks. CC-SK4 remains the single student-facing method.

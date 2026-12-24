@@ -97,6 +97,7 @@ backend/tests/test_sk3.py
 backend/tests/test_sk4.py
 backend/tests/test_sk5.py
 backend/tests/test_sk6.py
+backend/tests/test_sk7.py
 backend/tests/test_skill_gaps.py
 backend/tests/test_skill_model.py
 backend/tests/test_skill_normalizer.py
@@ -322,6 +323,14 @@ docs/skill_model/sk6/results.json
 docs/skill_model/sk6/split.json
 docs/skill_model/sk6/study.svg
 docs/skill_model/sk6/tables.md
+docs/skill_model/sk7/README.md
+docs/skill_model/sk7/lock.json
+docs/skill_model/sk7/protocol.md
+docs/skill_model/sk7/results.json
+docs/skill_model/sk7/split.json
+docs/skill_model/sk7/study.svg
+docs/skill_model/sk7/tables.md
+docs/skill_model/sk7/walk.json
 docs/skill_model/trace.json
 docs/skill_normalization.md
 docs/system_audit.md
@@ -508,6 +517,14 @@ ml/sk6/tables.py
 ml/sk6/train.py
 ml/sk6/verify.py
 ml/sk6/walk.py
+ml/sk7/data.py
+ml/sk7/downstream.py
+ml/sk7/model.py
+ml/sk7/report.py
+ml/sk7/tables.py
+ml/sk7/train.py
+ml/sk7/verify.py
+ml/sk7/walk.py
 ml/skills/__init__.py
 ml/skills/data.py
 ml/skills/figures.py

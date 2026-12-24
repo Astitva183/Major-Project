@@ -15,6 +15,11 @@ def panel(data, emb, codes, training=(), fixed=False, seed=None):
     edges = []
     for j, code in enumerate(codes):
         rows = data["rows"].get(code, [])
+        if len({row[1] for row in rows}) != len(rows) or any(
+            not 0 <= r < 8 or not 0 <= i < len(data["nodes"]) or not 0 <= v <= 1
+            for r, i, v, *_ in rows
+        ):
+            raise ValueError("Duplicate or invalid attributes")
         if not eligible(rows):
             raise ValueError("Insufficient supported observations")
         edges.extend((j, r, i, v) for r, i, v, *_ in rows)

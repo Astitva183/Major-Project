@@ -1,5 +1,13 @@
 # Skills-driven occupational exploration with a shared GCN–GMF encoder
 
+## Experimental extension · Fully inductive occupation representations
+
+The [CC-SK7 experiment](skill_model/sk7/README.md) asked whether both neural branches can score occupations whose identities and incident links were absent from training. We fitted typed skip-gram and TransE on 690 occupations. Two distinct trainable linear maps projected eight 32-dimensional neighbor means into a GCN root and GMF factor. Student-conditioned messages update the root. Both branches interact with the same role-aware student representation before concatenation and fixed occupational evidence weighting. Training used 2,188 constructed examples over 547 positive occupations. The fit excluded both strict development and final occupations.
+
+The selected model could score all 138 strict final occupations. Among 136 eligible source queries over 920 candidates, MRR reached .61840 (95% origin interval .55440–.68659). Its paired difference from evidence alone was +.02006 [−.01162, .04997] and from GCN with evidence was −.00121 [−.00986, .00802]. Filtered activity retrieval trailed standalone GMF. The [tables](skill_model/sk7/tables.md) distinguish these findings from graph-visible retrieval over 690 candidates. The projection included low-importance observations, so recovering their source is an imperfect surrogate for student relevance.
+
+The implementation extends computational coverage to three additional catalogue occupations. Two lack reviewed resources for their available technical objectives. No independent quality estimate exists for these occupations. We retained the existing SK4 application and its original evidence boundaries.
+
 ## Experimental extension · Graph-generated occupation factors
 
 In the earlier SK5 experiment, 383 of 920 occupations appeared only as competitors in the training objective. Their mean factor norm was .884 compared with 1.028 among occupations with positive examples. Group differences in exposure and graph degree limit causal interpretation. The [SK6 study](skill_model/sk6/README.md) tested whether a shared linear transformation of eight typed neighborhood means would transfer to occupations without positive source queries.

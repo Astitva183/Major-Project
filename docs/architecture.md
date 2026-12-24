@@ -1,5 +1,7 @@
 # Application architecture
 
+[SK7 offline diagram and tensor equations](skill_model/sk7/README.md#architecture-and-objective) describe dynamic candidate construction, two shared occupation projections and a strict training split. The application continues to use the verified SK4 pipeline below.
+
 [CC-SK6 offline architecture and tensor shapes](skill_model/sk6/README.md#architecture) show the shared 256-to-32 factor generator and supervised-only training panel. Only the GMF factor generator supports compatible unseen IDs. The complete GCN requires a known root. SK6 stays outside the application.
 
 [CC-SK5 research architecture](skill_model/sk5/README.md#architecture-and-mathematics) moves context into both neural paths. It failed the adoption comparison and stays outside application imports.
