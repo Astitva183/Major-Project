@@ -1,5 +1,7 @@
 # Implementation status
 
+**CC-SK6 · 24 December 2026.** [Graph-generated GMF study](skill_model/sk6/README.md). All 29 fits and the locked evaluation are complete. Standalone GMF improved on cold origins. Joint gains and masked recovery fell short of promotion criteria. The application continues to serve CC-SK4.
+
 **CC-SK5 · 24 December 2026.** [Research decision](skill_model/sk5/README.md). The context-conditioned model failed four promotion checks. CC-SK4 remains the single student-facing method.
 
 **CC-SK4 · 24 December 2026.** [Current application and release decision](skill_model/sk4/README.md). The primary endpoint uses the original SK3 network with an optional reviewed knowledge and task adjustment. The graph now covers 31,045 nodes and 354,042 relationships. The v3 Chroma index contains 30,782 passages. Historical releases and scoring records below remain scoped to their original dates.

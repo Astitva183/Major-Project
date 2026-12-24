@@ -1,5 +1,13 @@
 # Skills-driven occupational exploration with a shared GCN–GMF encoder
 
+## Experimental extension · Graph-generated occupation factors
+
+In the earlier SK5 experiment, 383 of 920 occupations appeared only as competitors in the training objective. Their mean factor norm was .884 compared with 1.028 among occupations with positive examples. Group differences in exposure and graph degree limit causal interpretation. The [SK6 study](skill_model/sk6/README.md) tested whether a shared linear transformation of eight typed neighborhood means would transfer to occupations without positive source queries.
+
+We removed 849 additional activity links before refitting the graph representations. We restricted both neural standardization and the cross-entropy denominator to 509 supervised occupations. We used 1,967 public source queries for training, 127 separate occupations for model selection and 213 for the final cold comparison. An additional 509 reserved queries tested new skill combinations for supervised occupations. The full evaluation panel contained 920 occupations. All were graph-visible. The evidence coefficients were fixed throughout.
+
+On cold occupations the shared GMF model reached .4044 mean reciprocal rank against .0849 for ID factors, a paired gain of .3195 (95% interval .2756 to .3658). Seen performance declined by .0887. In the selected joint model, cold MRR was .8950 against .8955 for the ID-based joint reference (difference −.00042, interval −.01482 to .01500). The gain over GCN with evidence was .00412 (−.00359 to .01227). The [complete comparisons](skill_model/sk6/tables.md) also show a .02058 loss in masked activity MRR on supervised origins. We therefore retained SK4. The source recovery experiment demonstrates transfer in one branch. Its constructed queries provide no independent assessment of student suitability.
+
 ## Experimental extension · Learned student context
 
 We tested whether changing the shared latent representation improves occupational source recovery beyond explicit context matching. The [technical supplement](skill_model/sk5/README.md) derives the typed skip-gram and TransE projection, student-conditioned graph aggregation, GMF, training gradients and residual evidence equations. In a connected projection of 11,762 nodes and 94,405 edges we removed 368 task-linked activity pairs before fitting. We trained on 3,066 constructed queries, selected on 135 development origins and compared on 206 additional visible origins. The protocol described fixed evidence coefficients. The implementation learned global coefficients, a qualification on the comparison.

@@ -1,5 +1,13 @@
 # Project review script and viva bank
 
+## CC-SK6 · Can GMF generalize to occupations without training queries?
+
+- **What changed?** A shared linear map transforms eight 32-dimensional neighborhood means into one 32-dimensional occupation factor. GMF still multiplies that factor coordinate by coordinate with the shared student vector.
+- **How were held-out jobs protected?** Both score standardization and the recommendation loss used only the 509 supervised jobs. All 920 jobs participated in evaluation. We withheld 849 activity links before refitting the graph.
+- **Did it work?** Standalone cold MRR improved from .0849 to .4044. In the complete system, the selected model scored .8950 against .8955 for ID factors. The paired interval included zero. The seen masked comparison also failed the safeguard.
+- **Can the system recommend entirely new occupations?** We generated factors from public attributes for three out-of-panel codes. The complete scorer still requires a known GCN root. Demonstrate that boundary with the [worked trace](skill_model/sk6/README.md#numerical-walkthrough).
+- **Why keep SK4?** SK6 did not meet the prespecified thresholds for added value beyond GCN and evidence. The ordinary application and its verified packages remain unchanged.
+
 ## Why retain SK4 after training SK5?
 
 - **Where does context enter?** SK4 uses reviewed evidence after its frozen neural calculation. In the [SK5 experiment](skill_model/sk5/README.md), a role-modulated context vector also changes the student vector before relation attention and GMF multiplication.

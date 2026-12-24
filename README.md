@@ -2,6 +2,8 @@
 
 **Career Compass uses CC-SK4.** Confirm skills manually or from a locally reviewed résumé. Optionally confirm study areas, knowledge or career direction. The frozen CC-SK3 GCN–GMF score receives one bounded adjustment from verified O*NET knowledge and task relationships. No academic questionnaire is required.
 
+[CC-SK6 research findings](docs/skill_model/sk6/README.md) show how graph-generated occupation factors improved standalone GMF for occupations without positive training examples. The joint model missed its adoption thresholds. CC-SK4 remains the application default.
+
 [CC-SK5 research findings](docs/skill_model/sk5/README.md) explain why the context-conditioned neural candidate was evaluated offline and CC-SK4 retained.
 
 [Current methodology](docs/skill_model/sk4/README.md) · [Results](docs/skill_model/sk4/tables.md) · [Worked example](docs/skill_model/sk4/workflow.json) · [Supervisor demonstration](docs/skill_model/sk4/README.md#demonstration) · [Restore the local assets](docs/skill_model/restore.md)
