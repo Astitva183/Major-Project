@@ -10,6 +10,8 @@ Career Compass combines source-backed occupational exploration with an experimen
 
 With combined ordinal and pairwise loss, the real graph scored 0.65055 NDCG@10 against 0.64427 for degree-preserving randomized graphs. The paired difference was +0.00628 (descriptive 95% interval +0.00154 to +0.01137). Even the upper bound fell below the proposed practical margin of +0.020. The comparison with degree alone remained inconclusive. These findings support a small ranking difference on the development cohort. Independent generalization and career suitability remain untested.
 
+A separate inductive experiment held out eight occupations at a time. Replacing the free job parameters with a shared generator made inference possible for unrated occupations. The personalized graph exceeded the rewired average but missed the prespecified improvement criterion and trailed both text controls.
+
 ## 1. Problem and objectives
 
 An undergraduate may know which subjects they enjoy yet lack the vocabulary to describe an occupation. Requiring a completed résumé would exclude students at precisely this stage. A second difficulty is distinguishing an unfamiliar skill from a reported weakness. A ranking alone gives little guidance on either issue.
@@ -172,6 +174,34 @@ All methods scored the same 2,056 observed ratings across 43 validation students
 The primary intervention preserved relation types, endpoint degrees and job weights. On average 73.10% of the original panel pairs remained, limiting the contrast. The real model led the randomized average at each seed. For the 37 students with all 48 ratings, the difference was +0.00744 [+0.00247, +0.01270]. These students are a subset of the same cohort.
 
 The graph-free model retained all 14,548 trainable parameters and replaced public observations with noise. Its larger deficit cannot be attributed solely to correct endpoints because several input properties changed together. The degree-only diagnostic retained 2,068 trainable parameters and led at K=5. Randomized endpoints slightly lowered RMSE. All paired error intervals included zero. The results do not establish a consistent rating-error advantage or a practically meaningful benefit beyond degree.
+
+### Double cold start on the development cohort
+
+Can the model rank occupations with no training ratings for a student also unseen during fitting? The [inductive extension](cold_start/README.md) retained student-conditioned attention and changed how the second interaction obtains its factor. For occupation $j$ with eligible messages $m_{je}$ and degree $d_j>0$,
+
+$$
+g_j=\tanh\left(W_g d_j^{-1}\sum_e m_{je}+b_g\right),\qquad
+s_{ij}=w^\top[p_i\odot h_{ij}\,;\,p_i\odot g_j]+b .
+$$
+
+Only the context $h_{ij}$ depends on the student before multiplication. Removing 48 factors of width 32 and 48 intercepts, then adding a shared 32-to-32 affine map, changes the parameter count from 14,548 to 14,020. The centered ordinal thresholds and equal ordinal/pairwise loss remain. See the [architecture comparison](architecture.md#occupation-cold-start-research-only).
+
+The [locked protocol](cold_start/protocol.md) assigned the 48 codes by hash to six blocks. Each fit used 204 students and 40 occupations. Predictions for 43 different students concerned only the eight excluded jobs. All 126 fits used 50 updates, with seeds 17, 29 and 53 and no validation selection. Each occupation appeared in one evaluation block. Outcome-dependent duplicate handling predates this protocol. Its contribution to the cohort cannot be removed retrospectively.
+
+Method | NDCG@3 | NDCG@5 | MAE | RMSE
+--- | --- | --- | --- | ---
+Inductive joint | 0.53765 | 0.62443 | 0.88198 | 1.05255
+Randomized endpoints | 0.47239 | 0.57195 | 0.89533 | 1.06800
+Degree only | 0.51758 | 0.61543 | 0.88966 | 1.06627
+Title only | 0.57606 | 0.66463 | 0.85004 | 1.03855
+Description only | 0.57594 | 0.66889 | 0.85389 | 1.03941
+Population ordering | 0.45118 | 0.54562 | 0.91441 | 1.08941
+
+![Exploratory validation contrasts and training objectives](cold_start/comparison.svg)
+
+The primary paired NDCG@5 gain over randomized endpoints was +0.05248 [0.01253, 0.09296]. The lower 95% bound missed +0.020. Resampling occupation blocks as well as students widened the interval to [0.00626, 0.10182]. The remaining contrasts are descriptive. Individualization helped relative to averaging predictions over training profiles (+0.07881). Degree alone was close (+0.00900 difference, interval spanning zero). Descriptions ranked highest on average. The study supports the feasibility of predicting interest without item-specific parameters. It does not demonstrate that a graph is preferable to simpler content features.
+
+The [fold tables](cold_start/results.md) document varying eligibility and paired intervals. Eight-candidate NDCG@5 cannot be compared directly with 48-candidate NDCG@10. The separate fictional coverage check produced finite values for 923 of 1,016 occupations. The 875 scored beyond the panel have no validation evidence. No independent test was conducted for this extension.
 
 ## 6. Limitations, future work and conclusion
 

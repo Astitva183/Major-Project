@@ -2,6 +2,15 @@
 
 Use the [single supervisor demonstration](methodology/joint/supervisor.md). Present the graph observation and fictional student first. Keep the [complete technical report](methodology/joint/README.md) open for detailed questions.
 
+## Defending occupation cold start
+
+- **What is unseen?** Each fit excludes eight job columns from all training targets and strict pairs. The 43 evaluation students are also outside the 204 training rows. Public concept overlap is intentional.
+- **What changed mathematically?** Replace the free job vector with tanh of a shared affine transform of the mean typed message. Remove the job bias. The personalized graph context still uses attention. Two 32-coordinate products still feed one head.
+- **What prevents leakage?** A code hash fixes the folds. Only training features set scales. All fits start afresh, run 50 steps and finalize predictions before validation labels are selected. Historical outcome-based deduplication and validation reuse remain limitations.
+- **Did the graph win?** Its 0.62443 NDCG@5 exceeded rewiring by 0.05248. The lower bound 0.01253 missed 0.020. Description alone scored 0.66889. Six folds reuse students and do not create six independent cohorts.
+- **Can you show one prediction?** Open the [recorded walkthrough](cold_start/README.md#measured-walkthrough). Row 6511 links Financial and Investment Analysts to Mathematics/Statistics. Normalized value 0.75 contributed to a message with attention 0.269679. The two head terms and bias yielded −0.874616, then 2.267231 expected interest and rank four. The audit reconstructs the recorded arithmetic. Fold weights were never retained.
+- **Can I use it for all careers?** The fictional coverage pass scored 923 jobs and excluded 93 empty neighborhoods. Accuracy outside the mapped panel is unknown. The live joint API serves the fixed 48-job model only.
+
 ## Proposed methodology questions
 
 - **What does GCN mean here?** The proposed graph layer performs one-hop typed, student-conditioned attention. Only the historical conventional GCN applies a fixed symmetric normalization.

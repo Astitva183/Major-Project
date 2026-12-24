@@ -1,5 +1,26 @@
 # Application architecture
 
+## Occupation cold start research only
+
+```mermaid
+flowchart LR
+  A[Six scores and six flags] --> P[32 student coordinates]
+  O[Typed public observations] --> M[32 coordinates per message]
+  P --> H[Student conditioned attention]
+  M --> H
+  M --> G[Valid mean then shared affine and tanh]
+  G --> I[Inductive factor product]
+  P --> I
+  P --> C[Context product]
+  H --> C
+  C --> J[64 coordinates]
+  I --> J
+  J --> S[Shared scalar head and four ordinal cuts]
+  S --> R[Rank eight unseen occupations]
+```
+
+The [inductive experiment](cold_start/README.md) derives both products from available content and student features. It has no occupation lookup or per-job intercept. The released application below uses the 48-job factor table and job intercepts for both joint strategies. It never calls the inductive runner. The recorded coverage check does not expand the application's learned panel.
+
 ## Proposed research architecture
 
 ![Joint message and factor paths](methodology/joint/joint.svg)

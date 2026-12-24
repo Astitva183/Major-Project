@@ -1,5 +1,7 @@
 # Joint relation-aware GCN–GMF for student occupation-interest prediction
 
+**Scope of this report.** Both frozen joint checkpoints below require known occupations. The [separate inductive model](../../cold_start/README.md) computes a factor from each typed neighborhood and uses a shared bias. It scored 0.62443 NDCG@5 on eight unseen jobs per fold versus 0.66889 for description alone. These [development measurements](../../cold_start/results.md) answer a different question from ranking all 48 known occupations.
+
 **Combined-loss finding.** With the same loss and training budgets, the frozen model averaged **0.65055 NDCG@10** against **0.64427** for 20 degree-preserving graph randomizations, **0.63599** for equal-capacity noise and **0.64778** for degree alone. The primary paired gain of **0.00628 [0.00154, 0.01137]** fell below the proposed 0.020 practical margin. The degree-only contrast included zero. All results use 43 reused validation students. [Section 10](#10-objective-matched-supplement) and the [supplementary tables](supplement.md) document the 66 control fits. Sections 1–9 describe the earlier study.
 
 **Consolidated methodology report** · [Supervisor demonstration](supervisor.md) · [Independent evaluation protocol](independent.md) · [Standalone inference](#8-freeze-and-standalone-reproduction)

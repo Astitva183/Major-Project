@@ -61,6 +61,7 @@ backend/tests/fixtures/README.md
 backend/tests/fixtures/onet31_synthetic.json
 backend/tests/test_accounts.py
 backend/tests/test_careers.py
+backend/tests/test_cold_start_joint.py
 backend/tests/test_embeddings.py
 backend/tests/test_evidence.py
 backend/tests/test_explanations.py
@@ -95,6 +96,11 @@ data/resources/reviewed.json
 docs/accounts.md
 docs/architecture.md
 docs/career_browsing.md
+docs/cold_start/README.md
+docs/cold_start/aggregate.json
+docs/cold_start/comparison.svg
+docs/cold_start/protocol.md
+docs/cold_start/results.md
 docs/data_access.md
 docs/decisions.md
 docs/demo_evaluation.md
@@ -172,6 +178,7 @@ docs/verification.md
 docs/viva.md
 evaluation/__init__.py
 evaluation/acquisition.md
+evaluation/audit_frozen.py
 evaluation/cold_start.py
 evaluation/compare.py
 evaluation/extraction.md
@@ -250,6 +257,11 @@ frontend/tests/resumes.cjs
 frontend/tsconfig.json
 frontend/vite.config.ts
 ml/__init__.py
+ml/cold_start/__init__.py
+ml/cold_start/metrics.py
+ml/cold_start/model.py
+ml/cold_start/report.py
+ml/cold_start/study.py
 ml/configs/README.md
 ml/experiment.py
 ml/export_graph.py

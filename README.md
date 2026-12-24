@@ -12,7 +12,9 @@
 
 **Submission summary.** On the same 43 reused validation students, the real graph led randomized endpoints by 0.00477 NDCG@10 under ordinal loss (interval includes zero). With combined ordinal and ranking loss, the [objective-matched supplement](docs/methodology/joint/README.md#10-objective-matched-supplement) found **0.65055 versus 0.64427**, a gain of **0.00628** [0.00154, 0.01137]. The gain fell below the proposed 0.020 practical margin. The comparison with degree alone was inconclusive. The original 44-person test evaluated earlier methods only.
 
-This submission adds the supplement to the unchanged academic-v1.0.0 application. Semantic graph remains the ordinary exploration default. The tables and charts are ready to review offline without private data or training.
+The [occupation cold-start extension](docs/cold_start/README.md) tests eight unseen occupations per fold. It scored 0.62443 NDCG@5 versus 0.57195 after rewiring and 0.66889 with descriptions alone. This offline study has no application strategy. The [targeted verification](docs/verification.md#targeted-corrective-audit) covers frozen model parity and the subsequent Unicode résumé correction. The original academic-v1.0.0 tag and ZIP remain intact.
+
+Semantic graph remains the ordinary exploration default. The tables and charts are ready to review offline without private data or training.
 
 **An explainable career exploration framework for undergraduate students**
 

@@ -169,3 +169,43 @@ def test_fictional_arithmetic_and_reports():
     assert tables(a) == (ROOT / "results.md").read_text()
     assert figure(a) == (ROOT / "comparison.svg").read_text()
     et.fromstring(figure(a))
+
+
+def test_inductive_combined_gradient_by_finite_difference(api):
+    """Fictional directional derivative for every parameter block, no optimizer."""
+    t, s = api
+    from ml.joint.model import Edge
+
+    data = s.panel(
+        [Edge("a", 0, 0, 0.6), Edge("a", 1, 1, 0.9), Edge("b", 2, 2, 0.7)],
+        ["a", "b"],
+        t.randn(3, 384, dtype=t.double),
+    )
+    data.values = data.values.double()
+    x = t.randn(2, 12, dtype=t.double)
+    y = t.tensor([[5.0, 2.0], [1.0, 3.0]])
+    net = s.InductiveJoint().double()
+    params = dict(net.named_parameters())
+
+    def reference(state):
+        # Production BCE uses float32 targets. Evaluate the equivalent likelihood
+        # independently in float64 so subtraction retains the small perturbations.
+        logits = t.func.functional_call(net, state, (x, data))
+        positive = y[..., None] > t.arange(1, 5)
+        ordinal = t.logaddexp(t.zeros_like(logits), t.where(positive, -logits, logits)).mean()
+        margin = logits[:, 0, 0] - logits[:, 1, 0]
+        pair = t.logaddexp(t.zeros_like(margin), t.stack([-margin[0], margin[1]])).mean()
+        return (ordinal + pair) / 2
+
+    actual = s.objective(net(x, data), y, "combined")
+    t.testing.assert_close(actual, reference(params), rtol=1e-7, atol=1e-8)
+    actual.backward()
+    with t.no_grad():
+        for name, p in params.items():
+            direction = t.randn_like(p)
+            direction /= direction.norm()
+            step = 1e-5 * direction
+            positive = reference({**params, name: p + step})
+            negative = reference({**params, name: p - step})
+            numeric = (positive - negative) / 2e-5
+            t.testing.assert_close(numeric, (p.grad * direction).sum(), rtol=1e-5, atol=1e-8)
