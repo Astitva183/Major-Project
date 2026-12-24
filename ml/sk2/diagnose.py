@@ -72,7 +72,7 @@ def run():
         for length in [6] if split == "train" else [1, 3, 6]:
             rng = np.random.default_rng(712)
             sample = []
-            for j, ids in rows:
+            for _j, ids in rows:
                 required = [i for i in ids if d["nodes"][i]["kind"] in ("Software", "Skill")]
                 first = int(rng.choice(required))
                 sample.append(
