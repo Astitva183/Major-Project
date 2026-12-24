@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { compareSkills, type Analysis } from "../api/skillGaps";
+import {
+  compareSkills,
+  technicalStatus,
+  type Analysis,
+} from "../api/skillGaps";
 import { createPlan, type Roadmap } from "../api/roadmap";
 import type { StudentSkill } from "../api/types";
 import { Save } from "../components/Account";
@@ -27,7 +31,7 @@ export function Results({
       <p>{plan.message}</p>
       {plan.objectives.length > 0 && (
         <>
-          <h3>Objectives by occupational importance</h3>
+          <h3>Selected learning objectives</h3>
           <ol>
             {plan.objectives.map(({ skill, basis, issue, resource_id }) => (
               <li key={skill.element_id}>
@@ -38,8 +42,15 @@ export function Results({
                 · {resource_id ? "Step " + stepNumber(resource_id) : issue}
                 <div className="small-muted">
                   O*NET · {skill.evidence.source_file}, row{" "}
-                  {skill.evidence.source_row} · {skill.element_id} · IM{" "}
-                  {skill.evidence.importance}/5 · {skill.evidence.date}
+                  {skill.evidence.source_row} ·{" "}
+                  {"importance" in skill.evidence ? (
+                    <>
+                      {skill.element_id} · IM {skill.evidence.importance}/5 ·{" "}
+                      {skill.evidence.date}
+                    </>
+                  ) : (
+                    <>Software example · {skill.evidence.category}</>
+                  )}
                 </div>
               </li>
             ))}
@@ -95,7 +106,9 @@ export function Results({
                 {r.prerequisites ??
                   "Prerequisites unknown. Check with the provider."}
               </p>
-              <p><strong>Practice</strong> · {r.activity}</p>
+              <p>
+                <strong>Practice</strong> · {r.activity}
+              </p>
               <p className="milestone">
                 <strong>Milestone</strong> · {r.milestone}
               </p>
@@ -143,7 +156,7 @@ function Planner({ data, skills }: { data: Analysis; skills: StudentSkill[] }) {
       <a href={"#career/" + data.occupation_id}>
         View career and skill evidence
       </a>
-      {data.status === "insufficient_evidence" ? (
+      {data.status === "insufficient_evidence" && !data.technical.length ? (
         <p>
           No usable skill ratings are available.{" "}
           <a href="#career">Choose another career</a>.
@@ -164,8 +177,9 @@ function Planner({ data, skills }: { data: Analysis; skills: StudentSkill[] }) {
               goal. Unknown skills remain unknown.
             </p>
             <p className="field-help">
-              Ordered by occupational importance. Resource coverage varies. Your
-              choices stay in this tab and go only to the project backend.
+              General skills are ordered by occupational importance. Resource
+              coverage varies. Your choices stay in this tab and go only to the
+              project backend.
             </p>
             <div className="plan-goals">
               {data.comparisons.map((row) => (
@@ -192,6 +206,35 @@ function Planner({ data, skills }: { data: Analysis; skills: StudentSkill[] }) {
                 </label>
               ))}
             </div>
+            {data.technical.length > 0 && (
+              <details className="technical-goals">
+                <summary>
+                  Software practice goals ({data.technical.length})
+                </summary>
+                <p>
+                  Optional workplace examples without importance ratings. Select
+                  only the tools you want to practise. Some tools have no
+                  reviewed resource.
+                </p>
+                <div className="plan-goals">
+                  {data.technical.map((row) => (
+                    <label key={row.element_id}>
+                      <input
+                        type="checkbox"
+                        name="objective"
+                        value={row.element_id}
+                      />
+                      <span>
+                        {row.name}
+                        <small>
+                          {technicalStatus(row)} · {row.evidence.category}
+                        </small>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </details>
+            )}
           </fieldset>
           <fieldset disabled={busy} className="career-group plan-options">
             <legend>Learning preferences · optional</legend>

@@ -1,6 +1,6 @@
 import { BASE } from "./base";
 import type { OccupationSource } from "./careerTypes";
-import type { Analysis, Comparison } from "./skillGaps";
+import type { Analysis, Comparison, Technical } from "./skillGaps";
 import type { StudentSkill } from "./types";
 
 interface Resource {
@@ -24,7 +24,7 @@ export interface Roadmap {
   source: OccupationSource;
   message: string;
   objectives: {
-    skill: Comparison;
+    skill: Comparison | Technical;
     basis: "reported_need" | "student_choice";
     resource_id: string | null;
     issue: string | null;

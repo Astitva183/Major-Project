@@ -20,6 +20,7 @@ from backend.app.services.resource_matcher import (
     dependency_order,
     load_catalogue,
     utc_now,
+    valid_ids,
 )
 
 
@@ -53,7 +54,7 @@ def verify(row):
 
 
 def ingest(source, target, snapshot):
-    catalogue = load_catalogue(source, {s.element_id for s in snapshot.skill_concepts})
+    catalogue = load_catalogue(source, valid_ids(snapshot))
     if not catalogue:
         raise ValueError("Empty catalogue")
     for key in catalogue:

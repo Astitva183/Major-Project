@@ -1,6 +1,6 @@
 # Optional résumé review
 
-**CC-SK1 update.** Explicit skills lists also use the graph software vocabulary. Exact names, SQL, CSS, HTML and Excel expansions are review proposals. Java can offer multiple vendor concepts. Software IDs include the category ID and hash of the source example. Only checked and merged positive claims may enter the shared encoder. General skill fuzzy suggestions still require a canonical choice. Unsupported terms can remain unresolved. No inference of programming proficiency from project prose.
+**CC-SK1 update.** Explicit skills lists use the catalogue software vocabulary. Projects, internships, work experience and certifications additionally use a bounded [technical phrase list and reviewed aliases](../backend/app/services/software.py). Prose recognition requires a source match. It excludes unsupported names, negated lines and contact information. Experience is not a new stored profile field. Review candidates by source line. Only checked positive declarations participate. Ambiguous Java requires vendor selection. Manual [supported lookup](skill_normalization.md#supported-lookup-for-cc-sk1) can help resolve other terms. Extraction remains conservative and can miss paraphrases or uncommon tools.
 
 Run the [local O*NET import](occupation_import.md) and install the parser extra in the backend environment.
 

@@ -36,7 +36,8 @@ is unavailable. Requests and responses are stateless with no-store headers.
 Only catalogue skills are indexed; technologies and specific software are
 not automatically mapped to broader skills.
 
-The existing frontend and ranking preview have not yet been integrated
-with this endpoint. Next: evaluate non-exact mapping with reviewed examples,
-develop an optional versioned semantic encoder, and confirm mappings before
-using them in ranking or gap analysis.
+## Supported lookup for CC-SK1
+
+Select **Find supported concepts** for one entered term. POST /skills/normalize?supported=true checks the frozen bundle and filters to its 35 general skill names and 8,601 software examples. Exact labels, reviewed abbreviations and ambiguous Java choices are handled before semantic search. Unmatched terms of at least three characters use the pinned local MiniLM encoder over names only. Return up to five suggestions at cosine ≥ .55. This is an exploratory filter without calibrated precision. Negated requests return no candidates. No profile body or query embeddings are cached. The 8,636 × 384 public matrix is cached by generation and checkpoint, separate from the historical 126-row graph label index.
+
+The reviewed response never selects an ID automatically. Choosing a label resets possession and proficiency to unknown, invalidates any earlier result and requires confirmation. In the local trial “Python programming language” suggested Python, but “spreadsheet analysis with Excel” ranked a specialist product above Microsoft Excel. Review name and category carefully. No broader skill is inferred from a tool. Exact entry remains available if semantic extras are absent.

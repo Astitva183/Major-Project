@@ -76,6 +76,12 @@ export function SkillResults({ profile }: { profile: StudentProfile }) {
             <strong>Experimental skill compatibility · GCN–GMF</strong>
             {result.encoded.length > 0 ? (
               <>
+                <p>
+                  Evaluated on six-concept examples. Scores are not calibrated
+                  probabilities.{" "}
+                  {result.encoded.length < 6 &&
+                    "Limited evidence from this short profile. Review the source and try adding other confirmed skills."}
+                </p>
                 <p>Model inputs · {result.encoded.join(", ")}</p>
                 <p>
                   Top {result.suggestions.length} of {result.candidates}{" "}

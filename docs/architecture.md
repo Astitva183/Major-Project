@@ -1,5 +1,7 @@
 # Application architecture
 
+[Current end-to-end diagram](skill_model/objective_audit.md#demonstration-from-a-fictional-adult-profile). The optional supported lookup sends a single label to the local API. Candidates never enter CC-SK1 until the student supplies a canonical choice and positive possession. Source comparisons expose separate general and software evidence. Only explicit choices add software goals to the same planner.
+
 ## CC-SK1 application
 
 [Current model and data-flow diagram](skill_model/README.md#data-flow). ProfilePage → ResultsPage → SkillResults → POST /recommendations/skills → [verified local inference](../backend/app/services/ranking/skills.py). The payload is the validated profile with résumé notes removed. The output names the encoded and omitted terms, catalogue generation and checkpoint digest. The API sorts raw logits before joining independent O*NET overlaps. History and optional explanation recompute the selected strategy. No simulator, academic response, semantic mapping or provider is needed to rank. Only a user choosing a comparison can invoke the older endpoints.

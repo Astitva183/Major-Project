@@ -7,10 +7,14 @@ from pydantic import AwareDatetime, Field, model_validator
 
 from backend.app.schemas.careers import OccupationSource
 from backend.app.schemas.common import LongText, Schema, ShortText
-from backend.app.schemas.gaps import GapRequest, SkillComparison
+from backend.app.schemas.gaps import GapRequest, SkillComparison, TechnicalComparison
 
 Kind = Literal["course", "guide", "documentation"]
 PROVIDERS = {
+    "www.postgresql.org": "PostgreSQL Global Development Group",
+    "docs.djangoproject.com": "Django Software Foundation",
+    "matlabacademy.mathworks.com": "MathWorks",
+    "ngspice.sourceforge.io": "ngspice",
     "ocw.mit.edu": "MIT OpenCourseWare",
     "docs.python.org": "Python Software Foundation",
     "learn.saylor.org": "Saylor University",
@@ -68,7 +72,7 @@ class PlanRequest(GapRequest):
 
 
 class Objective(Schema):
-    skill: SkillComparison
+    skill: SkillComparison | TechnicalComparison
     basis: Literal["reported_need", "student_choice"]
     resource_id: str | None
     issue: str | None

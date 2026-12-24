@@ -6,6 +6,12 @@ Career Compass investigates whether occupational attributes can guide exploratio
 
 The [methods and results chapter](skill_model/README.md) supplies the complete data flow, formulation, experiment, uncertainty analysis, figures and numerical example. The weak target is the source of a partial public occupational profile. Under a prespecified observation split, the jointly trained model achieved mean reciprocal rank .05105 (95% query bootstrap .04026–.06259) and recall at five .06087. Standalone GCN achieved .05452 and .06449 respectively. The paired MRR difference against the control lacking occupation neighborhoods includes zero. A corrected rerun after a masking defect makes this exploratory evidence. Independent student relevance and employment outcomes remain unmeasured.
 
+## Application verification and scope
+
+The [objective audit and diagram](skill_model/objective_audit.md) trace the trained architecture through local PDF and DOCX extraction, explicit confirmation, both neural branches, occupational citations and a mixed learning plan. Optional semantic retrieval operates on supported names before confirmation. Source evidence retrieval takes place after ranking. Tools are documented workplace examples with no assumed importance score. The service keeps missing information distinct from reported absence.
+
+Fictional examples serve as functional counterexamples as well as demonstrations. A five-concept electrical profile ranked Biochemists and Biophysicists first. Writing alone ranked Clinical Data Managers first. Neither result establishes suitability. A coverage-aware user interface and evidence checks mitigate interpretation risk, but cannot validate ranking quality. The study requires future independent relevance annotations and separate evaluation of short and ambiguous queries.
+
 ## Historical profile and SCIBS studies
 
 The remainder records earlier architectures, literature and experimental results in their original context. References below to ordinary guidance or the final model describe those milestones only. The original SCIBS test and later development studies do not evaluate CC-SK1.

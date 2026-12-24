@@ -17,6 +17,30 @@ export interface Comparison {
   };
 }
 
+export type Technical = Pick<
+  Comparison,
+  "element_id" | "name" | "basis" | "status"
+> & {
+  sources: StudentSkill["source"][];
+  evidence: {
+    relationship: "USES_SOFTWARE";
+    source_file: string;
+    source_row: number;
+    category: string;
+    category_id: string;
+    edge_id: string;
+  };
+};
+export function technicalStatus(row: Technical) {
+  return row.basis === "conflicting_reports"
+    ? "Conflicting reports"
+    : row.status === "unknown"
+      ? "Unknown"
+      : row.status === "has_skill"
+        ? "Reported present"
+        : "Reported absent";
+}
+
 export interface Analysis {
   title: string;
   generation: string;
@@ -24,6 +48,7 @@ export interface Analysis {
   status: "ready" | "insufficient_evidence";
   source: OccupationSource;
   comparisons: Comparison[];
+  technical: Technical[];
   learning_need_ids: string[];
   outside_evidence: string[];
   unresolved: {
@@ -65,6 +90,12 @@ export async function compareSkills(
     (generation !== undefined &&
       ![data.generation, data.graph_generation].includes(generation)) ||
     !data.source ||
+    !Array.isArray(data.technical) ||
+    data.technical.some(
+      (r: Technical) =>
+        r.evidence?.relationship !== "USES_SOFTWARE" ||
+        !r.element_id.startsWith("sw:"),
+    ) ||
     !Array.isArray(data.comparisons) ||
     !Array.isArray(data.learning_need_ids) ||
     !Array.isArray(data.unresolved) ||

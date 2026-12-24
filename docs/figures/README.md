@@ -1,5 +1,7 @@
 # Academic figure register
 
+[Current full workflow including normalization, technical comparison and roadmap](../skill_model/objective_audit.md#demonstration-from-a-fictional-adult-profile).
+
 **Current figures** · [CC-SK1 graph and prediction data flow](../skill_model/README.md#data-flow) · [Training, validation and retrieval](../skill_model/comparison.svg) · [Numerical trace](../skill_model/trace.json)
 
 ## Historical figures

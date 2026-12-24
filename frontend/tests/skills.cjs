@@ -11,6 +11,18 @@ const assert = require("node:assert/strict");
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto("http://127.0.0.1:5173/#profile");
+    const term = page.locator(".skill-name input").first();
+    await term.fill("Python programming language");
+    await page.getByRole("button", { name: "Find supported concepts" }).click();
+    await page
+      .getByRole("button", { name: /Use Python · semantic/ })
+      .click({ timeout: 120000 });
+    assert.equal(await term.inputValue(), "Python");
+    assert.equal(
+      await page.locator(".skill-possession select").first().inputValue(),
+      "unknown",
+    );
+    await term.fill("");
     const panel = page.locator(".resume-review");
     await panel.locator("summary").click();
     await panel.locator("input[type=file]").setInputFiles({
@@ -19,13 +31,16 @@ const assert = require("node:assert/strict");
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
       buffer: execFileSync(".venv/bin/python", [
         "-c",
-        "from backend.tests.test_resumes import docx;import sys;sys.stdout.buffer.write(docx(['Skills: Programming, Python, PostgreSQL, Git, Django, Docker']))",
+        "from backend.tests.test_resumes import docx;from evaluation.skills_audit import LINES;import sys;sys.stdout.buffer.write(docx(LINES))",
       ]),
     });
     await panel.getByRole("checkbox").check();
     await panel.getByRole("button", { name: "Review résumé" }).click();
     await panel.getByText("Add selected (0)").waitFor();
-    const boxes = panel.locator(".resume-entry input[type=checkbox]");
+    const boxes = panel
+      .locator(".resume-entry")
+      .filter({ has: page.locator("select") })
+      .locator("input[type=checkbox]");
     assert.equal(await boxes.count(), 6);
     for (const box of await boxes.all()) await box.check();
     await panel.getByText("Add selected (6)").click();
@@ -61,8 +76,36 @@ const assert = require("node:assert/strict");
     const first = cards.first();
     await first.locator(".skill-panel > summary").click();
     await first.locator(".comparison-counts").waitFor();
+    await first.locator(".technical > summary").click();
+    await first
+      .locator(".technical li")
+      .filter({ hasText: "Python · Reported present" })
+      .first()
+      .waitFor();
     await first.locator(".plan-link").click();
-    await page.locator(".plan-goals").waitFor();
+    await page.locator(".technical-goals summary").click();
+    const goal = page
+      .locator(".technical-goals label")
+      .filter({ hasText: /^PythonReported present/ })
+      .first()
+      .getByRole("checkbox");
+    assert(!(await goal.isChecked()));
+    await goal.check();
+    await page
+      .locator(".plan-goals label")
+      .filter({ hasText: "Complex Problem Solving" })
+      .first()
+      .getByRole("checkbox")
+      .check();
+    await page.getByRole("button", { name: "Create my roadmap" }).click();
+    await page
+      .locator('.plan-output a[href="https://docs.python.org/3/tutorial/"]')
+      .waitFor();
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
     assert.deepEqual(errors, []);
     console.log(
       "CC-SK1 confirmed software, eight exact scores, responsive results and roadmap entry passed",

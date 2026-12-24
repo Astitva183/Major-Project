@@ -124,7 +124,7 @@ const assert = require("node:assert/strict");
     await first.locator(".skill-panel > summary").click();
     await first.locator(".comparison-counts").waitFor();
     await first.locator(".plan-link").click();
-    await page.locator(".plan-goals").waitFor();
+    await page.locator(".plan-goals").first().waitFor();
     await edit();
     await button("Language enthusiast").click();
     const language = await submit();

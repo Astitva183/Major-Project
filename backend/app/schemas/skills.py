@@ -16,7 +16,7 @@ class SkillCandidate(Schema):
     element_id: str
     name: str
     description: str | None
-    match: Literal["exact_name", "token_overlap", "text_similarity"]
+    match: Literal["semantic", "reviewed_alias", "exact_name", "token_overlap", "text_similarity"]
 
 
 class SkillMapping(Schema):
@@ -27,7 +27,7 @@ class SkillMapping(Schema):
 
 
 class SkillNormalizationResponse(Schema):
-    method: Literal["canonical-skill-lexical-v1"] = "canonical-skill-lexical-v1"
+    method: Literal["canonical-skill-lexical-v1", "cc-sk1-review-v1"] = "canonical-skill-lexical-v1"
     generation: str
     source: OccupationSource
     attribution: str

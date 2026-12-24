@@ -1,5 +1,7 @@
 # Evidence-based skill comparison
 
+The response now includes a separate `technical` array for USES_SOFTWARE. Software ID = sw + category ID + SHA-256 of the source example, separated by colons. Each row carries the exact workplace example, category, graph edge, source row, possession, basis and reported sources. These rows do not carry IM ratings. Conflicting reports resolve to unknown. The response status and learning_need_ids retain their general-skill meaning. Software objectives require a student choice even when the general rating list is empty.
+
 Open **Compare skills** in any recommendation or career detail. Validate a
 profile first to personalize it. Browsing without a profile shows occupational
 skills as unknown. Edit and revalidate to change your answers. The panel sends

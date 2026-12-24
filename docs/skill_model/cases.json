@@ -1,0 +1,998 @@
+{
+  "checkpoint": "61eaccee2eccbeeb7c6186efee8139d49968ff801640f2f704453fad69defcd7",
+  "fictional": [
+    "B.Tech Computer Science",
+    "Skills: Programming",
+    "Projects",
+    "Built a library API with Python, Django and PostgreSQL.",
+    "Experience",
+    "Packaged the library with Docker.",
+    "No experience with Excel.",
+    "Certifications",
+    "Git fundamentals workshop"
+  ],
+  "review": [
+    {
+      "line": 2,
+      "mapping": {
+        "input": "Programming",
+        "status": "exact",
+        "canonical_element_id": "2.B.3.e",
+        "candidates": [
+          {
+            "element_id": "2.B.3.e",
+            "name": "Programming",
+            "description": "Writing computer programs for various purposes.",
+            "match": "exact_name"
+          }
+        ]
+      }
+    },
+    {
+      "line": 4,
+      "mapping": {
+        "input": "Python",
+        "status": "exact",
+        "canonical_element_id": "sw:2.E.7.e:18885f27b5af9012df19e496460f9294d5ab76128824c6f993787004f6d9a7db",
+        "candidates": [
+          {
+            "element_id": "sw:2.E.7.e:18885f27b5af9012df19e496460f9294d5ab76128824c6f993787004f6d9a7db",
+            "name": "Python",
+            "description": "Object or component oriented development software",
+            "match": "exact_name"
+          }
+        ]
+      }
+    },
+    {
+      "line": 4,
+      "mapping": {
+        "input": "Django",
+        "status": "exact",
+        "canonical_element_id": "sw:2.E.7.h:4445d918dfcf1af804b749eeee4835dccfd27c06b6828533be827473ff63439f",
+        "candidates": [
+          {
+            "element_id": "sw:2.E.7.h:4445d918dfcf1af804b749eeee4835dccfd27c06b6828533be827473ff63439f",
+            "name": "Django",
+            "description": "Web platform development software",
+            "match": "exact_name"
+          }
+        ]
+      }
+    },
+    {
+      "line": 4,
+      "mapping": {
+        "input": "PostgreSQL",
+        "status": "exact",
+        "canonical_element_id": "sw:2.E.6.j:cc52d03280b7034c8e3653d2748ebd489a873ef4bbc89cb187fbfcabfbbf6873",
+        "candidates": [
+          {
+            "element_id": "sw:2.E.6.j:cc52d03280b7034c8e3653d2748ebd489a873ef4bbc89cb187fbfcabfbbf6873",
+            "name": "PostgreSQL",
+            "description": "Object oriented data base management software",
+            "match": "exact_name"
+          }
+        ]
+      }
+    },
+    {
+      "line": 6,
+      "mapping": {
+        "input": "Docker",
+        "status": "exact",
+        "canonical_element_id": "sw:2.E.10.a:e6169e958b37ce8662817b0f3e0bf450a174742fafc527800e67f430738b4b63",
+        "candidates": [
+          {
+            "element_id": "sw:2.E.10.a:e6169e958b37ce8662817b0f3e0bf450a174742fafc527800e67f430738b4b63",
+            "name": "Docker",
+            "description": "Application server software",
+            "match": "exact_name"
+          }
+        ]
+      }
+    },
+    {
+      "line": 9,
+      "mapping": {
+        "input": "Git",
+        "status": "exact",
+        "canonical_element_id": "sw:2.E.5.c:b949c922b6ef9ffbf41eb853b99578624ca6f6475c4f13abe2995484b0348e5c",
+        "candidates": [
+          {
+            "element_id": "sw:2.E.5.c:b949c922b6ef9ffbf41eb853b99578624ca6f6475c4f13abe2995484b0348e5c",
+            "name": "Git",
+            "description": "File versioning software",
+            "match": "exact_name"
+          }
+        ]
+      }
+    }
+  ],
+  "cases": {
+    "software": {
+      "inputs": [
+        {
+          "name": "Programming",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Python",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Django",
+          "possession": "has_skill"
+        },
+        {
+          "name": "PostgreSQL",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Docker",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Git",
+          "possession": "has_skill"
+        }
+      ],
+      "encoded": [
+        "Programming",
+        "Docker",
+        "Git",
+        "PostgreSQL",
+        "Python",
+        "Django"
+      ],
+      "excluded": [],
+      "max_absolute_change_from_software": {
+        "student": 0.0,
+        "aggregate": 0.0,
+        "weights": 0.0,
+        "gmf": 0.0,
+        "gcn": 0.0
+      },
+      "top": [
+        [
+          "Computer and Information Research Scientists",
+          14.697526931762695
+        ],
+        [
+          "Data Scientists",
+          14.55570125579834
+        ],
+        [
+          "Information Security Engineers",
+          14.54109001159668
+        ],
+        [
+          "Computer Programmers",
+          14.424256324768066
+        ],
+        [
+          "Software Developers",
+          14.39041805267334
+        ],
+        [
+          "Validation Engineers",
+          14.192919731140137
+        ],
+        [
+          "Information Security Analysts",
+          14.142748832702637
+        ],
+        [
+          "Computer Systems Engineers/Architects",
+          14.134275436401367
+        ]
+      ]
+    },
+    "data": {
+      "inputs": [
+        {
+          "name": "Python",
+          "possession": "has_skill"
+        },
+        {
+          "name": "pandas",
+          "possession": "has_skill"
+        },
+        {
+          "name": "NumPy",
+          "possession": "has_skill"
+        },
+        {
+          "name": "SQL",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Tableau",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Mathematics",
+          "possession": "has_skill"
+        }
+      ],
+      "encoded": [
+        "Mathematics",
+        "NumPy",
+        "pandas",
+        "Structured query language SQL",
+        "Tableau",
+        "Python"
+      ],
+      "excluded": [],
+      "max_absolute_change_from_software": {
+        "student": 0.3644424378871918,
+        "aggregate": 0.15614402294158936,
+        "weights": 0.029169738292694092,
+        "gmf": 0.35465067625045776,
+        "gcn": 1.862782597541809
+      },
+      "top": [
+        [
+          "Data Scientists",
+          13.863271713256836
+        ],
+        [
+          "Computer and Information Research Scientists",
+          13.584015846252441
+        ],
+        [
+          "Bioinformatics Scientists",
+          13.37656021118164
+        ],
+        [
+          "Information Security Engineers",
+          13.048382759094238
+        ],
+        [
+          "Validation Engineers",
+          12.802441596984863
+        ],
+        [
+          "Database Administrators",
+          12.79100513458252
+        ],
+        [
+          "Information Security Analysts",
+          12.630189895629883
+        ],
+        [
+          "Database Architects",
+          12.597229957580566
+        ]
+      ]
+    },
+    "mechanical": {
+      "inputs": [
+        {
+          "name": "AutoCAD",
+          "possession": "has_skill"
+        },
+        {
+          "name": "MATLAB",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Mechanical Design",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Mathematics",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Science",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Operations Analysis",
+          "possession": "has_skill"
+        }
+      ],
+      "encoded": [
+        "Mathematics",
+        "Science",
+        "Operations Analysis",
+        "Autodesk AutoCAD",
+        "The MathWorks MATLAB"
+      ],
+      "excluded": [
+        "Mechanical Design"
+      ],
+      "max_absolute_change_from_software": {
+        "student": 0.8848055601119995,
+        "aggregate": 0.39199578762054443,
+        "weights": 0.07240015268325806,
+        "gmf": 0.8610327243804932,
+        "gcn": 4.481560707092285
+      },
+      "top": [
+        [
+          "Chemical Engineers",
+          11.70047664642334
+        ],
+        [
+          "Computer Hardware Engineers",
+          11.500144958496094
+        ],
+        [
+          "Microsystems Engineers",
+          11.45541000366211
+        ],
+        [
+          "Soil and Plant Scientists",
+          11.227270126342773
+        ],
+        [
+          "Photonics Engineers",
+          11.186649322509766
+        ],
+        [
+          "Electrical Engineers",
+          11.18243408203125
+        ],
+        [
+          "Aerospace Engineers",
+          11.034989356994629
+        ],
+        [
+          "Biochemists and Biophysicists",
+          10.962173461914062
+        ]
+      ]
+    },
+    "electrical": {
+      "inputs": [
+        {
+          "name": "LabVIEW",
+          "possession": "has_skill"
+        },
+        {
+          "name": "MATLAB",
+          "possession": "has_skill"
+        },
+        {
+          "name": "ngspice",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Circuit Design",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Science",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Troubleshooting",
+          "possession": "has_skill"
+        }
+      ],
+      "encoded": [
+        "Science",
+        "Troubleshooting",
+        "National Instruments LabVIEW",
+        "The MathWorks MATLAB",
+        "ngspice"
+      ],
+      "excluded": [
+        "Circuit Design"
+      ],
+      "max_absolute_change_from_software": {
+        "student": 0.8695016503334045,
+        "aggregate": 0.6121964454650879,
+        "weights": 0.11265546083450317,
+        "gmf": 0.8461400270462036,
+        "gcn": 4.394693851470947
+      },
+      "top": [
+        [
+          "Biochemists and Biophysicists",
+          11.832921981811523
+        ],
+        [
+          "Soil and Plant Scientists",
+          11.816359519958496
+        ],
+        [
+          "Chemical Engineers",
+          11.754271507263184
+        ],
+        [
+          "Atmospheric and Space Scientists",
+          11.55168628692627
+        ],
+        [
+          "Photonics Engineers",
+          11.470213890075684
+        ],
+        [
+          "Materials Scientists",
+          11.436430931091309
+        ],
+        [
+          "Physicists",
+          11.420180320739746
+        ],
+        [
+          "Chemists",
+          11.407050132751465
+        ]
+      ]
+    },
+    "commerce": {
+      "inputs": [
+        {
+          "name": "Excel",
+          "possession": "has_skill"
+        },
+        {
+          "name": "QuickBooks",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Power BI",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Writing",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Mathematics",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Management of Financial Resources",
+          "possession": "has_skill"
+        }
+      ],
+      "encoded": [
+        "Writing",
+        "Mathematics",
+        "Management of Financial Resources",
+        "Intuit QuickBooks",
+        "Microsoft Excel",
+        "Microsoft Power BI"
+      ],
+      "excluded": [],
+      "max_absolute_change_from_software": {
+        "student": 0.897905170917511,
+        "aggregate": 0.4437065124511719,
+        "weights": 0.08656829595565796,
+        "gmf": 0.8737804293632507,
+        "gcn": 4.525918483734131
+      },
+      "top": [
+        [
+          "Accountants and Auditors",
+          8.345104217529297
+        ],
+        [
+          "Budget Analysts",
+          8.097246170043945
+        ],
+        [
+          "Bookkeeping, Accounting, and Auditing Clerks",
+          7.99267578125
+        ],
+        [
+          "Transportation, Storage, and Distribution Managers",
+          7.705727577209473
+        ],
+        [
+          "Payroll and Timekeeping Clerks",
+          7.667221546173096
+        ],
+        [
+          "Treasurers and Controllers",
+          7.586278915405273
+        ],
+        [
+          "Financial Examiners",
+          7.496897220611572
+        ],
+        [
+          "Production, Planning, and Expediting Clerks",
+          7.461270332336426
+        ]
+      ]
+    },
+    "health": {
+      "inputs": [
+        {
+          "name": "Active Listening",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Social Perceptiveness",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Service Orientation",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Science",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Speaking",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Critical Thinking",
+          "possession": "has_skill"
+        }
+      ],
+      "encoded": [
+        "Active Listening",
+        "Speaking",
+        "Science",
+        "Critical Thinking",
+        "Social Perceptiveness",
+        "Service Orientation"
+      ],
+      "excluded": [],
+      "max_absolute_change_from_software": {
+        "student": 1.4304848909378052,
+        "aggregate": 2.0958333015441895,
+        "weights": 0.3799571394920349,
+        "gmf": 1.4562969207763672,
+        "gcn": 6.981305122375488
+      },
+      "top": [
+        [
+          "Dermatologists",
+          9.340907096862793
+        ],
+        [
+          "Urologists",
+          8.981812477111816
+        ],
+        [
+          "Physical Medicine and Rehabilitation Physicians",
+          8.980695724487305
+        ],
+        [
+          "Pediatricians, General",
+          8.964824676513672
+        ],
+        [
+          "Anesthesiologists",
+          8.961997032165527
+        ],
+        [
+          "Chiropractors",
+          8.95040225982666
+        ],
+        [
+          "Sports Medicine Physicians",
+          8.936548233032227
+        ],
+        [
+          "Clinical Neuropsychologists",
+          8.933005332946777
+        ]
+      ]
+    },
+    "creative": {
+      "inputs": [
+        {
+          "name": "Photoshop",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Adobe Illustrator",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Writing",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Active Listening",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Fine Arts",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Design",
+          "possession": "has_skill"
+        }
+      ],
+      "encoded": [
+        "Active Listening",
+        "Writing",
+        "Adobe Photoshop",
+        "Adobe Illustrator"
+      ],
+      "excluded": [
+        "Fine Arts",
+        "Design"
+      ],
+      "max_absolute_change_from_software": {
+        "student": 1.0308419466018677,
+        "aggregate": 0.5172214508056641,
+        "weights": 0.09257793426513672,
+        "gmf": 0.9146456718444824,
+        "gcn": 6.094679832458496
+      },
+      "top": [
+        [
+          "Special Effects Artists and Animators",
+          11.909730911254883
+        ],
+        [
+          "Desktop Publishers",
+          11.630245208740234
+        ],
+        [
+          "Art Directors",
+          11.537603378295898
+        ],
+        [
+          "Fine Artists, Including Painters, Sculptors, and Illustrators",
+          10.90975284576416
+        ],
+        [
+          "Editors",
+          10.76911449432373
+        ],
+        [
+          "Producers and Directors",
+          10.726757049560547
+        ],
+        [
+          "Poets, Lyricists and Creative Writers",
+          10.517021179199219
+        ],
+        [
+          "Writers and Authors",
+          10.21323013305664
+        ]
+      ]
+    },
+    "short": {
+      "inputs": [
+        {
+          "name": "Writing",
+          "possession": "has_skill"
+        }
+      ],
+      "encoded": [
+        "Writing"
+      ],
+      "excluded": [],
+      "max_absolute_change_from_software": {
+        "student": 1.071075439453125,
+        "aggregate": 1.0964573621749878,
+        "weights": 0.2016173005104065,
+        "gmf": 1.0422979593276978,
+        "gcn": 5.299197673797607
+      },
+      "top": [
+        [
+          "Clinical Data Managers",
+          9.956266403198242
+        ],
+        [
+          "Lawyers",
+          9.435794830322266
+        ],
+        [
+          "Clinical Research Coordinators",
+          9.185529708862305
+        ],
+        [
+          "Industrial-Organizational Psychologists",
+          9.015514373779297
+        ],
+        [
+          "Medical and Health Services Managers",
+          8.802568435668945
+        ],
+        [
+          "Health Information Technologists and Medical Registrars",
+          8.726064682006836
+        ],
+        [
+          "Library Science Teachers, Postsecondary",
+          8.615751266479492
+        ],
+        [
+          "Medical Records Specialists",
+          8.53977108001709
+        ]
+      ]
+    },
+    "ambiguous": {
+      "inputs": [
+        {
+          "name": "Java",
+          "possession": "has_skill"
+        }
+      ],
+      "encoded": [],
+      "excluded": [
+        "Java"
+      ]
+    },
+    "unsupported": {
+      "inputs": [
+        {
+          "name": "unlisted example 987",
+          "possession": "has_skill"
+        }
+      ],
+      "encoded": [],
+      "excluded": [
+        "unlisted example 987"
+      ]
+    },
+    "empty": {
+      "inputs": [],
+      "encoded": [],
+      "excluded": []
+    },
+    "conflict": {
+      "inputs": [
+        {
+          "name": "SQL",
+          "possession": "has_skill"
+        },
+        {
+          "name": "Structured query language SQL",
+          "possession": "does_not_have_skill"
+        }
+      ],
+      "encoded": [],
+      "excluded": [
+        "SQL",
+        "Structured query language SQL"
+      ]
+    }
+  },
+  "software_examples": [
+    {
+      "element_id": "sw:2.E.7.h:4445d918dfcf1af804b749eeee4835dccfd27c06b6828533be827473ff63439f",
+      "name": "Django",
+      "status": "has_skill",
+      "basis": "self_reported",
+      "sources": [
+        "resume_self_reported"
+      ],
+      "evidence": {
+        "relationship": "USES_SOFTWARE",
+        "edge_id": "759c3e4f374b1aa66100848abe00e10ea0cb14dc126bfbc757698a02006f67b4",
+        "source_file": "Software Skills.txt",
+        "source_row": 6698,
+        "category_id": "2.E.7.h",
+        "category": "Web platform development software"
+      }
+    },
+    {
+      "element_id": "sw:2.E.10.a:e6169e958b37ce8662817b0f3e0bf450a174742fafc527800e67f430738b4b63",
+      "name": "Docker",
+      "status": "has_skill",
+      "basis": "self_reported",
+      "sources": [
+        "resume_self_reported"
+      ],
+      "evidence": {
+        "relationship": "USES_SOFTWARE",
+        "edge_id": "a072051ce2524baef05a655743908482c6b3316eb8b8f5c204685996f13464e8",
+        "source_file": "Software Skills.txt",
+        "source_row": 6699,
+        "category_id": "2.E.10.a",
+        "category": "Application server software"
+      }
+    },
+    {
+      "element_id": "sw:2.E.5.c:b949c922b6ef9ffbf41eb853b99578624ca6f6475c4f13abe2995484b0348e5c",
+      "name": "Git",
+      "status": "has_skill",
+      "basis": "self_reported",
+      "sources": [
+        "resume_self_reported"
+      ],
+      "evidence": {
+        "relationship": "USES_SOFTWARE",
+        "edge_id": "706fa7c9f6bcd9c8c7922698043cd138ada2077add36aceba892448ce4979bc5",
+        "source_file": "Software Skills.txt",
+        "source_row": 6710,
+        "category_id": "2.E.5.c",
+        "category": "File versioning software"
+      }
+    },
+    {
+      "element_id": "sw:2.E.6.j:cc52d03280b7034c8e3653d2748ebd489a873ef4bbc89cb187fbfcabfbbf6873",
+      "name": "PostgreSQL",
+      "status": "has_skill",
+      "basis": "self_reported",
+      "sources": [
+        "resume_self_reported"
+      ],
+      "evidence": {
+        "relationship": "USES_SOFTWARE",
+        "edge_id": "8a8dd52916859a0de7b9975ea902681b76f22c758b3045a3a958bb342da80bc2",
+        "source_file": "Software Skills.txt",
+        "source_row": 6782,
+        "category_id": "2.E.6.j",
+        "category": "Object oriented data base management software"
+      }
+    },
+    {
+      "element_id": "sw:2.E.7.e:18885f27b5af9012df19e496460f9294d5ab76128824c6f993787004f6d9a7db",
+      "name": "Python",
+      "status": "has_skill",
+      "basis": "self_reported",
+      "sources": [
+        "resume_self_reported"
+      ],
+      "evidence": {
+        "relationship": "USES_SOFTWARE",
+        "edge_id": "cd6e63781b6dd29f9b5c52332d80a7e27a39e3ac2bfda0163cdbf690cb11d7c8",
+        "source_file": "Software Skills.txt",
+        "source_row": 6787,
+        "category_id": "2.E.7.e",
+        "category": "Object or component oriented development software"
+      }
+    }
+  ],
+  "combined_plan": {
+    "status": "ready",
+    "occupation_id": "15-1221.00",
+    "title": "Computer and Information Research Scientists",
+    "generation": "9cbedaf6d58a7e1df82a9f61e0416ccbfb9197aaf99f3dbad4695c2ac515b5bd",
+    "source": {
+      "publisher": "USDOL/ETA",
+      "release": "31.0",
+      "release_date": "August 2026",
+      "source_url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "archive_sha256": "6883548adf5fde64cf6f801b35d15519c9225f2732c3cab0e281c652d16b23a9",
+      "retrieved_at": "2026-12-23",
+      "jurisdiction": "US",
+      "india_pathway_applicability": "unassessed",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "persisted": false,
+    "objectives": [
+      {
+        "skill": {
+          "element_id": "2.B.2.i",
+          "name": "Complex Problem Solving",
+          "description": "Identifying complex problems and reviewing related information to develop and evaluate options and implement solutions.",
+          "status": "unknown",
+          "basis": "unreported",
+          "evidence": {
+            "relationship": "HAS_TRANSFERABLE_SKILL",
+            "edge_id": "68304e3f8ffee0a1c1debb625256aa4cb23d50c5e9e017fbe676bbbd43455a9d",
+            "source_file": "Transferable Skills.txt",
+            "source_row": 5214,
+            "date": "08/2019",
+            "scale_id": "IM",
+            "importance": 4.0
+          }
+        },
+        "basis": "student_choice",
+        "resource_id": "mit-data",
+        "issue": null
+      },
+      {
+        "skill": {
+          "element_id": "sw:2.E.7.e:18885f27b5af9012df19e496460f9294d5ab76128824c6f993787004f6d9a7db",
+          "name": "Python",
+          "status": "has_skill",
+          "basis": "self_reported",
+          "sources": [
+            "resume_self_reported"
+          ],
+          "evidence": {
+            "relationship": "USES_SOFTWARE",
+            "edge_id": "cd6e63781b6dd29f9b5c52332d80a7e27a39e3ac2bfda0163cdbf690cb11d7c8",
+            "source_file": "Software Skills.txt",
+            "source_row": 6787,
+            "category_id": "2.E.7.e",
+            "category": "Object or component oriented development software"
+          }
+        },
+        "basis": "student_choice",
+        "resource_id": "python-tutorial",
+        "issue": null
+      }
+    ],
+    "steps": [
+      {
+        "resource": {
+          "id": "mit-python",
+          "title": "Introduction to Computer Science and Programming in Python",
+          "provider": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/syllabus/",
+          "skill_ids": [
+            "2.B.3.e"
+          ],
+          "kind": "course",
+          "difficulty": "Undergraduate",
+          "prerequisites": null,
+          "requires": [],
+          "access": "Free open course materials. External readings may have separate costs.",
+          "cost_inr": 0,
+          "certification": "unknown",
+          "hours": null,
+          "activity": "Write a script to summarize a small public dataset.",
+          "milestone": "Run the script on three inputs and compare each output with a hand calculation.",
+          "reviewed_at": "2026-12-23T05:12:34.154863Z",
+          "verified_at": "2026-12-23T05:16:43.538989Z"
+        },
+        "prerequisite_for": [
+          "mit-data"
+        ],
+        "end_week": null
+      },
+      {
+        "resource": {
+          "id": "mit-data",
+          "title": "Introduction to Computational Thinking and Data Science",
+          "provider": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/syllabus/",
+          "skill_ids": [
+            "2.B.2.i"
+          ],
+          "kind": "course",
+          "difficulty": "Undergraduate",
+          "prerequisites": "MIT lists 6.0001 or instructor permission. This plan follows the course sequence.",
+          "requires": [
+            "mit-python"
+          ],
+          "access": "Free open course materials. External readings may have separate costs.",
+          "cost_inr": 0,
+          "certification": "unknown",
+          "hours": null,
+          "activity": "Model a decision with two alternative strategies in Python.",
+          "milestone": "Compare both strategies on three scenarios and document one limitation.",
+          "reviewed_at": "2026-12-23T05:12:34.154916Z",
+          "verified_at": "2026-12-23T05:16:43.539079Z"
+        },
+        "prerequisite_for": [],
+        "end_week": null
+      },
+      {
+        "resource": {
+          "id": "python-tutorial",
+          "title": "The Python Tutorial",
+          "provider": "Python Software Foundation",
+          "url": "https://docs.python.org/3/tutorial/",
+          "skill_ids": [
+            "2.B.3.e",
+            "sw:2.E.7.e:18885f27b5af9012df19e496460f9294d5ab76128824c6f993787004f6d9a7db"
+          ],
+          "kind": "documentation",
+          "difficulty": null,
+          "prerequisites": "Intended for people who already know how to program.",
+          "requires": [],
+          "access": "Free public reading.",
+          "cost_inr": 0,
+          "certification": "unknown",
+          "hours": null,
+          "activity": "Use Python collections and functions to reorganize sample records.",
+          "milestone": "Demonstrate two functions with three passing checks each.",
+          "reviewed_at": "2026-12-24T08:27:39.875075Z",
+          "verified_at": "2026-12-24T08:27:39.875075Z"
+        },
+        "prerequisite_for": [],
+        "end_week": null
+      }
+    ],
+    "total_hours": null,
+    "total_cost_inr": 0,
+    "timing": "unknown",
+    "message": "Check prerequisites first. Activities are practice suggestions."
+  }
+}

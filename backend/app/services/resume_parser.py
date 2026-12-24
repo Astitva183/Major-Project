@@ -88,10 +88,16 @@ HEADINGS = {
         "certification",
         "licenses and certifications",
     ),
-    "other": (
+    "experience": (
         "experience",
+        "work history",
+        "employment",
+        "internship",
+        "internships",
         "work experience",
         "professional experience",
+    ),
+    "other": (
         "contact",
         "references",
         "summary",
@@ -100,15 +106,12 @@ HEADINGS = {
         "activities",
         "awards",
         "achievements",
-        "internships",
         "hobbies",
         "objective",
         "profile",
         "personal details",
         "personal information",
         "contact information",
-        "employment",
-        "work history",
         "social links",
         "publications",
     ),
@@ -116,7 +119,12 @@ HEADINGS = {
 SECTIONS = {name: key for key, names in HEADINGS.items() for name in names}
 CONTACT = re.compile(r"@|https?://|www\.|(?:\d[ ()+.-]*){8}|linkedin\.|github\.", re.I)
 NEGATIONS = ("no", "not", "lack", "lacking", "without", "learning to", "not yet", "never")
-NEGATION = re.compile(r"\b(?:" + "|".join(NEGATIONS) + r")\b", re.I)
+NEGATION = re.compile(
+    r"\b(?:"
+    + "|".join(NEGATIONS)
+    + r"|cannot|unfamiliar|haven[’']t|didn[’']t|don[’']t|can[’']t|isn[’']t)\b",
+    re.I,
+)
 
 
 # Common Symbol/Wingdings list markers. Keep separators inside skill lists.
@@ -158,14 +166,18 @@ def review_line(raw, words):
 
 
 def proposals(text, concepts, software=None):
-    from backend.app.services.software import software_match
+    from backend.app.services.software import PROSE_NAMES, mentions, software_match
 
-    result = {key: [] for key in HEADINGS if key != "other"}
+    result = {key: [] for key in HEADINGS if key not in ("other", "experience")}
     seen = set()
     section = "other"
     labels = sorted({c.name for c in concepts}, key=len, reverse=True)
     label_keys = {label_key(label) for label in labels}
-    words = {w.casefold() for name in (*labels, *SECTIONS, *NEGATIONS) for w in name.split()}
+    words = {
+        w.casefold()
+        for name in (*labels, *PROSE_NAMES, *SECTIONS, *NEGATIONS)
+        for w in name.split()
+    }
     pattern = (
         re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, labels)) + r")(?!\w)", re.I)
         if labels
@@ -204,6 +216,8 @@ def proposals(text, concepts, software=None):
         terms = re.split(r"[,;|•·/]", line) if section == "skills" else []
         if pattern and section in ("skills", "projects", "certifications"):
             terms.extend(m.group() for m in pattern.finditer(line))
+        if software and section in ("projects", "certifications", "experience", "skills"):
+            terms.extend(mentions(line, software))
         for term in terms:
             term = term.strip(" .-")
             identity = ("skills", term.casefold())
@@ -214,6 +228,11 @@ def proposals(text, concepts, software=None):
             attempts += 1
             seen.add(identity)
             mapping = software_match(term, software or {}) or map_skill(term, concepts)
+            if mapping.canonical_element_id:
+                concept = ("canonical", mapping.canonical_element_id)
+                if concept in seen:
+                    continue
+                seen.add(concept)
             if mapping.candidates:
                 result["skills"].append({"line": number, "mapping": mapping})
     return result

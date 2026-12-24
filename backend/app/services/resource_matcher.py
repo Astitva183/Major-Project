@@ -93,10 +93,14 @@ def match(skill_id, resources, selected, preferences: Preferences, now: datetime
     return key, chain, None
 
 
+def valid_ids(snapshot):
+    return {s.element_id for s in snapshot.skill_concepts} | {
+        s.element_id for group in getattr(snapshot, "software_concepts", {}).values() for s in group
+    }
+
+
 def current_catalogue(snapshot):
-    return load_catalogue(
-        LOCAL if LOCAL.exists() else REVIEWED, {s.element_id for s in snapshot.skill_concepts}
-    )
+    return load_catalogue(LOCAL if LOCAL.exists() else REVIEWED, valid_ids(snapshot))
 
 
 def utc_now():

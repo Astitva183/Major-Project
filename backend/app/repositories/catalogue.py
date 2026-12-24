@@ -13,6 +13,10 @@ from backend.app.repositories.occupation_facts import OccupationFact, facts_for
 from backend.app.schemas.careers import CareerDetail, CareerSummary, OccupationSource
 
 
+def software_id(category, name):
+    return f"sw:{category}:{hashlib.sha256(name.encode()).hexdigest()}"
+
+
 class CatalogueUnavailable(Exception):
     def __init__(self, code):
         self.code = code
@@ -38,6 +42,7 @@ class Snapshot:
     attribution: str
     facts: dict[str, tuple[OccupationFact, ...]]
     skill_concepts: tuple[SkillConcept, ...]
+    software_concepts: dict[str, list[SkillConcept]]
 
     def detail(self, occupation_id):
         offset, length = self.offsets[occupation_id]
@@ -117,6 +122,9 @@ class CatalogueRepository:
             raise ValueError("Missing attribution")
         offsets, summaries, search_text, facts = {}, [], {}, {}
         skill_concepts = {}
+        software_concepts = {}
+        from backend.app.repositories.occupation_facts import label_key
+
         source_token_cache = {}  # Source text only; never cache student input.
         checksum, position = hashlib.sha256(), 0
         with path.open("rb") as stream:
@@ -141,6 +149,12 @@ class CatalogueRepository:
                 summaries.append(summary)
                 search_text[career.occupation_id] = career.title.casefold()
                 facts[career.occupation_id] = facts_for(career, source_token_cache)
+                for tool in career.software_skills or []:
+                    code = software_id(tool.element_id, tool.workplace_example)
+                    choices = software_concepts.setdefault(label_key(tool.workplace_example), [])
+                    concept = SkillConcept(code, tool.workplace_example, tool.name)
+                    if concept not in choices:
+                        choices.append(concept)
                 for family in ("essential_skills", "transferable_skills"):
                     for row in getattr(career, family) or []:
                         concept = SkillConcept(row.element_id, row.name, row.description)
@@ -167,6 +181,7 @@ class CatalogueRepository:
             attribution,
             facts,
             tuple(skill_concepts[key] for key in sorted(skill_concepts)),
+            software_concepts,
         )
 
     def detail(self, snapshot, occupation_id):

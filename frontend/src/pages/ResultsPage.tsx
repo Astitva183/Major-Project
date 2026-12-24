@@ -359,8 +359,8 @@ export function ResultsPage({
               </optgroup>
             </select>
             <p className="field-help">
-              The first three methods search the full catalogue. Experimental
-              methods predict interest within 48 occupations. Questionnaire ·{" "}
+              The first three methods search the full catalogue. Historical
+              interest models cover 48 occupations. Questionnaire ·{" "}
               {answers.filter(Boolean).length}/60.
             </p>
           </>

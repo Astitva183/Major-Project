@@ -63,7 +63,7 @@ function Findings() {
   return (
     <>
       <section>
-        <small>In use · joint_kg_weighted · seed 42</small>
+        <small>Historical comparison · joint_kg_weighted · seed 42</small>
         <h2>Word2Vec–TransE joint GCN–GMF</h2>
         <p>
           Six academic means guide two graph layers. The model averages the
@@ -72,7 +72,7 @@ function Findings() {
         </p>
         <div className="lab-notes">
           <div>
-            <h3>0.63176 NDCG@10</h3>Deployed seed · 43 development students
+            <h3>0.63176 NDCG@10</h3>Comparison seed · 43 development students
           </div>
           <div>
             <h3>0.63629 NDCG@10</h3>Weighted Sum · three-seed mean on the same
@@ -367,9 +367,9 @@ export default function Research() {
       <p className="lab-intro">
         Experimental interest predictions for 48 provisionally mapped
         occupations. These scores do not measure career suitability or recommend
-        employment. The student workflow starts with profile evidence. Complete
-        answers optionally add weighted joint interest predictions by rank
-        fusion. SCIBS results below evaluate interest models only. The optional
+        employment. Ordinary CC-SK1 results use confirmed skills without academic
+        responses. The historical questionnaire and blend are available only
+        in research comparisons. SCIBS results below evaluate interest models only. The optional
         simulator compares earlier models using separate fictional answers.
       </p>
       <div className="lab-actions" role="group" aria-label="Research views">

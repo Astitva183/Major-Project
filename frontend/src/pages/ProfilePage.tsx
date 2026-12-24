@@ -6,6 +6,7 @@ import type {
   SkillPossession,
   StudentProfile,
 } from "../api/types";
+import { ConceptReview } from "../components/ConceptReview";
 import { Academic } from "../components/Academic";
 import { ResumeReview } from "../components/ResumeReview";
 import { sections, type Additions } from "../api/resumes";
@@ -383,9 +384,9 @@ export function ProfilePage({
                   <span className="small-muted">Your own assessment</span>
                 </div>
                 <p className="field-help" id="skills-help">
-                  Add only what you want to share. A skill you leave out stays
-                  unknown. “I do not have this skill” is different from “Not
-                  sure.”
+                  Confirm at least one supported skill for career matches. A
+                  skill you leave out stays unknown. “I do not have this skill”
+                  is different from “Not sure.”
                 </p>
                 {skills.map((skill, index) => (
                   <div className="skill-row" key={skill.id}>
@@ -484,6 +485,28 @@ export function ProfilePage({
                       Rate only a skill you say you have. Your own rating is
                       optional, not independently verified. Changing to “No” or
                       “Not sure” clears it.
+                      {skill.name.trim() && (
+                        <ConceptReview
+                          key={skill.name}
+                          text={skill.name}
+                          choose={(choice) => {
+                            clearStatus();
+                            setSkills((current) =>
+                              current.map((item) =>
+                                item.id === skill.id
+                                  ? {
+                                      ...item,
+                                      name: choice.name,
+                                      canonical_element_id: choice.element_id,
+                                      possession: "unknown",
+                                      proficiency: "unknown",
+                                    }
+                                  : item,
+                              ),
+                            );
+                          }}
+                        />
+                      )}
                     </p>
                     <button
                       type="button"
@@ -820,8 +843,8 @@ export function ProfilePage({
             <span className="eyebrow">YOUR NEXT STEPS</span>
             <h2>From skills to a plan</h2>
             <p>
-              Start with a specific subject, interest or skill. Only skills you
-              say you have can add skill points.
+              Start with a skill you have. Confirm the intended concept before
+              exploring your CC-SK1 matches.
             </p>
             <ul className="future-list">
               <li>

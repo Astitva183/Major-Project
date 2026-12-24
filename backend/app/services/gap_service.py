@@ -3,7 +3,13 @@
 from dataclasses import replace
 
 from backend.app.repositories.catalogue import CatalogueUnavailable, Snapshot
-from backend.app.schemas.gaps import GapAnalysis, SkillComparison, SkillEvidence
+from backend.app.schemas.gaps import (
+    GapAnalysis,
+    SkillComparison,
+    SkillEvidence,
+    SoftwareEvidence,
+    TechnicalComparison,
+)
 from backend.app.schemas.profiles import StudentProfile
 from backend.app.services.graph_service import RELATIONSHIPS, graph_from_snapshot
 from backend.app.services.skill_normalizer import reported_mapping
@@ -19,16 +25,27 @@ def compare_skills(snapshot: Snapshot, occupation_id: str, profile: StudentProfi
     except (OSError, ValueError, KeyError) as exc:
         raise CatalogueUnavailable("catalogue_corrupt") from exc
 
-    from backend.app.services.software import identifier, key
+    from backend.app.services.software import identifier, key, software_match
 
-    tools = {key(n["name"]): identifier(n) for n in graph.nodes if n["kind"] == "Software"}
-    outside = []
+    tools = {}
+    sources = {}
     reports = {}
     unresolved = []
     for skill in profile.skills:
-        tool = tools.get(key(skill.name))
-        if tool and skill.canonical_element_id in (None, tool):
-            outside.append(skill.name)
+        matches = snapshot.software_concepts.get(key(skill.name), [])
+        if matches:
+            choices = [m for m in matches if skill.canonical_element_id in (None, m.element_id)]
+            if len(choices) == 1 and (
+                skill.source != "resume_self_reported" or skill.canonical_element_id
+            ):
+                tool = choices[0]
+                tools[tool.element_id] = tool.name
+                reports.setdefault(tool.element_id, set()).add(skill.possession)
+                sources.setdefault(tool.element_id, set()).add(skill.source)
+                continue
+        candidate = software_match(skill.name, snapshot.software_concepts)
+        if candidate and candidate.status == "ambiguous":
+            unresolved.append(candidate)
             continue
         mapping = reported_mapping(skill, snapshot.skill_concepts)
         if mapping.status != "exact":
@@ -38,9 +55,38 @@ def compare_skills(snapshot: Snapshot, occupation_id: str, profile: StudentProfi
 
     nodes = {node["uid"]: node for node in graph.nodes}
     comparisons = []
+    technical = []
     observed = set()
     for edge in graph.relationships:
         props = edge["properties"]
+        if edge["type"] == "USES_SOFTWARE":
+            node = nodes[edge["target_uid"]]
+            uid = identifier(node)
+            if uid in observed:
+                continue
+            observed.add(uid)
+            answers = reports.get(uid, set())
+            technical.append(
+                TechnicalComparison(
+                    element_id=uid,
+                    name=node["name"],
+                    status=next(iter(answers)) if len(answers) == 1 else "unknown",
+                    basis="unreported"
+                    if not answers
+                    else "conflicting_reports"
+                    if len(answers) > 1
+                    else "self_reported",
+                    sources=sorted(sources.get(uid, [])),
+                    evidence=SoftwareEvidence(
+                        edge_id=edge["uid"],
+                        source_file=props["source_file"],
+                        source_row=props["source_row"],
+                        category_id=node["element_id"],
+                        category=node["category"],
+                    ),
+                )
+            )
+            continue
         if (
             edge["type"] not in SKILL_EDGES
             or props["scale_id"] != "IM"
@@ -80,7 +126,9 @@ def compare_skills(snapshot: Snapshot, occupation_id: str, profile: StudentProfi
         key=lambda row: (-row.evidence.importance, row.name.casefold(), row.element_id)
     )
     names = {concept.element_id: concept.name for concept in snapshot.skill_concepts}
+    names.update(tools)
     return GapAnalysis(
+        technical=sorted(technical, key=lambda t: (t.basis == "unreported", t.name.casefold())),
         occupation_id=occupation_id,
         title=summary.title,
         generation=snapshot.generation,
@@ -89,5 +137,5 @@ def compare_skills(snapshot: Snapshot, occupation_id: str, profile: StudentProfi
         attribution=snapshot.attribution,
         comparisons=comparisons,
         unresolved=unresolved,
-        outside_evidence=outside + [names[k] for k in reports if k not in observed],
+        outside_evidence=[names[k] for k in reports if k not in observed],
     )

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   compareSkills,
+  technicalStatus,
   type Analysis,
   type Comparison,
 } from "../api/skillGaps";
@@ -63,7 +64,7 @@ function ComparisonResults({ data }: { data: Analysis }) {
       {data.status === "insufficient_evidence" ? (
         <p>
           No usable skill importance ratings were available for this career. No
-          comparison can be made.
+          rated comparison can be made.
         </p>
       ) : (
         <>
@@ -128,6 +129,30 @@ function ComparisonResults({ data }: { data: Analysis }) {
             been independently confirmed.
           </p>
         </>
+      )}
+      {data.technical.length > 0 && (
+        <details className="skill-group technical">
+          <summary>Software examples ({data.technical.length})</summary>
+          <p>
+            O*NET records these tools in this occupation without importance
+            ratings. They are examples, not job requirements. Choose any you
+            want to practise in your roadmap.
+          </p>
+          <ul>
+            {data.technical.map((row) => (
+              <li key={row.element_id}>
+                <strong>{row.name}</strong> · {technicalStatus(row)}{" "}
+                {row.sources.includes("resume_self_reported")
+                  ? "· résumé self-report"
+                  : ""}
+                <p className="small-muted">
+                  {row.evidence.category} · {row.evidence.source_file}, row{" "}
+                  {row.evidence.source_row}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
       {data.unresolved.length > 0 && (
         <>

@@ -1,5 +1,11 @@
 # Implementation verification
 
+## Objective audit · 24 December 2026
+
+[Runtime checks and case ledger](skill_model/objective_audit.md). 518 backend tests passed with no skips. Ruff, TypeScript with unused checks, production build, pip check, npm ls and the complete offline browser runner passed. Local startup returned HTTP 200 for UI and health, top score 14.697526931762695 for the six-skill fictional case, and clean exit on interrupt. The isolated Neo4j lab verified successfully and was stopped. The v2 evidence verifier checked all 16,579 documents. All 21 resource URLs passed direct checks. One live, fictional-adult Gemini call returned 200 and validated both source families. No automatic live testing. [Asset requirements](skill_model/restore.md).
+
+## Original CC-SK1 verification at c5eb32e
+
 ## CC-SK1 prepared Mac
 
 514 backend tests passed without skips. Ruff lint and format, strict unused TypeScript checks, production build, pip check and npm dependency inventory passed. Full offline Chrome runner with KG_DEMO, JOINT_DEMO and RESEARCH_DEMO enabled passed, including the new [six-skill browser test](../frontend/tests/skills.cjs) at 1280, 768, 390 and 320 pixels. The browser compares all eight code and numeric score attributes exactly to the response. Visible scores round to three decimals. [Trace](skill_model/trace.json) checks the same API against direct inference, PDF/DOCX and manual parity, counterfactuals, citation selection and roadmap output.

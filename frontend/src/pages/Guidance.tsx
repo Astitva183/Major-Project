@@ -96,7 +96,7 @@ export function Guidance({
   return (
     <section className="career-page guidance">
       <span className="eyebrow">CAREER EXPLORATION · O*NET</span>
-      <h1>Your career matches</h1>
+      <h1>Historical profile comparison</h1>
       <p className="intro">
         Explore occupations linked to your reported skills, interests,
         activities and study areas. These matches do not determine suitability,

@@ -1,5 +1,14 @@
 # Project review script and viva bank
 
+## Technical comparison and demonstration questions
+
+Use [the executed case ledger](skill_model/objective_audit.md). Confirm the six skills from projects, experience, certification and an explicit list. Compare the Docker citation against its source row. Select Python and Complex Problem Solving together. Show the electrical counterexample before discussing validation.
+
+- **Why does MiniLM need confirmation?** Proximity can find an add-in instead of the requested tool. The candidate picker checks vocabulary membership and resets possession. The confirmed canonical name alone reaches the existing encoder.
+- **Does the software list identify deficiencies?** No. Each example has a category, row and graph edge, without an IM rating. Unknowns and conflicts remain unknown. Even an explicit absence creates no automatic software priority.
+- **What was verified live?** One fictional-adult Gemini response selected source-backed Programming and Docker evidence. Neo4j was independently verified. Retrieval runs against Chroma.
+- **Can the ZIP run on any laptop?** The source needs compatible dependencies and matching assets. The asset ZIP supplies the catalogue, model and mapping. Local semantic evidence needs MiniLM and rebuilt Chroma. The historical lab is separate.
+
 ## Present CC-SK1 first
 
 Use the [five-minute walkthrough](skill_model/README.md#supervisor-demonstration) and [curves](skill_model/comparison.svg). Show the Docker source, manually repeat the confirmed skills, then compare Writing alone.

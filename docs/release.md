@@ -1,5 +1,9 @@
 # Final submission · academic 1.0.0 with research supplement
 
+**Current source and separate runtime assets.** [Two-package restoration](skill_model/restore.md) documents Career-Compass-objectives.zip and the local-only Career-Compass-CC-SK1-offline-assets.zip. This update does not replace academic-v1.0.0.
+
+## Earlier CC-SK1 package
+
 Current source package · `artifacts/Career-Compass-skills-joint.zip` and `Career-Compass-skills-joint.zip.sha256`. Run `shasum -a 256 -c Career-Compass-skills-joint.zip.sha256` from artifacts. The ZIP comment records the source commit. [Operating requirements](skill_model/README.md#reproduction-and-operation). No private weights, student data or generated indexes are bundled.
 
 ## Previous packages

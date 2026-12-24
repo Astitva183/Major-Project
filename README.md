@@ -1,12 +1,14 @@
 # Career Compass
 
+[Objective audit and live checks](docs/skill_model/objective_audit.md) · [Restore the separate local assets](docs/skill_model/restore.md). **The source archive alone cannot produce CC-SK1 rankings.**
+
 [Primary methodology and results](docs/skill_model/README.md) · [Fictional numerical trace](docs/skill_model/trace.json) · [Architecture](docs/architecture.md) · [Supervisor demonstration](docs/skill_model/README.md#supervisor-demonstration) · [Submission package](docs/release.md)
 
 **Career Compass uses CC-SK1 for ordinary career exploration.** Confirm skills manually or review a local résumé. A shared skill encoder drives graph convolution and generalized matrix factorization directly. The joint model ranks 920 known occupations. Browse all 1,016 independently. A recognized positive skill is required to get a ranking. No questionnaire or account is required.
 
 On 460 exploratory O*NET queries, the joint approach averaged .05105 MRR across three seeds. GCN averaged .05452. These measurements concern recovery of a recorded source occupation. Real student relevance, proficiency and career suitability remain unvalidated. [See limitations and the masking correction](docs/skill_model/README.md#results).
 
-### Historical academic research only
+## Historical academic research only
 
 The frozen `joint_kg_weighted` component uses Word2Vec-initialized TransE, two student-conditioned Sum layers, equal graph and GMF interaction weights and an ordinal head. It receives six academic means and no résumé features.
 
@@ -14,7 +16,7 @@ The frozen `joint_kg_weighted` component uses Word2Vec-initialized TransE, two s
 
 [One-hop controls](docs/methodology/joint/supplement.md), the [inductive occupation study](docs/cold_start/README.md) and [previous audit](docs/final_audit.md) remain research records. The optional neural component has learned job factors and cannot score new occupations without a compatible refit.
 
-**An explainable career exploration framework for undergraduate students**
+## Student workflow
 
 Explore occupations from any discipline, inspect source evidence, compare skills and plan what to learn. Browsing and exploration work without an account, résumé or employment history. Choose Research comparisons to inspect isolated predictions or inspect the experiments in Research lab. Neither workflow certifies suitability, hiring prospects or entry eligibility.
 
@@ -84,7 +86,7 @@ python -m scripts.build_evidence_index
 HF_HUB_OFFLINE=1 python -m evaluation.verify --smoke
 ```
 
-The catalogue generation hashes the acquisition date, importer and outputs. The frozen generation used the original archive retrieved on 2026-12-23. Record the true date of any new download. A different date yields a different generation even with identical source bytes. For frozen API demonstrations use the matching prepared installation. For standalone verification run `python -m ml.joint.kg_frozen spatial` and inspect `joint_kg_weighted`. This diagnostic also prints comparison arms.
+The catalogue generation hashes the acquisition date, importer and outputs. The frozen generation used the original archive retrieved on 2026-12-23. Record the true date of any new download. A different date yields a different generation even with identical source bytes. For frozen API demonstrations use the matching prepared installation. For the historical SCIBS comparison only, run `python -m ml.joint.kg_frozen spatial` and inspect `joint_kg_weighted`. This historical diagnostic also prints comparison arms. For CC-SK1 use `python -m evaluation.skills_audit` instead.
 
 For the exact **private research runtime** on Apple Silicon, the original public concept vectors were built with Torch 2.16.0. In a fresh setup use these two commands in place of the ordinary embedding build above. Keep the application and PyG runtime on Torch 2.10.0. Changing numerical libraries can change the vector digest. Never overwrite a prepared research index or change a frozen digest to accept a mismatch.
 
@@ -132,8 +134,8 @@ On macOS without activation use `.venv/bin/python` in place of `python`. Keep th
 
 1. Browse the [occupation catalogue](docs/career_browsing.md) or enter education, interests, activities, subjects and skills. A sparse profile can trigger a request for more information.
 2. Optionally import a [text PDF or DOCX](docs/resumes.md). Review proposed skills, education, projects and certifications. Confirm, edit or discard. Imported claims are self-reports. Scans require a text export.
-3. Confirm Programming, Python, PostgreSQL, Git, Django and Docker for the fictional demonstration. Validate and select **Find career matches**. Inspect direct overlaps separately. Optionally consent as an adult to Gemini evidence selection.
-4. [Compare skills](docs/skill_gaps.md) and choose [roadmap objectives](docs/learning_plans.md). Unknown information stays unknown. The reviewed starter set covers 17 learning resources across 14 skills. Unsupported objectives remain visible.
+3. Use **Find supported concepts** to review uncertain labels locally, then confirm possession. Confirm Programming, Python, PostgreSQL, Git, Django and Docker for the fictional demonstration. Validate and select **Find career matches**. Inspect direct overlaps separately. Optionally consent as an adult to Gemini evidence selection.
+4. [Compare skills](docs/skill_gaps.md) and choose [roadmap objectives](docs/learning_plans.md). Unknown information stays unknown. The reviewed set covers 21 resources across 14 general skills and five technical tools. Software goals are opt-in. Unsupported objectives remain visible.
 5. Use the [dashboard](docs/accounts.md) for optional saving, bookmarks, progress, feedback and deletion. Account information and feedback are excluded from research training.
 
 ## Historical interest prediction requirements

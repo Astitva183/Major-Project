@@ -70,7 +70,8 @@
     "provider": "Python Software Foundation",
     "url": "https://docs.python.org/3/tutorial/",
     "skill_ids": [
-      "2.B.3.e"
+      "2.B.3.e",
+      "sw:2.E.7.e:18885f27b5af9012df19e496460f9294d5ab76128824c6f993787004f6d9a7db"
     ],
     "kind": "documentation",
     "difficulty": null,
@@ -82,8 +83,8 @@
     "hours": null,
     "activity": "Use Python collections and functions to reorganize sample records.",
     "milestone": "Demonstrate two functions with three passing checks each.",
-    "reviewed_at": "2026-12-23T05:12:34.154918Z",
-    "verified_at": "2026-12-23T05:16:43.539091Z"
+    "reviewed_at": "2026-12-24T08:27:39.875075+00:00",
+    "verified_at": "2026-12-24T08:27:39.875075+00:00"
   },
   {
     "id": "bus208",
@@ -357,5 +358,89 @@
     "milestone": "Write down three options, two criteria and the reasons for your choice.",
     "reviewed_at": "2026-12-23T05:16:28.197638Z",
     "verified_at": "2026-12-23T05:16:43.539169Z"
+  },
+  {
+    "id": "postgres-tutorial",
+    "title": "Part I. Tutorial",
+    "url": "https://www.postgresql.org/docs/current/tutorial.html",
+    "provider": "PostgreSQL Global Development Group",
+    "skill_ids": [
+      "sw:2.E.6.j:cc52d03280b7034c8e3653d2748ebd489a873ef4bbc89cb187fbfcabfbbf6873"
+    ],
+    "kind": "guide",
+    "difficulty": null,
+    "prerequisites": "Basic computer use. Hands-on exercises need a PostgreSQL installation or server.",
+    "requires": [],
+    "access": "Free public reading. Local setup is separate.",
+    "cost_inr": 0,
+    "certification": "unknown",
+    "hours": null,
+    "activity": "Create two related tables and run a join.",
+    "milestone": "Explain the rows returned by the join.",
+    "reviewed_at": "2026-12-24T08:27:39.875075+00:00",
+    "verified_at": "2026-12-24T08:27:39.875075+00:00"
+  },
+  {
+    "id": "django-intro",
+    "title": "Writing your first Django app, part 1",
+    "url": "https://docs.djangoproject.com/en/5.2/intro/tutorial01/",
+    "provider": "Django Software Foundation",
+    "skill_ids": [
+      "sw:2.E.7.h:4445d918dfcf1af804b749eeee4835dccfd27c06b6828533be827473ff63439f"
+    ],
+    "kind": "guide",
+    "difficulty": null,
+    "prerequisites": "Install Django 5.2 and a compatible Python interpreter before following the example.",
+    "requires": [],
+    "access": "Free public reading. Local setup is separate.",
+    "cost_inr": 0,
+    "certification": "unknown",
+    "hours": null,
+    "activity": "Create a local project and connect a view to a URL.",
+    "milestone": "Demonstrate a successful local request and explain its route.",
+    "reviewed_at": "2026-12-24T08:27:39.875075+00:00",
+    "verified_at": "2026-12-24T08:27:39.875075+00:00"
+  },
+  {
+    "id": "matlab-onramp",
+    "title": "MATLAB Onramp",
+    "url": "https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted",
+    "provider": "MathWorks",
+    "skill_ids": [
+      "sw:2.E.9.d:34394c7b311506aed100302f1ba570babdbcfc7d93a24a3ec97ae10193f31682"
+    ],
+    "kind": "course",
+    "difficulty": null,
+    "prerequisites": "MathWorks account and compatible browser. Introductory material.",
+    "requires": [],
+    "access": "Free online course with a MathWorks account.",
+    "cost_inr": 0,
+    "certification": "unknown",
+    "hours": null,
+    "activity": "Use a vector of engineering measurements and plot the values.",
+    "milestone": "Explain the axes and verify one calculated value.",
+    "reviewed_at": "2026-12-24T08:27:39.875075+00:00",
+    "verified_at": "2026-12-24T08:27:39.875075+00:00"
+  },
+  {
+    "id": "ngspice-guide",
+    "title": "ngspice tutorial for beginners",
+    "url": "https://ngspice.sourceforge.io/ngspice-tutorial.html",
+    "provider": "ngspice",
+    "skill_ids": [
+      "sw:2.E.9.d:4165d8f2f52e233b7169b612fd1af24f458ccbc092abd8ead9e2cf94527bf0e0"
+    ],
+    "kind": "guide",
+    "difficulty": null,
+    "prerequisites": "Install ngspice for hands-on practice. Review basic circuit notation.",
+    "requires": [],
+    "access": "Free public reading. Local setup is separate.",
+    "cost_inr": 0,
+    "certification": "unknown",
+    "hours": null,
+    "activity": "Run a simple circuit simulation and inspect the output.",
+    "milestone": "Compare one voltage with a hand calculation.",
+    "reviewed_at": "2026-12-24T08:27:39.875075+00:00",
+    "verified_at": "2026-12-24T08:27:39.875075+00:00"
   }
 ]

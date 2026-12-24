@@ -13,19 +13,18 @@ class InvalidObjective(ValueError):
 
 def build_plan(snapshot, code, payload):
     gaps = compare_skills(snapshot, code, payload.profile)
+    available = [*gaps.comparisons, *gaps.technical]
     needs = gaps.learning_need_ids
     chosen = needs if payload.objective_ids is None else payload.objective_ids
-    if len(set(chosen)) != len(chosen) or not set(chosen) <= {
-        s.element_id for s in gaps.comparisons
-    }:
+    if len(set(chosen)) != len(chosen) or not set(chosen) <= {s.element_id for s in available}:
         raise InvalidObjective()
     preferences = payload.preferences
     resources = {}
     status = "insufficient_information"
     message = "Select at least one skill you want to practice. Unknown skills are not gaps."
-    if not gaps.comparisons:
+    if not available:
         status = "insufficient_evidence"
-        message = "No usable occupational importance evidence. Try another career."
+        message = "No usable occupational skill or software evidence. Try another career."
     elif chosen:
         try:
             resources = resource_matcher.current_catalogue(snapshot)
@@ -39,7 +38,7 @@ def build_plan(snapshot, code, payload):
     selected = {}
     objectives = []
     now = resource_matcher.utc_now()
-    for skill in gaps.comparisons:
+    for skill in available:
         if skill.element_id not in chosen:
             continue
         key, chain, issue = resource_matcher.match(

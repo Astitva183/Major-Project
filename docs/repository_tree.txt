@@ -41,6 +41,7 @@ backend/app/schemas/preview.py
 backend/app/schemas/profiles.py
 backend/app/schemas/skills.py
 backend/app/services/__init__.py
+backend/app/services/concept_review.py
 backend/app/services/embeddings.py
 backend/app/services/evidence_corpus.py
 backend/app/services/explanations.py
@@ -92,6 +93,7 @@ backend/tests/test_scibs_dev.py
 backend/tests/test_skill_gaps.py
 backend/tests/test_skill_model.py
 backend/tests/test_skill_normalizer.py
+backend/tests/test_technical.py
 backend/tests/test_translation.py
 data/README.md
 data/demo/profile.example.json
@@ -259,11 +261,14 @@ docs/semantic_graph_recommendations.md
 docs/skill_gaps.md
 docs/skill_model/README.md
 docs/skill_model/audit.json
+docs/skill_model/cases.json
 docs/skill_model/comparison.svg
 docs/skill_model/invalid/lock.json
 docs/skill_model/invalid/results.json
 docs/skill_model/lock.json
+docs/skill_model/objective_audit.md
 docs/skill_model/protocol.md
+docs/skill_model/restore.md
 docs/skill_model/results.json
 docs/skill_model/trace.json
 docs/skill_normalization.md
@@ -274,6 +279,7 @@ evaluation/__init__.py
 evaluation/acquisition.md
 evaluation/audit_frozen.py
 evaluation/audit_lineage.py
+evaluation/cc_sk1_integrity.py
 evaluation/cold_start.py
 evaluation/compare.py
 evaluation/extraction.md
@@ -293,6 +299,7 @@ evaluation/run_metrics.py
 evaluation/scibs.md
 evaluation/scibs_results.md
 evaluation/skill_trace.py
+evaluation/skills_audit.py
 evaluation/splits/.gitkeep
 evaluation/study.md
 evaluation/templates/approval.json
@@ -325,6 +332,7 @@ frontend/src/api/skillGaps.ts
 frontend/src/api/types.ts
 frontend/src/components/Academic.tsx
 frontend/src/components/Account.tsx
+frontend/src/components/ConceptReview.tsx
 frontend/src/components/EvidencePanel.tsx
 frontend/src/components/ExplanationPanel.tsx
 frontend/src/components/Icon.tsx
@@ -419,6 +427,7 @@ scripts/__init__.py
 scripts/audit_methodology.py
 scripts/build_evidence_index.py
 scripts/build_graph.py
+scripts/cc_sk1_assets.py
 scripts/embed_catalogue.py
 scripts/import_onet.py
 scripts/import_resources.py

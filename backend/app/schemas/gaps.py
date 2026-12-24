@@ -34,6 +34,24 @@ class SkillComparison(CatalogueSchema):
     evidence: SkillEvidence
 
 
+class SoftwareEvidence(CatalogueSchema):
+    relationship: Literal["USES_SOFTWARE"] = "USES_SOFTWARE"
+    edge_id: str
+    source_file: str
+    source_row: int
+    category_id: str
+    category: str
+
+
+class TechnicalComparison(CatalogueSchema):
+    element_id: str
+    name: str
+    status: Literal["has_skill", "does_not_have_skill", "unknown"]
+    basis: Literal["self_reported", "unreported", "conflicting_reports"]
+    sources: list[Literal["self_reported", "resume_self_reported"]]
+    evidence: SoftwareEvidence
+
+
 class GapAnalysis(CatalogueSchema):
     method: Literal["occupational-skill-comparison-v1"] = "occupational-skill-comparison-v1"
     persisted: Literal[False] = False
@@ -44,6 +62,7 @@ class GapAnalysis(CatalogueSchema):
     source: OccupationSource
     attribution: str
     comparisons: list[SkillComparison]
+    technical: list[TechnicalComparison]
     unresolved: list[SkillMapping] = Field(max_length=50)
     outside_evidence: list[str] = Field(max_length=50)
 

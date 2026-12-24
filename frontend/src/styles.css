@@ -1396,3 +1396,13 @@ summary:focus-visible, h2[tabindex]:focus-visible, [tabindex="0"]:focus-visible,
   .preview-actions .button, .question-finish button { width: 100%; }
   .profile-aside { display: none; }
 }
+
+.concept-review, .concept-review button {
+  display: block;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.technical-goals { margin-top: 1rem; }
+.technical-goals summary { cursor: pointer; }

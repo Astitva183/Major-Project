@@ -1,5 +1,11 @@
 # Personalized learning plans
 
+Software goals follow the rated objectives in the same plan. Their IDs must occur in the selected occupation's technical evidence. They have no implicit priority or estimated importance. The UI lists reported tools first, then unreported examples alphabetically. Up to 35 total objectives are accepted. Unreviewed tools return an explicit reason. An old local active.json overrides reviewed.json, so refresh it using the documented command below.
+
+### Technical sources reviewed 24 December 2026
+
+All five technical pages passed direct HTTPS and title checks. [Python](https://docs.python.org/3/tutorial/) presumes programming familiarity. [PostgreSQL](https://www.postgresql.org/docs/current/tutorial.html) targets users with basic computer knowledge. [Django](https://docs.djangoproject.com/en/5.2/intro/tutorial01/) requires compatible Python and Django. [ngspice](https://ngspice.sourceforge.io/ngspice-tutorial.html) practice requires the simulator. These are public reading resources. [MATLAB Onramp](https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted) is a free introductory course requiring a MathWorks account. No enrollment, certificate, paid software or completion outcome was tested. Project exercises are original suggestions. Durations and certificate conditions remain unknown in these technical entries. Redirecting or blocked Git and Docker pages were excluded.
+
 Choose **Build a learning plan** on any recommendation or career detail,
 or **Choose learning objectives** inside **Compare skills**. The Learning
 plan navigation item also links to the two career selection flows. Only a
@@ -36,7 +42,7 @@ usable evidence for that occupation are accepted. Additional choices are
 personal goals, even when skill possession is unknown. No change to the
 profile, career rank or Gemini context results.
 
-- Objectives follow descending O*NET importance with the skill comparison's
+- General objectives follow descending O*NET importance with the skill comparison's
   stable tie breaks. Each has a source observation and either a resource
   reference or a reason for abstention.
 - Match only reviewed canonical IDs. For each candidate, topologically sort
