@@ -95,8 +95,8 @@ export function Results({
                 {r.prerequisites ??
                   "Prerequisites unknown. Check with the provider."}
               </p>
-              <p>{r.activity}</p>
-              <p>
+              <p><strong>Practice</strong> · {r.activity}</p>
+              <p className="milestone">
                 <strong>Milestone</strong> · {r.milestone}
               </p>
               <p className="small-muted">

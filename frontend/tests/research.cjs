@@ -89,7 +89,9 @@ const assert = require("node:assert/strict");
       ),
     );
     await layout();
+    await page.getByText("0.63176 NDCG@10", { exact: true }).waitFor();
     await click("Model walkthrough");
+    await page.getByText(/3.090495/).waitFor();
     for (const step of await page
       .locator("section .lab-actions button:visible")
       .all()) {
@@ -104,12 +106,12 @@ const assert = require("node:assert/strict");
     await layout();
     await click("Language enthusiast");
     assert.equal(
-      await page.locator(".lab-question select").nth(3).inputValue(),
+      await page.locator(".lab-question:visible select").nth(3).inputValue(),
       "1",
     );
-    await page.locator(".lab-question select").nth(3).selectOption("7");
+    await page.locator(".lab-question:visible select").nth(3).selectOption("7");
     assert.match(
-      await page.locator(".lab-domains button").first().innerText(),
+      await page.locator(".lab-domains button:visible").first().innerText(),
       /6.4/,
     );
     const url = "http://127.0.0.1:8011/simulate";
@@ -164,7 +166,7 @@ const assert = require("node:assert/strict");
     await page.locator('a[href="#research"]').click();
     await click("Try a simulation");
     assert.equal(
-      await page.locator(".lab-question select").first().inputValue(),
+      await page.locator(".lab-question:visible select").first().inputValue(),
       "0",
     );
     assert.deepEqual(errors, []);

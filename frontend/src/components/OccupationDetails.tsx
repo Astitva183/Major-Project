@@ -138,11 +138,9 @@ export function OccupationDetails({ career }: { career: CareerDetail }) {
           "No occupation description reported in this source."}
       </p>
       <p className="career-state">
-        The sections below describe occupations, not your abilities or
-        interests. Values retain different source scales: interest profiles and
-        high-point codes, display order, importance and level. They are not
-        personal suitability scores and should not be compared across scales. No
-        student skill gaps are inferred.
+        O*NET describes the work. Interest codes, importance and level use
+        different scales. These observations cannot establish personal suitability
+        or local entry requirements.
       </p>
       <RatingGroup
         title="Broad career interests"

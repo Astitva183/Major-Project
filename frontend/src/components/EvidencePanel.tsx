@@ -34,7 +34,7 @@ export function EvidencePanel({ occupationId }: { occupationId: string }) {
   return (
     <details className="career-group evidence-panel">
       <summary>Explore source evidence</summary>
-      <p className="field-help">Search retrieved O*NET extracts for this career. The results do not change your ranking or establish entry requirements.</p>
+      <p className="field-help">Search local O*NET passages for this occupation. MiniLM and ChromaDB retrieve similar text. Evidence cannot change the ranking or establish entry requirements.</p>
       <div className="evidence-controls">
         <label htmlFor={`${id}-topic`}>Evidence topic</label>
         <select id={`${id}-topic`} value={topic} onChange={(e) => { reset(); setTopic(e.target.value as EvidenceTopic); }}>
@@ -56,7 +56,7 @@ export function EvidencePanel({ occupationId }: { occupationId: string }) {
             <article className="evidence-passage" key={passage.evidence_id}>
               <h4>Source passage {index + 1}</h4>
               <p>{passage.excerpt}</p>
-              <p className="small-muted">Cosine similarity: {passage.similarity.toFixed(3)} (not suitability)</p>
+              <p className="small-muted">Text similarity (cosine): {passage.similarity.toFixed(3)} (not suitability)</p>
               <details>
                 <summary>Source references</summary>
                 <ul>{passage.references.map((ref, i) => <li key={i}>

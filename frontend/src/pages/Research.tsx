@@ -1,4 +1,5 @@
 import { useState } from "react";
+import training from "../../../docs/methodology/joint/translation/loss.svg";
 import comparison from "../../../docs/scibs_dev/comparison.svg";
 import curves from "../../../docs/scibs_dev/curves.svg";
 import Simulator from "./Simulator";
@@ -61,6 +62,55 @@ function Scores({ test = false }: { test?: boolean }) {
 function Findings() {
   return (
     <>
+      <section>
+        <small>In use · joint_kg_weighted · seed 42</small>
+        <h2>Word2Vec–TransE joint GCN–GMF</h2>
+        <p>
+          Six academic means guide two graph layers. The model averages the
+          graph and GMF interaction vectors before predicting interest for 48
+          occupations. The full catalogue remains available for browsing.
+        </p>
+        <div className="lab-notes">
+          <div>
+            <h3>0.63176 NDCG@10</h3>Deployed seed · 43 development students
+          </div>
+          <div>
+            <h3>0.63629 NDCG@10</h3>Weighted Sum · three-seed mean on the same
+            students
+          </div>
+        </div>
+        <p>
+          We selected this design to demonstrate weighted interaction fusion.
+          Concatenated Sum (0.64351) and Neighbor (0.64521) ranked higher on
+          average. Reused validation data cannot establish graph superiority or
+          independent performance.
+        </p>
+        <details>
+          <summary>Training curves · CC-KG1</summary>
+          <p className="chart-hint">Scroll sideways within wide charts and tables to see all values.</p>
+          <div
+            className="research-scroll"
+            role="region"
+            aria-label="Joint training losses"
+            tabIndex={0}
+          >
+            <img
+              src={training}
+              alt="Recorded CC-KG1 losses for public graph representations and supervised interest models"
+            />
+          </div>
+        </details>
+        <details>
+          <summary>Offline extension · unseen occupations</summary>
+          <p>
+            Six folds each held out eight occupations. Graph-generated factors
+            outperformed random rewiring on average but missed the prespecified
+            criterion. Description-only ranking did better. This study does not
+            extend the deployed panel.
+          </p>
+        </details>
+      </section>
+      <h2>Historical comparisons</h2>
       <div className="research-summary">
         <div>
           <small>Original test · 44 students</small>
@@ -69,7 +119,7 @@ function Findings() {
         </div>
         <div>
           <small>Development · 43 students</small>
-          <strong>GMF led validation ranking</strong>0.6572 NDCG@10 · mean
+          <strong>GMF led this earlier comparison</strong>0.6572 NDCG@10 · mean
           across three seeds
         </div>
       </div>
@@ -134,7 +184,12 @@ function Findings() {
         ].map(([src, title, alt]) => (
           <details key={title}>
             <summary>{title}</summary>
-            <div className="research-scroll" tabIndex={0}>
+            <div
+              className="research-scroll"
+              role="region"
+              aria-label={title}
+              tabIndex={0}
+            >
               <img src={src} alt={alt} />
             </div>
           </details>
@@ -203,8 +258,35 @@ function Architecture() {
   const [title, center, ...rest] = steps[active];
   return (
     <section>
-      <small>Interactive model walkthrough</small>
-      <h2>From public concepts to interest ratings</h2>
+      <small>Primary model · fictional Spatial thinker</small>
+      <h2>How Mathematicians ranked second</h2>
+      <ol className="trace">
+        <li>
+          <strong>Student.</strong> Reverse items 4 and 7 in each domain. The
+          six means in model order [6, 7, 4, 6, 3, 4] become 12 standardized
+          inputs including missing flags, then 32 student coordinates.
+        </li>
+        <li>
+          <strong>Graph.</strong> Word2Vec initializes TransE on 31,632 observed
+          training triples. Each of two Sum layers weights eight sampled
+          neighbors using student–relation dot products and softmax. Science
+          receives 0.0003024 attention in the first layer.
+        </li>
+        <li>
+          <strong>Interaction.</strong> At the first coordinate, multiply the
+          student value 1.6370052 by the graph output 0.4869379 and separately
+          by the learned factor 0.2797429. The mean of 0.7971199 and 0.4579406
+          is 0.6275302.
+        </li>
+        <li>
+          <strong>Ordinal readout.</strong> All 32 coordinates produce a score
+          of 0.115210 including biases. Add four threshold probabilities to one
+          for 3.090495 / 5. Aerospace Engineers ranked first at 3.189918 / 5.
+          These are fictional predictions with no observed outcome.
+        </li>
+      </ol>
+      <small>Historical simulator · separate models</small>
+      <h2>Earlier GCN and GMF score fusion</h2>
       <div className="lab-actions">
         {steps.map(([name], i) => (
           <button
@@ -283,8 +365,9 @@ export default function Research() {
       <p className="lab-intro">
         Experimental interest predictions for 48 provisionally mapped
         occupations. These scores do not measure career suitability or recommend
-        employment. This lab shows the earlier models and score fusion.
-        For joint GCN–GMF, use Career exploration. Your guidance profile stays separate.
+        employment. The student ranking uses the weighted joint model. The
+        optional simulator compares earlier models using separate fictional
+        answers.
       </p>
       <div className="lab-actions" role="group" aria-label="Research views">
         {["Results dashboard", "Model walkthrough", "Try a simulation"].map(

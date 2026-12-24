@@ -1,5 +1,7 @@
 # Implementation verification
 
+[Student workflow, verification and before/after captures](frontend_audit.md). The guided questionnaire and current research dashboard supersede earlier interface screenshots. Frozen scoring is unchanged.
+
 ## Final offline guidance check
 
 With the frozen bundle and local index installed, run `.venv/bin/python -m evaluation.gemini_check --weighted-offline`. The default request omitted the strategy and returned 48 weighted predictions. MiniLM and Chroma retrieved source-backed occupational facts for Aerospace Engineers (17-2011.00). This path uses vector retrieval and does not query live Neo4j. The Gemini SDK used a simulated HTTP response. Missing consent returned 403, supported evidence passed source and excerpt checks, and an unverified citation returned 502. The complete ranking payload stayed identical after explanation checks.

@@ -100,6 +100,10 @@
 .lab-figure small {
   color: #a4e5ce;
 }
+.chart-hint { display: none; }
+@media (max-width: 1050px) {
+  .chart-hint { display: block; }
+}
 .research-scroll {
   max-width: 100%;
   overflow: auto;
@@ -242,4 +246,15 @@
   .research select {
     font-size: 16px;
   }
+}
+
+.lab-progress { padding: 14px; background: #edf7f3; border-radius: 10px; font-weight: 600; }
+.lab-domains button { overflow-wrap: normal; }
+.lab-question select { min-height: 44px; }
+.lab-question:focus-within { background: #f1f8f6; }
+.trace { line-height: 1.65; padding-left: 1.5rem; }
+.trace li { padding: .5rem 0; }
+@media (max-width: 540px) {
+  .lab-domains { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab-domains button { overflow-wrap: anywhere; padding: 6px 2px; }
 }

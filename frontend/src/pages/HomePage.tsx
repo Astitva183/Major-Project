@@ -3,7 +3,7 @@ import { Icon } from "../components/Icon";
 const steps = [
   [
     "profile",
-    "Start with an interest",
+    "Rate your interests",
     "Complete 60 academic prompts for an experimental ranking of 48 occupations. A résumé is optional.",
   ],
   [
@@ -26,8 +26,7 @@ export function HomePage() {
           <span className="eyebrow">UNDERGRADUATE CAREER GUIDE</span>
           <h1>Where could your interests take you?</h1>
           <p>
-            Explore careers across disciplines, review occupational evidence and
-            decide what to learn next.
+            Answer six sets of academic questions, explore your predicted interests and choose a skill to practise.
           </p>
           <div className="preview-actions">
             <a className="button primary" href="#profile">

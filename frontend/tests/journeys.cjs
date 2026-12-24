@@ -39,8 +39,16 @@ const origin = "http://127.0.0.1:5173/";
     await page.locator("#career-query").fill("27-1013.00");
     await page.locator(".career-search button").click();
     await page.locator('.career-results a[href*="27-1013.00"]').first().click();
+    await page.locator(".occupation-details").waitFor();
+    await page.locator(".catalogue-source summary").press("Enter");
+    await page.locator(".catalogue-source .career-source").waitFor();
+    await page.locator(".catalogue-source summary").press("Enter");
+    await layout("occupation");
     await page.locator(".career-back").click();
     await page.locator("#career-query").waitFor();
+    await page.locator('.career-results a[href*="27-1013.00"]').first().waitFor();
+    assert.equal(await page.locator(".occupation-details").count(), 0);
+    assert.equal(await page.locator(".evidence-panel:visible").count(), 0);
     assert.equal(
       await page.locator("#career-query").inputValue(),
       "27-1013.00",
@@ -69,8 +77,7 @@ const origin = "http://127.0.0.1:5173/";
       if (id === "commerce") await layout("profile");
       await page.locator("button[type=submit]").click();
       await page.locator(".success-heading h2:focus").waitFor();
-      await page.locator(".explore-action").click();
-      await page.getByRole("button", { name: "Research comparisons" }).click();
+      await page.locator(".baseline-access").click();
       await page.locator("#recommendation-strategy").selectOption("lexical");
       const first = page.locator(".preview-results > li").first();
       await first.locator("h2 a").waitFor();

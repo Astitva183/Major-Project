@@ -94,9 +94,47 @@ async function main() {
       await page.getByRole("heading", { name: "Your occupational interest ranking" }).waitFor();
       assert.equal(await picker.count(), 0);
     };
-    await submit();
+    const entry = page.locator(".academic-entry");
+    await page.getByRole("button", { name: /^Academic questionnaire/ }).press("Enter");
+    await entry.locator("h2:focus").waitFor();
+    const responseBox = entry.locator(".lab-question select").first();
+    await responseBox.selectOption("6");
+    await button("Next domain").press("Enter");
+    await entry.locator("h3:focus").waitFor();
+    await responseBox.selectOption("3");
+    await entry.getByText("2 / 60 answered").waitFor();
+    await nav("career");
+    await page.goBack();
+    await entry.getByText(/Domain 2 of 6/).waitFor();
+    assert.equal(await responseBox.inputValue(), "3");
+    await page.goForward();
+    await page.locator("#career-query").waitFor();
+    await page.goBack();
+    await button("Previous domain").click();
+    assert.equal(await responseBox.inputValue(), "6");
+    await button("Clear answers").click();
+    await entry.getByText("0 / 60 answered").waitFor();
+    await page.locator("button[type=submit]").click();
+    await page.locator(".baseline-access").waitFor();
+    assert(await page.locator(".explore-action").isDisabled());
+    await button("Continue to questionnaire").click();
+    for (let section = 0; section < 6; section++) {
+      for (let i = 0; i < 10; i++) {
+        if (section === 2 && i === 3) continue;
+        await entry.locator(".lab-question select").nth(i).selectOption("4");
+      }
+      if (section < 5) await button("Next domain").click();
+    }
+    await entry.getByText("59 / 60 answered").waitFor();
+    assert(await page.locator(".explore-action").isDisabled());
+    await button("Next incomplete domain").click();
+    await entry.getByText(/Domain 3 of 6/).waitFor();
+    await entry.locator(".lab-question select").nth(3).selectOption("4");
+    assert(await page.locator(".explore-action").isEnabled());
+    await button("Clear answers").click();
+    assert(await page.locator(".explore-action").isDisabled());
+    await page.locator(".baseline-access").click();
     await page.getByText(/Complete all 60/).waitFor();
-    await button("Research comparisons").click();
     await picker.selectOption("semantic_graph");
     await page.locator(".concept-path").first().waitFor({ timeout: 120000 });
     await picker.selectOption("gcn");
@@ -112,7 +150,7 @@ async function main() {
       "Sports enthusiast",
     ]) {
       await nav("profile");
-      await page.locator(".academic-entry summary").click();
+      await page.getByRole("button", { name: /^Academic questionnaire/ }).click();
       await button(preset).click();
       await layout();
       const primary = "joint_kg_weighted";

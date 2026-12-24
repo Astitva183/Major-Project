@@ -172,7 +172,9 @@ export function SkillGapPanel({
   occupationId,
   generation,
   skills,
+  showBookmark = true,
 }: {
+  showBookmark?: boolean;
   occupationId: string;
   generation: string;
   skills: StudentSkill[];
@@ -202,14 +204,6 @@ export function SkillGapPanel({
   }, [open, occupationId, generation, skills, attempt]);
   return (
     <>
-      <Save
-        path="bookmark"
-        label="Bookmark career"
-        body={{ occupation_id: occupationId }}
-      />
-      <a className="button plan-link" href={"#learning-plan/" + occupationId}>
-        Build a learning plan
-      </a>
       <details
         className="career-group skill-panel"
         onToggle={(event) => {
@@ -248,6 +242,16 @@ export function SkillGapPanel({
         )}
         {data && <ComparisonResults data={data} />}
       </details>
+      <a className="button plan-link" href={"#learning-plan/" + occupationId}>
+        Build a learning plan
+      </a>
+      {showBookmark && (
+        <Save
+          path="bookmark"
+          label="Bookmark career"
+          body={{ occupation_id: occupationId }}
+        />
+      )}
     </>
   );
 }

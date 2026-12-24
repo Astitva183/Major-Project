@@ -4,6 +4,7 @@ import type {
   CareerDetailResponse,
   CareerListResponse,
 } from "../api/careerTypes";
+import { EvidencePanel } from "../components/EvidencePanel";
 import { SourceNote } from "../components/SourceNote";
 import { SkillGapPanel } from "../components/SkillGapPanel";
 import type { StudentSkill } from "../api/types";
@@ -100,10 +101,12 @@ export function CareerBrowsePage({
         <h1 id="career-title">
           {career?.title ?? (id ? "Occupation details" : "Browse careers")}
         </h1>
-        <p className="intro">
-          Explore occupational facts across disciplines. This catalogue does not
-          recommend careers or rate your suitability.
-        </p>
+        {!id && (
+          <p className="intro">
+            Browse O*NET descriptions across disciplines, independently of your
+            interest ranking.
+          </p>
+        )}
       </header>
       {id ? (
         <>
@@ -147,7 +150,14 @@ export function CareerBrowsePage({
           </button>
         </div>
       ) : null}
-      {source ? <SourceNote source={source} /> : null}
+      {source && (
+        <details className="catalogue-source">
+          <summary>
+            O*NET {source.release} · US occupational data and license
+          </summary>
+          <SourceNote source={source} />
+        </details>
+      )}
       {data ? (
         <>
           <p role="status">
@@ -211,6 +221,15 @@ export function CareerBrowsePage({
           ) : null}
         </>
       ) : null}
+      {career && (
+        <OccupationDetails key={"details-" + career.occupation_id} career={career} />
+      )}
+      {career && (
+        <EvidencePanel
+          key={"evidence-" + career.occupation_id}
+          occupationId={career.occupation_id}
+        />
+      )}
       {career && current?.detail && (
         <SkillGapPanel
           key={career.occupation_id}
@@ -219,7 +238,6 @@ export function CareerBrowsePage({
           skills={skills}
         />
       )}
-      {career ? <OccupationDetails career={career} /> : null}
     </section>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import {
   methods,
   PRIMARY,
@@ -6,7 +6,7 @@ import {
   type Inputs,
   type Preview,
 } from "../api/learned";
-import { Save } from "../components/Account";
+import { AccountContext, Save } from "../components/Account";
 import { EvidencePanel } from "../components/EvidencePanel";
 import { ExplanationPanel } from "../components/ExplanationPanel";
 import { SkillGapPanel } from "../components/SkillGapPanel";
@@ -14,6 +14,7 @@ import { SourceNote } from "../components/SourceNote";
 import { GraphReasons } from "./GraphResultsPage";
 
 export function LearnedResults({ strategy, profile, answers }: Inputs) {
+  const { session } = useContext(AccountContext);
   const primary = strategy === PRIMARY;
   const [data, setData] = useState<Preview>();
   const [error, setError] = useState("");
@@ -41,7 +42,11 @@ export function LearnedResults({ strategy, profile, answers }: Inputs) {
   const combined = strategy === "combined";
   return (
     <section className="career-page learned">
-      <div className="eyebrow">EXPERIMENTAL · ACADEMIC SELF-CONCEPT</div>
+      <div className="eyebrow">
+        {primary
+          ? "STEP 3 OF 3 · GCN–GMF INTEREST PREDICTION"
+          : "RESEARCH COMPARISON"}
+      </div>
       <h1>
         {primary ? "Your occupational interest ranking" : methods[strategy]}
       </h1>
@@ -88,7 +93,7 @@ export function LearnedResults({ strategy, profile, answers }: Inputs) {
             <p>
               {strategy.startsWith("joint_kg_")
                 ? strategy === "joint_kg_weighted"
-                  ? "Six academic scores guide two graph layers. The model gives the graph and GMF interactions equal weight. Skills and résumé details help with planning and do not affect this order."
+                  ? "Only your six academic scores determine rank. Select a title for details, inspect the evidence or compare skills to plan your next step."
                   : strategy === "joint_kg_generated"
                     ? "Both branches use two-hop graph inputs or generated factors. This variant ranked substantially lower in development."
                     : "Two-hop relation weighting with Word2Vec-initialized TransE. Graph and GMF products are concatenated. Inferred links are not evidence."
@@ -120,12 +125,30 @@ export function LearnedResults({ strategy, profile, answers }: Inputs) {
                 )}
               </>
             )}
-            <small>
-              {data.method} · seed {data.seed} · checkpoint{" "}
-              {data.checkpoint.slice(0, 12)}
-            </small>
+            {!session?.storage && (
+              <p>
+                <a href="#dashboard">
+                  {session ? "Enable storage" : "Sign in"}
+                </a>{" "}
+                to save rankings and bookmarks.
+              </p>
+            )}
+            <details>
+              <summary>Model and source details</summary>
+              {primary && (
+                <p>
+                  Two graph layers use Word2Vec-initialized TransE. The joint
+                  model averages graph and GMF interaction vectors before
+                  predicting interest.
+                </p>
+              )}
+              <small>
+                {data.method} · seed {data.seed} · checkpoint{" "}
+                {data.checkpoint.slice(0, 12)}
+              </small>
+              <SourceNote source={data.source} />
+            </details>
           </div>
-          <SourceNote source={data.source} />
           {!data.suggestions.length && (
             <p role="status">
               No shared matches. Try more specific interests or select a single
@@ -138,7 +161,9 @@ export function LearnedResults({ strategy, profile, answers }: Inputs) {
               return (
                 <li key={code} data-code={code}>
                   <span className="small-muted">
-                    Rank {item.rank} · {code}
+                    {primary
+                      ? "O*NET " + code
+                      : "Rank " + item.rank + " · " + code}
                     {item.mean_rank !== null &&
                       " · mean rank " + item.mean_rank}
                   </span>
@@ -179,22 +204,7 @@ export function LearnedResults({ strategy, profile, answers }: Inputs) {
                       <GraphReasons reasons={item.reasons} />
                     </details>
                   )}
-                  <Save
-                    path="recommendation"
-                    label="Save experimental recommendation"
-                    body={{
-                      profile,
-                      answers,
-                      strategy,
-                      occupation_id: code,
-                      generation: data.generation,
-                    }}
-                  />
-                  <SkillGapPanel
-                    occupationId={code}
-                    generation={data.generation}
-                    skills={profile.skills}
-                  />
+                  <EvidencePanel occupationId={code} />
                   <ExplanationPanel
                     profile={profile}
                     answers={answers}
@@ -202,7 +212,25 @@ export function LearnedResults({ strategy, profile, answers }: Inputs) {
                     generation={data.generation}
                     occupationId={code}
                   />
-                  <EvidencePanel occupationId={code} />
+                  {session?.storage && (
+                    <Save
+                      path="recommendation"
+                      label="Save experimental recommendation"
+                      body={{
+                        profile,
+                        answers,
+                        strategy,
+                        occupation_id: code,
+                        generation: data.generation,
+                      }}
+                    />
+                  )}
+                  <SkillGapPanel
+                    showBookmark={!!session?.storage}
+                    occupationId={code}
+                    generation={data.generation}
+                    skills={profile.skills}
+                  />
                 </li>
               );
             })}

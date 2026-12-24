@@ -141,7 +141,7 @@ export default function Simulator() {
   return (
     <>
       <section>
-        <small>Fictional walkthrough only</small>
+        <small>Historical models · fictional walkthrough only</small>
         <h2>Academic self-concept questionnaire</h2>
         <p>
           Use a fictional student. These original prompts follow SCIBS scoring

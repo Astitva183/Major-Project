@@ -39,17 +39,28 @@ export function Academic({
   busy: boolean;
   run?: () => void;
 }) {
+  const [example, setExample] = useState("");
   const [domain, setDomain] = useState(0);
-  const top = useRef<HTMLFieldSetElement>(null);
+  const top = useRef<HTMLHeadingElement>(null);
+  function move(index: number) {
+    setDomain(index);
+    requestAnimationFrame(() => {
+      top.current?.focus({ preventScroll: true });
+      top.current?.scrollIntoView({ block: "start" });
+    });
+  }
   const count = answers.filter(Boolean).length;
   return (
-    <fieldset ref={top} disabled={busy}>
-      <legend>Load a fictional example or complete all six domains</legend>
+    <fieldset disabled={busy}>
+      <legend>
+        Fictional presets · replace all answers for a demonstration
+      </legend>
       <div className="lab-actions">
         {presets.map(([label, values]) => (
           <button
             key={label}
             onClick={() => {
+              setExample(label);
               update(values.flatMap((n) => prompts.map((_, i) => keyed(n, i))));
               setDomain(0);
             }}
@@ -59,6 +70,7 @@ export function Academic({
         ))}
         <button
           onClick={() => {
+            setExample("");
             update(Array(60).fill(0));
             setDomain(0);
           }}
@@ -66,7 +78,12 @@ export function Academic({
           Clear answers
         </button>
       </div>
-      <div className="lab-progress">
+      {example && (
+        <p role="status">
+          Fictional example · {example}. You can edit any answer.
+        </p>
+      )}
+      <div className="lab-progress" aria-live="polite">
         <progress max={60} value={count} aria-label="Questions answered" />{" "}
         {count} / 60 answered
       </div>
@@ -78,7 +95,7 @@ export function Academic({
             <button
               aria-pressed={domain === i}
               key={name}
-              onClick={() => setDomain(i)}
+              onClick={() => move(i)}
             >
               {name}
               <span>
@@ -87,14 +104,14 @@ export function Academic({
                     (values.map(keyed).reduce((a, b) => a + b, 0) / 10).toFixed(
                       1,
                     )
-                  : done + " / 10"}
+                  : done + " / 10 · incomplete"}
               </span>
             </button>
           );
         })}
       </div>
-      <h3>
-        {domain + 1}. {domains[domain]}
+      <h3 ref={top} tabIndex={-1}>
+        Domain {domain + 1} of 6 · {domains[domain]}
       </h3>
       <p>
         1 = completely false · 4 = midpoint · 7 = completely true. Items 4 and 7
@@ -113,6 +130,7 @@ export function Academic({
               onChange={(event) => {
                 const next = [...answers];
                 next[index] = Number(event.target.value);
+                setExample("");
                 update(next);
               }}
             >
@@ -128,6 +146,14 @@ export function Academic({
         );
       })}
       <div className="lab-actions">
+        <button disabled={domain === 0} onClick={() => move(domain - 1)}>
+          Previous domain
+        </button>
+        {domain < domains.length - 1 && (
+          <button className="lab-run" onClick={() => move(domain + 1)}>
+            Next domain
+          </button>
+        )}
         {count < 60 && (
           <button
             onClick={() => {
@@ -136,8 +162,7 @@ export function Academic({
                 .slice(offset)
                 .concat(answers.slice(0, offset))
                 .indexOf(0);
-              setDomain(Math.floor(((n + offset) % 60) / 10));
-              top.current?.scrollIntoView();
+              move(Math.floor(((n + offset) % 60) / 10));
             }}
           >
             Next incomplete domain

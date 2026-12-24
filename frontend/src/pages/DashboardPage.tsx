@@ -192,7 +192,9 @@ function SavedCard({ item, update }: { item: SavedItem; update: Update }) {
         <>
           <p>
             Position {item.payload.rank} in your{" "}
-            {methods[item.strategy as Learned] ?? item.strategy.replace("_", " ")} preview
+            {methods[item.strategy as Learned] ??
+              item.strategy.replace("_", " ")}{" "}
+            preview
           </p>
           <details>
             <summary>
@@ -260,7 +262,7 @@ function SavedCard({ item, update }: { item: SavedItem; update: Update }) {
           {item.payload.steps.map(({ resource: r }, i) => {
             const p = item.progress.find((a) => a.resource === r.id)!;
             return (
-              <div className="activity" key={r.id}>
+              <div className="activity" data-state={p.state} key={r.id}>
                 <strong>
                   {i + 1}. {r.title}
                 </strong>

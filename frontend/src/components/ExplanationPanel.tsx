@@ -26,7 +26,13 @@ export function ExplanationPanel(input: ExplanationInput) {
     } catch (err) {
       if (!controller.signal.aborted)
         setError(
-          err instanceof Error ? err.message : "Explanation unavailable.",
+          err instanceof TypeError
+            ? "We couldn’t reach the explanation service."
+            : err instanceof Error && err.name === "TimeoutError"
+              ? "The explanation took too long. Please try later."
+              : err instanceof Error
+                ? err.message
+                : "Explanation unavailable.",
         );
     } finally {
       if (!controller.signal.aborted) setLoading(false);
@@ -42,7 +48,7 @@ export function ExplanationPanel(input: ExplanationInput) {
         <>
           <p>
             {input.answers &&
-              "This explains public evidence and any separate profile matches. Gemini cannot explain hidden model factors and receives no questionnaire items, predictions or ranks. "}
+              "Gemini selects supporting evidence. It cannot change the ranking or explain hidden factors and receives no questionnaire items, predictions or ranks. "}
             Our backend rechecks your profile locally. Google Gemini receives
             this career, public O*NET facts and which categories matched your
             profile. These can reveal your interests or skills. Your typed
@@ -88,7 +94,8 @@ export function ExplanationPanel(input: ExplanationInput) {
       )}
       {error && (
         <p role="alert" className="error-panel">
-          {error} You can still inspect the original matches.
+          {error} Your ranking is unchanged. Open “Explore source evidence” to
+          read the local sources.
         </p>
       )}
       {result && (

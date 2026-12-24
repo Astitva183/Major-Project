@@ -43,9 +43,16 @@ export function ProfilePage({
   active: boolean;
   onExplore: (profile: StudentProfile, answers: number[]) => void;
   onValidated: (skills: StudentProfile["skills"]) => void;
-  onInvalidate: () => void;
+  onInvalidate: (keepSkills?: boolean) => void;
 }) {
   const [answers, setAnswers] = useState<number[]>(() => Array(60).fill(0));
+  const count = answers.filter(Boolean).length;
+  const form = useRef<HTMLFormElement>(null);
+  const questions = useRef<HTMLHeadingElement>(null);
+  function showQuestions() {
+    questions.current?.focus({ preventScroll: true });
+    questions.current?.scrollIntoView({ block: "start" });
+  }
   const [context, setContext] = useState({
     qualifications: initial?.qualifications?.join("\n") ?? "",
     projects: initial?.projects?.join("\n") ?? "",
@@ -191,59 +198,26 @@ export function ProfilePage({
   return (
     <>
       <header className="page-intro">
-        <span className="eyebrow">A LITTLE ABOUT YOU</span>
-        <h1>What interests you?</h1>
+        <span className="eyebrow">STEP 1 OF 3 · STUDENT PROFILE</span>
+        <h1>Plan your career exploration</h1>
         <p className="intro">
-          Start with one or two specific interests. Add subjects or skills if
-          you like. Validate your answers below, then choose “Explore careers
-          for me”.
+          Skills help shape your learning plan. Interests can help explain
+          occupational evidence. Only your academic questionnaire answers
+          determine the interest ranking. You can validate a blank profile.
         </p>
-        <p className="field-help provisional-note">
-          You can also <a href="#career">browse the catalogue</a> without
-          filling in a profile.
-        </p>
-        <div className="intro-tags">
-          <span>
-            <Icon name="check" size={15} /> All disciplines welcome
-          </span>
-          <span>
-            <Icon name="check" size={15} /> No résumé needed
-          </span>
+        <div className="preview-actions">
+          <button className="button primary" onClick={showQuestions}>
+            Academic questionnaire · {count}/60 <Icon name="arrow" />
+          </button>
+          <a className="button" href="#career">
+            Browse without a questionnaire
+          </a>
         </div>
       </header>
-
       {active && <ResumeReview merge={merge} disabled={pending} />}
-      {active && (
-        <details className="career-group research academic-entry">
-          <summary>
-            Academic questionnaire for interest ranking ·{" "}
-            {answers.filter(Boolean).length}
-            /60
-          </summary>
-          <p>
-            Interest ranking requires all 60 answers and covers 48 occupations.
-            These original prompts follow SCIBS scoring conventions and have not
-            been validated as an assessment. Try a fictional example or answer
-            all six sections. You can skip this and explore the full catalogue.
-          </p>
-          <p>
-            Responses stay in this tab until you clear them or reload. Only
-            experimental requests send them to the local backend. They are
-            excluded from saved profiles, history and Gemini. A saved prediction
-            includes the resulting score and position.
-          </p>
-          <Academic
-            answers={answers}
-            busy={pending}
-            update={(next) => {
-              clearStatus();
-              setAnswers(next);
-            }}
-          />
-        </details>
-      )}
       <div className="profile-layout">
         <form
+          ref={form}
           onSubmit={handleSubmit}
           onChange={clearStatus}
           aria-busy={pending}
@@ -709,115 +683,131 @@ export function ProfilePage({
                   body={result.profile}
                   label="Save profile"
                 />
-                <h3>Your normalized profile</h3>
-                <dl className="profile-summary">
-                  <div>
-                    <dt>Education</dt>
-                    <dd>
-                      {result.profile.education.level ?? "Level not provided"} ·{" "}
-                      {result.profile.education.field_of_study ??
-                        "Field not provided"}{" "}
-                      · {stageLabels[result.profile.education.stage]}
-                    </dd>
-                  </div>
-                  {sections.map(
-                    (field) =>
-                      result.profile[field]?.length > 0 && (
-                        <div key={field}>
-                          <dt>{field[0].toUpperCase() + field.slice(1)}</dt>
-                          <dd>{result.profile[field].join("; ")}</dd>
-                        </div>
-                      ),
-                  )}
-                  <div>
-                    <dt>Subjects</dt>
-                    <dd>
-                      {result.profile.subjects.join(", ") || "Not provided"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Interests</dt>
-                    <dd>
-                      {result.profile.interests.join(", ") || "Not provided"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Activities</dt>
-                    <dd>
-                      {result.profile.preferred_activities.join(", ") ||
-                        "Not provided"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Goals</dt>
-                    <dd>{result.profile.goals.join(", ") || "Not provided"}</dd>
-                  </div>
-                  <div>
-                    <dt>Skills</dt>
-                    <dd>
-                      {result.profile.skills
-                        .map(
-                          (skill) =>
-                            `${skill.name}: ${possessionLabels[skill.possession]} (${skill.proficiency === "unknown" ? "proficiency not rated" : skill.proficiency}; ${skill.source === "resume_self_reported" ? "résumé · " : ""}self-reported)`,
-                        )
-                        .join("; ") ||
-                        "Not provided — no skill absence inferred"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Environments</dt>
-                    <dd>
-                      {result.profile.preferences.work_environments.join(
-                        ", ",
-                      ) || "Not provided"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Locations</dt>
-                    <dd>
-                      {result.profile.preferences.locations.join(", ") ||
-                        "Not provided"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Pathway location</dt>
-                    <dd>
-                      {result.profile.preferences.target_jurisdiction ??
-                        "Not provided"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Relocation</dt>
-                    <dd>
-                      {result.profile.preferences.willing_to_relocate === null
-                        ? "Not sure yet"
-                        : result.profile.preferences.willing_to_relocate
-                          ? "Yes"
-                          : "No"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Further study</dt>
-                    <dd>
-                      {result.profile.preferences.further_study === null
-                        ? "Not sure yet"
-                        : result.profile.preferences.further_study
-                          ? "Yes"
-                          : "No"}
-                    </dd>
-                  </div>
-                </dl>
+                <details>
+                  <summary>Review validated profile</summary>
+                  <dl className="profile-summary">
+                    <div>
+                      <dt>Education</dt>
+                      <dd>
+                        {result.profile.education.level ?? "Level not provided"}{" "}
+                        ·{" "}
+                        {result.profile.education.field_of_study ??
+                          "Field not provided"}{" "}
+                        · {stageLabels[result.profile.education.stage]}
+                      </dd>
+                    </div>
+                    {sections.map(
+                      (field) =>
+                        result.profile[field]?.length > 0 && (
+                          <div key={field}>
+                            <dt>{field[0].toUpperCase() + field.slice(1)}</dt>
+                            <dd>{result.profile[field].join("; ")}</dd>
+                          </div>
+                        ),
+                    )}
+                    <div>
+                      <dt>Subjects</dt>
+                      <dd>
+                        {result.profile.subjects.join(", ") || "Not provided"}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Interests</dt>
+                      <dd>
+                        {result.profile.interests.join(", ") || "Not provided"}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Activities</dt>
+                      <dd>
+                        {result.profile.preferred_activities.join(", ") ||
+                          "Not provided"}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Goals</dt>
+                      <dd>
+                        {result.profile.goals.join(", ") || "Not provided"}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Skills</dt>
+                      <dd>
+                        {result.profile.skills
+                          .map(
+                            (skill) =>
+                              `${skill.name}: ${possessionLabels[skill.possession]} (${skill.proficiency === "unknown" ? "proficiency not rated" : skill.proficiency}; ${skill.source === "resume_self_reported" ? "résumé · " : ""}self-reported)`,
+                          )
+                          .join("; ") ||
+                          "Not provided — no skill absence inferred"}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Environments</dt>
+                      <dd>
+                        {result.profile.preferences.work_environments.join(
+                          ", ",
+                        ) || "Not provided"}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Locations</dt>
+                      <dd>
+                        {result.profile.preferences.locations.join(", ") ||
+                          "Not provided"}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Pathway location</dt>
+                      <dd>
+                        {result.profile.preferences.target_jurisdiction ??
+                          "Not provided"}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Relocation</dt>
+                      <dd>
+                        {result.profile.preferences.willing_to_relocate === null
+                          ? "Not sure yet"
+                          : result.profile.preferences.willing_to_relocate
+                            ? "Yes"
+                            : "No"}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Further study</dt>
+                      <dd>
+                        {result.profile.preferences.further_study === null
+                          ? "Not sure yet"
+                          : result.profile.preferences.further_study
+                            ? "Yes"
+                            : "No"}
+                      </dd>
+                    </div>
+                  </dl>
+                </details>
                 <button
                   type="button"
-                  className="button primary explore-action"
-                  onClick={() => onExplore(result.profile, answers)}
+                  className="button primary"
+                  onClick={
+                    count === 60
+                      ? () => onExplore(result.profile, answers)
+                      : showQuestions
+                  }
                 >
-                  Explore careers for me
+                  {count === 60
+                    ? "View my ranking"
+                    : "Continue to questionnaire"}
                 </button>
-                <p className="field-help">
-                  Interest predictions require all 60 academic answers. You can
-                  browse the catalogue without answering.
-                </p>
+                {count < 60 && (
+                  <button
+                    type="button"
+                    className="button baseline-access"
+                    onClick={() => onExplore(result.profile, answers)}
+                  >
+                    Research only · access comparison methods
+                  </button>
+                )}
               </section>
             ) : null}
           </div>
@@ -849,32 +839,22 @@ export function ProfilePage({
 
         <aside className="profile-aside" aria-label="About this project">
           <div className="journey-card">
-            <div className="orbit-art" aria-hidden="true">
-              <div className="orbit outer" />
-              <div className="orbit inner" />
-              <span className="orbit-dot" />
-              <Icon name="compass" size={62} />
-            </div>
-            <span className="eyebrow">YOUR PATH, EXPLAINED</span>
-            <h2>
-              More than
-              <br /> a career match.
-            </h2>
+            <span className="eyebrow">YOUR NEXT STEPS</span>
+            <h2>From answers to a plan</h2>
             <p>
-              Guidance should help you understand the why behind a possibility.
+              Validate the profile even if you leave the optional fields blank.
             </p>
             <ul className="future-list">
               <li>
-                <span>01</span> Careers with supporting evidence
+                <span>01</span> Check your optional profile
               </li>
               <li>
-                <span>02</span> Skills and education to explore
+                <span>02</span> Answer 6 sets of 10 prompts
               </li>
               <li>
-                <span>03</span> Verified learning resources
+                <span>03</span> Review 48 ranked occupations
               </li>
             </ul>
-            <span className="planned-label">Explore at your own pace</span>
           </div>
           <div className="scope-note">
             <span className="small-dot" />
@@ -888,6 +868,60 @@ export function ProfilePage({
           </div>
         </aside>
       </div>
+      <section
+        className="career-group research academic-entry"
+        aria-labelledby="questionnaire-title"
+      >
+        <span className="eyebrow">STEP 2 OF 3 · EXPERIMENTAL</span>
+        <h2 id="questionnaire-title" tabIndex={-1} ref={questions}>
+          Academic questionnaire
+        </h2>
+        <p>
+          Answer all 60 prompts to rank 48 occupations. These original prompts
+          follow SCIBS scoring conventions and have not been validated as an
+          assessment.
+        </p>
+        <p className="field-help">
+          Answers stay in this tab until cleared or reloaded and go to the local
+          backend for prediction and related checks. Saved profiles, history and
+          Gemini exclude answers. Saving a prediction records its score and
+          position.
+        </p>
+        <Academic
+          answers={answers}
+          busy={pending}
+          update={(next) => {
+            onInvalidate(true);
+            setAnswers(next);
+          }}
+        />
+        <div className="question-finish">
+          <strong role="status">
+            {count === 60
+              ? "All six domains complete"
+              : 60 - count + " answers remaining"}
+          </strong>
+          {result ? (
+            <button
+              type="button"
+              className="lab-run explore-action"
+              disabled={count !== 60 || pending}
+              onClick={() => onExplore(result.profile, answers)}
+            >
+              Explore careers for me
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="lab-run"
+              disabled={pending}
+              onClick={() => form.current?.requestSubmit()}
+            >
+              Validate profile to continue
+            </button>
+          )}
+        </div>
+      </section>
     </>
   );
 }

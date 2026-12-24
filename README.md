@@ -1,6 +1,6 @@
 # Career Compass
 
-[Final system audit](docs/system_audit.md) · [Authoritative architecture](docs/methodology_audit.md#1-executed-architecture) · [Input and evidence boundaries](docs/methodology_audit.md#2-source-to-consumer-ledger)
+[Frontend audit and screenshots](docs/frontend_audit.md) · [Final system audit](docs/system_audit.md) · [Authoritative architecture](docs/methodology_audit.md#1-executed-architecture) · [Input and evidence boundaries](docs/methodology_audit.md#2-source-to-consumer-ledger)
 
 **[Definitive methodology and architecture](docs/methodology_audit.md)** · [Worked example](docs/methodology_audit.md#4-rehearsal-with-actual-parameters) · [Supervisor demonstration](docs/methodology/joint/supervisor.md) · [Submission package](docs/release.md)
 
@@ -16,7 +16,7 @@ Explore occupations from any discipline, inspect source evidence, compare skills
 
 [Setup](#installation) · [Start](#start-and-stop) · [Methodology](docs/methodology_audit.md) · [Dissertation](docs/dissertation.md) · [Figure register](docs/figures/README.md) · [Demonstration and viva](docs/viva.md) · [Verification](docs/verification.md) · [Deployment gates](docs/deployment.md)
 
-![Student home in Chrome](docs/figures/home.png)
+![Student home in Chrome](docs/figures/frontend/after-home-1280.png)
 
 ## Architecture and technology
 
@@ -127,13 +127,13 @@ On macOS without activation use `.venv/bin/python` in place of `python`. Keep th
 
 1. Browse the [occupation catalogue](docs/career_browsing.md) or enter education, interests, activities, subjects and skills. A sparse profile can trigger a request for more information.
 2. Optionally import a [text PDF or DOCX](docs/resumes.md). Review proposed skills, education, projects and certifications. Confirm, edit or discard. Imported claims are self-reports. Scans require a text export.
-3. Complete the academic questionnaire or select a fictional preset, validate the profile and choose **Explore careers for me**. The API produces one interest ranking. An optional adult-only Gemini explanation cannot reorder occupations.
+3. Validate the profile, then complete the academic questionnaire or select a fictional preset and choose **Explore careers for me**. The API produces one interest ranking. An optional adult-only Gemini explanation cannot reorder occupations.
 4. [Compare skills](docs/skill_gaps.md) and choose [roadmap objectives](docs/learning_plans.md). Unknown information stays unknown. The reviewed starter set covers 17 learning resources across 14 skills. Unsupported objectives remain visible.
 5. Use the [dashboard](docs/accounts.md) for optional saving, bookmarks, progress, feedback and deletion. Account information and feedback are excluded from research training.
 
 ## Interest prediction requirements
 
-Use fictional walkthroughs only. Add interests such as writing and mathematics. In **Your profile** open the academic questionnaire and choose **Spatial thinker**, **Language enthusiast** or **Sports enthusiast**. This demonstration wording is unvalidated. Complete all 60 items to enable prediction. A résumé is optional. Skills affect downstream planning only.
+Use fictional walkthroughs only. Add interests such as writing and mathematics. In **Your profile** jump to the academic questionnaire and choose **Spatial thinker**, **Language enthusiast** or **Sports enthusiast**. This demonstration wording is unvalidated. Complete all 60 items to enable prediction. A résumé is optional. Skills affect downstream planning only.
 
 The main API requires the matching catalogue, training runtime and authorized owner-only `private/scibs-kg1.safetensors`. No participant file, MiniLM service or port 8011 is required for this prediction. Missing inputs or an unavailable model produce an explicit message. Browsing remains independent. History excludes the raw questionnaire.
 
@@ -141,7 +141,7 @@ The main API requires the matching catalogue, training runtime and authorized ow
 
 ## Research lab and datasets
 
-![Research dashboard with separate test and validation panels](docs/figures/research.png)
+![Research dashboard with the deployed model and validation results](docs/figures/frontend/after-research-1280.png)
 
 | Evidence | Scope | Supported conclusion |
 |---|---|---|

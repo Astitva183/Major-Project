@@ -298,15 +298,17 @@ export function ResultsPage({
   answers: number[];
 }) {
   type Strategy = "lexical" | GraphStrategy | Learned;
-  const [comparison, setComparison] = useState<Strategy | null>(null);
+  const [comparison, setComparison] = useState<Strategy | null>(
+    profile && answers.includes(0) ? PRIMARY : null,
+  );
   const strategy = comparison ?? PRIMARY;
   if (!profile)
     return (
       <section className="career-page">
         <h1>Start with your profile</h1>
         <p>
-          Validate your interests and choose “Explore careers for me” to compare
-          matches.
+          Validate your profile and complete the academic questionnaire to rank
+          48 occupations.
         </p>
         <div className="preview-actions">
           <a className="button primary" href="#profile">
@@ -320,7 +322,10 @@ export function ResultsPage({
     );
   return (
     <>
-      <div className="career-page strategy-picker">
+      <div
+        className="career-page strategy-picker"
+        data-expanded={comparison !== null}
+      >
         <button
           className="button"
           aria-expanded={comparison !== null}

@@ -16,7 +16,7 @@ const navigation = [
   { id: "profile", label: "Your profile", icon: "profile" },
   {
     id: "results",
-    label: "Career exploration",
+    label: "Interest ranking",
     icon: "results",
   },
   { id: "career", label: "Browse careers", icon: "career" },
@@ -115,12 +115,6 @@ export default function App() {
           <div className="foundation-pill">
             <span /> Research project
           </div>
-          <p>
-            A clearer direction.
-            <br />
-            An informed next step.
-          </p>
-          <span className="sidebar-version">STUDENT EDITION</span>
         </div>
       </aside>
       <div className="main-shell">
@@ -130,9 +124,6 @@ export default function App() {
             <span className="breadcrumb-separator">/</span>
             <span>{current?.label ?? "Not found"}</span>
           </div>
-          <span className="student-label">
-            <span className="small-dot" /> Made for students
-          </span>
         </header>
         <main id="main-content" tabIndex={-1}>
           {page === "home" && <HomePage />}
@@ -148,10 +139,10 @@ export default function App() {
               active={page === "profile"}
               onExplore={explore}
               onValidated={setValidatedSkills}
-              onInvalidate={() => {
+              onInvalidate={(keepSkills) => {
                 setPreviewProfile(null);
                 setAnswers([]);
-                setValidatedSkills([]);
+                if (!keepSkills) setValidatedSkills([]);
               }}
             />
           </div>
