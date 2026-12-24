@@ -136,3 +136,31 @@ def skill_gaps(request: Request, occupation_id: str, payload: GapRequest):
         return compare_skills(snapshot, occupation_id, payload.profile)
     except CatalogueUnavailable as exc:
         raise unavailable(exc) from exc
+
+
+@router.get("/{occupation_id}/context")
+def preparation(occupation_id: str, request: Request):
+    """Reviewed public observations only. No student qualifications inferred."""
+    from backend.app.services.context_graph import GEN, graph, unique
+
+    try:
+        snap = request.app.state.catalogue.snapshot()
+        if snap.generation != GEN or occupation_id not in snap.offsets:
+            raise HTTPException(404, "Context unavailable for this catalogue or code")
+        items = []
+        for r, n in unique(graph(), occupation_id):
+            if n["kind"] in ("Knowledge", "JobZone", "Task", "Education"):
+                items.append(
+                    dict(
+                        kind=n["kind"],
+                        name=n["name"],
+                        row=r["source_row"],
+                        file=r["source_file"],
+                        scale=r.get("scale_id"),
+                        value=r.get("value"),
+                        date=r["date"],
+                    )
+                )
+        return dict(generation=GEN, observations=items, attribution=snap.attribution)
+    except (CatalogueUnavailable, ValueError, OSError):
+        raise HTTPException(503, "Verified context pack unavailable") from None

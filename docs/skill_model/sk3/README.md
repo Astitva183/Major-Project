@@ -1,5 +1,7 @@
 # CC-SK3 · Evidence-aware skills ranking
 
+**Historical SK3 release at 4bac9c8.** [CC-SK4](../sk4/README.md) retains this frozen implementation and adjusts the output only for reviewed context. Original results follow.
+
 **Application decision.** The frozen gated model passed the [prospective criteria](protocol.md) and serves the single ordinary skills endpoint. On 164 constructed six-term profiles, the average fraction of inputs documented for a top-five suggestion rose from 55.37% to 78.33%. The paired 95% interval for the change was +20.93 to +25.26 percentage points. These measurements concern consistency with a public catalogue. There are no student relevance judgments in this study.
 
 [All comparisons and training times](tables.md) · [Intervals, metrics and decisions](results.json) · [Data audit](audit.json) · [Checkpoint hashes and learning curves](lock.json) · [Eleven fictional profiles](cases.json) · [Numerical trace](trace.json) · [Résumé and roadmap checks](workflow.json)

@@ -48,6 +48,7 @@ class GuidancePreview(Schema):
 
 
 class SkillRow(Schema):
+    context_points: float = Field(default=0, ge=0, le=8.001)
     rank: int
     occupation: CareerSummary
     score: float = Field(allow_inf_nan=False)
@@ -56,7 +57,8 @@ class SkillRow(Schema):
 
 class SkillPreview(Schema):
     strategy: Literal["skills_joint"] = "skills_joint"
-    method: Literal["cc-sk3-gated"] = "cc-sk3-gated"
+    method: Literal["cc-sk4-context"] = "cc-sk4-context"
+    context_used: list[str] = Field(default_factory=list)
     generation: str
     checkpoint: str
     candidates: int

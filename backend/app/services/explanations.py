@@ -14,6 +14,14 @@ from backend.app.services.retrieval import retrieve
 from backend.app.services.skill_normalizer import reported_mapping
 
 LABELS = {
+    "field": "chosen study area",
+    "subject": "studied subject",
+    "knowledge": "reported knowledge area",
+    "domain": "preferred domain",
+    "career": "career goal",
+    "learning": "learning objective",
+    "interest": "chosen interest",
+    "activity": "preferred task",
     "interests": "interest",
     "preferred_activities": "preferred activity",
     "skills": "self-reported skill",
@@ -150,7 +158,15 @@ def validate_claims(draft, matches, *, contextual=False):
                 )
             )
             continue
-        alignment = reason.input_field in {"interests", "preferred_activities"}
+        alignment = reason.input_field in {
+            "interests",
+            "preferred_activities",
+            "interest",
+            "domain",
+            "activity",
+            "career",
+            "learning",
+        }
         focus = "interest" if alignment else "preparation"
         if (
             choice.focus != focus
@@ -173,6 +189,20 @@ def validate_claims(draft, matches, *, contextual=False):
                 f"Your {LABELS[reason.input_field]} “{reason.input_text}” was {link} to "
                 f"“{choice.quote}” in O*NET. This is a separate source match."
             )
+        if reason.input_field in {
+            "field",
+            "subject",
+            "knowledge",
+            "interest",
+            "domain",
+            "activity",
+            "career",
+            "learning",
+        }:
+            text = (
+                f"Your {LABELS[reason.input_field]} matches an O*NET observation. "
+                f"“{fact.text}” This does not establish proficiency or eligibility."
+            )
         claims.append(Claim(kind="reason", text=text, citation=passage))
     return claims
 
@@ -188,6 +218,9 @@ def evidence_for(payload, state):
     topics = ["overview", "interests", "activities", "skills"]
     if neural:
         topics.insert(0, "software")
+        if payload.profile.contexts:
+            topics.extend(["knowledge", "detailed", "preparation"])
+            reasons = sorted(reasons, key=lambda r: r.node_kind not in ("Knowledge", "DWA"))
     source = list(public_facts(snapshot, code)) if neural else snapshot.facts[code]
     for topic in topics:
         query = (
@@ -195,6 +228,9 @@ def evidence_for(payload, state):
             if topic == "software"
             else None
         )
+        if topic in ("knowledge", "detailed"):
+            kind = "Knowledge" if topic == "knowledge" else "DWA"
+            query = next((r.node_name[:120] for r in reasons if r.node_kind == kind), None)
         result = retrieve(
             snapshot, state.chroma_path, code, EvidenceRequest(topic=topic, limit=6, query=query)
         )
@@ -244,6 +280,16 @@ def explain(payload, state):
     claims = validate_claims(
         draft, matches, contextual=payload.strategy in LEARNED or payload.strategy == "skills_joint"
     )
+    preparation = next(((f, p) for f, p in facts if f.source_field == "jobzone.name"), None)
+    if preparation:
+        f, p = preparation
+        claims.append(
+            Claim(
+                kind="reason",
+                text=f"{f.text}. Typical US preparation only. Eligibility is unassessed.",
+                citation=p,
+            )
+        )
     claims.extend(skill_context(payload.profile, snapshot, facts))
     return Explanation(
         occupation_id=code,

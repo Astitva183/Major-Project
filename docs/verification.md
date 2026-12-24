@@ -1,5 +1,9 @@
 # Implementation verification
 
+## CC-SK4 · 24 December 2026
+
+540 backend tests passed with no skips and two TorchScript deprecation warnings. Ruff, TypeScript/Vite and offline Chrome suites passed, including review of context, mobile results, typical preparation, résumé, skill comparison, roadmap, research parity and account deletion. Local launcher returned 200 for UI and health and preserved the six-skill first score 30.785724639892578. Two local Neo4j imports verified all overlay edge identities and provenance and retained the original counts. Offline smoke verified 30,782 Chroma passages. [Paired API diagnostics](skill_model/sk4/workflow.json) checked 50 top-five scores and source paths, field-only absence parity, unsupported and unconfirmed selections, real local retrieval, consent, validated citations and ranking stability. No live provider request. [Restoration](skill_model/restore.md).
+
 ## CC-SK3 · 24 December 2026
 
 532 backend tests passed, no skips, two TorchScript deprecation warnings. Ruff and TypeScript/Vite passed. Chrome covered assisted normalization, confirmed résumé submission, all eight CC-SK3 API scores, widths 1280/768/390/320, technical and general comparisons, roadmap, accounts, historical research and offline evidence regression. Launcher frontend and health returned HTTP 200, method cc-sk3-gated, first code 19-1029.01, score 30.785724639892578, clean shutdown. The [fictional comparison](skill_model/sk3/cases.json) matched all 88 standalone codes and scores and source counts through the primary API. [Workflow](skill_model/sk3/workflow.json) verified PDF/DOCX and manual parity. [Trace](skill_model/sk3/trace.json) verified contracted fusion, local Chroma retrieval, offline provider transport, citation ownership and ranking stability. No live provider call was made.

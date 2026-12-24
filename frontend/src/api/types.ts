@@ -10,7 +10,14 @@ export interface StudentSkill {
   canonical_element_id?: string;
 }
 
+export type ContextChoice = {
+  role: string;
+  key: string;
+  name: string;
+  confirmed: true;
+};
 export interface StudentProfile {
+  contexts?: ContextChoice[];
   education: {
     level: string | null;
     field_of_study: string | null;

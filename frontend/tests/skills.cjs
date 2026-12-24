@@ -55,7 +55,7 @@ const assert = require("node:assert/strict");
     assert.equal(response.status(), 200);
     assert(!("answers" in response.request().postDataJSON()));
     const data = await response.json();
-    assert.equal(data.method, "cc-sk3-gated");
+    assert.equal(data.method, "cc-sk4-context");
     assert.equal(data.encoded.length, 6);
     assert.equal(data.suggestions.length, 8);
     const cards = page.locator(".skill-ranking li[data-code]");
@@ -107,9 +107,40 @@ const assert = require("node:assert/strict");
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
+    await page.goto("http://127.0.0.1:5173/#profile");
+    const context = page.locator(".context-review");
+    await context.locator("summary").click();
+    await context.locator("select").selectOption("activity");
+    await context.locator("input").fill("Design software applications.");
+    await context.getByRole("button", { name: "Search context" }).click();
+    await context
+      .getByRole("button", {
+        name: /Confirm Preferred activity · Design software applications/,
+      })
+      .first()
+      .click();
+    await page.locator("button[type=submit]").click();
+    const rerank = page.waitForResponse(
+      (r) =>
+        r.request().method() === "POST" &&
+        r.url().endsWith("/recommendations/skills"),
+    );
+    await page.locator(".profile-matches").click();
+    const updated = await (await rerank).json();
+    assert.equal(updated.context_used.length, 1);
+    assert(updated.suggestions.some((s) => s.context_points > 0));
+    await page.getByText(/Reviewed context ·/).waitFor();
+    await first.locator(".skill-panel > summary").click();
+    await first.getByText("Knowledge, tasks and typical preparation").click();
+    await first.getByText(/US occupational observations only/).waitFor();
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
     assert.deepEqual(errors, []);
     console.log(
-      "CC-SK3 confirmed software, eight exact scores, responsive results and roadmap entry passed",
+      "CC-SK4 confirmed software, eight exact scores, responsive results and roadmap entry passed",
     );
   } finally {
     await browser.close();

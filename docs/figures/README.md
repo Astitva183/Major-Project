@@ -1,6 +1,8 @@
 # Academic figure register
 
-[Current CC-SK3 architecture](../skill_model/sk3/README.md#data-flow) · [Numerical walkthrough](../skill_model/sk3/trace.json) · [Experimental tables](../skill_model/sk3/tables.md)
+[CC-SK4 system and graph](../skill_model/sk4/README.md#architecture-and-equations) · [Method and SOC tables](../skill_model/sk4/tables.md) · [Numerical traces](../skill_model/sk4/results.json) · [Citations and roadmap](../skill_model/sk4/workflow.json)
+
+[Historical CC-SK3 architecture](../skill_model/sk3/README.md#data-flow) · [Numerical walkthrough](../skill_model/sk3/trace.json) · [Experimental tables](../skill_model/sk3/tables.md)
 
 [CC-SK2 experimental architecture](../skill_model/sk2/README.md#mathematical-implementation) · [Training curves and masked comparisons](../skill_model/sk2/comparison.svg) · [Locked comparison and fictional cases](../skill_model/sk2/tables.md). The experimental architecture did not enter the application.
 

@@ -1,4 +1,4 @@
-"""CC-SK3 scores verified observations and the frozen joint neural interactions."""
+"""CC-SK4 scores verified observations and the frozen joint neural interactions."""
 
 import json
 from functools import lru_cache
@@ -109,11 +109,36 @@ def skills_preview(profile, state):
     model, d, checkpoint = bundle(snap.generation)
     found, excluded = features(profile, d["nodes"])
     rows = []
+    from backend.app.services.context_graph import GEN, TYPES, VERSION
+    from backend.app.services.context_graph import graph as context_graph
+    from backend.app.services.context_rank import adjustment, coefficient, strengths
+
+    choices = {}
+    if profile.contexts:
+        try:
+            if snap.generation != GEN:
+                raise ModelUnavailable
+            z = context_graph()
+            supported = strengths()
+            for item in profile.contexts:
+                if item.key not in supported or z["nodes"][item.key]["name"] != item.name:
+                    excluded.append(item.name)
+                    continue
+                choices[item.role, item.key] = item.name
+        except (ValueError, OSError) as exc:
+            raise ModelUnavailable from exc
     if any(field == "skills" for field, _ in found.values()):
         import torch
 
         with torch.inference_mode():
             scores = model(torch.tensor([list(found)]))[0]
+            points = torch.zeros_like(scores)
+            if choices:
+                try:
+                    points = coefficient() * adjustment(choices, d["codes"])
+                except (ValueError, OSError) as exc:
+                    raise ModelUnavailable from exc
+                scores = scores + points
             if not scores.isfinite().all():
                 raise ModelUnavailable
             order = scores.argsort(descending=True, stable=True)[:8].tolist()
@@ -121,12 +146,42 @@ def skills_preview(profile, state):
         jobs = {s.occupation_id: s for s in snap.summaries}
         for rank, j in enumerate(order, 1):
             code = d["codes"][j]
+            reasons = list(overlaps(code, graph, d["nodes"], found))
+            for (role, key_id), label in choices.items():
+                strength, r = supported[key_id].get(code, (0, None))
+                if strength <= 0:
+                    continue
+                kind = z["nodes"][key_id]["kind"]
+                reasons.append(
+                    GraphReason(
+                        occupation_id=code,
+                        input_field=role,
+                        input_text=label,
+                        node_uid=VERSION + ":" + key_id,
+                        node_kind=kind,
+                        node_name=label,
+                        element_id=key_id,
+                        relationship=TYPES[kind]
+                        if kind == "Knowledge"
+                        else "PERFORMS_TASK/MAPS_TO_DWA",
+                        source_file=r["source_file"],
+                        source_row=r["source_row"],
+                        scale_id=r.get("scale_id"),
+                        value=r.get("value"),
+                        date=r["date"],
+                        match="exact",
+                        similarity=None,
+                        observation_weight=strength,
+                        contribution=0,
+                    )
+                )
             rows.append(
                 SkillRow(
+                    context_points=points[j].item(),
                     rank=rank,
                     occupation=jobs[code],
                     score=scores[j].item(),
-                    reasons=list(overlaps(code, graph, d["nodes"], found)),
+                    reasons=reasons,
                 )
             )
     return SkillPreview(
@@ -134,6 +189,7 @@ def skills_preview(profile, state):
         checkpoint=checkpoint,
         candidates=len(d["codes"]),
         encoded=[d["nodes"][i]["name"] for i in found] if rows else [],
+        context_used=[f"{role} · {label}" for (role, _), label in choices.items()] if rows else [],
         excluded=excluded,
         suggestions=rows,
         source=snap.source,

@@ -21,8 +21,12 @@ def main():
     snapshot = CatalogueRepository(catalogue).snapshot()
     parser = argparse.ArgumentParser()
     parser.add_argument("--sk3", action="store_true")
-    current = parser.parse_args().sk3
+    parser.add_argument("--sk4", action="store_true")
+    args = parser.parse_args()
+    current = args.sk3 or args.sk4
     label = "CC-SK3" if current else "CC-SK1"
+    if args.sk4:
+        label = "CC-SK4"
     root = CURRENT if current else ROOT
     docs = PROJECT_ROOT / "docs/skill_model"
     lock = json.loads(((docs / "sk3" if current else docs) / "lock.json").read_bytes())
@@ -48,7 +52,13 @@ def main():
             archive.writestr(prefix + path, content)
             return hashes[path]
 
+        extras = []
+        if args.sk4:
+            from backend.app.services.context_graph import DOC, FILE
+
+            extras.append((FILE, json.loads((DOC / "graph.json").read_bytes())["sha256"]))
         for path, expected in (
+            *extras,
             (root / checkpoint, sha),
             (root / "mapping.json", lock["mapping"]),
             (folder / "manifest.json", snapshot.generation),

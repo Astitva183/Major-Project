@@ -83,7 +83,7 @@ def main(api):
                         )
                         assert (
                             result["checkpoint"] == lock["checkpoint"]
-                            and result["method"] == "cc-sk3-gated"
+                            and result["method"] == "cc-sk4-context"
                         )
                         assert (
                             result["encoded"] == case["encoded"] and result["excluded"] == excluded

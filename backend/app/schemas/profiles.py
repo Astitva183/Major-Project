@@ -2,9 +2,9 @@
 
 from typing import Literal
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field, StrictBool, field_validator, model_validator
 
-from backend.app.schemas.common import Schema, ShortText
+from backend.app.schemas.common import LongText, Schema, ShortText
 
 
 class Education(Schema):
@@ -55,7 +55,26 @@ def deduplicate(values: list[str]) -> list[str]:
     return result
 
 
+class ContextChoice(Schema):
+    role: Literal[
+        "field", "subject", "knowledge", "interest", "activity", "domain", "career", "learning"
+    ]
+    key: ShortText
+    name: LongText
+    confirmed: StrictBool
+
+    @model_validator(mode="after")
+    def positive(self):
+        if not self.confirmed:
+            raise ValueError("Review and confirm each selected context item")
+        return self
+
+
 class StudentProfile(Schema):
+    contexts: list[ContextChoice] = Field(
+        default_factory=list, max_length=16, exclude_if=lambda v: not v
+    )
+
     education: Education = Field(default_factory=Education)
     qualifications: list[ShortText] = Field(default_factory=list, max_length=15)
     projects: list[ShortText] = Field(default_factory=list, max_length=15)

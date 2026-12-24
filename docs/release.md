@@ -1,6 +1,8 @@
 # Final submission · academic 1.0.0 with research supplement
 
-**Current application release.** Follow [restoration](skill_model/restore.md) with Career-Compass-sk3.zip and the local-only Career-Compass-CC-SK3-offline-assets.zip. Verify both adjacent SHA-256 files. [Evidence-aware ranking](skill_model/sk3/README.md) replaces the default without changing academic-v1.0.0. For rollback use 5a7b955 and its SK1 assets separately.
+**Current CC-SK4 release.** Use Career-Compass-sk4.zip and the separate local-only Career-Compass-CC-SK4-offline-assets.zip. Verify the adjacent checksums before extraction. [Restoration](skill_model/restore.md) · [Methodology and conditions](skill_model/sk4/README.md). Previous packages remain unchanged.
+
+**Previous SK3 release.** Follow [restoration](skill_model/restore.md) with Career-Compass-sk3.zip and the local-only Career-Compass-CC-SK3-offline-assets.zip. Verify both adjacent SHA-256 files. [Evidence-aware ranking](skill_model/sk3/README.md) replaces the default without changing academic-v1.0.0. For rollback use 5a7b955 and its SK1 assets separately.
 
 **Historical CC-SK2 supplement.** The source ZIP includes [reported research results](skill_model/sk2/README.md) and excludes private models and splits. Pair it with the unchanged CC-SK1 asset bundle. The earlier Career-Compass-objectives.zip and original academic release remain intact.
 

@@ -7,6 +7,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from backend.app.schemas.evidence import EvidenceResponse, RetrievedPassage
+from backend.app.services.context_graph import GEN
 from backend.app.services.embeddings import (
     DIMENSION,
     MODEL_ID,
@@ -23,7 +24,7 @@ from backend.app.services.evidence_corpus import (
     read_corpus,
 )
 
-INDEX_SCHEMA = "chroma-occupational-evidence-v2"
+INDEX_SCHEMA = "chroma-occupational-evidence-v3"
 MIN_SIMILARITY = 0.30  # Provisional threshold, not a validated relevance guarantee.
 
 
@@ -44,7 +45,7 @@ def client_for(root):
 def build_index(snapshot, corpus_root, root, encoder=None):
     rows, corpus_meta = read_corpus(snapshot, corpus_root)
     encoder = encoder if encoder is not None else local_encoder()
-    root = Path(root)
+    root = Path(root) / ("v3" if snapshot.generation == GEN else "")
     root.mkdir(parents=True, exist_ok=True)
     metadata = {
         "schema": INDEX_SCHEMA,
@@ -96,7 +97,7 @@ def build_index(snapshot, corpus_root, root, encoder=None):
 
 
 def open_index(snapshot, root):
-    root = Path(root)
+    root = Path(root) / ("v3" if snapshot.generation == GEN else "")
     try:
         pointer = json.loads((root / "CURRENT.json").read_bytes())
         metadata = pointer["metadata"]
@@ -139,6 +140,10 @@ def retrieve(snapshot, root, occupation_id, request, encoder=None):
         text = (
             request.query
             or {
+                "knowledge": "occupational knowledge areas",
+                "tasks": "occupational tasks and duties",
+                "detailed": "detailed work activities",
+                "preparation": "typical preparation and education observations",
                 "overview": "occupation description and work duties",
                 "skills": "skills relevant to the occupation",
                 "interests": "career interests and preferences",

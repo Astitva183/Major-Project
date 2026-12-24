@@ -66,6 +66,8 @@ def vectors(identity):
 def adjustment(choices, codes):
     import torch
 
+    if not choices:
+        return torch.zeros(len(codes))
     by_role = defaultdict(set)
     ids = strengths()
     for role, key in choices:
@@ -74,7 +76,7 @@ def adjustment(choices, codes):
         by_role[role].add(key)
     values = torch.zeros(len(codes))
     denom = sum(ROLES[r] for r in by_role)
-    for role, keys in by_role.items():
+    for role, keys in sorted(by_role.items()):
         for k in sorted(keys):
             col = torch.tensor([ids[k].get(c, (0.0,))[0] for c in codes])
             values += col * (ROLES[role] / len(keys) / denom)
@@ -83,4 +85,7 @@ def adjustment(choices, codes):
 
 @lru_cache(maxsize=1)
 def coefficient():
-    return json.loads((DOC / "lock.json").read_bytes())["selected"]
+    lock = json.loads((DOC / "lock.json").read_bytes())
+    if lock["selected"] != 8:
+        raise ValueError("Unexpected context coefficient")
+    return lock["selected"]

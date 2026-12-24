@@ -1,5 +1,7 @@
 # Evidence retrieval and grounded source extracts
 
+**Current pinned corpus and index v3.** Knowledge, task, detailed activity and preparation passages extend the original topics. A verified SK4 graph pack is required. Ingest and build using the same commands under [restoration](skill_model/restore.md). The pinned generation uses v3 subdirectories of the configured corpus and Chroma roots, preserving v2. Job zones describe typical preparation only. [Verified citations](skill_model/sk4/workflow.json) use offline provider transport. Earlier records follow.
+
 **Corpus and index v2.** The software topic adds exact workplace examples with file, row and element ID. They carry no importance scores. Re-ingest and rebuild a v1 installation. CC-SK1 can query a matched software name locally alongside the four previous topics.
 
 Career Compass uses **vector retrieval over source-backed O*NET facts**. MiniLM embeds a query locally. ChromaDB searches the selected occupation and topic. The backend checks the returned IDs and text against canonical catalogue passages. The evidence browser makes no hosted calls. The separately consented [Gemini workflow](gemini.md) selects evidence from validated options and the backend renders the cited sentences.

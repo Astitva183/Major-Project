@@ -14,6 +14,7 @@ type Result = {
   generation: string;
   source: OccupationSource;
   encoded: string[];
+  context_used: string[];
   excluded: string[];
   candidates: number;
   suggestions: {
@@ -21,6 +22,7 @@ type Result = {
     occupation: CareerSummary;
     score: number;
     reasons: GraphReason[];
+    context_points: number;
   }[];
 };
 
@@ -55,7 +57,7 @@ export function SkillResults({ profile }: { profile: StudentProfile }) {
       } catch {
         if (!controller.signal.aborted)
           setError(
-            "Skills ranking unavailable. Check the local API and CC-SK3 model bundle. No alternate ranking was used.",
+            "Skills ranking unavailable. Check the local API and CC-SK4 model bundle. No alternate ranking was used.",
           );
       }
     }
@@ -77,18 +79,25 @@ export function SkillResults({ profile }: { profile: StudentProfile }) {
             {result.encoded.length > 0 ? (
               <>
                 <p>
-                  Tested on constructed O*NET examples. Scores are not calibrated
-                  probabilities.{" "}
+                  Tested on constructed O*NET examples. Scores are not
+                  calibrated probabilities.{" "}
                   {result.encoded.length < 6 &&
                     "Limited evidence from this short profile. Review the source and try adding other confirmed skills."}
                 </p>
+                {!!result.context_used?.length && (
+                  <p>
+                    Reviewed context · {result.context_used.join(" · ")}. Up to
+                    8 points from documented knowledge and tasks. All careers
+                    remain eligible for exploration.
+                  </p>
+                )}
                 <p>Model inputs · {result.encoded.join(", ")}</p>
                 <p>
                   Top {result.suggestions.length} of {result.candidates}{" "}
                   occupations. Scores combine learned skill patterns with direct
                   O*NET matches. These matches do not explain hidden neural
-                  factors. Software examples are not requirements. Scores do
-                  not measure proficiency or predict success.
+                  factors. Software examples are not requirements. Scores do not
+                  measure proficiency or predict success.
                 </p>
               </>
             ) : (
@@ -107,59 +116,73 @@ export function SkillResults({ profile }: { profile: StudentProfile }) {
             <SourceNote source={result.source} />
           </div>
           <ol className="career-results preview-results">
-            {result.suggestions.map(({ rank, occupation, score, reasons }) => {
-              const code = occupation.occupation_id;
-              const context = {
-                profile,
-                generation: result.generation,
-                strategy: result.strategy,
-              };
-              return (
-                <li key={code} data-code={code} data-score={score}>
-                  <span className="small-muted">
-                    Rank {rank} · O*NET {code} · Compatibility score{" "}
-                    {score.toFixed(3)}
-                  </span>
-                  <h2>
-                    <a href={"#career/" + code + "?from=results"}>
-                      {occupation.title}
-                    </a>
-                  </h2>
-                  <p>{occupation.description}</p>
-                  {reasons.length ? (
-                    <details>
-                      <summary>
-                        Check {reasons.length} direct source overlaps
-                      </summary>
-                      <ul>
-                        {reasons.map((r) => (
-                          <li key={r.node_uid}>
-                            {r.node_name} · {r.source_file}, row {r.source_row}
-                          </li>
-                        ))}
-                      </ul>
-                    </details>
-                  ) : (
-                    <p>No direct overlap. This suggestion relies on learned patterns.</p>
-                  )}
-                  <EvidencePanel occupationId={code} />
-                  <ExplanationPanel {...context} occupationId={code} />
-                  <SkillGapPanel
-                    showBookmark={!!session?.storage}
-                    occupationId={code}
-                    generation={result.generation}
-                    skills={profile.skills}
-                  />
-                  {session?.storage && (
-                    <Save
-                      path="recommendation"
-                      label="Save recommendation"
-                      body={{ ...context, occupation_id: code }}
+            {result.suggestions.map(
+              ({ rank, occupation, score, reasons, context_points }) => {
+                const code = occupation.occupation_id;
+                const context = {
+                  profile,
+                  generation: result.generation,
+                  strategy: result.strategy,
+                };
+                return (
+                  <li key={code} data-code={code} data-score={score}>
+                    <span className="small-muted">
+                      Rank {rank} · O*NET {code} · Compatibility score{" "}
+                      {score.toFixed(3)}
+                    </span>
+                    <h2>
+                      <a href={"#career/" + code + "?from=results"}>
+                        {occupation.title}
+                      </a>
+                    </h2>
+                    <p>{occupation.description}</p>
+                    {!!result.context_used?.length && (
+                      <p>
+                        Context contribution · {context_points.toFixed(2)}{" "}
+                        points.{" "}
+                        {context_points === 0 &&
+                          "No supporting context observation found."}
+                      </p>
+                    )}
+                    {reasons.length ? (
+                      <details>
+                        <summary>
+                          Check {reasons.length} direct source overlaps
+                        </summary>
+                        <ul>
+                          {reasons.map((r) => (
+                            <li key={r.node_uid + r.input_field}>
+                              {r.input_field} · {r.node_name} · {r.source_file},
+                              row {r.source_row}
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    ) : (
+                      <p>
+                        No direct overlap. This suggestion relies on learned
+                        patterns.
+                      </p>
+                    )}
+                    <EvidencePanel occupationId={code} />
+                    <ExplanationPanel {...context} occupationId={code} />
+                    <SkillGapPanel
+                      showBookmark={!!session?.storage}
+                      occupationId={code}
+                      generation={result.generation}
+                      skills={profile.skills}
                     />
-                  )}
-                </li>
-              );
-            })}
+                    {session?.storage && (
+                      <Save
+                        path="recommendation"
+                        label="Save recommendation"
+                        body={{ ...context, occupation_id: code }}
+                      />
+                    )}
+                  </li>
+                );
+              },
+            )}
           </ol>
         </>
       )}

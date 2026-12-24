@@ -108,8 +108,8 @@ export function ExplanationPanel(input: ExplanationInput) {
               : "Why this appeared"}
           </h4>
           <p className="field-help">
-            Gemini selected the occupational matches below. The backend verified
-            their sources and added your answers locally. This does not
+            Gemini selected source matches. The backend checked citations and
+            added available preparation and skill information locally. This does not
             establish suitability.
           </p>
           {result.claims.map(({ kind, text, citation }, i) => (

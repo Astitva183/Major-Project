@@ -1,3 +1,4 @@
+import { Preparation } from "../components/Preparation";
 import { useEffect, useState } from "react";
 import {
   compareSkills,
@@ -265,6 +266,7 @@ export function SkillGapPanel({
             </button>
           </p>
         )}
+        <Preparation key={occupationId} code={occupationId}/>
         {data && <ComparisonResults data={data} />}
       </details>
       <a className="button plan-link" href={"#learning-plan/" + occupationId}>

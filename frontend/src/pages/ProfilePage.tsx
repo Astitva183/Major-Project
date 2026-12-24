@@ -6,6 +6,7 @@ import type {
   SkillPossession,
   StudentProfile,
 } from "../api/types";
+import { ContextReview } from "../components/ContextReview";
 import { ConceptReview } from "../components/ConceptReview";
 import { Academic } from "../components/Academic";
 import { ResumeReview } from "../components/ResumeReview";
@@ -46,6 +47,7 @@ export function ProfilePage({
   onValidated: (skills: StudentProfile["skills"]) => void;
   onInvalidate: (keepSkills?: boolean) => void;
 }) {
+  const [choices, setChoices] = useState(initial?.contexts ?? []);
   const [answers, setAnswers] = useState<number[]>(() => Array(60).fill(0));
   const count = answers.filter(Boolean).length;
   const form = useRef<HTMLFormElement>(null);
@@ -144,6 +146,7 @@ export function ProfilePage({
       qualifications: lines(context.qualifications),
       projects: lines(context.projects),
       certifications: lines(context.certifications),
+      contexts: choices,
       subjects: splitList(text("subjects")),
       interests: splitList(text("interests")),
       preferred_activities: splitList(text("preferred_activities")),
@@ -199,8 +202,10 @@ export function ProfilePage({
         <p className="intro">
           Add skills manually or confirm suggestions from a résumé. Your
           confirmed skills drive the ranking. Exact O*NET interests and work
-          activities can supplement them. Education, subjects and notes stay
-          outside this model.
+          activities can supplement them. To use a field, subject or goal,
+          search and confirm its meaning under Review study areas and career
+          direction. Free-text education, subjects, goals and résumé notes alone
+          do not affect ranking.
         </p>
         <div className="preview-actions">
           <a className="button" href="#career">
@@ -317,6 +322,13 @@ export function ProfilePage({
                     characters each.
                   </span>
                 </label>
+                <ContextReview
+                  items={choices}
+                  update={(next) => {
+                    setChoices(next);
+                    clearStatus();
+                  }}
+                />
                 <details className="exploration-details">
                   <summary>Preferred activities and goals (optional)</summary>
                   <div className="field-grid">
@@ -844,7 +856,7 @@ export function ProfilePage({
             <h2>From skills to a plan</h2>
             <p>
               Start with a skill you have. Confirm the intended concept before
-              exploring your CC-SK3 matches.
+              exploring your CC-SK4 matches.
             </p>
             <ul className="future-list">
               <li>

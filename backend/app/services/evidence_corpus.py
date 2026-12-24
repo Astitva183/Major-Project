@@ -7,9 +7,15 @@ import tempfile
 from pathlib import Path
 
 from backend.app.schemas.evidence import EvidencePassage, SourceReference
+from backend.app.services.context_graph import GEN
 
-SCHEMA = "onet-evidence-corpus-v2"
+SCHEMA = "onet-evidence-corpus-v3"
 TOPICS = {
+    "knowledge": "knowledge",
+    "task": "tasks",
+    "dwa": "detailed",
+    "jobzone": "preparation",
+    "education": "preparation",
     "title": "overview",
     "description": "overview",
     "career_interest_types": "interests",
@@ -48,8 +54,13 @@ def atomic_write(path, data):
 
 def public_facts(snapshot, code):
     from backend.app.repositories.occupation_facts import OccupationFact
+    from backend.app.services.context_graph import facts
 
     yield from snapshot.facts[code]
+    try:
+        yield from facts(snapshot, code)
+    except (OSError, ValueError) as exc:
+        raise EvidenceUnavailable("Context pack missing or corrupted") from exc
     for row in snapshot.detail(code).software_skills or []:
         yield OccupationFact(
             row.workplace_example,
@@ -122,7 +133,7 @@ def corpus(snapshot):
 
 def ingest(snapshot, root):
     _, payload, metadata = corpus(snapshot)
-    root = Path(root)
+    root = Path(root) / ("v3" if snapshot.generation == GEN else "")
     generation = digest(canonical(metadata))
     folder = root / generation
     folder.mkdir(parents=True, exist_ok=True)
@@ -136,7 +147,7 @@ def read_corpus(snapshot, root):
     # Reconstruct canonical content from the verified source; don't trust arbitrary documents.
     rows, expected_payload, expected = corpus(snapshot)
     generation = digest(canonical(expected))
-    root = Path(root).resolve()
+    root = (Path(root) / ("v3" if snapshot.generation == GEN else "")).resolve()
     try:
         pointer = json.loads((root / "CURRENT.json").read_bytes())
         folder = (root / generation).resolve()

@@ -1,6 +1,10 @@
 # Application architecture
 
-## Ordinary application · CC-SK3
+## Primary route · CC-SK4
+
+[Architecture diagram, graph projection and tensor operations](skill_model/sk4/README.md#architecture-and-equations). POST /recommendations/context performs optional local concept search. The student confirms the role, key and canonical text. POST /recommendations/skills computes the unchanged SK3 skill score plus a bounded context adjustment and returns one order. GET /careers/{occupation_id}/context supplies occupational preparation and tasks. A separate, generation-scoped v3 evidence index supports local citations. Gemini remains downstream. The deployed checkpoint is unchanged, the method identifier is cc-sk4-context.
+
+## Earlier application · CC-SK3
 
 [Data flow and tensors](skill_model/sk3/README.md#data-flow). Confirmed canonical inputs drive both neural branches and a lookup over 68,308 public observations. POST /recommendations/skills returns one stable order from a standardized joint score plus gated evidence. The SHA-256 checked model includes the frozen neural layers, learned evidence head and graph observations. The mapping and catalogue generation must match. No candidate filter, separate ranker service or automatic fallback is used. The concept-review API version stays unchanged. Source citations, account history and learning controls share the same occupation IDs. Previously saved scores may be on a different scale.
 

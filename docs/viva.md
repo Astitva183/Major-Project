@@ -1,8 +1,18 @@
 # Project review script and viva bank
 
-## Present CC-SK3 first
+## Present CC-SK4 first
 
-Follow the [current supervisor demonstration](skill_model/sk3/README.md#demonstration). Show six confirmed terms, the 920-code ordering, a software source row and the mixed roadmap. Then show the electrical profile and explain the missing ngspice match.
+Follow the [paired demonstration and worked example](skill_model/sk4/README.md#demonstration). Hold the skills fixed, change a confirmed activity and inspect the documented path and numeric adjustment. Then remove context and recover the original SK3 scores.
+
+- **What was trained?** The retained Word2Vec, TransE, joint student-conditioned GCN–GMF and gated evidence head came from earlier work. Only a cap was selected on 399 development occupations. The new adjustment is transparent source matching.
+- **Does a degree establish skills?** No. The student confirms an area separately. A direction outside the field is allowed. Typical preparation never gates eligibility.
+- **Why is MRR .93268?** Four inputs and context were drawn from the visible source occupation. This is a consistency diagnostic. A separate masked check withheld the activity input and excluded the origin. The non-origin hit rate rose from 36.03% to 40.93%.
+- **What is still weak?** Skill coverage fell slightly. Two fictional first choices lacked a matching task. Changing a ranking does not establish usefulness. Context cannot repair missing graph coverage.
+- **What does Gemini do?** It selects public evidence under consent. The backend verifies quotes and references, adds preparation locally and leaves ranking unchanged. The latest test simulated the external transport.
+
+## Historical CC-SK3
+
+Follow the [SK3 supervisor demonstration](skill_model/sk3/README.md#demonstration). Show six confirmed terms, the 920-code ordering, a software source row and the mixed roadmap. Then show the electrical profile and explain the missing ngspice match.
 
 - **What changed?** We preserved the jointly trained SK1 graph and GMF network and learned 40 extra parameters. The final score adds positive gated evidence to a standardized neural logit.
 - **Why keep all candidates?** Shortlisting missed almost a quarter of two-term origins. Full warm scoring took about 0.8 ms.

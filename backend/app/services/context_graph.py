@@ -1,4 +1,4 @@
-"""Immutable public O*NET 31.0 overlay. No profile data or external I/O."""
+"""Immutable public O*NET 31.0 overlay. Only public observations, loaded locally."""
 
 import gzip
 import json

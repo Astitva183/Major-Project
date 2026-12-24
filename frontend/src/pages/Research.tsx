@@ -367,7 +367,7 @@ export default function Research() {
       <p className="lab-intro">
         Experimental interest predictions for 48 provisionally mapped
         occupations. These scores do not measure career suitability or recommend
-        employment. Ordinary CC-SK3 results use confirmed skills without academic
+        employment. Ordinary CC-SK4 results use confirmed skills without academic
         responses. The historical questionnaire and blend are available only
         in research comparisons. SCIBS results below evaluate interest models only. The optional
         simulator compares earlier models using separate fictional answers.

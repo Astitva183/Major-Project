@@ -4,6 +4,7 @@ from fastapi import APIRouter, HTTPException, Request
 
 from backend.app.repositories.catalogue import CatalogueUnavailable
 from backend.app.routes.careers import unavailable
+from backend.app.schemas.common import Schema, ShortText
 from backend.app.schemas.explanations import Explanation, ExplanationRequest
 from backend.app.schemas.graph_preview import GraphPreview, GraphPreviewRequest
 from backend.app.schemas.guidance import GuidancePreview, GuidanceRequest, SkillPreview
@@ -95,6 +96,27 @@ def student_guidance(payload: GuidanceRequest, request: Request):
         ) from None
 
 
+class ContextSearch(Schema):
+    query: ShortText
+
+
+@router.post("/context")
+def context_search(payload: ContextSearch, request: Request):
+    from backend.app.services.context_graph import GEN
+    from backend.app.services.context_rank import search
+    from backend.app.services.resume_parser import NEGATION
+
+    origin = request.headers.get("origin")
+    if origin is not None and origin not in request.app.state.settings.allowed_origins:
+        raise HTTPException(403, "Untrusted origin.")
+    try:
+        if request.app.state.catalogue.snapshot().generation != GEN:
+            raise ValueError
+        return [] if NEGATION.search(payload.query) else search(payload.query)
+    except (CatalogueUnavailable, OSError, ValueError):
+        raise HTTPException(503, "Verified context graph unavailable.") from None
+
+
 @router.post("/skills", response_model=SkillPreview)
 def skills(profile: StudentProfile, request: Request):
     from backend.app.services.ranking.skills import ModelUnavailable, skills_preview
@@ -109,7 +131,7 @@ def skills(profile: StudentProfile, request: Request):
     except ModelUnavailable:
         raise HTTPException(
             503,
-            "Skills model unavailable. Restore the verified CC-SK3 bundle. No fallback.",
+            "Skills model unavailable. Restore the verified CC-SK4 bundle. No fallback.",
         ) from None
 
 

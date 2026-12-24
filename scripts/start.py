@@ -89,7 +89,7 @@ def check_ports(ports):
 def run(services):
     check_ports(services)
     print(
-        "CC-SK3 skill ranking on 8000 requires the verified local bundle. SCIBS is research only.",
+        "CC-SK4 skill ranking on 8000 requires the verified local bundle. SCIBS is research only.",
         flush=True,
     )
     children = {}

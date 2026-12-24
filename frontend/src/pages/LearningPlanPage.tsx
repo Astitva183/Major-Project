@@ -1,3 +1,4 @@
+import { Preparation } from "../components/Preparation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   compareSkills,
@@ -156,6 +157,7 @@ function Planner({ data, skills }: { data: Analysis; skills: StudentSkill[] }) {
       <a href={"#career/" + data.occupation_id}>
         View career and skill evidence
       </a>
+        <Preparation key={data.occupation_id} code={data.occupation_id}/>
       {data.status === "insufficient_evidence" && !data.technical.length ? (
         <p>
           No usable skill ratings are available.{" "}

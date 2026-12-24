@@ -154,7 +154,7 @@ def run(live=False):
             o["basis"] == "student_choice" for o in plan["objectives"]
         )
         print([s["resource"]["id"] for s in plan["steps"]])
-        (DOC / "sk3" / "workflow.json").write_text(
+        (DOC / "sk4" / "resume.json").write_text(
             json.dumps(
                 dict(
                     checkpoint=checkpoint,

@@ -1,3 +1,4 @@
+import { Preparation } from "../components/Preparation";
 import { useEffect, useState, type FormEvent } from "react";
 import { getCareer, listCareers } from "../api/careers";
 import type {
@@ -225,10 +226,12 @@ export function CareerBrowsePage({
         <OccupationDetails key={"details-" + career.occupation_id} career={career} />
       )}
       {career && (
-        <EvidencePanel
+        <>
+          <Preparation key={"prep-"+career.occupation_id} code={career.occupation_id}/>
+          <EvidencePanel
           key={"evidence-" + career.occupation_id}
           occupationId={career.occupation_id}
-        />
+        /></>
       )}
       {career && current?.detail && (
         <SkillGapPanel

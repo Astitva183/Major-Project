@@ -1,6 +1,12 @@
 # Skills-driven occupational exploration with a shared GCN–GMF encoder
 
-## Current application and evidence-aware retrieval
+## Definitive method · Context-aware occupational exploration
+
+Career Compass investigates whether explicit context can distinguish occupational directions for students with similar skills. The [methodology chapter](skill_model/sk4/README.md) presents the graph construction, frozen neural equations, selection protocol, comparison design, limitations and worked numerical example. The graph adds 20,995 nodes and 102,450 relationships with source-row provenance. We selected a bounded output adjustment over confirmed knowledge and detailed work activities. The original 920-code neural model remains unchanged. Educational preparation supplies guidance and never eligibility constraints.
+
+Across 408 constructed evaluation origins, mean top-five context support improved from .39354 to .67836 (paired 95% change interval [.26213, .30640]). Skill support decreased by .00233 (interval [−.00380, −.00110]). The single-origin MRR increase from .77386 to .93268 reflects partly circular visible retrieval. In the withheld activity diagnostic excluding the originating occupation, hit rate rose by .04902 (interval [.01225, .08578]). These results support deployment for source-backed exploration within the stated protocol. Independent human relevance and employment outcomes remain unmeasured. The [full ablations and per-discipline tables](skill_model/sk4/tables.md) include partial profiles and negative findings. Previous experiments follow in their original context.
+
+## Earlier SK3 application and evidence-aware retrieval
 
 Career Compass asks whether a student's confirmed skills can support transparent occupational exploration without prior employment or a questionnaire. The [CC-SK3 methodology chapter](skill_model/sk3/README.md) specifies the graph projection, equations, evaluation design, uncertainty, limitations and reproducibility. The proposed adaptation adds a positive, student-gated function of seven observed evidence features to the within-query standardized output of the jointly trained graph and factor model. We froze that backbone and fitted the incremental head separately on 3,025 public occupational examples.
 

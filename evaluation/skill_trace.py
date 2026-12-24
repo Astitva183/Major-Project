@@ -1,4 +1,4 @@
-"""CC-SK3 fictional local verification. No external requests."""
+"""CC-SK4 fictional local verification. No external requests."""
 
 import json
 from unittest.mock import patch
@@ -177,7 +177,7 @@ def main():
             },
             roadmap=plan,
         )
-        (DOC / "sk3" / "trace.json").write_text(json.dumps(record, indent=2) + "\n")
+        (DOC / "sk4" / "trace.json").write_text(json.dumps(record, indent=2) + "\n")
         print(code, record["comparison_counts"], plan["status"])
 
 
