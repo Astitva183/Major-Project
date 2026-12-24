@@ -17,7 +17,7 @@ from ml.sk5.prepare import fit, write
 from ml.sk7.data import eligible, label_key, source
 
 DOC = ROOT / "docs/skill_model/sk8"
-WORK = ROOT / "private/cc-sk8"
+WORK = ROOT / "private/cc-sk8-typed"
 FOLDS = range(3)
 
 
@@ -72,10 +72,12 @@ def fold(frame, i):
     test = codes[i::3]
     train = sorted(set(codes) - set(test))
     freq = Counter(k for j in train for k in facts[j])
-    labels = Counter(label_key(nodes[k]["name"]) for k in freq)
-    vocab = sorted(
-        k for k in freq if len(nodes[k]["name"]) <= 120 and labels[label_key(nodes[k]["name"])] == 1
-    )
+
+    def identity(k):
+        return k.startswith(("Knowledge:", "DWA:")), label_key(nodes[k]["name"])
+
+    labels = Counter(identity(k) for k in freq)
+    vocab = sorted(k for k in freq if len(nodes[k]["name"]) <= 120 and labels[identity(k)] == 1)
     ids = {k: t for t, k in enumerate(vocab)}
     rows = {
         j: sorted([r, ids[k], v, f, n] for k, (r, v, f, n) in facts[j].items() if k in ids)
@@ -174,7 +176,7 @@ def path(i, name):
 
 def read(i, name):
     p = path(i, name)
-    assert sha(p) == json.loads((DOC / "split.json").read_bytes())["folds"][i]["hashes"][name]
+    assert sha(p) == json.loads((DOC / "typed-split.json").read_bytes())["folds"][i]["hashes"][name]
     return load_file(p) if name.endswith("safetensors") else json.loads(p.read_bytes())
 
 
@@ -215,7 +217,7 @@ def main():
                 hashes={k: sha(path(i, k)) for k in [*artifacts, "emb.safetensors"]},
             )
         )
-    write(DOC / "split.json", report)
+    write(DOC / "typed-split.json", report)
 
 
 if __name__ == "__main__":

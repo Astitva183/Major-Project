@@ -168,7 +168,7 @@ def fit(i, arm, seed, emb, p, inputs):
 
 def main():
     torch.set_num_threads(1)
-    assert not (DOC / "lock.json").exists()
+    assert not (DOC / "typed-lock.json").exists()
     folds = []
     for i in FOLDS:
         d, emb, rows = read(i, "data"), read(i, "emb.safetensors"), read(i, "train")
@@ -184,7 +184,8 @@ def main():
         ]
         folds.append(dict(audit=audit, runs=runs))
     write(
-        DOC / "lock.json", dict(split=sha(DOC / "split.json"), selected="sk8", epoch=8, folds=folds)
+        DOC / "typed-lock.json",
+        dict(split=sha(DOC / "typed-split.json"), selected="sk8", epoch=8, folds=folds),
     )
 
 
