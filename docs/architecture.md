@@ -1,12 +1,18 @@
 # Application architecture
 
-[CC-SK2 training diagram and tensors](skill_model/sk2/README.md#mathematical-implementation) describe the isolated development candidate. Its offline API exercise injected a local checkpoint for comparison only. The default route and all downstream components retain CC-SK1.
+## Ordinary application · CC-SK3
 
-[Current end-to-end diagram](skill_model/objective_audit.md#demonstration-from-a-fictional-adult-profile). The optional supported lookup sends a single label to the local API. Candidates never enter CC-SK1 until the student supplies a canonical choice and positive possession. Source comparisons expose separate general and software evidence. Only explicit choices add software goals to the same planner.
+[Data flow and tensors](skill_model/sk3/README.md#data-flow). Confirmed canonical inputs drive both neural branches and a lookup over 68,308 public observations. POST /recommendations/skills returns one stable order from a standardized joint score plus gated evidence. The SHA-256 checked model includes the frozen neural layers, learned evidence head and graph observations. The mapping and catalogue generation must match. No candidate filter, separate ranker service or automatic fallback is used. The concept-review API version stays unchanged. Source citations, account history and learning controls share the same occupation IDs. Previously saved scores may be on a different scale.
 
-## CC-SK1 application
+## Earlier candidate study
 
-[Current model and data-flow diagram](skill_model/README.md#data-flow). ProfilePage → ResultsPage → SkillResults → POST /recommendations/skills → [verified local inference](../backend/app/services/ranking/skills.py). The payload is the validated profile with résumé notes removed. The output names the encoded and omitted terms, catalogue generation and checkpoint digest. The API sorts raw logits before joining independent O*NET overlaps. History and optional explanation recompute the selected strategy. No simulator, academic response, semantic mapping or provider is needed to rank. Only a user choosing a comparison can invoke the older endpoints.
+[CC-SK2 training diagram and tensors](skill_model/sk2/README.md#mathematical-implementation) describe the isolated development candidate. Its offline API exercise injected a local checkpoint for comparison only. CC-SK1 stayed deployed at that milestone.
+
+[Historical SK1 end-to-end diagram](skill_model/objective_audit.md#demonstration-from-a-fictional-adult-profile). The optional supported lookup sends a single label to the local API. Candidates never enter CC-SK1 until the student supplies a canonical choice and positive possession. Source comparisons expose separate general and software evidence. Only explicit choices add software goals to the same planner.
+
+## Historical CC-SK1 application
+
+[Original model and data-flow diagram](skill_model/README.md#data-flow). ProfilePage → ResultsPage → SkillResults → POST /recommendations/skills → [verified local inference](../backend/app/services/ranking/skills.py). The payload is the validated profile with résumé notes removed. The output names the encoded and omitted terms, catalogue generation and checkpoint digest. The API sorts raw logits before joining independent O*NET overlaps. History and optional explanation recompute the selected strategy. No simulator, academic response, semantic mapping or provider is needed to rank. Only a user choosing a comparison can invoke the older endpoints.
 
 ## Historical ranking designs
 

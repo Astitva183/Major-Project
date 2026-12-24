@@ -109,7 +109,7 @@ def skills(profile: StudentProfile, request: Request):
     except ModelUnavailable:
         raise HTTPException(
             503,
-            "Skills model unavailable. Restore the verified CC-SK1 bundle. No fallback.",
+            "Skills model unavailable. Restore the verified CC-SK3 bundle. No fallback.",
         ) from None
 
 

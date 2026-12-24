@@ -1,4 +1,4 @@
-"""Local known-occupation source retrieval. Source overlaps are joined after ranking."""
+"""CC-SK3 scores verified observations and the frozen joint neural interactions."""
 
 import json
 from functools import lru_cache
@@ -12,7 +12,7 @@ from backend.app.services.ranking.graph import _graph_index
 from backend.app.services.ranking.learned import ModelUnavailable
 from backend.app.services.software import identifier, key
 
-ROOT = PROJECT_ROOT / "private/cc-sk1/masked"
+ROOT = PROJECT_ROOT / "private/cc-sk3"
 
 
 def checked(path, expected):
@@ -28,24 +28,21 @@ def checked(path, expected):
 def decode(blob, metadata):
     from safetensors.torch import load
 
-    from ml.skills.model import restore
+    from ml.sk3.model import restore
 
     return restore(load(blob)), json.loads(metadata)
 
 
 def bundle(generation):
     try:
-        lock = json.loads((PROJECT_ROOT / "docs/skill_model/lock.json").read_bytes())
-        run = next(
-            row for row in lock["runs"] if row["file"] == lock["selected"] and row["arm"] == "joint"
-        )
+        lock = json.loads((PROJECT_ROOT / "docs/skill_model/sk3/lock.json").read_bytes())
         model, data = decode(
-            checked(ROOT / run["file"], run["sha256"]),
+            checked(ROOT / "joint.safetensors", lock["checkpoint"]),
             checked(ROOT / "mapping.json", lock["mapping"]),
         )
         if data["generation"] != generation:
             raise ModelUnavailable
-        return model, data, run["sha256"]
+        return model, data, lock["checkpoint"]
     except Exception as exc:
         raise ModelUnavailable from exc
 

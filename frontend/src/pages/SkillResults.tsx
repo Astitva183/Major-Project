@@ -55,7 +55,7 @@ export function SkillResults({ profile }: { profile: StudentProfile }) {
       } catch {
         if (!controller.signal.aborted)
           setError(
-            "Skills ranking unavailable. Check the local API and CC-SK1 model bundle. No alternate ranking was used.",
+            "Skills ranking unavailable. Check the local API and CC-SK3 model bundle. No alternate ranking was used.",
           );
       }
     }
@@ -77,7 +77,7 @@ export function SkillResults({ profile }: { profile: StudentProfile }) {
             {result.encoded.length > 0 ? (
               <>
                 <p>
-                  Evaluated on six-concept examples. Scores are not calibrated
+                  Tested on constructed O*NET examples. Scores are not calibrated
                   probabilities.{" "}
                   {result.encoded.length < 6 &&
                     "Limited evidence from this short profile. Review the source and try adding other confirmed skills."}
@@ -85,10 +85,10 @@ export function SkillResults({ profile }: { profile: StudentProfile }) {
                 <p>Model inputs · {result.encoded.join(", ")}</p>
                 <p>
                   Top {result.suggestions.length} of {result.candidates}{" "}
-                  occupations. Higher scores indicate stronger matches to
-                  patterns learned from O*NET. These scores do not measure
-                  proficiency or predict success. Source overlaps below are
-                  separate checks and do not explain neural weights.
+                  occupations. Scores combine learned skill patterns with direct
+                  O*NET matches. These matches do not explain hidden neural
+                  factors. Software examples are not requirements. Scores do
+                  not measure proficiency or predict success.
                 </p>
               </>
             ) : (
@@ -140,7 +140,7 @@ export function SkillResults({ profile }: { profile: StudentProfile }) {
                       </ul>
                     </details>
                   ) : (
-                    <p>No direct overlap in the reviewed observations.</p>
+                    <p>No direct overlap. This suggestion relies on learned patterns.</p>
                   )}
                   <EvidencePanel occupationId={code} />
                   <ExplanationPanel {...context} occupationId={code} />

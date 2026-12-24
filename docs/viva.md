@@ -1,16 +1,27 @@
 # Project review script and viva bank
 
+## Present CC-SK3 first
+
+Follow the [current supervisor demonstration](skill_model/sk3/README.md#demonstration). Show six confirmed terms, the 920-code ordering, a software source row and the mixed roadmap. Then show the electrical profile and explain the missing ngspice match.
+
+- **What changed?** We preserved the jointly trained SK1 graph and GMF network and learned 40 extra parameters. The final score adds positive gated evidence to a standardized neural logit.
+- **Why keep all candidates?** Shortlisting missed almost a quarter of two-term origins. Full warm scoring took about 0.8 ms.
+- **Do both neural branches matter?** Removing GCN changed 158 of 164 full top-five orders. Removing GMF changed 130. This measures influence, not incremental accuracy.
+- **Did gating help?** It narrowly won validation. It was nearly constant on demonstration cases. Exact matching slightly surpassed SK3 on visible support and omitted-term co-support.
+- **Is 0.84747 an accuracy claim?** It is reciprocal rank averaged over constructed visible examples. The origin supplied the attributes. Hidden-link performance was weak and no students judged the recommendations.
+- **What did Gemini verify?** The current run used real local retrieval with an offline provider fixture. Validated citations describe source facts. The language model cannot change ranks. Earlier live evidence belongs to its original version.
+
 ## CC-SK2 review questions
 
 **Why retrain the reference?** The deployed checkpoint saw observations later withheld in this study. A matched reference puts every neural method on the same graph and query budget.
 
-**Did the optimization work?** Mean MRR rose by 0.00750. The paired interval includes zero, standalone GCN led by 0.00936, and two occupational groups lost over 0.02. All gates were mandatory, so the demonstration still runs CC-SK1.
+**Did the optimization work?** Mean MRR rose by 0.00750. The paired interval includes zero, standalone GCN led by 0.00936, and two occupational groups lost over 0.02. All gates were mandatory, so that study retained CC-SK1.
 
 **Does the joint model need both branches?** Removing graph logits lowered MRR to 0.01666. Removing GMF lowered it only to 0.05331. Nonzero gradients establish participation. The GMF contribution remains uncertain.
 
 **Why does direct overlap win the visible task?** The query consists of recorded links. Hiding those links eliminates exact matches for the origin by construction. Neither task directly measures student satisfaction. Show the [curves and tables](skill_model/sk2/README.md#experimental-findings).
 
-## Technical comparison and demonstration questions
+## Historical SK1 comparison and demonstration questions
 
 Use [the executed case ledger](skill_model/objective_audit.md). Confirm the six skills from projects, experience, certification and an explicit list. Compare the Docker citation against its source row. Select Python and Complex Problem Solving together. Show the electrical counterexample before discussing validation.
 
@@ -19,7 +30,7 @@ Use [the executed case ledger](skill_model/objective_audit.md). Confirm the six 
 - **What was verified live?** One fictional-adult Gemini response selected source-backed Programming and Docker evidence. Neo4j was independently verified. Retrieval runs against Chroma.
 - **Can the ZIP run on any laptop?** The source needs compatible dependencies and matching assets. The asset ZIP supplies the catalogue, model and mapping. Local semantic evidence needs MiniLM and rebuilt Chroma. The historical lab is separate.
 
-## Present CC-SK1 first
+## Historical CC-SK1 walkthrough
 
 Use the [five-minute walkthrough](skill_model/README.md#supervisor-demonstration) and [curves](skill_model/comparison.svg). Show the Docker source, manually repeat the confirmed skills, then compare Writing alone.
 

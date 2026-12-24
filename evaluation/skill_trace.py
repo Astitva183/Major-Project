@@ -1,4 +1,4 @@
-"""CC-SK1 fictional local verification. No external requests."""
+"""CC-SK3 fictional local verification. No external requests."""
 
 import json
 from unittest.mock import patch
@@ -13,6 +13,7 @@ from backend.app.main import create_app
 from backend.app.schemas.profiles import StudentProfile
 from backend.app.services.ranking.skills import bundle, features
 from backend.tests.test_resumes import PDF, docx, pdf, send
+from ml.sk3.model import standardize
 from ml.skills.data import DOC, REL, WORK
 
 LINES = [
@@ -64,7 +65,10 @@ def main():
             x = torch.tensor([list(found)])
             scores = model(x, trace)[0]
             fused = torch.cat((trace["gcn"], trace["gmf"]), dim=2)
-            torch.testing.assert_close(model.head(fused)[0, :, 0], scores, rtol=1e-5, atol=1e-5)
+            torch.testing.assert_close(
+                model.neural.head(fused)[0, :, 0], trace["neural"][0], rtol=1e-5, atol=1e-5
+            )
+            torch.testing.assert_close(standardize(trace["neural"])[0] + trace["bonus"][0], scores)
             torch.testing.assert_close(trace["weights"].sum(-1), torch.ones_like(scores)[None])
             order = scores.argsort(descending=True, stable=True)[:8]
             items = rank(rows)["suggestions"]
@@ -140,7 +144,11 @@ def main():
         def vec(v):
             return v.tolist()
 
+        model = model.neural
         record = dict(
+            evidence=t["evidence"][0, j].tolist(),
+            bonus=t["bonus"][0, j].item(),
+            standardized=standardize(t["neural"])[0, j].item(),
             fictional=LINES,
             confirmed=skills,
             ids=[d["nodes"][i]["uid"] for i in x[0]],
@@ -169,7 +177,7 @@ def main():
             },
             roadmap=plan,
         )
-        (DOC / "trace.json").write_text(json.dumps(record, indent=2) + "\n")
+        (DOC / "sk3" / "trace.json").write_text(json.dumps(record, indent=2) + "\n")
         print(code, record["comparison_counts"], plan["status"])
 
 

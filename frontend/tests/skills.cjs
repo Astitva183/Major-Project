@@ -55,6 +55,7 @@ const assert = require("node:assert/strict");
     assert.equal(response.status(), 200);
     assert(!("answers" in response.request().postDataJSON()));
     const data = await response.json();
+    assert.equal(data.method, "cc-sk3-gated");
     assert.equal(data.encoded.length, 6);
     assert.equal(data.suggestions.length, 8);
     const cards = page.locator(".skill-ranking li[data-code]");
@@ -108,7 +109,7 @@ const assert = require("node:assert/strict");
     );
     assert.deepEqual(errors, []);
     console.log(
-      "CC-SK1 confirmed software, eight exact scores, responsive results and roadmap entry passed",
+      "CC-SK3 confirmed software, eight exact scores, responsive results and roadmap entry passed",
     );
   } finally {
     await browser.close();

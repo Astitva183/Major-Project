@@ -1,5 +1,6 @@
 """Build a local-only, allowlisted public demonstration archive after owner approval."""
 
+import argparse
 import hashlib
 import json
 import os
@@ -9,19 +10,34 @@ from tempfile import TemporaryDirectory
 
 from backend.app.core.config import PROJECT_ROOT
 from backend.app.repositories.catalogue import CatalogueRepository
-from backend.app.services.ranking.skills import ROOT, bundle
+from backend.app.services.ranking.skills import ROOT as CURRENT
+from backend.app.services.ranking.skills import checked
+from ml.skills.data import WORK as ROOT
 
 
 def main():
     os.umask(0o077)
     catalogue = PROJECT_ROOT / "data/processed/onet-31.0"
     snapshot = CatalogueRepository(catalogue).snapshot()
-    lock = json.loads((PROJECT_ROOT / "docs/skill_model/lock.json").read_bytes())
-    _, mapping, sha = bundle(snapshot.generation)
-    assert lock["selected"] == "joint-44.safetensors" and len(mapping["codes"]) == 920
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sk3", action="store_true")
+    current = parser.parse_args().sk3
+    label = "CC-SK3" if current else "CC-SK1"
+    root = CURRENT if current else ROOT
+    docs = PROJECT_ROOT / "docs/skill_model"
+    lock = json.loads(((docs / "sk3" if current else docs) / "lock.json").read_bytes())
+    if current:
+        checkpoint = "joint.safetensors"
+        sha = lock["checkpoint"]
+    else:
+        checkpoint = "joint-44.safetensors"
+        assert lock["selected"] == checkpoint
+        sha = next(r["sha256"] for r in lock["runs"] if r["file"] == checkpoint)
+    mapping = json.loads(checked(root / "mapping.json", lock["mapping"]))
+    assert mapping["generation"] == snapshot.generation and len(mapping["codes"]) == 920
     folder = catalogue / snapshot.generation
     manifest = json.loads((folder / "manifest.json").read_bytes())
-    target = PROJECT_ROOT / "artifacts/Career-Compass-CC-SK1-offline-assets.zip"
+    target = PROJECT_ROOT / f"artifacts/Career-Compass-{label}-offline-assets.zip"
     target.parent.mkdir(exist_ok=True)
     prefix = "Career-Compass/"
     hashes = {}
@@ -33,8 +49,8 @@ def main():
             return hashes[path]
 
         for path, expected in (
-            (ROOT / lock["selected"], sha),
-            (ROOT / "mapping.json", lock["mapping"]),
+            (root / checkpoint, sha),
+            (root / "mapping.json", lock["mapping"]),
             (folder / "manifest.json", snapshot.generation),
             (folder / "catalogue.jsonl", manifest["outputs"]["catalogue.jsonl"]["sha256"]),
         ):
@@ -50,7 +66,7 @@ def main():
             ).encode(),
         )
         add(
-            "CC-SK1-attribution.txt",
+            f"{label}-attribution.txt",
             (
                 snapshot.attribution
                 + "\n"
@@ -61,11 +77,11 @@ def main():
             ).encode(),
         )
         archive.writestr(
-            prefix + "CC-SK1.sha256", "".join(f"{v}  {k}\n" for k, v in hashes.items())
+            prefix + f"{label}.sha256", "".join(f"{v}  {k}\n" for k, v in hashes.items())
         )
     with zipfile.ZipFile(target) as archive, TemporaryDirectory() as work:
         assert archive.testzip() is None and archive.namelist() == [
-            prefix + n for n in [*hashes, "CC-SK1.sha256"]
+            prefix + n for n in [*hashes, f"{label}.sha256"]
         ]
         for name, digest in hashes.items():
             assert hashlib.sha256(archive.read(prefix + name)).hexdigest() == digest

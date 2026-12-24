@@ -844,7 +844,7 @@ export function ProfilePage({
             <h2>From skills to a plan</h2>
             <p>
               Start with a skill you have. Confirm the intended concept before
-              exploring your CC-SK1 matches.
+              exploring your CC-SK3 matches.
             </p>
             <ul className="future-list">
               <li>

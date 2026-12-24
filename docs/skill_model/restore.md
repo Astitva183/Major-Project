@@ -1,23 +1,23 @@
-# Restoring the CC-SK1 demonstration
+# Restoring the CC-SK3 demonstration
 
 The GitHub source and source ZIP **cannot rank by themselves**. Keep the separately authorized asset ZIP local. It is a runtime data pack, not a self-contained installer or a transfer of SCIBS permissions. Use a fresh folder to avoid merging generations or overwriting work.
 
 ## Two filesets
 
-- `Career-Compass-sk2-study.zip` contains the Git revision, application and aggregate academic material. Its ZIP comment is the Git commit ID.
-- `Career-Compass-CC-SK1-offline-assets.zip` contains exactly the verified catalogue JSONL, generation manifest, pointer, mapping, joint-44 checkpoint, attribution and internal checksums. The [allowlist builder](../../scripts/cc_sk1_assets.py) takes no free-form source paths. SHA-256 of this local build is `0f26b3523badcc851276d0d6407daa8090bcdafd5bcbc2174bb9e66355ab9638`. No original source ZIP, student data, prior models, training split, databases, environment, service keys or MiniLM cache is included. O*NET attribution and changes are in CC-SK1-attribution.txt and the verified manifest.
+- `Career-Compass-sk3.zip` contains the Git revision, application and aggregate academic material. Its ZIP comment is the Git commit ID.
+- `Career-Compass-CC-SK3-offline-assets.zip` contains exactly the verified catalogue JSONL, generation manifest, pointer, mapping, joint checkpoint with embedded evidence, attribution and internal checksums. The [allowlist builder](../../scripts/cc_sk1_assets.py) uses --sk3 and takes no free-form source paths. SHA-256 of this local build is `db1c331c0d43a7ee9987374fcb3f1c337983bd271f0b5c428cb76856d858cbec`. No original source ZIP, student data, prior models, training split, databases, environment, service keys or MiniLM cache is included. O*NET attribution and changes are in CC-SK3-attribution.txt and the verified manifest.
 - Both have adjacent .zip.sha256 files. Neither distribution supplies Python, Node, dependency caches, credentials or an active service.
 
 On macOS, from the folder containing the four files, choose a new empty destination.
 
 ```sh
-shasum -a 256 -c Career-Compass-sk2-study.zip.sha256
-shasum -a 256 -c Career-Compass-CC-SK1-offline-assets.zip.sha256
+shasum -a 256 -c Career-Compass-sk3.zip.sha256
+shasum -a 256 -c Career-Compass-CC-SK3-offline-assets.zip.sha256
 mkdir cc-rehearsal
-unzip -q Career-Compass-sk2-study.zip -d cc-rehearsal
-unzip -qn Career-Compass-CC-SK1-offline-assets.zip -d cc-rehearsal
+unzip -q Career-Compass-sk3.zip -d cc-rehearsal
+unzip -qn Career-Compass-CC-SK3-offline-assets.zip -d cc-rehearsal
 cd cc-rehearsal/Career-Compass
-shasum -a 256 -c CC-SK1.sha256
+shasum -a 256 -c CC-SK3.sha256
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.lock
@@ -29,7 +29,7 @@ HF_HUB_OFFLINE=1 python -m evaluation.skills_audit
 python -m scripts.start
 ```
 
-Dependency installation normally needs internet access. Prepare the environment before an offline presentation. Run from the source root so the ml and evaluation packages resolve. The initial launcher uses loopback 5173 and 8000. Press Ctrl+C once to stop. No simulator or account is required. Try the [fictional scenario](objective_audit.md). The first title should be Computer and Information Research Scientists. The coverage boundary is 920. An altered catalogue, mapping or checkpoint must fail closed. Do not edit the lock or backdate a different import to bypass this. Retain the exact verified assets for a matching demonstration.
+Dependency installation normally needs internet access. Prepare the environment before an offline presentation. Run from the source root so the ml and evaluation packages resolve. The initial launcher uses loopback 5173 and 8000. Press Ctrl+C once to stop. No simulator or account is required. Try the [fictional scenario](sk3/README.md#demonstration). The first title should be Bioinformatics Scientists. The coverage boundary is 920. An altered catalogue, mapping or checkpoint must fail closed. Do not edit the lock or backdate a different import to bypass this. Retain the exact verified assets for a matching demonstration.
 
 ## Semantic search and source evidence
 
@@ -46,6 +46,6 @@ Omit --allow-download when the correct MiniLM cache is available. The embedding 
 
 ## Environment observed
 
-Apple Silicon, Python 3.12.16, Node 26.15.0, React 19.3.0, TypeScript 7.0.2 and Vite 8.3.7. FastAPI 0.142.2, Pydantic 2.13.5, pydantic-settings 2.15.0, uvicorn 0.54.0, Torch 2.10.0 and safetensors 0.8.0. PDF/DOCX uses pypdf 6.21.4, defusedxml 0.7.1 and psutil 7.2.2. Extras observed were sentence-transformers 6.3.0, transformers 5.27.1, NumPy 2.5.5, ChromaDB 1.5.9, google-genai 2.34.0 and Neo4j driver 6.4.1. PyG 2.8.1 is installed with the training extra for earlier models. CC-SK1 uses Torch directly. The source lock does not guarantee every optional transitive version on every platform.
+Apple Silicon, Python 3.12.16, Node 26.15.0, React 19.3.0, TypeScript 7.0.2 and Vite 8.3.7. FastAPI 0.142.2, Pydantic 2.13.5, pydantic-settings 2.15.0, uvicorn 0.54.0, Torch 2.10.0 and safetensors 0.8.0. PDF/DOCX uses pypdf 6.21.4, defusedxml 0.7.1 and psutil 7.2.2. Extras observed were sentence-transformers 6.3.0, transformers 5.27.1, NumPy 2.5.5, ChromaDB 1.5.9, google-genai 2.34.0 and Neo4j driver 6.4.1. PyG 2.8.1 is installed with the training extra for earlier models. CC-SK3 uses Torch directly. The source lock does not guarantee every optional transitive version on every platform.
 
-The full historical verification commands require the original lab files. Public CC-SK1 preprocessing and fitting instructions are in [the methods chapter](README.md#reproduction-and-operation). Do not train over the restored runtime files. The original SCIBS permissions, held-out data and research weights are outside this package.
+The full historical verification commands require the original lab files. Historical CC-SK1 preprocessing and fitting instructions are in [the methods chapter](README.md#reproduction-and-operation). Do not train over the restored runtime files. The original SCIBS permissions, held-out data and research weights are outside this package.

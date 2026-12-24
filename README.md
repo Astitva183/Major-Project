@@ -1,14 +1,10 @@
 # Career Compass
 
-**CC-SK1 remains the application model.** The [CC-SK2 controlled study](docs/skill_model/sk2/README.md) improved mean masked retrieval over a retrained reference but missed three adoption criteria. [Results and curves](docs/skill_model/sk2/comparison.svg) cover constructed O*NET queries only.
+**Career Compass now uses CC-SK3.** Review a local résumé or confirm skills manually. A shared encoder drives the trained GCN and GMF. A learned, nonnegative evidence term rewards verified O*NET observations. One endpoint scores 920 occupations. Explanations and learning plans follow the ranking.
 
-[Objective audit and live checks](docs/skill_model/objective_audit.md) · [Restore the separate local assets](docs/skill_model/restore.md). **The source archive alone cannot produce CC-SK1 rankings.**
+[Method and equations](docs/skill_model/sk3/README.md) · [Numerical trace](docs/skill_model/sk3/trace.json) · [All comparisons](docs/skill_model/sk3/tables.md) · [Supervisor demonstration](docs/skill_model/sk3/README.md#demonstration) · [Restore both packages](docs/skill_model/restore.md) · [Release](docs/release.md)
 
-[Primary methodology and results](docs/skill_model/README.md) · [Fictional numerical trace](docs/skill_model/trace.json) · [Architecture](docs/architecture.md) · [Supervisor demonstration](docs/skill_model/README.md#supervisor-demonstration) · [Submission package](docs/release.md)
-
-**Career Compass uses CC-SK1 for ordinary career exploration.** Confirm skills manually or review a local résumé. A shared skill encoder drives graph convolution and generalized matrix factorization directly. The joint model ranks 920 known occupations. Browse all 1,016 independently. A recognized positive skill is required to get a ranking. No questionnaire or account is required.
-
-On 460 exploratory O*NET queries, the joint approach averaged .05105 MRR across three seeds. GCN averaged .05452. These measurements concern recovery of a recorded source occupation. Real student relevance, proficiency and career suitability remain unvalidated. [See limitations and the masking correction](docs/skill_model/README.md#results).
+**Source alone cannot rank.** Use the matching local CC-SK3 assets. On 164 constructed profiles with visible links, mean top-five input support rose from 55.37% to 78.33%. Direct matching alone reached 78.35%. Origin MRR fell versus the matched joint control when the relevant links were removed. These are exploratory catalogue checks. Real student relevance remains unmeasured.
 
 ## Historical academic research only
 
@@ -22,19 +18,19 @@ The frozen `joint_kg_weighted` component uses Word2Vec-initialized TransE, two s
 
 Explore occupations from any discipline, inspect source evidence, compare skills and plan what to learn. Browsing and exploration work without an account, résumé or employment history. Choose Research comparisons to inspect isolated predictions or inspect the experiments in Research lab. Neither workflow certifies suitability, hiring prospects or entry eligibility.
 
-[Setup](#installation) · [Start](#start-and-stop) · [Methodology](docs/skill_model/README.md) · [Dissertation](docs/dissertation.md) · [Figure register](docs/figures/README.md) · [Demonstration and viva](docs/viva.md) · [Verification](docs/verification.md) · [Deployment gates](docs/deployment.md)
+[Setup](#installation) · [Start](#start-and-stop) · [Methodology](docs/skill_model/sk3/README.md) · [Dissertation](docs/dissertation.md) · [Figure register](docs/figures/README.md) · [Demonstration and viva](docs/viva.md) · [Verification](docs/verification.md) · [Deployment gates](docs/deployment.md)
 
-![Current training and retrieval results](docs/skill_model/comparison.svg)
+[SK1 historical training curves](docs/skill_model/comparison.svg) · [SK2 optimization study](docs/skill_model/sk2/README.md)
 
 ## Architecture and technology
 
-[Primary data-flow diagram](docs/skill_model/README.md#data-flow)
+[Primary data-flow diagram](docs/skill_model/sk3/README.md#data-flow)
 
 | Layer | Technology and behavior |
 |---|---|
 | Student UI | React 19, TypeScript, Vite, responsive forms, explicit consent and source inspection |
 | Local API | Python, FastAPI, Pydantic, validated requests, no-store responses and optional isolated PDF/DOCX parsing |
-| Ranking | CC-SK1 masked skill pooling, Word2Vec and TransE features, relation-aware GCN and GMF, one concatenated compatibility head |
+| Ranking | CC-SK3, Word2Vec and TransE features, student-conditioned GCN and GMF, standardized neural logit plus gated graph evidence |
 | Evidence | [MiniLM and ChromaDB vector retrieval](docs/evidence_retrieval.md) over verified O*NET facts. Gemini can select evidence after consent. Neo4j is outside the retrieval path |
 | Accounts | SQLite, Argon2id, session cookies, owner-scoped records, consent withdrawal and deletion |
 | Research | Joint inference in the API and historical models with a separate loopback simulator, PyTorch, PyG, safetensors, ordinal prediction and numerical baselines |
@@ -77,7 +73,7 @@ Use the same interpreter for the optional extras and [PowerShell catalogue impor
 
 1. Obtain the [official O*NET 31.0 text archive](https://www.onetcenter.org/dl_files/database/db_31_0_text.zip) as `data/raw/db_31_0_text.zip`. Review the [source, checksum and licence](docs/occupation_import.md). Set the actual acquisition date. Skip rebuilding verified artifacts on a prepared machine.
 2. Import the catalogue for browsing, ranking, skill comparison and plans. Lexical and graph modes need no encoder.
-3. Install training extras and restore the matching private CC-SK1 bundle or [reproduce the frozen fit](docs/skill_model/README.md#reproduction-and-operation) on the original generation. A source checkout alone cannot rank. MiniLM supports historical comparisons and [local evidence](docs/evidence_retrieval.md). Rebuild old evidence indexes for software support. Omit `--allow-download` when the encoder is cached.
+3. Install training extras and restore the matching [CC-SK3 bundle](docs/skill_model/restore.md). A source checkout alone cannot rank. MiniLM supports historical comparisons and [local evidence](docs/evidence_retrieval.md). Rebuild old evidence indexes for software support. Omit `--allow-download` when the encoder is cached.
 
 ```bash
 export RETRIEVED_AT=YYYY-MM-DD  # replace with the archive's actual download date
@@ -88,7 +84,7 @@ python -m scripts.build_evidence_index
 HF_HUB_OFFLINE=1 python -m evaluation.verify --smoke
 ```
 
-The catalogue generation hashes the acquisition date, importer and outputs. The frozen generation used the original archive retrieved on 2026-12-23. Record the true date of any new download. A different date yields a different generation even with identical source bytes. For frozen API demonstrations use the matching prepared installation. For the historical SCIBS comparison only, run `python -m ml.joint.kg_frozen spatial` and inspect `joint_kg_weighted`. This historical diagnostic also prints comparison arms. For CC-SK1 use `python -m evaluation.skills_audit` instead.
+The catalogue generation hashes the acquisition date, importer and outputs. The frozen generation used the original archive retrieved on 2026-12-23. Record the true date of any new download. A different date yields a different generation even with identical source bytes. For frozen API demonstrations use the matching prepared installation. For the historical SCIBS comparison only, run `python -m ml.joint.kg_frozen spatial` and inspect `joint_kg_weighted`. This historical diagnostic also prints comparison arms. For CC-SK3 use `python -m evaluation.skills_audit` instead.
 
 For the exact **private research runtime** on Apple Silicon, the original public concept vectors were built with Torch 2.16.0. In a fresh setup use these two commands in place of the ordinary embedding build above. Keep the application and PyG runtime on Torch 2.10.0. Changing numerical libraries can change the vector digest. Never overwrite a prepared research index or change a frozen digest to accept a mismatch.
 
@@ -144,7 +140,7 @@ On macOS without activation use `.venv/bin/python` in place of `python`. Keep th
 
 For historical reproduction only, expand the research section beneath the profile form, choose a fictional preset and open **Research comparisons** on results. Select the historical blend to inspect the previous 70/30 policy. These prompts are unvalidated. [Earlier example](docs/profile_guidance.md#numerical-walkthrough).
 
-Historical weighted inference needs `private/scibs-kg1.safetensors`. The historical blend also needs the semantic index. None of these inputs are required for CC-SK1 ranking.
+Historical weighted inference needs `private/scibs-kg1.safetensors`. The historical blend also needs the semantic index. None of these inputs are required for CC-SK3 ranking.
 
 **Research comparisons** exposes lexical, graph, semantic, conventional GCN, standalone GMF, legacy blends, the earlier MiniLM joint models and sampled ablations. The MiniLM joint comparisons use `private/scibs-joint-v1.safetensors`. The historical simulator uses `private/scibs-demo-v1.safetensors` and its pinned graph index. Return to career matches or submit a new profile to leave comparison mode. See the [API contract](docs/architecture.md#unified-career-exploration).
 
@@ -155,6 +151,7 @@ Historical weighted inference needs `private/scibs-kg1.safetensors`. The histori
 | Evidence | Scope | Supported conclusion |
 |---|---|---|
 | O*NET 31.0 | 1,016 occupations, 10,050 graph entities and 251,592 observations | US occupational facts and exploration evidence. Local qualification requirements remain unverified |
+| [CC-SK3](docs/skill_model/sk3/README.md) | 3,025 head-fitting profiles, 165 validation and 164 final | Visible exploration and 154 masked stress probes |
 | [CC-SK1](docs/skill_model/README.md) | 2,753 training queries, 460 validation and 460 test | Exploratory retrieval only. No SCIBS students |
 | [Original SCIBS comparison](evaluation/scibs_results.md) | 292 source records, 291 after duplicate handling, 48 provisional mappings, 44 held-out students | Ridge led original test NDCG@10 at 0.5830 |
 | [Development comparison](docs/scibs_dev/README.md) | 204 training and 43 validation students, 48 configurations, three seeds | GMF with 66 predictors plus 66 missingness flags led validation NDCG@10 at 0.6572. No new test comparison |

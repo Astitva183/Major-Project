@@ -56,7 +56,7 @@ class SkillRow(Schema):
 
 class SkillPreview(Schema):
     strategy: Literal["skills_joint"] = "skills_joint"
-    method: Literal["cc-sk1-masked"] = "cc-sk1-masked"
+    method: Literal["cc-sk3-gated"] = "cc-sk3-gated"
     generation: str
     checkpoint: str
     candidates: int

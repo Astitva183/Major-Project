@@ -1,18 +1,26 @@
 # Skills-driven occupational exploration with a shared GCN–GMF encoder
 
+## Current application and evidence-aware retrieval
+
+Career Compass asks whether a student's confirmed skills can support transparent occupational exploration without prior employment or a questionnaire. The [CC-SK3 methodology chapter](skill_model/sk3/README.md) specifies the graph projection, equations, evaluation design, uncertainty, limitations and reproducibility. The proposed adaptation adds a positive, student-gated function of seven observed evidence features to the within-query standardized output of the jointly trained graph and factor model. We froze that backbone and fitted the incremental head separately on 3,025 public occupational examples.
+
+On 164 final six-term examples, mean top-five evidence support increased from .55366 to .78333, paired 95% change interval [.20934, .25265]. Visible MRR increased from .12665 to .84747. The reference occupation supplied the visible terms, making origin recovery partly circular. Direct matching achieved .78354 support and better omitted-attribute co-support. The gate nearly saturated on eleven fictional examples. In a separate 154-origin stress test, removing input links before representation fitting reduced transferred-model MRR to .00269 versus .00337 for the matched neural control. The model meets the practical adoption criteria for documented evidence coverage. The experiment provides no validation of occupational suitability or reliable missing-link inference. Future studies should collect permissioned independent relevance labels and examine incomplete catalogues.
+
+The [training ledger](skill_model/sk3/tables.md), [worked example](skill_model/sk3/README.md#demonstration) and [verified application workflow](skill_model/sk3/workflow.json) document the deployed model. Earlier chapters below explain the choice of backbone and preserve their original evaluation contexts.
+
 ## Controlled optimization supplement
 
 The [CC-SK2 study](skill_model/sk2/README.md) tests whether disjoint training attributes and a typed, rarity-weighted residual encoder improve occupational origin retrieval. We reserved separate graph, training-query, validation and evaluation observations from the earlier training pool. We retrained the reference because the deployed model had already seen the new evaluation links. The analysis uses the same catalogue and offers exploratory evidence only.
 
-Across 457 masked queries and three seeds, mean reciprocal rank increased from 0.04741 to 0.05491, recall at five from 0.05398 to 0.06637 and NDCG at five from 0.03391 to 0.04127. The paired MRR gain interval [−0.00237, 0.01749] includes zero. GCN alone reached 0.06427. SOC groups 19 and 47 regressed beyond the specified limit. These results support retaining CC-SK1. The [comparison tables](skill_model/sk2/tables.md) separate visible-edge retrieval from the masked task and report computational cost. Historical figures below use a different split.
+Across 457 masked queries and three seeds, mean reciprocal rank increased from 0.04741 to 0.05491, recall at five from 0.05398 to 0.06637 and NDCG at five from 0.03391 to 0.04127. The paired MRR gain interval [−0.00237, 0.01749] includes zero. GCN alone reached 0.06427. SOC groups 19 and 47 regressed beyond the specified limit. These results supported retaining CC-SK1 at that stage. The [comparison tables](skill_model/sk2/tables.md) separate visible-edge retrieval from the masked task and report computational cost. Historical figures below use a different split.
 
-## Abstract and definitive experiment
+## Historical SK1 experiment
 
 Career Compass investigates whether occupational attributes can guide exploration without requiring prior employment or an academic questionnaire. The application maps explicitly confirmed skills to O*NET concepts, uses a shared neural encoder to personalize typed graph aggregation and latent factor interactions, and ranks 920 known occupations. It checks occupational facts after ranking and offers a separate comparison of declared preparation and learning objectives.
 
 The [methods and results chapter](skill_model/README.md) supplies the complete data flow, formulation, experiment, uncertainty analysis, figures and numerical example. The weak target is the source of a partial public occupational profile. Under a prespecified observation split, the jointly trained model achieved mean reciprocal rank .05105 (95% query bootstrap .04026–.06259) and recall at five .06087. Standalone GCN achieved .05452 and .06449 respectively. The paired MRR difference against the control lacking occupation neighborhoods includes zero. A corrected rerun after a masking defect makes this exploratory evidence. Independent student relevance and employment outcomes remain unmeasured.
 
-## Application verification and scope
+## Historical SK1 verification and scope
 
 The [objective audit and diagram](skill_model/objective_audit.md) trace the trained architecture through local PDF and DOCX extraction, explicit confirmation, both neural branches, occupational citations and a mixed learning plan. Optional semantic retrieval operates on supported names before confirmation. Source evidence retrieval takes place after ranking. Tools are documented workplace examples with no assumed importance score. The service keeps missing information distinct from reported absence.
 

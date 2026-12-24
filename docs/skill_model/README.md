@@ -1,10 +1,12 @@
 # CC-SK1 · Skills-driven joint occupational retrieval
 
-**Subsequent optimization.** [CC-SK2 methodology, equations and decision](sk2/README.md) records an exploratory replacement study. The deployed model remains CC-SK1. The retrained reference uses a different graph from the historical scores below.
+**Historical SK1 record.** For the current endpoint, equations, demo and package use [CC-SK3](sk3/README.md). The original commands and trace below apply at revision 5a7b955.
+
+**Subsequent optimization.** [CC-SK2 methodology, equations and decision](sk2/README.md) records an exploratory replacement study. CC-SK1 remained deployed at that milestone. The retrained reference uses a different graph from the historical scores below.
 
 [Objective audit and execution record](objective_audit.md) · [Diverse fictional profiles](cases.json) · [Restoration instructions](restore.md). The frozen method below is unchanged. The current live verification and mixed roadmap are in the audit. The original numerical reproduction below remains an offline test.
 
-**Current methodology and dissertation results.** Can a model recover a known occupation from a partial set of its recorded attributes when those links are hidden? The answer is sometimes. The joint model recovers the recorded origin in its first five choices about 6% of the time. We do not know whether students find the suggestions relevant.
+**Historical methodology and dissertation results.** Can a model recover a known occupation from a partial set of its recorded attributes when those links are hidden? The answer is sometimes. The joint model recovers the recorded origin in its first five choices about 6% of the time. We do not know whether students find the suggestions relevant.
 
 ## Data flow
 
@@ -120,4 +122,4 @@ HF_HUB_OFFLINE=1 python -m evaluation.skill_trace
 python -m scripts.start
 ```
 
-The new primary endpoint accepts a StudentProfile directly at POST /recommendations/skills. Runtime needs only private/cc-sk1/masked/mapping.json and joint-44.safetensors in that directory plus the catalogue and Torch/safetensors. The mapping hash and checkpoint digest are checked before cached decoding. A missing or incompatible bundle returns 503. A missing skill returns no matches. The source-only submission excludes weights and generated files. The trace also needs initial.safetensors. Evidence rebuilds can be skipped when v2 already verifies. Research comparisons, account saves and explanations preserve separate consent boundaries. Fresh student judgments, stronger semantic controls, robust short-query evaluation and independent validation are future work.
+The previous primary endpoint accepts a StudentProfile directly at POST /recommendations/skills. Runtime needs only private/cc-sk1/masked/mapping.json and joint-44.safetensors in that directory plus the catalogue and Torch/safetensors. The mapping hash and checkpoint digest are checked before cached decoding. A missing or incompatible bundle returns 503. A missing skill returns no matches. The source-only submission excludes weights and generated files. The trace also needs initial.safetensors. Evidence rebuilds can be skipped when v2 already verifies. Research comparisons, account saves and explanations preserve separate consent boundaries. Fresh student judgments, stronger semantic controls, robust short-query evaluation and independent validation are future work.

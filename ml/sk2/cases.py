@@ -16,6 +16,7 @@ from backend.app.services.ranking import skills
 from evaluation.skills_audit import PROFILES
 from ml.sk2.fit import checkpoint
 from ml.sk2.source import DOC, OLD, WORK, sha
+from ml.sk3.fit import historical
 
 
 @torch.no_grad()
@@ -43,7 +44,13 @@ def main():
     cfg = Settings(_env_file=None, llm_api_key="", llm_provider="gemini", llm_model="offline")
     out = {}
     with TestClient(create_app(cfg)) as client:
-        for name, bundle in [("SK1", skills.bundle), ("SK2", candidate)]:
+
+        def original(generation):
+            assert generation == mapping["generation"]
+            return baseline, mapping, hashes["joint-44.safetensors"]
+
+        baseline = historical("joint")
+        for name, bundle in [("SK1", original), ("SK2", candidate)]:
             with patch.object(skills, "bundle", bundle):
                 for domain, names in cases.items():
                     if domain == "conflict":
