@@ -17,6 +17,7 @@ export const methods = {
   combined: "Legacy GMF + semantic graph · shared ranks",
 };
 export type Learned = keyof typeof methods;
+export const PRIMARY = "joint_kg_weighted" satisfies Learned;
 type Row = {
   occupation: CareerSummary;
   rank: number;
@@ -55,7 +56,11 @@ export async function predict(
     credentials: "omit",
     cache: "no-store",
     redirect: "error",
-    body: JSON.stringify(inputs),
+    body: JSON.stringify(
+      inputs.strategy === PRIMARY
+        ? { profile: inputs.profile, answers: inputs.answers }
+        : inputs,
+    ),
     signal: AbortSignal.any([signal, AbortSignal.timeout(120000)]),
   });
   const data = await response.json();

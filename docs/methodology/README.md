@@ -6,7 +6,7 @@
 
 **Separate inductive question.** The [cold-start study](../cold_start/README.md) removed all occupation parameters. The graph ranked unseen jobs better than rewiring by 0.05248 NDCG@5, with a lower bound of 0.01253 below the 0.020 criterion. Both text controls ranked higher. See [audit scope](../verification.md#targeted-corrective-audit).
 
-**Submission summary.** The final model shares a student encoder across typed graph attention and GMF, then concatenates their interactions before one ordinal head. In the [combined-loss supplement](joint/README.md#10-objective-matched-supplement), real edges led rewired edges by 0.00628 NDCG@10 [0.00154, 0.01137] on 43 reused validation students. This fell below the proposed 0.020 margin. The [paired comparisons](joint/supplement.md) leave the added value beyond degree uncertain.
+**Submission summary.** The earlier MiniLM model shares a student encoder across typed graph attention and GMF, then concatenates their interactions before one ordinal head. In the [combined-loss supplement](joint/README.md#10-objective-matched-supplement), real edges led rewired edges by 0.00628 NDCG@10 [0.00154, 0.01137] on 43 reused validation students. This fell below the proposed 0.020 margin. The [paired comparisons](joint/supplement.md) leave the added value beyond degree uncertain.
 
 **Historical audit.** The [joint GCN–GMF experiment](joint/README.md) implements the one-hop proposal and reports all 39 exploratory fits. The original audit below describes historical comparators. See the linked final report for the proposed methodology and joint API integration.
 

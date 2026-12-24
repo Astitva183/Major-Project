@@ -2,7 +2,7 @@
 
 ## Defending the audited computation
 
-- **Which checkpoint should I explain first?** Use `joint_combined`. Its two branches share a student vector and a single loss. [Follow Mathematicians through both models](methodology_audit.md#4-rehearsal-with-actual-parameters). The two-hop TransE option is a separate comparison.
+- **Which checkpoint should I explain?** `joint_kg_weighted`, seed 42. Follow [Mathematicians through the primary computation](methodology_audit.md#4-rehearsal-with-actual-parameters).
 - **Were graph-test triples unseen?** Their positive labels and adjacency were withheld. A train-only rejection sampler can draw those links as negatives. Reconstructing its random stream found 3,896 distinct test positives among negatives. Evaluation filtering cannot reverse training updates.
 - **Why verify panel order if the file hash matches?** Each factor row acquires its occupation name from a separate manifest in CC-KG1. An incorrect row name could yield a valid number for the wrong career. The loader now checks the ordered code digest too.
 - **Does serving require Neo4j or a graph completion call?** The catalogue and frozen arrays carry the observed graph. Neo4j provides an independent inspection path. No missing-link prediction becomes a fact.
@@ -13,10 +13,10 @@
 - **Why Word2Vec before TransE?** Text supplies initial entity positions. TransE then minimizes a translation ranking loss. MRR rose from 0.074591 to 0.082883 on one public graph test. This alone says nothing about student interest.
 - **How does the student affect a neighbor?** The student's 32-vector is dotted with its signed relation vector. Softmax runs across eight sampled slots. Two neighbors of the same type get equal weight. Existing MiniLM attention can additionally distinguish content and observation values.
 - **What are the two meanings of Concat?** Equation 7 concatenates self and neighbor representations within a layer. The joint prediction head can separately concatenate both student interaction vectors. Equation 10 instead adds weighted interaction vectors. The weighted option uses half of each and one ordinal head.
-- **Did the new architecture win?** Sum trailed the matched existing Joint by 0.00072 NDCG@10 on 43 development students. The interval crossed zero. Neighbor narrowly led the table, without evidence supporting replacement. The 44-person student test remained sealed.
-- **How do I demonstrate this?** Use the fictional spatial profile and TransE joint Sum in the ordinary strategy picker. Compare Mathematicians with the [recorded calculation](methodology/joint/translation/README.md#2-joint-propagation-and-optimization). Its 3.309670 rating is predicted interest only.
+- **Did the architecture win?** No. Weighted Sum averaged 0.63629 NDCG@10 versus 0.64423 for matched MiniLM Joint. The preregistered contrast tested concatenated Sum. Choosing the weighted demonstration did not change that protocol.
+- **How do I demonstrate this?** Submit the spatial preset. Mathematicians ranks second with predicted interest 3.090495. The 3.309670 example belongs to concatenated Sum.
 
-Use the [single supervisor demonstration](methodology/joint/supervisor.md). Present the graph observation and fictional student first. Keep the [complete technical report](methodology/joint/README.md) open for detailed questions.
+Use the [single supervisor demonstration](methodology/joint/supervisor.md). Present the graph observation and fictional student first. Keep the [complete technical report](methodology_audit.md) open for detailed questions.
 
 ## Defending occupation cold start
 
@@ -29,9 +29,9 @@ Use the [single supervisor demonstration](methodology/joint/supervisor.md). Pres
 
 ## Proposed methodology questions
 
-- **What does GCN mean here?** The proposed graph layer performs one-hop typed, student-conditioned attention. Only the historical conventional GCN applies a fixed symmetric normalization.
-- **Where is fusion?** The shared 32-vector multiplies the attended context and a free job factor separately. Concatenation produces 64 inputs to one head. A single loss updates both products and the shared projection.
-- **Does the graph get zero weight?** Only the historical post-hoc score mixture selected that endpoint. The joint head has 32 coefficients for graph products. Nonzero gradients establish participation, without establishing usefulness.
+- **What does GCN mean here?** The proposed graph layer performs two student-conditioned Sum updates with signed relation attention. Only the historical conventional GCN applies a fixed symmetric normalization.
+- **Where is fusion?** The shared 32-vector multiplies the attended context and a free job factor separately. Equal weighting produces 32 inputs to one head. A single loss updates both products and the shared projection.
+- **Does the graph get zero weight?** Only the historical post-hoc score mixture selected that endpoint. The joint head applies the same 32 coefficients to the averaged interactions. Nonzero gradients establish participation, without establishing usefulness.
 - **What does combined mean?** Joint combined training averaged ordinal and pairwise losses. The separate historical shared ranking averages positions of eligible semantic and GMF matches.
 - **What did the original ordinal control show?** Real edges led degree-preserving swaps by 0.00477 NDCG@10. Its paired interval included zero. The later combined-loss comparison used its own matched controls.
 - **Which number can be presented as a joint test score?** None. Both variants used 43 previously reused validation students. The original 44 held-out students evaluated earlier models. A fictional rating prediction has no observed outcome.
@@ -39,7 +39,7 @@ Use the [single supervisor demonstration](methodology/joint/supervisor.md). Pres
 
 ## Defending the supplementary comparison
 
-**Thirty-second answer.** “We held the training objective fixed and asked whether the correct occupation–concept links helped rank reported interest. On 43 reused validation students, the real graph scored 0.65055 NDCG@10 versus 0.64427 for randomized links. The paired gain was 0.00628. Its interval stayed below our proposed useful difference of 0.020. We found a small development signal, with no independent evidence of practical superiority.”
+**Historical MiniLM supplement.** “We held the training objective fixed and asked whether the correct occupation–concept links helped rank reported interest. On 43 reused validation students, the real graph scored 0.65055 NDCG@10 versus 0.64427 for randomized links. The paired gain was 0.00628. Its interval stayed below our proposed useful difference of 0.020. We found a small development signal, with no independent evidence of practical superiority.”
 
 Use the [paired figure](methodology/joint/supplement-paired.svg) and [results table](methodology/joint/supplement.md) for follow-up questions.
 

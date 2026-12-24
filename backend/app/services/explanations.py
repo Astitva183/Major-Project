@@ -25,7 +25,7 @@ def ranked_reasons(payload, state, snapshot):
     if payload.strategy in LEARNED:
         if not payload.answers or payload.generation != snapshot.generation:
             raise gemini.GenerationError("stale")
-        result = learned_preview(payload, state)
+        result = learned_preview(payload, state, for_explanation=True)
         for item in result.suggestions:
             if (
                 result.generation == snapshot.generation

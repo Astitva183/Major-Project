@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
-import { methods, predict, type Inputs, type Preview } from "../api/learned";
+import {
+  methods,
+  PRIMARY,
+  predict,
+  type Inputs,
+  type Preview,
+} from "../api/learned";
 import { Save } from "../components/Account";
 import { EvidencePanel } from "../components/EvidencePanel";
 import { ExplanationPanel } from "../components/ExplanationPanel";
@@ -7,12 +13,8 @@ import { SkillGapPanel } from "../components/SkillGapPanel";
 import { SourceNote } from "../components/SourceNote";
 import { GraphReasons } from "./GraphResultsPage";
 
-export function LearnedResults({
-  strategy,
-  profile,
-  answers,
-  fallback,
-}: Inputs & { fallback: () => void }) {
+export function LearnedResults({ strategy, profile, answers }: Inputs) {
+  const primary = strategy === PRIMARY;
   const [data, setData] = useState<Preview>();
   const [error, setError] = useState("");
   const [limit, setLimit] = useState(8);
@@ -40,7 +42,9 @@ export function LearnedResults({
   return (
     <section className="career-page learned">
       <div className="eyebrow">EXPERIMENTAL · ACADEMIC SELF-CONCEPT</div>
-      <h1>{methods[strategy]}</h1>
+      <h1>
+        {primary ? "Your occupational interest ranking" : methods[strategy]}
+      </h1>
       <p>
         These 1–5 predictions estimate reported interest from questionnaire
         answers. They do not measure career suitability, ability or employment
@@ -50,14 +54,14 @@ export function LearnedResults({
         <a className="button" href="#profile">
           Edit profile and questionnaire
         </a>
-        <button className="button" onClick={fallback}>
-          Use full-catalogue semantic matching
-        </button>
+        <a className="button" href="#career">
+          Browse all occupations
+        </a>
       </div>
       {!complete ? (
         <p role="status">
-          Complete all 60 optional questionnaire items to use this method. A
-          fictional preset also works.
+          Complete all 60 questionnaire items to see predictions. A fictional
+          preset also works.
         </p>
       ) : error ? (
         <div role="alert" className="error-panel">
@@ -73,7 +77,7 @@ export function LearnedResults({
           </button>
         </div>
       ) : !data ? (
-        <p role="status">Loading frozen models and comparing local evidence…</p>
+        <p role="status">Calculating interest with the frozen model…</p>
       ) : (
         <>
           <div className="learned-policy">
@@ -84,32 +88,37 @@ export function LearnedResults({
             <p>
               {strategy.startsWith("joint_kg_")
                 ? strategy === "joint_kg_weighted"
-                  ? "Two-hop relation weighting with equal graph and GMF interaction weights before the ordinal head."
+                  ? "Six academic scores guide two graph layers. The model gives the graph and GMF interactions equal weight. Skills and résumé details help with planning and do not affect this order."
                   : strategy === "joint_kg_generated"
                     ? "Both branches use two-hop graph inputs or generated factors. This variant ranked substantially lower in development."
                     : "Two-hop relation weighting with Word2Vec-initialized TransE. Graph and GMF products are concatenated. Inferred links are not evidence."
                 : strategy.startsWith("joint_")
-                ? "The proposed model uses six domain means to weight graph neighbors. It joins the graph and GMF interactions before a single prediction head."
-                : strategy === "gcn"
-                  ? "Conventional GCN uses six domain means and fixed graph representations."
-                  : "Standalone GMF uses the 60 keyed answers and six domain means."}{" "}
+                  ? "The earlier MiniLM model uses six domain means to weight graph neighbors. It joins the graph and GMF interactions before a single prediction head."
+                  : strategy === "gcn"
+                    ? "Conventional GCN uses six domain means and fixed graph representations."
+                    : "Standalone GMF uses the 60 keyed answers and six domain means."}{" "}
               {(strategy === "fusion" || combined) &&
                 "Validation chose 0% GCN and 100% GMF. Fusion therefore gives the same predictions as GMF."}
             </p>
-            <p>
-              {combined
-                ? "Only shared matches appear. Rank each list again within this intersection, average both positions, then sort lowest first. Ties use occupation code."
-                : "The model orders all supported occupations. Semantic matches from your profile are shown separately and do not change the model order."}
-            </p>
-            <p>
-              Semantic matching orders by interest and activity points, then
-              preparation points. These points and the predicted rating have
-              different scales.
-            </p>
-            {!data.semantic_available && (
-              <p>
-                Semantic comparison unavailable. The model ranking is unchanged.
-              </p>
+            {!primary && (
+              <>
+                <p>
+                  {combined
+                    ? "Only shared matches appear. Rank each list again within this intersection, average both positions, then sort lowest first. Ties use occupation code."
+                    : "The model orders all supported occupations. Semantic matches from your profile are shown separately and do not change the model order."}
+                </p>
+                <p>
+                  Semantic matching orders by interest and activity points, then
+                  preparation points. These points and the predicted rating have
+                  different scales.
+                </p>
+                {!data.semantic_available && (
+                  <p>
+                    Semantic comparison unavailable. The model ranking is
+                    unchanged.
+                  </p>
+                )}
+              </>
             )}
             <small>
               {data.method} · seed {data.seed} · checkpoint{" "}
@@ -143,23 +152,25 @@ export function LearnedResults({
                       <strong>Predicted interest · #{item.model_rank}</strong>
                       <span>{item.rating.toFixed(2)} / 5</span>
                     </div>
-                    <div>
-                      <strong>
-                        Semantic match
-                        {item.semantic_rank !== null &&
-                          " · #" + item.semantic_rank}
-                      </strong>
-                      <span>
-                        {item.semantic_rank === null
-                          ? data.semantic_available
-                            ? "No supported path"
-                            : "Unavailable"
-                          : "Interest " +
-                            item.alignment?.toFixed(2) +
-                            " · preparation " +
-                            item.preparation?.toFixed(2)}
-                      </span>
-                    </div>
+                    {!primary && (
+                      <div>
+                        <strong>
+                          Semantic match
+                          {item.semantic_rank !== null &&
+                            " · #" + item.semantic_rank}
+                        </strong>
+                        <span>
+                          {item.semantic_rank === null
+                            ? data.semantic_available
+                              ? "No supported path"
+                              : "Unavailable"
+                            : "Interest " +
+                              item.alignment?.toFixed(2) +
+                              " · preparation " +
+                              item.preparation?.toFixed(2)}
+                        </span>
+                      </div>
+                    )}
                   </div>
                   <p>{item.occupation.description}</p>
                   {item.reasons.length > 0 && (

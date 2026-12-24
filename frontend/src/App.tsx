@@ -43,7 +43,9 @@ export default function App() {
     version: number;
   } | null>(null);
   const [answers, setAnswers] = useState<number[]>([]);
+  const [exploration, setExploration] = useState(0);
   function explore(profile: StudentProfile, values: number[]) {
+    setExploration((n) => n + 1);
     setAnswers(values);
     // These free-text notes are for validation and optional owner storage only.
     setPreviewProfile({
@@ -154,7 +156,11 @@ export default function App() {
             />
           </div>
           <div hidden={page !== "results"}>
-            <ResultsPage profile={previewProfile} answers={answers} />
+            <ResultsPage
+              key={exploration}
+              profile={previewProfile}
+              answers={answers}
+            />
           </div>
           {section === "career" ? (
             <CareerBrowsePage route={page} skills={validatedSkills} />

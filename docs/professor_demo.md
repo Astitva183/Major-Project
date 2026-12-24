@@ -1,6 +1,8 @@
 # Career Compass project review
 
-This guide covers the earlier application and historical models. Use the [final joint methodology](methodology/joint/README.md) and [supervisor demonstration](methodology/joint/supervisor.md) for academic review.
+For the primary system use the [weighted model demonstration](methodology/joint/supervisor.md). This earlier script demonstrates catalogue comparisons.
+
+This guide covers the earlier application and historical models. Use the [final joint methodology](methodology_audit.md) and [supervisor demonstration](methodology/joint/supervisor.md) for academic review.
 
 For the academic presentation see the [final script](viva.md) and [release setup](../README.md). For the private simulator use the exact original index build described there.
 
@@ -80,7 +82,7 @@ occupations. Stop both servers with Ctrl+C after deleting any demo account.
 | Time | Action and narration |
 |---|---|
 | 0:00–0:30 | “A student can start with a question, without a résumé or account.” Open **Start with my profile**. Use Undergraduate, Agriculture, interest `agriculture` and Writing marked absent. Leave other skills unanswered. |
-| 0:30–1:10 | **Validate profile** then **Explore careers for me**. Show the default semantic graph, then select **Lexical matching (baseline)**. Open a match reason. “This is the occupational fact behind the suggestion. The ranking doesn’t predict success.” Switch to graph matching, show a concept and inspect its source row. Return to lexical matching. |
+| 0:30–1:10 | **Validate profile** then **Explore careers for me**. Open **Research comparisons** for this historical exercise, then select **Lexical matching (baseline)**. Open a match reason. “This is the occupational fact behind the suggestion. The ranking doesn’t predict success.” Switch to graph matching, show a concept and inspect its source row. Return to lexical matching. |
 | 1:10–1:50 | Open **Explore source evidence** and **Find evidence**. Show the excerpt, source reference and ID. “The model can select evidence for an explanation only after separate consent. Ranking stays independent.” Skip live generation in the default demo. |
 | 1:50–2:30 | Expand **Compare skills** on the first lexical result. “Unknown skills stay unknown.” Open **Build a learning plan**, check objectives and create a roadmap. Show a reviewed source and its practice milestone or explain a resource abstention. |
 | 2:30–3:00 | Show a second pre-rehearsed dashboard in a separate browser context, using a disposable account with storage enabled, a saved roadmap and one completed activity. “Progress records practice. It does not certify proficiency.” End with the evidence still needed for research validation. |

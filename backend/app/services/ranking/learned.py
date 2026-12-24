@@ -6,7 +6,7 @@ from math import isfinite
 from threading import Lock
 
 from backend.app.core.config import PROJECT_ROOT
-from backend.app.schemas.learned import LearnedPreview, LearnedRow
+from backend.app.schemas.learned import PRIMARY, LearnedPreview, LearnedRow
 from backend.app.services.embeddings import EmbeddingsUnavailable, local_encoder, read_index
 from backend.app.services.ranking.graph import _graph_index, graph_order
 
@@ -140,7 +140,7 @@ def compare(strategy, predictions, semantic, occupations):
     return rows
 
 
-def learned_preview(payload, state):
+def learned_preview(payload, state, *, for_explanation=False):
     snapshot = state.catalogue.snapshot()
     if payload.strategy.startswith("joint_"):
         predictions, lock = infer_joint(payload.strategy, payload.answers, snapshot.generation)
@@ -150,14 +150,17 @@ def learned_preview(payload, state):
     codes = {r["code"] for r in predictions}
     if not codes <= occupations.keys():
         raise ModelUnavailable
-    try:
-        semantic = semantic_panel(payload.profile, state, snapshot, codes)
-        available = True
-    except EmbeddingsUnavailable:
-        if payload.strategy == "combined":
-            raise
-        semantic = {}
-        available = False
+    # A primary request produces a single ranking. Only an explicit explanation
+    # may retrieve separate profile evidence for that ranking.
+    semantic = {}
+    available = False
+    if payload.strategy != PRIMARY or for_explanation:
+        try:
+            semantic = semantic_panel(payload.profile, state, snapshot, codes)
+            available = True
+        except EmbeddingsUnavailable:
+            if payload.strategy == "combined":
+                raise
     return LearnedPreview(
         strategy=payload.strategy,
         method=f"scibs-{payload.strategy}-v1",

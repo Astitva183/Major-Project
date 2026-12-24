@@ -24,6 +24,7 @@ async function check() {
       .fill("writing, mathematics, biology, teaching");
     await page.locator("button[type=submit]").click();
     await page.locator(".explore-action").click();
+    await page.getByRole("button", { name: "Research comparisons" }).click();
     await page.locator("#recommendation-strategy").selectOption("gmf");
     const cards = page.locator(".learned .preview-results > li");
     const card = cards.filter({ hasText: "Inspect semantic matches" }).first();

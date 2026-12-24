@@ -1,33 +1,6 @@
 # Application architecture
 
-[Executed architecture and tensor ledger](methodology_audit.md#1-executed-architecture) distinguish the ordinary semantic default, primary one-hop `joint_combined` and optional sampled comparison below. The source graph supplies sampled adjacency independently of TransE training.
-
-## Sampled relation-aware path in the main API
-
-```mermaid
-flowchart LR
-  O[Verified public graph] --> P[Training triples]
-  O --> W[Word2Vec on entity descriptions]
-  W --> T[TransE]
-  P --> T
-  T --> L[Filtered graph evaluation only]
-  P --> K[Sampled indices and signed relation IDs]
-  T --> V[Fixed entities and trainable relation initialization]
-  V --> M
-  X[Questionnaire] --> U[Shared encoder]
-  U --> M[Two propagation layers]
-  K --> M
-  M --> J[Student times propagated root]
-  U --> J
-  Q[Free factors or generated neighborhood factors] --> B[Student times job factor]
-  U --> B
-  B --> F
-  J --> F[Concatenate or weight]
-  F --> R[Ordinal ratings on existing learned route]
-  O --> E[Verified evidence only]
-```
-
-See the [mathematics and numerical example](methodology/joint/translation/README.md). Public training and student fitting are offline. Inference loads compact frozen tensors only. The optional `joint_kg_generated` strategy removes free job parameters but uses the same 48-job application boundary. The earlier occupation-holdout experiment below remains offline.
+The [primary architecture diagram and execution ledger](methodology_audit.md#1-executed-architecture) describe the single default engine. On port 8000 the weighted Sum checkpoint reads fixed Word2Vec-initialized TransE features and sampled indices. The two graph layers and GMF share a student vector. Only their fused representation feeds the ordinal head. No link prediction is inserted into the fact store.
 
 ## Occupation cold start research only
 
@@ -48,18 +21,16 @@ flowchart LR
   S --> R[Rank eight unseen occupations]
 ```
 
-The [inductive experiment](cold_start/README.md) derives both products from available content and student features. It has no occupation lookup or per-job intercept. The released application below uses the 48-job factor table and job intercepts for both joint strategies. It never calls the inductive runner. The recorded coverage check does not expand the application's learned panel.
+The [inductive experiment](cold_start/README.md) derives both products from available content and student features. It has no occupation lookup or per-job intercept. The released application below uses the 48-job factor table and job intercepts for the main model. It never calls the inductive runner. The recorded coverage check does not expand the application's learned panel.
 
-## Proposed research architecture
+## Research comparison registry
 
-![Joint message and factor paths](methodology/joint/joint.svg)
-
-The [technical report](methodology/joint/README.md) specifies the graph projection, training and numerical operations. During inference the API loads frozen tensors locally. It never queries student records, trains models or sends questionnaire answers to a provider for ranking.
+Only the weighted row below serves ordinary interest ranking. Other methods require an explicit comparison request. The offline cold-start experiment has no API route.
 
 | Request strategy | Frozen computation at seed 42 |
 |---|---|
 | `joint_kg_sum`, `joint_kg_concat`, `joint_kg_neighbor` | Word2Vec-initialized TransE, two sampled layers, concatenated products |
-| `joint_kg_weighted` | Sum with equal vector weights before the head |
+| **`joint_kg_weighted` (default)** | Sum with equal vector weights before the head |
 | `joint_kg_generated` | Sum with generated GMF factors and shared bias |
 | `joint_ordinal` | Joint typed attention and GMF, single ordinal head, epoch 45 |
 | `joint_combined` | Same architecture, equal ordinal and ranking **training loss**, epoch 61 |
@@ -71,9 +42,9 @@ The [technical report](methodology/joint/README.md) specifies the graph projecti
 
 [Process diagram](figures/01-stack.svg) · [Student workflow](figures/02-journey.svg) · [Explanation sequence](figures/03-evidence.svg) · [Domain classes](figures/04-classes.svg)
 
-The default semantic graph, graph and lexical methods use the regular student profile. Experimental choices call `POST /recommendations/learned` on port 8000 with `profile`, `answers` and `strategy` (see table). The optional onboarding section shares [scoring and fictional presets](research_demo.md) with the lab. Skipping it leaves catalogue methods available. Only the academic inputs drive the frozen estimates. Profile interests and preparation drive the separate semantic comparison.
+Submit `profile` and `answers` to `POST /recommendations/learned`. The browser omits `strategy` in the ordinary path and checks the returned identifier. The default never invokes a semantic ranker. Research comparisons can send an explicit strategy, including legacy models, or call the existing graph and lexical routes. Opening comparisons alone does not change the ranking.
 
-The API requires 60 integers in 1–7. Missing or invalid input returns 422. On demand it checks the private bundle digest and catalogue generation, loads the locked seed-42 predictor and verifies its graph and vectors. The joint checkpoint includes graph tensors and frozen training statistics. Each process caches fixed states. Student-conditioned contexts and attention are recomputed from each request. Each request checks the checkpoint digest, panel membership, 48 distinct codes, finite bounded predictions and, for the historical bundle, equality of fusion and GMF. Joint models expose a null scalar fusion coefficient. Incompatible artifacts return 503. The UI offers a change of method and never replaces a model score with a fallback score. Port 8011 serves the independent lab interface only.
+The API requires 60 integers in 1–7. Missing or invalid input returns 422. On demand it checks the private bundle digest and catalogue generation, loads the locked seed-42 predictor and verifies its graph and vectors. The joint checkpoint includes graph tensors and frozen training statistics. Each process caches fixed states. Student-conditioned contexts and attention are recomputed from each request. Each request checks the checkpoint digest, panel membership, 48 distinct codes, finite bounded predictions and, for the historical bundle, equality of fusion and GMF. Joint models expose a null scalar fusion coefficient. Incompatible artifacts return 503. The UI offers retry and browsing without substituting scores. Port 8011 serves the independent lab interface only.
 
 Pure rankings use descending unrounded predicted interest with occupation code as tie-break. The semantic comparison uses full-catalogue specificity filtering, then restricts to supported codes before display limits and specialization grouping. Unmatched entries carry no semantic rank. A missing local text encoder can disable semantic comparisons while the frozen graph vectors remain usable. Only `combined` requires semantic matching. It reranks the intersection in both orders and sorts by ascending mean position then code. An empty intersection yields no combined suggestions.
 
@@ -108,13 +79,12 @@ flowchart LR
   Worker --> Review[Student review]
   Review -->|Selected self-reports| UI
   UI -->|Validate and explore| API[FastAPI]
-  API --> Rank[Lexical or graph or semantic graph]
-  API --> Model[Frozen interest ranking]
-  Model --> Compare[Shared-panel rank comparison]
-  Rank --> Compare
-  Rank --> Results[Matches and source references]
+  API -->|60 answers| Model[Frozen weighted Sum]
+  Model --> Results[48 ranked interests]
+  API -->|Explicit research mode| Baselines[Comparison methods]
   Results --> Compare[Skill comparison]
   Compare --> Plan[Reviewed learning resources]
+
   UI -->|Sign in and opt in| Account[Private owner routes]
   Account --> DB[(SQLite)]
   Results -->|Optional adult consent| Check[Local evidence selection]
@@ -212,7 +182,7 @@ In-memory state survives navigation within the tab, but not a reload. HTTP error
 ## Scope
 
 Graph ranking, evidence retrieval, grounded explanations, comparisons and roadmaps
-are independently invoked. A provider outage leaves ranking available. The experimental panel requires explicit selection. Full-catalogue semantic matching remains the default.
+are independently invoked. A provider outage leaves ranking available. The weighted model is primary. Catalogue methods require explicit research selection.
 
 ## Implemented offline data boundary
 

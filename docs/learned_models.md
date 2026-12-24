@@ -1,6 +1,6 @@
 # Milestone: GCN, GMF and weighted fusion (offline research)
 
-This guide covers the earlier application and historical models. Use the [final joint methodology](methodology/joint/README.md) and [supervisor demonstration](methodology/joint/supervisor.md) for academic review.
+This guide covers the earlier application and historical models. Use the [final joint methodology](methodology_audit.md) and [supervisor demonstration](methodology/joint/supervisor.md) for academic review.
 
 ## Development-only SCIBS variants
 

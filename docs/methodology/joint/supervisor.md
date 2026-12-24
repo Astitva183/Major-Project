@@ -1,58 +1,24 @@
-# Supervisor demonstration · eight minutes, no web application
+# Supervisor demonstration · weighted GCN–GMF in six minutes
 
-The demonstration below begins with the ordinal checkpoint and then switches to the primary combined objective. For the paper comparison, use [the paired walkthrough](../../methodology_audit.md#4-rehearsal-with-actual-parameters). It holds the profile and occupation fixed across two separate model families.
+Use the [one primary diagram](../../methodology_audit.md#1-executed-architecture), [numerical walkthrough](../../methodology_audit.md#4-rehearsal-with-actual-parameters) and the `joint_kg_weighted` block of the [recorded fictional trace](../../executed_trace.json). Keep raw records, environment files and weights closed.
 
-Prepare the [technical report](README.md), [architecture comparison](paths.svg), [joint computation](joint.svg), [gradient record](gradients.json) and [paired intervals](ablations.svg). Use the repository root on the authorized machine. The prepared private bundle is sufficient for inference. Keep the original data and credential files closed. Use only fictional examples. No model training during this presentation.
+**Minute 1 · Source.** Mathematicians (15-2021.00) points to Science (2.A.1.f) in Essential Skills line 2592. Importance 3.62 clears the threshold of 3. The source value determines eligibility. No predicted relation becomes evidence.
 
-## 0:00–1:00 · State the research question
+**Minute 2 · Offline preparation.** Word2Vec pooled text vectors initialize TransE on 31,632 training triples. The Science vector starts at 0.220596 in coordinate zero and reaches −0.137727. Sample eight observed neighbors with signed relations per node. Explain the compact 573 → 137 → 48 computation. These stages were prepared before the demonstration.
 
-“Can a student-conditioned graph add ranking information beyond learned occupation factors? The target is self-reported job interest, scored one through five. We modeled 48 provisional mappings. The 204 training students and 43 validation students come from the existing development split. The previous test cohort was left sealed.”
+**Minute 3 · Student.** On the authorized machine use `.venv/bin/python -m scripts.start --no-research`. In Your profile enter writing and mathematics and select Spatial thinker. Validate and explore. The app requires all 60 responses. Positions 4 and 7 reverse in each block. Domain means in model order are 6, 7, 4, 6, 3, 4. Training statistics produce six standardized coordinates and six zero missingness flags. The first projected coordinate is 1.637005.
 
-Show [the four computation paths](paths.svg). Explain that a fixed normalized neighborhood cannot respond to a student. Score mixing happens too late to train the graph and factor branches together. Point out where joint gradients now meet.
+**Minute 4 · Personalized propagation.** Dot the student with each signed relation, normalize across the eight slots and sum the neighboring states. Add the current state, apply an affine sigmoid and repeat on updated states. Science receives weight 0.0003024. The root’s first coordinate becomes 0.540215 and then 0.486938. This is relation attention, distinct from conventional symmetric GCN normalization.
 
-## 1:00–2:15 · Follow a source row
+**Minute 5 · Fusion and learning.** The first graph product is 0.797120. The learned job factor starts with 0.279743, giving a GMF product of 0.457941. Their mean is 0.627530. The readout uses all 32 coordinates. Its scalar 0.115210 gives four exceedance probabilities. Adding their sum to one yields 3.090495. Confirm Mathematicians appears second, under Aerospace Engineers. Open skill comparison and the roadmap. Neither changes predicted interest. The [first-step gradients](../../methodology_audit.md#3-mathematics-and-independent-checks) show that both branches learned under the same loss.
 
-Open [Section 2.1](README.md#21-trace-a-neo4j-relationship-into-a-tensor). If the authorized lab is already running, execute the generation-scoped queries. Otherwise use the checked source table and identify it as a recorded example.
+**Minute 6 · Honest comparison.** Weighted fusion illustrates the base paper directly. Its three-seed validation NDCG@10 of 0.63629 trailed the matched MiniLM reference at 0.64423. The 43 respondents were reused. The historical 44-person test says nothing about this checkpoint. Mention false-negative graph exposure and provisional mappings. The job factors restrict predictions to the panel.
 
-“Mathematicians connects to Complex Problem Solving through a transferable skill. Row 6464 has importance 4. Divide by 5. Slot 14 now carries concept index 66, relation 3 and value .8. The graph provides 35 valid neighbors here. The other 31 slots receive zero attention.”
-
-## 2:15–4:15 · Demonstrate a forward pass
-
-```sh
-.venv/bin/python -m ml.joint.frozen predict --profile spatial --objective ordinal --seed 42
-.venv/bin/python -m ml.joint.frozen trace --profile spatial --objective ordinal --seed 42
-```
-
-Use the [recorded trace](spatial.json) and [worked arithmetic](README.md#6-fictional-numerical-walkthrough) together. Values below are rounded.
-
-1. Spatial thinker has keyed block levels (4,3,4,6,7,6). Reverse prompts 4 and 7 once per raw block. Reorder the means to (6,7,4,6,3,4). Standardize with training statistics to (0.967839, 2.028041, −1.089589, 0.942042, −0.971363, −0.728390) and append six zeros. The shared 12→32 projection starts at 0.860144.
-2. For row 6464, projection coordinate zero is 0.474198. Add the relation to reach 0.815115 and the scaled value to reach 1.028492. Across 32 coordinates the scaled dot product is 0.249709. The masked attention weight is exp(0.249709)/18.773457 = 0.068376.
-3. Sum 35 weighted messages. The graph product starts with 0.860144 × 0.376443 ≈ 0.323795 and the free factor product starts with −0.087350. Concatenate both 32-vectors. The head gives 0.003347 + 1.862335 − 1.934669 = −0.068987.
-4. Subtract the four centered thresholds and apply sigmoid. Expected interest is 1 + 0.788257 + 0.592511 + 0.372868 + 0.190800 = **2.944436**. Mathematicians ranks fifth of 48. Nuclear Engineers leads at 3.192215. There is no corresponding observed student label.
-
-## 4:15–5:30 · Demonstrate learning
-
-“An actual respondent's rating supplies four cumulative targets. The fictional student has no observed rating. We can still compute the loss as a function of any possible response.”
-
-Show the [conditional loss table](README.md#62-numerical-loss-and-backward-pass). Point to the signed derivative for one edge and both head blocks in the actual training diagnostics. Explain why gradients with respect to the source values measure sensitivity while the source itself stays fixed.
-
-## 5:30–6:15 · Change one experimental condition
-
-```sh
-.venv/bin/python -m ml.joint.frozen predict --profile spatial --objective combined --seed 42
-```
-
-Keep the student and seed fixed. This second checkpoint used equal ordinal and pairwise loss weights. In Career exploration the same Spatial thinker preset and the two Joint GCN–GMF methods reproduce these orders. Legacy score fusion returns GMF alone. This comparison demonstrates execution only.
-
-## 6:15–8:00 · Interpret the controls
-
-Show the [training curves](curves.svg) and [paired differences](ablations.svg). “Real edges led randomized endpoints by .00477 in mean validation NDCG@10. The interval includes zero. The [post-release combined-loss comparison](supplement.md) found a gain of .00628 over randomized endpoints, with a paired interval of [.00154, .01137]. This remained below the .020 practical margin on reused validation data. The optimized conventional GCN still leads at K=10 under matched inputs.”
-
-Close with the [fresh-cohort design](independent.md). Ask the supervisor to review the proposed .020 margin, questionnaire rights, job mapping and same-objective controls before any new collection.
-
-**Fallback.** If the private bundle is unavailable, present the recorded numerical trace as such. Never display a mock output as a live prediction or regenerate the research models during the meeting.
+On the fully prepared audit machine run `HF_HUB_OFFLINE=1 .venv/bin/python -m evaluation.verify_translation` for independent numerical checks. Without authorized artifacts present the recorded trace as archival evidence. Do not fit models during review.
 
 ## Editable diagram sources
+
+The current Mermaid source is in the [authoritative report](../../methodology_audit.md#1-executed-architecture). The following sources preserve the earlier MiniLM comparison plates only.
 
 [Forward paths](paths.svg)
 

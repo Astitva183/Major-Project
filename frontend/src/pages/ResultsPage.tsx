@@ -11,7 +11,7 @@ import { ExplanationPanel } from "../components/ExplanationPanel";
 import { EvidencePanel } from "../components/EvidencePanel";
 import { SourceNote } from "../components/SourceNote";
 import { LearnedResults } from "./LearnedResults";
-import { methods, type Learned } from "../api/learned";
+import { methods, PRIMARY, type Learned } from "../api/learned";
 import { GraphResultsPage } from "./GraphResultsPage";
 import type { GraphStrategy } from "../api/graphRecommendations";
 
@@ -298,10 +298,8 @@ export function ResultsPage({
   answers: number[];
 }) {
   type Strategy = "lexical" | GraphStrategy | Learned;
-  const [strategy, setStrategy] = useState<Strategy>("semantic_graph");
-  useEffect(() => {
-    if (!profile) setStrategy("semantic_graph");
-  }, [profile]);
+  const [comparison, setComparison] = useState<Strategy | null>(null);
+  const strategy = comparison ?? PRIMARY;
   if (!profile)
     return (
       <section className="career-page">
@@ -323,32 +321,45 @@ export function ResultsPage({
   return (
     <>
       <div className="career-page strategy-picker">
-        <label htmlFor="recommendation-strategy">
-          <strong>Recommendation method</strong>
-        </label>
-        <select
-          id="recommendation-strategy"
-          value={strategy}
-          onChange={(e) => setStrategy(e.target.value as Strategy)}
+        <button
+          className="button"
+          aria-expanded={comparison !== null}
+          onClick={() => setComparison(comparison === null ? PRIMARY : null)}
         >
-          <option value="lexical">Lexical matching (baseline)</option>
-          <option value="graph">Graph matching</option>
-          <option value="semantic_graph">
-            Semantic graph matching (local model)
-          </option>
-          <optgroup label="Experimental · questionnaire required">
-            {Object.entries(methods).map(([key, name]) => (
-              <option key={key} value={key}>
-                {name}
+          {comparison === null
+            ? "Research comparisons"
+            : "Return to interest ranking"}
+        </button>
+        {comparison !== null && (
+          <>
+            <label htmlFor="recommendation-strategy">
+              <strong>Research comparison only</strong>
+            </label>
+            <select
+              id="recommendation-strategy"
+              value={strategy}
+              onChange={(e) => setComparison(e.target.value as Strategy)}
+            >
+              <option value="lexical">Lexical matching (baseline)</option>
+              <option value="graph">Graph matching</option>
+              <option value="semantic_graph">
+                Semantic graph matching (local model)
               </option>
-            ))}
-          </optgroup>
-        </select>
-        <p className="field-help">
-          The first three methods search the full catalogue. Experimental
-          methods predict interest within 48 occupations. Questionnaire ·{" "}
-          {answers.filter(Boolean).length}/60.
-        </p>
+              <optgroup label="Experimental · questionnaire required">
+                {Object.entries(methods).map(([key, name]) => (
+                  <option key={key} value={key}>
+                    {name}
+                  </option>
+                ))}
+              </optgroup>
+            </select>
+            <p className="field-help">
+              The first three methods search the full catalogue. Experimental
+              methods predict interest within 48 occupations. Questionnaire ·{" "}
+              {answers.filter(Boolean).length}/60.
+            </p>
+          </>
+        )}
       </div>
       {strategy === "lexical" ? (
         <LexicalResultsPage profile={profile} />
@@ -364,7 +375,6 @@ export function ResultsPage({
           profile={profile}
           answers={answers}
           strategy={strategy}
-          fallback={() => setStrategy("semantic_graph")}
         />
       )}
     </>

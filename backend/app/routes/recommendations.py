@@ -55,14 +55,15 @@ def learned(payload: LearnedRequest, request: Request):
     if origin is not None and origin not in request.app.state.settings.allowed_origins:
         raise HTTPException(403, "Untrusted origin.")
     if payload.answers is None:
-        raise HTTPException(422, "Complete the optional questionnaire or choose semantic graph.")
+        raise HTTPException(422, "Complete all 60 questionnaire items for interest prediction.")
     try:
         return learned_preview(payload, request.app.state)
     except CatalogueUnavailable as exc:
         raise unavailable(exc) from exc
     except ModelUnavailable:
         raise HTTPException(
-            503, "Frozen models unavailable. Choose semantic graph or lexical matching."
+            503,
+            "Model unavailable. Check the checkpoint and catalogue. No predictions returned.",
         ) from None
     except EmbeddingsUnavailable:
         raise HTTPException(

@@ -1,4 +1,10 @@
 # Implementation verification
+
+## Primary weighted ranking
+
+The [executed model](methodology_audit.md) is the default on both sides of the API. The [verifier](../evaluation/verify_translation.py) posts three fictional profiles without strategy selection. It independently keys the raw answers and checks the projection, relation logits, normalized weights, aggregated states at both layers, two products, weighted vector, scalar and ordinal logits against NumPy. Intermediate tolerance is 5 × 10⁻⁶ absolute plus 10⁻⁶ relative for accumulated float32 operations. All 720 sampled-family ratings were within 3.57 × 10⁻⁷ of the double-precision computation, below 10⁻⁶ absolute. The [trace generator](../evaluation/trace_lineage.py) reproduced the existing record byte for byte. Historical joint and frozen-model checks passed. Offline smoke verified 10,908 evidence documents.
+
+502 backend tests passed without skips. Ruff lint and formatting, TypeScript and Vite passed. All five offline Chrome suites passed with `KG_DEMO=1 JOINT_DEMO=1 RESEARCH_DEMO=1 bash frontend/tests/local.sh`. The browser checked all 144 default ratings and codes against frozen inference before any selection, then exercised explicit comparisons, missing answers, skill review, roadmap creation, consent, account history and deletion. Layout widths ranged from 320 to 1280 pixels in the learned suite. The broader 1,440 comparison checks had maximum difference 4.97 × 10⁻⁷. The provider was disabled. No new model fitting, label evaluation or student test access occurred.
 ## End-to-end methodology audit
 
 [Findings](methodology_audit.md) · [Recorded fictional output](executed_trace.json). The checks below used a prepared local Mac with frozen artifacts. Previous entries describe their own revisions.

@@ -4,12 +4,12 @@ const steps = [
   [
     "profile",
     "Start with an interest",
-    "Try a subject, an activity you enjoy or a skill you use. A résumé is optional.",
+    "Complete 60 academic prompts for an experimental ranking of 48 occupations. A résumé is optional.",
   ],
   [
     "results",
     "Check the evidence",
-    "See which words or graph concepts led to each career. Inspect the original O*NET sources.",
+    "Compare predicted interests with public O*NET facts. Browse the full catalogue without the questionnaire.",
   ],
   [
     "plan",
@@ -26,7 +26,7 @@ export function HomePage() {
           <span className="eyebrow">UNDERGRADUATE CAREER GUIDE</span>
           <h1>Where could your interests take you?</h1>
           <p>
-            Explore careers across disciplines, understand why they appear and
+            Explore careers across disciplines, review occupational evidence and
             decide what to learn next.
           </p>
           <div className="preview-actions">

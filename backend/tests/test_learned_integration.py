@@ -221,3 +221,32 @@ def test_joint_missing_corrupt_and_warm_cache(client, monkeypatch, tmp_path):
     with pytest.raises(learned.ModelUnavailable):
         learned.infer_joint("joint_ordinal", body["answers"], generation)
     assert client.post("/recommendations/preview", json={}).is_success
+
+
+def test_primary_is_one_weighted_ranking(client, fixture_panel, monkeypatch):
+    snap, codes = fixture_panel
+
+    def predict(strategy, answers, generation):
+        assert strategy == "joint_kg_weighted"
+        assert answers == BODY["answers"] and generation == snap.generation
+        return [dict(code=c, joint_kg_weighted=2 + i) for i, c in enumerate(codes)], dict(
+            sha256="b" * 64, demo_seed=42, gcn_weight=None
+        )
+
+    monkeypatch.setattr(learned, "infer_joint", predict)
+    monkeypatch.setattr(learned, "infer", lambda *_: pytest.fail("legacy fallback"))
+    monkeypatch.setattr(learned, "semantic_panel", lambda *_: pytest.fail("second ranking"))
+    assert client.post(URL, json={"profile": {}}).status_code == 422
+    body = dict(profile={}, answers=BODY["answers"])
+    response = client.post(URL, json=body)
+    assert response.status_code == 200
+    data = response.json()
+    assert data["strategy"] == "joint_kg_weighted"
+    assert [r["occupation"]["occupation_id"] for r in data["suggestions"]] == codes[::-1]
+    assert all(r["semantic_rank"] is None for r in data["suggestions"])
+
+    def unavailable(*_):
+        raise learned.ModelUnavailable
+
+    monkeypatch.setattr(learned, "infer_joint", unavailable)
+    assert client.post(URL, json=body).status_code == 503

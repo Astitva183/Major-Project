@@ -26,11 +26,12 @@ LearnedStrategy = Literal[
     "joint_kg_generated",
 ]
 LEARNED = get_args(LearnedStrategy)
+PRIMARY: LearnedStrategy = "joint_kg_weighted"
 
 
 class LearnedRequest(Schema):
     profile: StudentProfile
-    strategy: LearnedStrategy
+    strategy: LearnedStrategy = PRIMARY
     answers: AcademicAnswers | None = None
 
 

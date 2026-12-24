@@ -1,42 +1,30 @@
 # Career Compass
 
-**Start with the [end-to-end methodology audit](docs/methodology_audit.md).** The primary research candidate is `joint_combined`. The [paired numerical walkthrough](docs/methodology_audit.md#4-rehearsal-with-actual-parameters) compares it with the sampled TransE variant. Graph holdouts were excluded as positives but could be sampled as negatives.
+**[Definitive methodology and architecture](docs/methodology_audit.md)** · [Worked example](docs/methodology_audit.md#4-rehearsal-with-actual-parameters) · [Supervisor demonstration](docs/methodology/joint/supervisor.md) · [Submission package](docs/release.md)
 
-**KGIMCS methodology update.** The [new joint comparison](docs/methodology/joint/translation/README.md) uses Word2Vec, TransE, personalized two-hop propagation and optional weighted fusion. Word2Vec initialization improved filtered link MRR in this run. The primary Sum variant did not improve development NDCG@10. The original models remain available and semantic exploration stays the default. With the separate owner-only `private/scibs-kg1.safetensors` installed, use the existing questionnaire and select a TransE joint variant. [Measured results](docs/methodology/joint/translation/results.md) · [Verification](docs/verification.md#kgimcs-methodology-integration)
+Career Compass uses **Word2Vec → TransE → two student-conditioned Sum layers → joint graph and GMF interaction fusion → ordinal interest ranking**. The main API serves the verified `joint_kg_weighted` checkpoint. No model selection is required. The six academic scores come from 60 experimental prompts. The 48 mapped occupations are a small subset of the 1,016-occupation catalogue.
 
-[Final audit and limitations](docs/final_audit.md) · [Submission package](docs/release.md)
+**Why this model?** It demonstrates the paper’s weighted vector fusion directly. On 43 reused development students it scored 0.63629 mean NDCG@10 across three seeds, below concatenated Sum (0.64351) and the matched MiniLM joint model (0.64423). This is a methodology choice. The [full comparison](docs/methodology/joint/translation/results.md) preserves every outcome. Graph training withheld positive links but could sample them as negatives. The original 44-student test covered earlier models only.
 
-## Proposed methodology · student-conditioned relation-aware GCN–GMF
-
-**Can occupational relationships improve the ranking of self-reported interests beyond learned job factors?** A shared student vector queries typed O*NET observations and interacts with learned occupation factors. Both products feed one ordinal head. The two frozen variants differ in training loss. The historical score blend selected GMF alone.
-
-[Start with the complete technical report](docs/methodology/joint/README.md) · [Eight-minute supervisor demonstration](docs/methodology/joint/supervisor.md) · [Original comparisons](docs/methodology/joint/results.md) · [Supplementary results](docs/methodology/joint/supplement.md) · [Future independent evaluation](docs/methodology/joint/independent.md)
-
-![Joint forward pass](docs/methodology/joint/joint.svg)
-
-**Submission summary.** On the same 43 reused validation students, the real graph led randomized endpoints by 0.00477 NDCG@10 under ordinal loss (interval includes zero). With combined ordinal and ranking loss, the [objective-matched supplement](docs/methodology/joint/README.md#10-objective-matched-supplement) found **0.65055 versus 0.64427**, a gain of **0.00628** [0.00154, 0.01137]. The gain fell below the proposed 0.020 practical margin. The comparison with degree alone was inconclusive. The original 44-person test evaluated earlier methods only.
-
-The [occupation cold-start extension](docs/cold_start/README.md) tests eight unseen occupations per fold. It scored 0.62443 NDCG@5 versus 0.57195 after rewiring and 0.66889 with descriptions alone. This offline study has no application strategy. The [targeted verification](docs/verification.md#targeted-corrective-audit) covers frozen model parity and the subsequent Unicode résumé correction. The original academic-v1.0.0 tag and ZIP remain intact.
-
-Semantic graph remains the ordinary exploration default. The tables and charts are ready to review offline without private data or training.
+[One-hop controls](docs/methodology/joint/supplement.md), the [inductive occupation study](docs/cold_start/README.md) and [previous audit](docs/final_audit.md) remain research records. The main model has learned job factors and cannot score new occupations without a compatible refit.
 
 **An explainable career exploration framework for undergraduate students**
 
 Explore occupations from any discipline, inspect source evidence, compare skills and plan what to learn. Browsing and exploration work without an account, résumé or employment history. Compare frozen interest predictions directly in career exploration or inspect the experiments in Research lab. Neither workflow certifies suitability, hiring prospects or entry eligibility.
 
-[Setup](#installation) · [Start](#start-and-stop) · [Methodology audit](docs/methodology/README.md) · [Dissertation](docs/dissertation.md) · [Figure register](docs/figures/README.md) · [Demonstration and viva](docs/viva.md) · [Verification](docs/verification.md) · [Deployment gates](docs/deployment.md)
+[Setup](#installation) · [Start](#start-and-stop) · [Methodology](docs/methodology_audit.md) · [Dissertation](docs/dissertation.md) · [Figure register](docs/figures/README.md) · [Demonstration and viva](docs/viva.md) · [Verification](docs/verification.md) · [Deployment gates](docs/deployment.md)
 
 ![Student home in Chrome](docs/figures/home.png)
 
 ## Architecture and technology
 
-![System architecture](docs/figures/01-stack.svg)
+[Primary data-flow diagram](docs/methodology_audit.md#1-executed-architecture)
 
 | Layer | Technology and behavior |
 |---|---|
 | Student UI | React 19, TypeScript, Vite, responsive forms, explicit consent and source inspection |
 | Local API | Python, FastAPI, Pydantic, validated requests, no-store responses and optional isolated PDF/DOCX parsing |
-| Ranking | Deterministic lexical and in-memory graph traversals, MiniLM semantic default and optional frozen SCIBS interest models |
+| Ranking | Frozen Word2Vec–TransE joint GCN–GMF on the main FastAPI server. Alternative methods require an explicit research comparison |
 | Evidence | Local Chroma index and verified O*NET passages. Optional Gemini selection with citation checks |
 | Accounts | SQLite, Argon2id, session cookies, owner-scoped records, consent withdrawal and deletion |
 | Research | Joint inference in the API and historical models with a separate loopback simulator, PyTorch, PyG, safetensors, ordinal prediction and numerical baselines |
@@ -90,7 +78,7 @@ python -m scripts.build_evidence_index
 HF_HUB_OFFLINE=1 python -m evaluation.verify --smoke
 ```
 
-The catalogue generation hashes the acquisition date, importer and outputs. The frozen generation used the original archive retrieved on 2026-12-23. Record the true date of any new download. A different date yields a different generation even with identical source bytes. For frozen API demonstrations use the matching prepared installation. The [standalone joint command](docs/methodology/joint/README.md#8-freeze-and-standalone-reproduction) only requires its authorized bundle and runtime.
+The catalogue generation hashes the acquisition date, importer and outputs. The frozen generation used the original archive retrieved on 2026-12-23. Record the true date of any new download. A different date yields a different generation even with identical source bytes. For frozen API demonstrations use the matching prepared installation. For standalone verification run `python -m ml.joint.kg_frozen spatial` and inspect `joint_kg_weighted`. This diagnostic also prints comparison arms.
 
 For the exact **private research runtime** on Apple Silicon, the original public concept vectors were built with Torch 2.16.0. In a fresh setup use these two commands in place of the ordinary embedding build above. Keep the application and PyG runtime on Torch 2.10.0. Changing numerical libraries can change the vector digest. Never overwrite a prepared research index or change a frozen digest to accept a mismatch.
 
@@ -137,19 +125,17 @@ On macOS without activation use `.venv/bin/python` in place of `python`. Keep th
 
 1. Browse the [occupation catalogue](docs/career_browsing.md) or enter education, interests, activities, subjects and skills. A sparse profile can trigger a request for more information.
 2. Optionally import a [text PDF or DOCX](docs/resumes.md). Review proposed skills, education, projects and certifications. Confirm, edit or discard. Imported claims are self-reports. Scans require a text export.
-3. Validate the profile and compare [lexical](docs/recommendation_preview.md), [graph and semantic graph](docs/semantic_graph_recommendations.md) suggestions. Review each contribution and source. Optional adult-only Gemini explanations cannot reorder occupations.
+3. Complete the academic questionnaire or select a fictional preset, validate the profile and choose **Explore careers for me**. The API produces one interest ranking. An optional adult-only Gemini explanation cannot reorder occupations.
 4. [Compare skills](docs/skill_gaps.md) and choose [roadmap objectives](docs/learning_plans.md). Unknown information stays unknown. The reviewed starter set covers 17 learning resources across 14 skills. Unsupported objectives remain visible.
 5. Use the [dashboard](docs/accounts.md) for optional saving, bookmarks, progress, feedback and deletion. Account information and feedback are excluded from research training.
 
-## Compare interest predictions in career exploration
+## Interest prediction requirements
 
-Use fictional walkthroughs only. In **Your profile** add interests such as writing and mathematics. Open the optional academic questionnaire and choose **Spatial thinker**, **Language enthusiast** or **Sports enthusiast**. Edit any response, validate the profile and explore. This original wording is experimental and has no psychometric validation.
+Use fictional walkthroughs only. Add interests such as writing and mathematics. In **Your profile** open the academic questionnaire and choose **Spatial thinker**, **Language enthusiast** or **Sports enthusiast**. This demonstration wording is unvalidated. Complete all 60 items to enable prediction. A résumé is optional. Skills affect downstream planning only.
 
-**Recommendation method** starts on semantic graph across 1,016 occupations. Lexical and graph matching remain available. Choose **Joint GCN–GMF · ordinal** or **Joint GCN–GMF · ordinal + ranking** for estimated 1–5 interest within 48 provisional mappings. Both learn one shared head. Conventional GCN and standalone GMF are comparators. Only legacy score fusion selected 0% GCN and 100% GMF. Choose **Legacy GMF + semantic graph · shared ranks** to average positions on shared matches only. The [ranking contract](docs/architecture.md#unified-career-exploration) explains coverage and missing inputs. No suitability probability is calculated.
+The main API requires the matching catalogue, training runtime and authorized owner-only `private/scibs-kg1.safetensors`. No participant file, MiniLM service or port 8011 is required for this prediction. Missing inputs or an unavailable model produce an explicit message. Browsing remains independent. History excludes the raw questionnaire.
 
-![Combined view with a fictional profile](docs/figures/integration.png)
-
-The main API checks the matching catalogue and authorized `private/scibs-joint-v1.safetensors` for joint inference. The historical strategies and simulator use `private/scibs-demo-v1.safetensors` and the matching graph index. Port 8011 is unnecessary for joint predictions. No participant files are required. Use a catalogue strategy when the bundle is absent. Inspect sources, compare skills and build a plan on the same career card. Saving a result with consent retains the prediction and match evidence. Questionnaire answers stay out of saved profiles and history.
+**Research comparisons** exposes lexical, graph, semantic, conventional GCN, standalone GMF, legacy blends, the earlier MiniLM joint models and sampled ablations. The MiniLM joint comparisons use `private/scibs-joint-v1.safetensors`. The historical simulator uses `private/scibs-demo-v1.safetensors` and its pinned graph index. Returning to interest ranking or submitting a new profile restores the weighted model. See the [API contract](docs/architecture.md#unified-career-exploration).
 
 ## Research lab and datasets
 
@@ -160,7 +146,8 @@ The main API checks the matching catalogue and authorized `private/scibs-joint-v
 | O*NET 31.0 | 1,016 occupations, 10,050 graph entities and 251,592 observations | US occupational facts and exploration evidence. Local qualification requirements remain unverified |
 | [Original SCIBS comparison](evaluation/scibs_results.md) | 292 source records, 291 after duplicate handling, 48 provisional mappings, 44 held-out students | Ridge led original test NDCG@10 at 0.5830 |
 | [Development comparison](docs/scibs_dev/README.md) | 204 training and 43 validation students, 48 configurations, three seeds | GMF with 66 predictors plus 66 missingness flags led validation NDCG@10 at 0.6572. No new test comparison |
-| [Joint study](docs/methodology/joint/results.md) | Same 204 training and 43 reused validation students, six composites, three seeds | Ordinal 0.64496 and combined 0.65055 mean NDCG@10. Optimized conventional GCN reached 0.65272 on these inputs |
+| [Primary weighted Sum](docs/methodology/joint/translation/results.md) | Three seeds, 43 reused validation students | NDCG@5 0.61919, NDCG@10 0.63629, MAE 0.77653 and mean student RMSE 0.99446 |
+| [Historical MiniLM joint study](docs/methodology/joint/results.md) | Same 204 training and 43 reused validation students, six composites, three seeds | Ordinal 0.64496 and combined 0.65055 mean NDCG@10. Optimized conventional GCN reached 0.65272 on these inputs |
 | [Historical research simulator](docs/research_demo.md) | Fictional questionnaire scenarios, seed 42, six columns of predictions | Demonstrates local model behavior. The selected fusion equals GMF. No assessment or independent evaluation |
 
 The [reuse decision](evaluation/acquisition.md) records owner-confirmed exploratory permission. SCIBS records and checkpoints are excluded. No new cohort was recruited. The [separate binary study](evaluation/study.md), [independent evaluation protocol](evaluation/protocol.md) and [résumé benchmark](evaluation/extraction.md) have their own approval and data requirements.
@@ -175,11 +162,13 @@ ruff check .
 ruff format --check .
 npm --prefix frontend run build
 HF_HUB_OFFLINE=1 python -m evaluation.verify --smoke
-# Prepared machine with public embedding index and authorized joint bundle only
+# Prepared machine with CC-KG1 public tensors, pinned index and private model
+HF_HUB_OFFLINE=1 python -m evaluation.verify_translation
+# Historical one-hop bundle
 HF_HUB_OFFLINE=1 python -m evaluation.verify_joint
 ```
 
-For browser checks stop running servers and follow [Chrome setup](docs/professor_demo.md#rehearse-before-presenting). Run `bash frontend/tests/local.sh` or, on the prepared research Mac, `JOINT_DEMO=1 RESEARCH_DEMO=1 bash frontend/tests/local.sh`. The separate [live browser check](docs/gemini.md#repeat-the-live-browser-regression) requires explicit authorization and does not run by default.
+For browser checks stop running servers and follow [Chrome setup](docs/professor_demo.md#rehearse-before-presenting). Run `bash frontend/tests/local.sh` or, on the prepared research Mac, `KG_DEMO=1 JOINT_DEMO=1 RESEARCH_DEMO=1 bash frontend/tests/local.sh`. The separate [live browser check](docs/gemini.md#repeat-the-live-browser-regression) requires explicit authorization and does not run by default.
 
 | Symptom | Action |
 |---|---|

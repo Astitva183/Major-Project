@@ -216,14 +216,15 @@ export function ProfilePage({
       {active && (
         <details className="career-group research academic-entry">
           <summary>
-            Optional academic questionnaire · {answers.filter(Boolean).length}
+            Academic questionnaire for interest ranking ·{" "}
+            {answers.filter(Boolean).length}
             /60
           </summary>
           <p>
-            For experimental GCN, GMF and fusion rankings only. These original
-            prompts follow SCIBS scoring conventions and have not been validated
-            as an assessment. Try a fictional example or answer all six
-            sections. You can skip this and explore the full catalogue.
+            Interest ranking requires all 60 answers and covers 48 occupations.
+            These original prompts follow SCIBS scoring conventions and have not
+            been validated as an assessment. Try a fictional example or answer
+            all six sections. You can skip this and explore the full catalogue.
           </p>
           <p>
             Responses stay in this tab until you clear them or reload. Only
@@ -814,8 +815,8 @@ export function ProfilePage({
                   Explore careers for me
                 </button>
                 <p className="field-help">
-                  Use this validated profile for an unsaved exploration preview.
-                  You can edit it and try again.
+                  Interest predictions require all 60 academic answers. You can
+                  browse the catalogue without answering.
                 </p>
               </section>
             ) : null}

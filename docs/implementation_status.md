@@ -1,5 +1,9 @@
 # Implementation status
 
+## Consolidated weighted model
+
+[Authoritative methodology](methodology_audit.md) · [Verification](verification.md). The ordinary request now runs the frozen two-hop Sum model with equal representation weights. Academic answers are required for prediction. The research selector opens explicitly. Browsing is independent. Earlier entries below describe their own commits, including superseded defaults.
+
 ## End-to-end methodology audit
 
 [Audit, issues and scope](methodology_audit.md) · [Checks](verification.md). Pinned the external CC-KG1 panel order and generation, isolated the settings test, made skip-gram loss directly testable, declared the workbook dependency and clarified which CLI actions retrain. The sampled negative exposure limits graph recovery claims. No weights, datasets, student splits, defaults or experimental estimates changed.

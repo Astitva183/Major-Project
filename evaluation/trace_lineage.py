@@ -96,9 +96,12 @@ def trace():
             pred = frozen.ratings(net, x)
             response = client.post(
                 "/recommendations/learned",
-                json=dict(strategy=strategy, answers=answers, profile={}),
+                json=dict(strategy=strategy, answers=answers, profile={})
+                if original
+                else dict(answers=answers, profile={}),
             )
             response.raise_for_status()
+            require(response.json()["strategy"] == strategy)
             ranked = response.json()["suggestions"]
             for q, item in zip(pred.argsort(descending=True, stable=True), ranked, strict=True):
                 require(

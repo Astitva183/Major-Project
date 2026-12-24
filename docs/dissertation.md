@@ -1,20 +1,12 @@
 # Student-conditioned relation-aware GCN–GMF for occupational interest prediction
 
-**Methodological boundary.** The proposed model uses one-hop typed MiniLM attention and joint ordinal–ranking supervision. CC-KG1 tests a separate sampled two-hop alternative. The [source audit](methodology_audit.md) traces both from raw records through serving. Under the locked train-only rejection policy, reconstructed corruptions covered 3,896 of 3,954 graph-test positives as negative examples. Their identities were unavailable as labels. Filtered MRR measures recovery under that policy. Neither this comparison nor the reused validation data supplies independent evidence of career suitability.
-
-[Consolidated methodology, archived results and frozen numerical example](methodology/joint/README.md) · [Prospective evaluation protocol](methodology/joint/independent.md)
-
-[Technical appendix](methodology/README.md) · [Numerical trace](methodology/trace.md) · [KGIMCS comparison and proposed experiment](methodology/research.md)
+[Authoritative report and primary diagram](methodology_audit.md) · [Numerical walkthrough](methodology_audit.md#4-rehearsal-with-actual-parameters) · [Full comparison](methodology/joint/translation/results.md)
 
 ## Abstract
 
-Career Compass combines source-backed occupational exploration with an experimental model of self-reported interest. The proposed model uses a shared student vector to attend to typed O*NET observations and interact with learned occupation factors. One ordinal head combines both representations. In the original exploratory evaluation of earlier models, ridge regression led on 44 held-out students (NDCG@10 0.5830). The joint model was evaluated separately on 43 reused development validation students.
+Career Compass ranks self-reported occupational interests using student-conditioned graph aggregation and generalized matrix factorization. Word2Vec initializes TransE on typed O*NET triples. Two Sum layers personalize a sampled neighborhood. A shared academic projection interacts with both the propagated root and a learned occupation factor. The model averages these interaction vectors before a single ordinal head. It was trained jointly with ordinal and pairwise supervision.
 
-With combined ordinal and pairwise loss, the real graph scored 0.65055 NDCG@10 against 0.64427 for degree-preserving randomized graphs. The paired difference was +0.00628 (descriptive 95% interval +0.00154 to +0.01137). Even the upper bound fell below the proposed practical margin of +0.020. The comparison with degree alone remained inconclusive. These findings support a small ranking difference on the development cohort. Independent generalization and career suitability remain untested.
-
-A separate inductive experiment held out eight occupations at a time. Replacing the free job parameters with a shared generator made inference possible for unrated occupations. The personalized graph exceeded the rewired average but missed the prespecified improvement criterion and trailed both text controls.
-
-A further experiment incorporated Word2Vec, TransE, multi-hop aggregation and weighted vector fusion into the same system. Initialization from text improved public link recovery in one split. It did not establish improved prediction of student interests.
+The weighted model averaged 0.63629 NDCG@10 on 43 reused development students. A matched one-hop MiniLM reference reached 0.64423. The final integration prioritizes methodological alignment with KGIMCS. It establishes neither superior ranking nor career suitability. The 44-person held-out study evaluated earlier models only. Reconstructing the graph corruption stream found 3,896 of 3,954 withheld public test links among sampled negatives. Filtered recovery estimates must be interpreted under this exposure policy.
 
 ## 1. Problem and objectives
 
@@ -47,7 +39,15 @@ Before splitting, preprocessing retained the lowest numeric ID for each exact co
 
 ### Proposed joint representation model
 
-![Proposed model](methodology/joint/joint.svg)
+Follow the [executed diagram](methodology_audit.md#1-executed-architecture). The frozen graph has 573 sampled entity rows of width 32 and five relation vectors. For each of two layers, the student vector $p$ scores eight signed relation vectors by inner product. Softmax weights their adjacent states. Add the resulting average to the current node state and apply a learned affine sigmoid. The first layer updates 137 nodes and the second updates 48 occupation roots. Interactions with root $h_j$ and job factor $q_j$ share one learned readout.
+
+$$s_j=w^\top[(p\odot h_j+p\odot q_j)/2]+b+b_j,\qquad \hat y_j=1+\sum_{k=1}^4\sigma(s_j-c_k).$$
+
+The 4,308 trainable parameters are optimized through the combined objective. Training keeps the TransE entity table fixed. Inference uses seed 42 and frozen relation, projection, factor and threshold parameters. The [independent arithmetic](../evaluation/verify_translation.py) checks both graph stages and all 48 predictions. The following sections retain the earlier comparisons for attribution.
+
+### Historical one-hop MiniLM comparison
+
+![Historical one-hop comparator](methodology/joint/joint.svg)
 
 The [implementation](../ml/joint/model.py) projects each standardized six-domain vector with six missingness flags to $p=W_s x+b_s$ of width 32. From 251,592 public observations we retain 39,540 non-software edges in five families. The 48-job intersection selects 2,082 edges. For each job j and real incident edge e, take the frozen 384-dimensional concept vector $E_e$, learned relation vector $t_{r_e}$ and value $v_e$ (interest divided by 7 or importance divided by 5). Compute
 
@@ -61,13 +61,13 @@ A single 64-input head learns both blocks. Center the cumulative sums of three s
 
 ### Application context
 
-![Application processes and trust boundaries](figures/01-stack.svg)
+![Earlier application processes and trust boundaries](figures/01-stack.svg)
 
 React holds unsaved input in tab memory. FastAPI validates structured input. A bounded subprocess parses text PDFs and DOCX files. A student reviews proposed fields, resolves ambiguous canonical skills and decides what to merge. A résumé-derived declaration remains self-reported. The comparison service distinguishes reported possession, explicit absence and unknown status. Only sufficiently important explicitly absent skills become default learning objectives.
 
 The public catalogue loads lazily. A generation identifier binds ranking, evidence and plan requests to consistent data. Reviewed learning resources are matched to canonical goals. The planner orders prerequisites, counts shared material once, respects known fee constraints and uses time preferences as soft criteria. It exposes missing coverage. An optional SQLite repository stores owner-scoped profiles and snapshots after consent. Composite foreign keys bind progress and feedback to the same owner's item. The [figure register](figures/README.md) contains UML sequences, schema definitions and workflows.
 
-### 4.1 Exploration scoring
+### 4.1 Research comparison scoring
 
 For student $u$, occupation $j$ and distinct term $t$, let $b(t,j)$ be the best eligible lexical match. Its value is 4 for a title, 3 for a description, 2 for a relationship name and 0 when unsupported. Let $I_u$ denote interests and preferred activities and $P_u$ denote subjects and reported skills.
 
@@ -217,7 +217,7 @@ The [prespecified comparison](methodology/joint/translation/protocol.md) used th
 
 ![Training curves for the public and supervised stages](methodology/joint/translation/loss.svg)
 
-The [complete results](methodology/joint/translation/results.md) include the standalone models and paired intervals. Public representation learning and supervised prediction need separate validation. The different public graph subsets, fixed sampling realization, varying capacity and reuse of validation students limit attribution. We retained the original models and exposed the sampled alternatives for academic comparison without promotion.
+The [complete results](methodology/joint/translation/results.md) include the standalone models and paired intervals. Public representation learning and supervised prediction need separate validation. The different public graph subsets, fixed sampling realization, varying capacity and reuse of validation students limit attribution. After the study we selected weighted Sum for methodological alignment. This integration choice does not change the prespecified comparison or establish superior accuracy.
 
 ## 6. Limitations, future work and conclusion
 
@@ -225,4 +225,4 @@ Self-report, overlapping constructs, the skewed rating distribution and provisio
 
 Future evaluation should preregister the primary metric, minimum meaningful difference, precision target, seed aggregation and missing-data policy. Obtain institutional approval, instrument rights, independent occupation review and fresh respondents before measuring the frozen candidates. Separately, evaluate student-facing ranking with independently reviewed relevance labels, retrieval with evidence judgments, explanations with blinded human ratings and extraction with consented annotations. The [study protocol](../evaluation/study.md) and [production requirements](deployment.md) describe distinct gates.
 
-The proposed architecture learns both interactions jointly. Correct endpoints yielded a small development ranking gain over randomized endpoints under combined loss. The gain fell short of the proposed practical margin, and simpler comparators remained competitive. The original held-out partition stayed sealed throughout the supplementary comparison.
+The selected two-hop architecture jointly learns graph and GMF interactions. Earlier one-hop controls showed a small ranking gain over rewiring under combined loss. This finding cannot be transferred to the weighted architecture. The original student holdout remained sealed.

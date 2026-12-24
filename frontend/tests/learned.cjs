@@ -91,14 +91,17 @@ async function main() {
     const submit = async () => {
       await page.locator("button[type=submit]").click();
       await page.locator(".explore-action").click();
-      await picker.waitFor();
-      assert.equal(await picker.inputValue(), "semantic_graph");
+      await page.getByRole("heading", { name: "Your occupational interest ranking" }).waitFor();
+      assert.equal(await picker.count(), 0);
     };
     await submit();
+    await page.getByText(/Complete all 60/).waitFor();
+    await button("Research comparisons").click();
+    await picker.selectOption("semantic_graph");
     await page.locator(".concept-path").first().waitFor({ timeout: 120000 });
     await picker.selectOption("gcn");
     await page.getByText(/Complete all 60/).waitFor();
-    await button("Use full-catalogue semantic matching").click();
+    await picker.selectOption("semantic_graph");
     assert.equal(await picker.inputValue(), "semantic_graph");
     let jointMax = 0, jointCount = 0;
     let max = 0,
@@ -112,7 +115,38 @@ async function main() {
       await page.locator(".academic-entry summary").click();
       await button(preset).click();
       await layout();
+      const primary = "joint_kg_weighted";
+      const initial = page.waitForResponse((r) => r.url().endsWith("/recommendations/learned") && r.request().method() === "POST");
       await submit();
+      const response = await initial;
+      assert(!("strategy" in response.request().postDataJSON()));
+      if (kgMethods.length) {
+        assert.equal(response.status(), 200);
+        const data = await response.json();
+        assert.equal(data.strategy, primary);
+        assert(data.suggestions.every((r) => r.semantic_rank === null && r.mean_rank === null));
+        const frozen = reference(primary, preset);
+        assert.equal(data.suggestions.length, 48);
+        data.suggestions.forEach((row, i) => {
+          assert.equal(row.occupation.occupation_id, frozen[i].code);
+          assert.equal(row.rating, frozen[i][primary]);
+        });
+        const top = page.locator(".learned .preview-results > li").first();
+        await top.waitFor();
+        await layout();
+        if (preset === "Spatial thinker") {
+          await top.locator(".skill-panel > summary").click();
+          await top.locator(".plan-link").click();
+          await page.locator(".plan-goals label").filter({ hasText: "Writing" })
+            .first().getByRole("checkbox").check();
+          await button("Create my roadmap").click();
+          await page.locator(".plan-output").waitFor();
+          await nav("results");
+          await top.waitFor();
+          assert.equal(await picker.count(), 0);
+        }
+      }
+      await button("Research comparisons").click();
       let expected, gmf;
       for (const strategy of ["gcn", "gmf", "fusion", "combined", ...jointMethods, ...kgMethods]) {
         const result = page.waitForResponse(
@@ -181,6 +215,15 @@ async function main() {
         if (preset === "Spatial thinker") {
           await layout();
           await save("Save experimental recommendation");
+          if (strategy === primary) {
+            await first.locator(".skill-panel > summary").click();
+            await first.locator(".comparison-counts").waitFor();
+            await first.locator(".plan-link").waitFor();
+            await first.getByText(/Explain occupational evidence/).click();
+            await first.locator(".explanation-consent input").check();
+            await button("Explain this match").click();
+            await first.getByRole("alert").waitFor();
+          }
           if (strategy === "gcn") {
             await save("Bookmark career");
             await first.locator(".skill-panel > summary").click();

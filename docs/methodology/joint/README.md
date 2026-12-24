@@ -1,8 +1,8 @@
 # Joint relation-aware GCN–GMF for student occupation-interest prediction
 
-The [execution audit](../../methodology_audit.md) identifies the combined objective as the primary research candidate and distinguishes it from the matched CC-KG1 reference and historical score blend.
+**Historical MiniLM study.** For current serving use the [weighted two-hop methodology](../../methodology_audit.md). Original objectives, diagrams and protocols below remain specific to this one-hop study.
 
-**Additional selectable variants.** The [KGIMCS comparison](translation/README.md) extends this architecture with student–relation inner products, two-hop aggregation and vector weighting. This page describes the retained MiniLM checkpoints. The new experiment compares a matched 50-step refit of Joint with sampled variants. The [comparison tables](translation/results.md) use different schedules from the historical results below.
+**Subsequent research.** The [KGIMCS comparison](translation/README.md) extends this architecture with student–relation inner products, two-hop aggregation and vector weighting. This page describes the retained MiniLM checkpoints. The new experiment compares a matched 50-step refit of Joint with sampled variants. The [comparison tables](translation/results.md) use different schedules from the historical results below.
 
 **Scope of this report.** Both frozen joint checkpoints below require known occupations. The [separate inductive model](../../cold_start/README.md) computes a factor from each typed neighborhood and uses a shared bias. It scored 0.62443 NDCG@5 on eight unseen jobs per fold versus 0.66889 for description alone. These [development measurements](../../cold_start/results.md) answer a different question from ranking all 48 known occupations.
 
@@ -12,7 +12,7 @@ The [execution audit](../../methodology_audit.md) identifies the combined object
 
 **Development experiment on SCIBS** · [Architecture SVG](joint.svg) · [Plan fixed before training](protocol.md) · [Original results](results.md) · [Aggregate data](aggregate.json) · [Earlier audit](../README.md)
 
-**Final proposed methodology.** A one-hop relation-aware graph attention layer and a GMF branch share the student encoder and feed one cumulative ordinal head. GCN–GMF here describes the graph and factorization family. The conventional symmetric GCN, standalone GMF and post-training score fusion are historical comparators. Only the historical score blend gives GCN zero weight. The definitive architecture was chosen for the research question, independently of which method topped the validation table.
+**Earlier proposal.** A one-hop relation-aware graph attention layer and a GMF branch share the student encoder and feed one cumulative ordinal head. GCN–GMF here describes the graph and factorization family. The conventional symmetric GCN, standalone GMF and post-training score fusion are historical comparators. Only the historical score blend gives GCN zero weight. The definitive architecture was chosen for the research question, independently of which method topped the validation table.
 
 **Original ordinal finding.** The ordinal model averaged **0.64496 NDCG@10**, versus **0.64019** under degree- and relation-preserving swaps. The paired difference was +0.00477 with a descriptive 95% interval of **[−0.00084, +0.01162]**. The direction favored the graph in all three seed averages, but a benefit of the correct endpoints remains uncertain. The joint model led the equal-parameter graph-free control on two seeds and narrowly trailed on seed 73. The optimized GCN remains the highest mean NDCG@10 in the matched six-composite comparison.
 
@@ -29,7 +29,7 @@ The [plan](protocol.md) was committed at `c7f65cb` after the historical [methodo
 
 ### 1.1 How the methods differ
 
-The proposed model is a **one-hop attention-based graph convolution with a jointly trained GMF branch**. Here “graph convolution” means aggregating messages over observed neighbors. It is different from applying a conventional GCNConv layer or a separate matrix per relation. The important distinction is where student information enters and where the two signals meet.
+The MiniLM study model is a **one-hop attention-based graph convolution with a jointly trained GMF branch**. Here “graph convolution” means aggregating messages over observed neighbors. It is different from applying a conventional GCNConv layer or a separate matrix per relation. The important distinction is where student information enters and where the two signals meet.
 
 ![Four modeling paths](paths.svg)
 
