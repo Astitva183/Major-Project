@@ -1,5 +1,7 @@
 # Supervisor demonstration · eight minutes, no web application
 
+The demonstration below begins with the ordinal checkpoint and then switches to the primary combined objective. For the paper comparison, use [the paired walkthrough](../../methodology_audit.md#4-rehearsal-with-actual-parameters). It holds the profile and occupation fixed across two separate model families.
+
 Prepare the [technical report](README.md), [architecture comparison](paths.svg), [joint computation](joint.svg), [gradient record](gradients.json) and [paired intervals](ablations.svg). Use the repository root on the authorized machine. The prepared private bundle is sufficient for inference. Keep the original data and credential files closed. Use only fictional examples. No model training during this presentation.
 
 ## 0:00–1:00 · State the research question

@@ -1,5 +1,7 @@
 # Application architecture
 
+[Executed architecture and tensor ledger](methodology_audit.md#1-executed-architecture) distinguish the ordinary semantic default, primary one-hop `joint_combined` and optional sampled comparison below. The source graph supplies sampled adjacency independently of TransE training.
+
 ## Sampled relation-aware path in the main API
 
 ```mermaid
@@ -9,12 +11,17 @@ flowchart LR
   W --> T[TransE]
   P --> T
   T --> L[Filtered graph evaluation only]
-  T --> K[Sampled neighbors and relation vectors]
+  P --> K[Sampled indices and signed relation IDs]
+  T --> V[Fixed entities and trainable relation initialization]
+  V --> M
   X[Questionnaire] --> U[Shared encoder]
   U --> M[Two propagation layers]
   K --> M
-  M --> J[Graph product and GMF product]
+  M --> J[Student times propagated root]
   U --> J
+  Q[Free factors or generated neighborhood factors] --> B[Student times job factor]
+  U --> B
+  B --> F
   J --> F[Concatenate or weight]
   F --> R[Ordinal ratings on existing learned route]
   O --> E[Verified evidence only]

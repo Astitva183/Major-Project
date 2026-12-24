@@ -151,7 +151,10 @@ def build():
 def replay(verify):
     require(not BUNDLE.parent.is_symlink())
     if not verify:
-        require(not BUNDLE.exists(), "Bundle exists. Use verify for a read-only comparison.")
+        require(
+            not BUNDLE.exists(),
+            "Bundle exists. Use evaluation.verify_joint for checks without training.",
+        )
     payload, audit = build()
     require(digest(payload) == LOCK["sha256"], "Checkpoint mismatch")
     if verify:
@@ -216,7 +219,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     actions.add_parser("replay", help="Reproduce six fixed states into a new private file")
-    actions.add_parser("verify", help="Repeat fixed replay and compare bytes without writing")
+    actions.add_parser(
+        "verify", help="Retrain fixed states in memory and compare bytes without writing"
+    )
     for action in ("predict", "trace"):
         sub = actions.add_parser(action)
         sub.add_argument("--objective", choices=["ordinal", "combined"], default="ordinal")

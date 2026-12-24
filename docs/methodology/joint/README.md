@@ -1,5 +1,7 @@
 # Joint relation-aware GCN–GMF for student occupation-interest prediction
 
+The [execution audit](../../methodology_audit.md) identifies the combined objective as the primary research candidate and distinguishes it from the matched CC-KG1 reference and historical score blend.
+
 **Additional selectable variants.** The [KGIMCS comparison](translation/README.md) extends this architecture with student–relation inner products, two-hop aggregation and vector weighting. This page describes the retained MiniLM checkpoints. The new experiment compares a matched 50-step refit of Joint with sampled variants. The [comparison tables](translation/results.md) use different schedules from the historical results below.
 
 **Scope of this report.** Both frozen joint checkpoints below require known occupations. The [separate inductive model](../../cold_start/README.md) computes a factor from each typed neighborhood and uses a shared bias. It scored 0.62443 NDCG@5 on eight unseen jobs per fold versus 0.66889 for description alone. These [development measurements](../../cold_start/results.md) answer a different question from ranking all 48 known occupations.

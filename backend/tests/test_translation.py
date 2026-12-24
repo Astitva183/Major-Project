@@ -129,3 +129,83 @@ def test_transe_active_margin_subgradient():
     loss.backward()
     torch.testing.assert_close(relations.grad, torch.tensor([[-2.0, -2.0]]))
     torch.testing.assert_close(entities.grad, torch.tensor([[-2.0, -2.0], [1.0, 1.0], [1.0, 1.0]]))
+
+
+def test_reject_sorted_but_substituted_occupation(monkeypatch):
+    from ml.joint import kg_frozen
+
+    codes = ["11-1011.00", *kg_frozen.LOCK["codes"][1:]]
+    assert len(codes) == 48 and codes == sorted(set(codes))
+    monkeypatch.setitem(kg_frozen.LOCK, "codes", codes)
+    with pytest.raises(ValueError, match="Panel mismatch"):
+        kg_frozen.read_bundle()
+
+
+def test_skipgram_scalar_likelihood_and_repeated_noise_gradient():
+    import math
+
+    w = torch.tensor([[2.0], [-3.0]], dtype=torch.double, requires_grad=True)
+    ctx = torch.tensor([[0.25], [-0.5]], dtype=torch.double, requires_grad=True)
+    batch = torch.tensor([[0, 1], [1, 0]])
+    negatives = torch.tensor([[0] * 5, [1] * 5])
+    loss = tr.skipgram_loss(w, ctx, batch, negatives)
+    reference = sum(math.log1p(math.exp(v)) for v in [1.0, 0.75] + [0.5] * 5 + [1.5] * 5) / 2
+    assert loss.item() == pytest.approx(reference)
+    loss.backward()
+    assert w.grad[0, 0].item() == pytest.approx(
+        (0.5 / (1 + math.exp(-1)) + 1.25 / (1 + math.exp(-0.5))) / 2
+    )
+    assert ctx.grad[0, 0].item() == pytest.approx(
+        (3 / (1 + math.exp(-0.75)) + 10 / (1 + math.exp(-0.5))) / 2
+    )
+
+
+@pytest.mark.parametrize("arm", ["joint", "weighted", "generated"])
+def test_joint_end_to_end_loss_jacobian(arm):
+    """Contrast production autograd with an independent double-precision scalar objective."""
+    from ml.joint.kgcn import MODES, KGJoint, sample
+    from ml.joint.model import Edge, Joint, panel
+    from ml.scibs_dev.network import objective
+
+    with torch.random.fork_rng():
+        torch.manual_seed(386)
+        edges = [(0, 0, 2), (0, 1, 3), (1, 1, 2), (1, 2, 4)]
+        means = torch.tensor([3.0, 3.0])
+        if arm == "joint":
+            graph = panel(
+                [Edge(str(i), r, j, 0.8) for i, r, j in edges],
+                ["0", "1"],
+                torch.randn(5, 384, dtype=torch.double),
+            )
+            net = Joint(graph, means).double()
+        else:
+            g, nodes = sample(edges, [0, 1], k=2)
+            g["entities"] = torch.randn(len(nodes), 32)
+            net = KGJoint(g, torch.randn(5, 32), means, *MODES[arm]).double()
+        x = torch.randn(3, 12, dtype=torch.double)
+        y = torch.tensor([[5.0, 2.0], [1.0, 3.0], [float("nan"), 4.0]])
+        state = dict(net.named_parameters())
+
+        def reference(params):
+            z = torch.func.functional_call(net, params, (x,))
+            obs = y.isfinite()
+            sign = torch.where(y[obs][:, None] > torch.arange(1, 5), -1, 1)
+            ordinal = torch.logaddexp(torch.zeros_like(z[obs]), sign * z[obs]).mean()
+            margins = torch.stack([z[0, 1, 0] - z[0, 0, 0], z[1, 0, 0] - z[1, 1, 0]])
+            pair = torch.logaddexp(torch.zeros_like(margins), margins).mean()
+            return (ordinal + pair) / 2
+
+        loss = objective(net(x), y, "combined")
+        torch.testing.assert_close(loss, reference(state), atol=1e-7, rtol=0)
+        loss.backward()
+        with torch.no_grad():
+            for name, p in state.items():
+                direction = torch.randn_like(p)
+                direction /= direction.norm()
+                step = 1e-5 * direction
+                difference = reference({**state, name: p + step}) - reference(
+                    {**state, name: p - step}
+                )
+                torch.testing.assert_close(
+                    difference / 2e-5, (direction * p.grad).sum(), atol=1e-8, rtol=1e-5
+                )

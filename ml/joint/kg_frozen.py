@@ -14,7 +14,14 @@ LOCK = json.loads(Path(__file__).with_name("kg_lock.json").read_bytes())
 BUNDLE = frozen.ROOT / "private/scibs-kg1.safetensors"
 
 
+# The compact bundle stores factors in panel order, without occupation strings.
+# Pin the audited byte order independently of the editable serving manifest.
+PANEL_DIGEST = "556aa7e63feb3602071428a40ecf47b512e51e19be45e72cdb9ddb111e6ce2b6"
+
+
 def read_bundle():
+    require(frozen.digest(json.dumps(LOCK["codes"]).encode()) == PANEL_DIGEST, "Panel mismatch")
+    require(LOCK["catalogue_generation"] == frozen.LOCK["catalogue_generation"])
     require(BUNDLE.is_file() and not BUNDLE.is_symlink())
     stat = BUNDLE.stat()
     require(stat.st_size < 2_000_000 and not stat.st_mode & 0o077)

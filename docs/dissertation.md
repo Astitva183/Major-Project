@@ -1,5 +1,7 @@
 # Student-conditioned relation-aware GCN–GMF for occupational interest prediction
 
+**Methodological boundary.** The proposed model uses one-hop typed MiniLM attention and joint ordinal–ranking supervision. CC-KG1 tests a separate sampled two-hop alternative. The [source audit](methodology_audit.md) traces both from raw records through serving. Under the locked train-only rejection policy, reconstructed corruptions covered 3,896 of 3,954 graph-test positives as negative examples. Their identities were unavailable as labels. Filtered MRR measures recovery under that policy. Neither this comparison nor the reused validation data supplies independent evidence of career suitability.
+
 [Consolidated methodology, archived results and frozen numerical example](methodology/joint/README.md) · [Prospective evaluation protocol](methodology/joint/independent.md)
 
 [Technical appendix](methodology/README.md) · [Numerical trace](methodology/trace.md) · [KGIMCS comparison and proposed experiment](methodology/research.md)

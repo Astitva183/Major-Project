@@ -1,5 +1,7 @@
 # What does the graph contribute to occupation-interest prediction?
 
+[Current methodology audit](../methodology_audit.md) maps each alternative to its actual inputs, outputs and use in the application.
+
 **KGIMCS implementation.** [Word2Vec and TransE through weighted joint prediction](joint/translation/README.md) documents the existing application's additional research strategies, graph split, equation choices, negative findings and independent numerical checks.
 
 **Separate inductive question.** The [cold-start study](../cold_start/README.md) removed all occupation parameters. The graph ranked unseen jobs better than rewiring by 0.05248 NDCG@5, with a lower bound of 0.01253 below the 0.020 criterion. Both text controls ranked higher. See [audit scope](../verification.md#targeted-corrective-audit).

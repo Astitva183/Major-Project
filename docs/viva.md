@@ -1,5 +1,12 @@
 # Project review script and viva bank
 
+## Defending the audited computation
+
+- **Which checkpoint should I explain first?** Use `joint_combined`. Its two branches share a student vector and a single loss. [Follow Mathematicians through both models](methodology_audit.md#4-rehearsal-with-actual-parameters). The two-hop TransE option is a separate comparison.
+- **Were graph-test triples unseen?** Their positive labels and adjacency were withheld. A train-only rejection sampler can draw those links as negatives. Reconstructing its random stream found 3,896 distinct test positives among negatives. Evaluation filtering cannot reverse training updates.
+- **Why verify panel order if the file hash matches?** Each factor row acquires its occupation name from a separate manifest in CC-KG1. An incorrect row name could yield a valid number for the wrong career. The loader now checks the ordered code digest too.
+- **Does serving require Neo4j or a graph completion call?** The catalogue and frozen arrays carry the observed graph. Neo4j provides an independent inspection path. No missing-link prediction becomes a fact.
+
 ## Explaining the integrated KGIMCS comparison
 
 - **Which graph did you complete?** We held out existing typed O*NET links and ranked their missing heads and tails. Filtered evaluation removes other true answers. The predictions never become facts or citations.

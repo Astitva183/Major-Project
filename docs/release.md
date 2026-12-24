@@ -1,5 +1,7 @@
 # Final submission · academic 1.0.0 with research supplement
 
+The latest local source package is `artifacts/Career-Compass-methodology-audit.zip` with companion `Career-Compass-methodology-audit.zip.sha256`. It adds the [end-to-end audit](methodology_audit.md), fictional trace and verified corrections to the earlier submissions. Verify from `artifacts` with `shasum -a 256 -c Career-Compass-methodology-audit.zip.sha256`. Earlier archives remain separate.
+
 The final ZIP includes the [cold-start study](cold_start/README.md), [numerical audit](verification.md#targeted-corrective-audit) and Unicode correction in addition to the [audited application](final_audit.md) with corrections to résumé review, label matching and the displayed GMF input dimension, plus the [locked plan](methodology/joint/supplement-plan.md) at `c7331b4`, [aggregate research results](methodology/joint/supplement.md) at `b57a256`, their analysis source and updated academic documents. The original tag `academic-v1.0.0` still identifies `c5bdf5a`. Its separate ZIP has SHA-256 `8ff472ef79d3246503225a3f4f3304e830a0e07aab9dca90f5b914f4cdbbd19c`.
 
 Read the [dissertation](dissertation.md#objective-matched-controls-for-combined-loss), [methodology summary](methodology/joint/README.md) and [viva questions](viva.md#defending-the-supplementary-comparison) alongside the supplementary tables. The original 44-person test and the 43-person development validation answer different questions. The supplement uses the latter only.
@@ -21,9 +23,9 @@ Read the [dissertation](dissertation.md#objective-matched-controls-for-combined-
 Use the final audit commit for the combined submission. The ZIP comment records its Git revision. From a checkout of that commit, write a new archive outside the working tree.
 
 ```sh
-git archive --format=zip --prefix=Career-Compass/ -o ../Career-Compass-final-corrected.zip HEAD
-unzip -tq ../Career-Compass-final-corrected.zip
-shasum -a 256 ../Career-Compass-final-corrected.zip
+git archive --format=zip --prefix=Career-Compass/ -o ../Career-Compass-methodology-audit.zip HEAD
+unzip -tq ../Career-Compass-methodology-audit.zip
+shasum -a 256 ../Career-Compass-methodology-audit.zip
 ```
 
 Inspect the tracked [inventory](repository_tree.txt) before sharing. Keep the ZIP local. Exclude real environment files, credentials, uploads, study records, weights, databases, raw datasets, generated indexes and dependency caches. Blank configuration examples, annotation templates, public resource metadata, synthetic tests, aggregate reports and fictional traces are intentional. [Installation](../README.md#installation) covers public prerequisites. Reproducing live predictions requires the separately authorized private checkpoint. Without it present the archived trace explicitly as recorded evidence. No private artifact is distributed with the archive.

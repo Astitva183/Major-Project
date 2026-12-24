@@ -1,10 +1,11 @@
 # Occupational knowledge graph (v1)
 
+[Audited graph projections](methodology_audit.md#2-source-to-consumer-ledger) separate the Neo4j mirror, 39,540 research observations, 2,082 primary panel slots and 31,632 training triples in the sampled comparison.
+
 For the tested Apple Silicon installation, dedicated lab commands, live
 query results and diagram, see [Neo4j lab](neo4j_lab.md).
 
-The graph builds from the **verified local O*NET 31.0 catalogue**. It is independent
-of the existing stateless application; no Neo4j import or connection on app startup.
+The graph builds from the **verified local O*NET 31.0 catalogue**. The application builds the graph in memory. Neo4j is an optional mirror with no import or connection on app startup.
 
 ## Schema
 

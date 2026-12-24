@@ -75,6 +75,14 @@ def inputs():
     return docs, parts
 
 
+def skipgram_loss(w, context, batch, negatives):
+    vec = w[batch[:, 0]]
+    return (
+        F.softplus(-(vec * context[batch[:, 1]]).sum(1))
+        + F.softplus((vec[:, None] * context[negatives]).sum(-1)).sum(1)
+    ).mean()
+
+
 def word2vec(docs):
     torch.manual_seed(908)
     tokens = [re.findall(r"[^\W_]+", s.casefold()) for s in docs]
@@ -101,11 +109,7 @@ def word2vec(docs):
         cost = 0
         for b in pairs[torch.randperm(len(pairs))].split(2048):
             neg = torch.multinomial(unigram, len(b) * 5, replacement=True).reshape(-1, 5)
-            vec = w[b[:, 0]]
-            loss = (
-                F.softplus(-(vec * context[b[:, 1]]).sum(1))
-                + F.softplus((vec[:, None] * context[neg]).sum(-1)).sum(1)
-            ).mean()
+            loss = skipgram_loss(w, context, b, neg)
             require(loss.isfinite())
             opt.zero_grad()
             loss.backward()

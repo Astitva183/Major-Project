@@ -1,5 +1,7 @@
 # From occupational triples to joint recommendations
 
+**Audit qualification.** [Negative exposure reconstruction](../../../methodology_audit.md#3-mathematics-and-independent-checks) found 3,896 graph-test links among the corruptions. The split excludes held positives from training adjacency and positive loss examples. It cannot guarantee that those pairs never appear as negatives.
+
 **CC-KG1 · exploratory development study in Career Compass**
 
 [Protocol locked before training](protocol.md) · [All estimates, costs and paired intervals](results.md) · [Link record](links.json) · [Student record and traces](results.json) · [Existing joint architecture](../README.md)
@@ -30,7 +32,8 @@ flowchart TD
   U --> G[Graph product]
   H --> G
   Q[Learned or generated factors] --> F
-  V --> Q
+  V -->|generated variant only| Q
+  P -->|first-hop indices for generated variant| Q
   F --> J[Concatenation or weighted addition]
   G --> J
   J --> C[Ordinal head and pairwise training]

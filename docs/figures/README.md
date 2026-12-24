@@ -1,5 +1,7 @@
 # Academic figure register
 
+**Primary reference.** [Executed methodology diagram](../methodology_audit.md#1-executed-architecture) and [paired frozen computations](../methodology_audit.md#4-rehearsal-with-actual-parameters). Read earlier diagrams within their individual study boundaries.
+
 **CC-KG1.** [Graph completion, propagation and fusion data flow](../methodology/joint/translation/README.md#relation-to-the-paper) and [Word2Vec, TransE and 12 student model loss curves](../methodology/joint/translation/loss.svg) accompany [public link and student results](../methodology/joint/translation/results.md). Graph test ranks and student validation rankings measure different tasks.
 
 **Inductive research plates.** [Branch and head comparison](../architecture.md#occupation-cold-start-research-only), [fold isolation and tensor flow](../cold_start/README.md#design-and-information-boundary) and [paired NDCG@5 intervals and training curves](../cold_start/comparison.svg) accompany the [six-fold tables](../cold_start/results.md). These figures use eight unseen occupations per fold and 43 reused validation students. They are separate from the deployed local model diagrams below.

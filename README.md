@@ -1,5 +1,7 @@
 # Career Compass
 
+**Start with the [end-to-end methodology audit](docs/methodology_audit.md).** The primary research candidate is `joint_combined`. The [paired numerical walkthrough](docs/methodology_audit.md#4-rehearsal-with-actual-parameters) compares it with the sampled TransE variant. Graph holdouts were excluded as positives but could be sampled as negatives.
+
 **KGIMCS methodology update.** The [new joint comparison](docs/methodology/joint/translation/README.md) uses Word2Vec, TransE, personalized two-hop propagation and optional weighted fusion. Word2Vec initialization improved filtered link MRR in this run. The primary Sum variant did not improve development NDCG@10. The original models remain available and semantic exploration stays the default. With the separate owner-only `private/scibs-kg1.safetensors` installed, use the existing questionnaire and select a TransE joint variant. [Measured results](docs/methodology/joint/translation/results.md) · [Verification](docs/verification.md#kgimcs-methodology-integration)
 
 [Final audit and limitations](docs/final_audit.md) · [Submission package](docs/release.md)

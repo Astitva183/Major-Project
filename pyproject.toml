@@ -24,7 +24,7 @@ graph = ["neo4j>=6,<7"]
 retrieval = ["chromadb>=1,<2"]
 resume = ["pypdf==6.21.4", "defusedxml==0.7.1", "psutil>=7.2,<8"]
 llm = ["google-genai==2.34.0"]
-training = ["safetensors==0.8.0", "torch==2.10.0", "torch-geometric==2.8.1"]
+training = ["defusedxml==0.7.1", "safetensors==0.8.0", "torch==2.10.0", "torch-geometric==2.8.1"]
 
 [tool.setuptools.packages.find]
 where = ["."]

@@ -1,4 +1,22 @@
 # Implementation verification
+## End-to-end methodology audit
+
+[Findings](methodology_audit.md) · [Recorded fictional output](executed_trace.json). The checks below used a prepared local Mac with frozen artifacts. Previous entries describe their own revisions.
+
+- `.venv/bin/python -m pytest -rs` passed 501 tests with no skips, including checks of the settings override, panel identity, scalar skip-gram gradients and joint derivatives. Both ordinary and isolated configurations passed. Ruff lint and formatting passed. `pip check` and `npm --prefix frontend ls --depth=0` passed. `npm --prefix frontend run build` passed TypeScript and Vite.
+- Local Neo4j verification compared the existing populated lab with the source snapshot, checked constraints and indexes and ran representative traversals. Stopped the lab afterward. Offline retrieval smoke verified 10,908 evidence records.
+- Joint verification checked 864 predictions including 288 exact API matches. The historical and joint NumPy audit checked 720 scores within 4.92 × 10⁻⁷. The separate sampled-model NumPy check covered 720 within 3.57 × 10⁻⁷. These sets overlap. On the [Chrome setup](professor_demo.md#rehearse-before-presenting) `KG_DEMO=1 JOINT_DEMO=1 RESEARCH_DEMO=1 bash frontend/tests/local.sh` passed five offline suites including 1,440 comparisons within 4.97 × 10⁻⁷. No live Gemini request was made.
+- Use the full [installation](../README.md#installation), isolated profile database, empty provider configuration and authorized local bundles. The trace also needs the O*NET source ZIP, pinned index and public-stage tensors. Only the last command below requires the authorized raw SCIBS release, workbooks and locked development object. It prints aggregates, reconstructs the deterministic negative stream and verifies saved estimates. No command below fits model parameters or reads the sealed student partition.
+
+```sh
+export HF_HUB_OFFLINE=1
+.venv/bin/python -m evaluation.verify --smoke
+.venv/bin/python -m evaluation.verify_joint
+.venv/bin/python -m evaluation.audit_frozen
+.venv/bin/python -m evaluation.verify_translation
+.venv/bin/python -m evaluation.trace_lineage
+.venv/bin/python -m evaluation.audit_lineage
+```
 
 ## KGIMCS methodology integration
 
