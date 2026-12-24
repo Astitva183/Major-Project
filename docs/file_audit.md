@@ -7,7 +7,7 @@ Apply the first matching row to every path in the [tracked inventory](repository
 | `backend/tests/**`, `frontend/tests/**`, `evaluation/verify*.py`, `evaluation/audit*.py`, `evaluation/trace_lineage.py` | Supporting | Regression, independent arithmetic, browser journeys and provenance |
 | `backend/app/services/ranking/baseline.py`, `ml/models/**`, `ml/scibs/models.py`, `ml/scibs_dev/network.py`, `ml/cold_start/**` | Baseline | Lexical, conventional, standalone, historical score blend and transfer comparisons |
 | `ml/joint/*report.py`, `ml/joint/trace.py`, `ml/scibs/report.py`, `ml/scibs_dev/charts.py` | Supporting | Aggregate tables, numerical derivations and figures |
-| `ml/joint/**` | Essential | Primary model, sampled comparison, frozen manifests, study and control definitions |
+| `ml/joint/**` | Essential | Primary sampled model, one-hop comparison, frozen manifests, study and control definitions |
 | `ml/scibs/{mapping,data,exploratory,scoring}.py`, `ml/scibs_dev/{data,demo,local}.py`, `ml/scibs_dev/freeze.json`, `ml/export_graph.py`, `ml/prepare_dataset.py` | Essential | Import, panel, input encoding, frozen serving or shared utilities |
 | `ml/scibs_dev/experiment.py`, `ml/scibs/__main__.py`, `ml/{train,infer,experiment,features}.py` | Historical | Retain earlier protocols and CLI entry points. The separate binary study does not fit SCIBS ordinal states |
 | `backend/**`, `frontend/**`, `scripts/{start,import_onet,embed_catalogue}.py`, `pyproject.toml`, `requirements-dev.lock`, `.gitignore`, `.env.example`, `data/resources/reviewed.json` | Essential | Existing student workflows, configuration, public catalogue, local startup and build inputs |

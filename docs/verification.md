@@ -1,5 +1,9 @@
 # Implementation verification
 
+## System freeze
+
+[Final audit and verification record](system_audit.md). The primary weighted live Gemini run is separate from the offline checks below.
+
 ## Primary weighted ranking
 
 The [executed model](methodology_audit.md) is the default on both sides of the API. The [verifier](../evaluation/verify_translation.py) posts three fictional profiles without strategy selection. It independently keys the raw answers and checks the projection, relation logits, normalized weights, aggregated states at both layers, two products, weighted vector, scalar and ordinal logits against NumPy. Intermediate tolerance is 5 × 10⁻⁶ absolute plus 10⁻⁶ relative for accumulated float32 operations. All 720 sampled-family ratings were within 3.57 × 10⁻⁷ of the double-precision computation, below 10⁻⁶ absolute. The [trace generator](../evaluation/trace_lineage.py) reproduced the existing record byte for byte. Historical joint and frozen-model checks passed. Offline smoke verified 10,908 evidence documents.

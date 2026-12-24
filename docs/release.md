@@ -1,6 +1,6 @@
 # Final submission · academic 1.0.0 with research supplement
 
-The latest local source package is `artifacts/Career-Compass-weighted-joint.zip` with companion `Career-Compass-weighted-joint.zip.sha256`. It contains the [consolidated weighted model implementation](methodology_audit.md), original studies and fictional trace. Verify from `artifacts` with `shasum -a 256 -c Career-Compass-weighted-joint.zip.sha256`. Earlier archives remain separate.
+The latest local source package is `artifacts/Career-Compass-system-audit.zip` with companion `Career-Compass-system-audit.zip.sha256`. It includes the [system audit](system_audit.md) and the [consolidated weighted model implementation](methodology_audit.md), original studies and fictional trace. Verify from `artifacts` with `shasum -a 256 -c Career-Compass-system-audit.zip.sha256`. Earlier archives remain separate.
 
 The final ZIP includes the [cold-start study](cold_start/README.md), [numerical audit](verification.md#targeted-corrective-audit) and Unicode correction in addition to the [audited application](final_audit.md) with corrections to résumé review, label matching and the displayed GMF input dimension, plus the [locked plan](methodology/joint/supplement-plan.md) at `c7331b4`, [aggregate research results](methodology/joint/supplement.md) at `b57a256`, their analysis source and updated academic documents. The original tag `academic-v1.0.0` still identifies `c5bdf5a`. Its separate ZIP has SHA-256 `8ff472ef79d3246503225a3f4f3304e830a0e07aab9dca90f5b914f4cdbbd19c`.
 
@@ -13,7 +13,7 @@ Read the [dissertation](dissertation.md#objective-matched-controls-for-combined-
 | Area | Release boundary |
 |---|---|
 | Data and models | The public importer and graph index feed frozen inference. SCIBS provenance, provisional mappings and preprocessing are documented from code and archived aggregates. No participant files, new fits, revised splits or new outcome estimates |
-| Serving | Optional model imports are lazy. Verify the owner-only joint bundle digest on each call and match catalogue generation. Cache fixed model states only. Keep default semantic exploration, the historical simulator, baselines and consent controls |
+| Serving | Optional model imports are lazy. Verify the owner-only joint bundle digest on each call and match catalogue generation. Cache fixed model states only. At the earlier release, retain semantic exploration, the historical simulator, baselines and consent controls |
 | Dependencies and cleanup | Retained optional training, graph, extraction, retrieval and provider dependencies used by preserved workflows. Removed the unused docstring-only ranking router and duplicate scoring logic. Replaced the redundant application presentation in the viva guide with one methodology walkthrough |
 | Claims | Historical figures remain labeled. The joint study uses 43 reused validation students. The original test used 44 other students. No joint test estimate exists |
 | Remaining work | Fresh approved cohort, independent mapping and instrument review, independently frozen comparators and confirmation of the proposed threshold. See the [future study](methodology/joint/independent.md) and separate [production gates](deployment.md) |
@@ -23,9 +23,9 @@ Read the [dissertation](dissertation.md#objective-matched-controls-for-combined-
 Use the final audit commit for the combined submission. The ZIP comment records its Git revision. From a checkout of that commit, write a new archive outside the working tree.
 
 ```sh
-git archive --format=zip --prefix=Career-Compass/ -o ../Career-Compass-weighted-joint.zip HEAD
-unzip -tq ../Career-Compass-weighted-joint.zip
-shasum -a 256 ../Career-Compass-weighted-joint.zip
+git archive --format=zip --prefix=Career-Compass/ -o ../Career-Compass-system-audit.zip HEAD
+unzip -tq ../Career-Compass-system-audit.zip
+shasum -a 256 ../Career-Compass-system-audit.zip
 ```
 
 Inspect the tracked [inventory](repository_tree.txt) before sharing. Keep the ZIP local. Exclude real environment files, credentials, uploads, study records, weights, databases, raw datasets, generated indexes and dependency caches. Blank configuration examples, annotation templates, public resource metadata, synthetic tests, aggregate reports and fictional traces are intentional. [Installation](../README.md#installation) covers public prerequisites. Reproducing live predictions requires the separately authorized private checkpoint. Without it present the archived trace explicitly as recorded evidence. No private artifact is distributed with the archive.

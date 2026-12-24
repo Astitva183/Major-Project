@@ -4,7 +4,7 @@
 
 **Explain occupational evidence** requires the same adult opt-in. The main API checks membership by rerunning the selected method locally. It separates supported profile matches from neural predictions. Only public evidence and associated selection metadata enter the provider request. Questionnaire responses, scores and ranks stay local. Without matching profile evidence, an exactly supported occupational description may be used. Otherwise the explanation abstains. A cited fact cannot explain a latent neural factor. Provider failure leaves the order intact.
 
-For a separately authorized live check on the prepared machine, verify Free Tier for the configured project, use the [Chrome dependencies](professor_demo.md#rehearse-before-presenting), start with `.venv/bin/python -m scripts.start --gemini` and run `node frontend/tests/learned-gemini.cjs --confirmed-free-tier-adult-test` from the root. This sends one fictional-adult explanation request. The regular regression suite runs offline.
+For a separately authorized live check on the prepared machine, verify Free Tier for the configured project, use the [Chrome dependencies](professor_demo.md#rehearse-before-presenting), start with `.venv/bin/python -m scripts.start --gemini` and run `node frontend/tests/learned-gemini.cjs --confirmed-free-tier-adult-test` from the root. This sends one fictional-adult explanation request for the top weighted-model result, Aerospace Engineers. The regular regression suite runs offline.
 
 The original lexical, graph and semantic graph results work without Gemini.
 Open **Why this career?** on one result, review the disclosure, and opt in for
@@ -33,15 +33,15 @@ The [release check](verification.md) recorded provider errors after a previous s
    enabling. Only enable in an eligible adult setting. Google restricts clients
    directed to or likely to be accessed by people under 18. A checkbox alone
    cannot enforce audience restrictions. Keep generation disabled in mixed-age
-   settings. Avoid sensitive information. This development API has no
-   authentication or abuse controls. Keep it on loopback.
+   settings. Avoid sensitive information. The explanation endpoint has no
+   account requirement or rate limiter. Keep it on loopback.
 
 ## Request and privacy
 
 `POST /recommendations/explain` accepts the validated `profile`, one
-`occupation_id`, `strategy` (lexical, graph, semantic_graph, gcn, gmf, fusion, combined, joint_ordinal or joint_combined), `generation`
+`occupation_id`, `strategy` (lexical, graph, semantic_graph or a [learned strategy](../backend/app/schemas/learned.py)), `generation`
 (copy the preview's generation or the graph's graph_generation), and strict
-boolean `adult_consent`. The six experimental strategies also require `answers` for local recomputation. True attests to age 18+ and informed permission for
+boolean `adult_consent`. All eleven learned strategies require `answers` for local recomputation. The ordinary explanation explicitly identifies `joint_kg_weighted`. Only the ranking route can omit its strategy. True attests to age 18+ and informed permission for
 one external request. This is self-attestation. No stored consent record,
 profile, prompt or explanation. Responses are marked no-store.
 

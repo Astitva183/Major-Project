@@ -2,6 +2,10 @@
 
 ## Defending the audited computation
 
+- **What actually changes my score?** Only the 60 answers through six standardized means and flags. Skills can change guidance and contextual evidence. The model uses no résumé or account history.
+- **Where is retrieval used?** MiniLM and Chroma supply public passages after ranking. The 384-dimensional retrieval vectors are independent of the model’s 32-dimensional TransE vectors.
+- **Which processes are required?** The browser development server and FastAPI. The historical simulator requires `--research`. Optional provider requests require `--gemini` and per-request consent in the launcher workflow.
+
 - **Which checkpoint should I explain?** `joint_kg_weighted`, seed 42. Follow [Mathematicians through the primary computation](methodology_audit.md#4-rehearsal-with-actual-parameters).
 - **Were graph-test triples unseen?** Their positive labels and adjacency were withheld. A train-only rejection sampler can draw those links as negatives. Reconstructing its random stream found 3,896 distinct test positives among negatives. Evaluation filtering cannot reverse training updates.
 - **Why verify panel order if the file hash matches?** Each factor row acquires its occupation name from a separate manifest in CC-KG1. An incorrect row name could yield a valid number for the wrong career. The loader now checks the ordered code digest too.
@@ -65,11 +69,11 @@ Use the [paired figure](methodology/joint/supplement-paired.svg) and [results ta
 
 6. **Why use FastAPI and React?** Typed request validation separates the service contract from browser state. React can invalidate stale results as the profile changes.
 7. **Why keep Neo4j optional?** The same generation of public observations supports local traversal and separate Cypher inspection. A database outage need not disable exploration.
-8. **Why are the graph counts different?** The full graph preserves software and distinct observations. The GCN projection uses 1,142 nodes and 39,540 undirected edges after filtering and collapsing duplicate endpoints.
+8. **Why are the graph counts different?** The full graph preserves software and distinct observations. The primary projection has 39,540 directed triples among 1,142 entities. Sampled propagation uses only 31,632 training links and compacts to 573 entity rows. The historical conventional GCN symmetrizes the full projection.
 9. **How do aliases differ from embeddings?** An alias is an explicit mapping. An embedding offers a continuous similarity signal that may confuse senses of a word.
 10. **How is lexical ranking ordered?** Sort interest and activity evidence first, preparation second, then stable title and code. Each term contributes its best eligible fact.
 11. **Why cap semantic candidates?** Limiting matches per input restricts noisy expansion. The chosen threshold and cap still require relevance evaluation.
-12. **What is retrieval grounding?** A claim is linked to a retrieved, canonical occupation passage and a reason that actually contributed to ranking.
+12. **What is retrieval grounding?** Gemini selects verified evidence. The server checks the exact citation and renders it locally. The evidence can describe the occupation or a separate profile match. It cannot identify causes of a neural prediction.
 13. **Can Gemini invent a citation?** It can propose an invalid one. The backend checks the exact tuple and rejects the selection before rendering.
 14. **Does a correct citation prove a useful explanation?** No. It establishes source correspondence. Independent reviewers must assess relevance, support, clarity and usefulness separately.
 15. **What happens on a timeout?** The interface reports an error, keeps matches available and requires renewed consent for another request.

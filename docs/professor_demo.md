@@ -96,7 +96,7 @@ For an authorized adult-only provider demonstration follow the separate
 
 ## Optional trained-model demonstration
 
-Use the [one-command launcher](../README.md#start-and-stop) with the authorized bundle. Add writing, mathematics, biology and teaching as interests. Select the fictional **Spatial thinker** scenario and validate again. Compare GCN and GMF on the same panel. Switch to fusion and show the identical GMF order. Switch to shared matches and read the two component positions before showing the mean. Open one career, inspect occupational evidence, compare skills and save a learning objective with a disposable account. Return to full-catalogue matching to show occupations outside the panel. Show the Research lab for the separate test and validation tables.
+Use the [one-command launcher](../README.md#start-and-stop) with the authorized bundle. Add writing, mathematics, biology and teaching as interests. Select the fictional **Spatial thinker** scenario and validate again. Open **Research comparisons** and compare GCN and GMF on the same panel. Switch to fusion and show the identical GMF order. Switch to shared matches and read the two component positions before showing the mean. Open one career, inspect occupational evidence, compare skills and save a learning objective with a disposable account. Return to full-catalogue matching to show occupations outside the panel. Show the Research lab for the separate test and validation tables.
 
 ## Verified feature inventory
 
@@ -108,7 +108,7 @@ Use the [one-command launcher](../README.md#start-and-stop) with the authorized 
 | Retrieval and explanations | Local MiniLM and Chroma source inspection plus separate consented real Gemini browser verification |
 | Skill comparison and learning | Self-report groups, unknowns, resource-backed roadmap and progress checks |
 | Private dashboard | Disposable signup, cross-tab changes, explicit saves, feedback, withdrawal and deletion |
-| Research tooling | [Protocol](../evaluation/protocol.md) and [extraction scoring](../evaluation/extraction.md). No approved population results or trained GCN/GMF models |
+| Research tooling | [Protocol](../evaluation/protocol.md) and [extraction scoring](../evaluation/extraction.md). Frozen SCIBS models support exploratory demonstrations only |
 
 See [run records](verification.md), [architecture](architecture.md) and
 [production gates](deployment.md).

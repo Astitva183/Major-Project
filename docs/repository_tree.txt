@@ -184,6 +184,7 @@ docs/scibs_dev/sweep.md
 docs/semantic_graph_recommendations.md
 docs/skill_gaps.md
 docs/skill_normalization.md
+docs/system_audit.md
 docs/verification.md
 docs/viva.md
 evaluation/__init__.py

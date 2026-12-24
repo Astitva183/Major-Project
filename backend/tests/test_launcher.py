@@ -25,11 +25,15 @@ def test_frontend_isolated_and_offline_default(tmp_path, monkeypatch):
     path = tmp_path / "private/scibs-demo-v1.safetensors"
     path.parent.mkdir()
     path.touch()
-    assert 8011 in start.commands(None, False)
+    assert set(start.commands(None, False)) == {5173, 8000}
     assert 8011 not in start.commands(False, False)
     enabled = start.commands(True, True)
     assert enabled[8000][2]["LLM_API_KEY"] == "fake-configuration"
     assert enabled[8011][2]["LLM_API_KEY"] == ""
+    path.rename(path.with_suffix(".backup"))
+    path.symlink_to(path.with_suffix(".backup"))
+    with pytest.raises(SystemExit, match="unsafe private research bundle"):
+        start.commands(True, False)
 
 
 def test_startup_failure_stops_earlier_child(monkeypatch):

@@ -69,7 +69,7 @@ flowchart LR
   Base --> View
 ```
 
-The lab is lazy-loaded at `#research`. Its separate inference process loads its own copy of the historical frozen models used by the main API. Joint ranking runs exclusively in the main API and standalone research code. It has no connection to the account database, résumé parser, production recommendation API, Gemini or private study rows. The [freeze and demonstration guide](research_demo.md) documents the offline replay boundary and the limits of the questionnaire.
+Run `python -m scripts.start --research` to enable 8011. Without it the archived lab charts still work. The lab is lazy-loaded at `#research`. Its separate inference process loads its own copy of the historical frozen models used by the main API. The simulator has no connection to accounts, résumé parsing, the primary API, Gemini or participant records. Joint ranking runs in the primary API and standalone verification code. The [freeze and demonstration guide](research_demo.md) documents the offline replay boundary and the limits of the questionnaire.
 
 ## Student journey and trust boundaries
 
@@ -206,7 +206,7 @@ The verified catalogue index also retains unique canonical skill labels and IDs.
 
 A separate explicit ranking endpoint traverses the same validated graph as the Neo4j importer. Optional local Sentence Transformer concept retrieval supplies semantic candidates through a versioned embedding index; graph paths and source rows explain counted contributions. No learned model, external generation, profile storage or fallback. See [semantic graph contract](semantic_graph_recommendations.md).
 
-## Offline learned model research
+## Historical binary study and conventional baselines
 
 Public O*NET graph + pinned semantic concept index → graph tensors →
 two-layer GCN occupation embeddings. The same fixed encoder yields profile
@@ -227,7 +227,7 @@ is indexed. Independent grounding evaluation remains pending. [Evidence contract
 ## Consent-based explanation flow
 
 React result → explicit adult consent → POST /recommendations/explain →
-recompute the selected preview → join positive reasons with retrieved O*NET
+recompute the selected preview and any separate contextual matches → join positive reasons with retrieved O*NET
 observations or an exact public description for a learned result with no supported match → optional Gemini structured generation → exact claim validation →
 local personalization and skill comparison → cited response.
 Without either form of support, the explanation abstains. The ranker never consumes Gemini output. The SDK loads only on demand.

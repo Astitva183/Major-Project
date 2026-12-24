@@ -124,11 +124,18 @@ def smoke(settings, snapshot, graph, repo):
         or collection.metadata["corpus_sha256"] != corpus["corpus_sha256"]
     ):
         raise ValueError("Index size mismatch")
-    expected = {p.evidence_id: p.excerpt for p in rows}
+    expected = {p.evidence_id: p for p in rows}
     for offset in range(0, len(rows), 500):
-        batch = collection.get(limit=500, offset=offset, include=["documents"])
-        for key, doc in zip(batch["ids"], batch["documents"], strict=True):
-            if expected.pop(key) != doc:
+        batch = collection.get(limit=500, offset=offset, include=["documents", "metadatas"])
+        for key, doc, meta in zip(
+            batch["ids"], batch["documents"], batch["metadatas"], strict=True
+        ):
+            passage = expected.pop(key, None)
+            if (
+                passage is None
+                or passage.excerpt != doc
+                or meta != {"occupation_id": passage.occupation_id, "topic": passage.topic}
+            ):
                 raise ValueError("Evidence mismatch")
     if expected:
         raise ValueError("Missing evidence")

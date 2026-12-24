@@ -45,13 +45,38 @@ flowchart TD
       C --> L[Equal vector fusion]
       F --> L
       L --> R[Ordinal head and 48 ranked interests]
-      R --> O[Career detail, skill gap and roadmap]
-      R --> Q[Optional evidence explanation]
-      G --> Q
+      R --> O[Selected occupation code]
+    end
+    G -. public mirror .-> DB[Neo4j inspection]
+    G --> DOC[Canonical O*NET passages]
+    DOC --> IDX[Offline MiniLM vectors in Chroma]
+    subgraph Guide["Guidance after ranking"]
+      O --> Detail[Career details]
+      O --> Gap[Skill comparison]
+      G -->|Skill importance| Gap
+      Resume[Optional reviewed résumé] --> Skills[Reported skills]
+      Skills --> Gap
+      Gap --> Plan[Selected goals and learning constraints]
+      Resources[Reviewed resources and prerequisites] --> Plan
+      Plan --> Road[Roadmap]
+      O --> Search[Occupation and topic filter]
+      IDX --> Search
+      Query[MiniLM query] --> Search
+      Search --> Canon[Check source IDs and excerpts]
+      Canon --> Inspect[Local evidence browser]
+      Profile[Interests, activities, subjects and skills] --> Context[Separate local profile matches]
+      Canon --> Gate[Adult consent and verified evidence]
+      Context --> Gate
+      Gate -->|Public options only| Gemini[Gemini selects up to three facts]
+      Gemini --> Validate[Validate each quote, ID and category]
+      Validate --> Explain[Local rendering or abstention]
+      Skills -->|Local annotations only| Explain
+      R -. explicit save .-> Account[Owner dashboard and progress]
+      Road -. explicit save .-> Account
     end
 ```
 
-Public content and typed edges meet at TransE. **Sampling uses observed training adjacency**, independent of embedding distance. It gathers the corresponding frozen TransE rows. No predicted link becomes a fact. The GMF product uses the shared student projection in parallel with graph propagation. The two products meet before prediction. The training box optimizes this same computation. The frozen bundle contains all fitted parameters, including the final relation vectors.
+Public content and typed edges meet at TransE. **Sampling uses observed training adjacency**, independent of embedding distance. It gathers the corresponding frozen TransE rows. No predicted link becomes a fact. The GMF product uses the shared student projection in parallel with graph propagation. The two products meet before prediction. The evidence branch is optional. The API checks adult consent before recomputing explanation context. Ordinary local evidence inspection requires no external call. The training box optimizes this same computation. The frozen bundle contains all fitted parameters, including the final relation vectors.
 
 Submit `profile` and `answers` to `POST /recommendations/learned` without a strategy. [Request schema](../backend/app/schemas/learned.py) selects `joint_kg_weighted`. [Routing](../backend/app/services/ranking/learned.py) verifies the digest, ordered panel and generation, caches fixed states, and returns one ranking. No MiniLM comparison or second service is needed. Incomplete answers yield 422. Missing model weights yield 503. The student can browse independently. Only the explicit Research comparisons control selects baselines. New submissions reset to the main path.
 
@@ -86,6 +111,23 @@ All 1,219 observed training composites matched the already-keyed item means. The
 Both workbooks reproduced the pinned mapping and the exact serving order. Examples of residual ambiguity include Babysitter → Childcare Workers, Ballet Dancer → Dancers, Geologist → Geoscientists and Company Treasurer → Treasurers and Controllers. The dental-assistant link to hygienists was already excluded. No verified replacement label was available. Source agreement is weaker than independent expert review.
 
 The populated local Neo4j lab was started, verified without import and stopped. [Database verification](../evaluation/verify.py) compared the generation, labels, node properties, directed endpoints and edge properties and exercised three occupation traversals. [Lab checks](../scripts/neo4j_lab.py) verified constraints and indexes. The graph used during fitting is independently reconstructed in memory from that same catalogue. Software and alternate scales explain why the model does not have 251,592 messages. A live database is unnecessary for prediction.
+
+### After ranking · input and evidence boundaries
+
+All rows below consume the **same occupation code**. Only the academic responses enter the primary numerical model. The profile travels with the local request for compatibility. The primary scorer does not read the profile. Holding the fictional questionnaire fixed and changing interests, project text and a reported absence left every suggestion identical.
+
+| Stage and input | Transformation and output | Source → consumer |
+|---|---|---|
+| Reviewed PDF or DOCX, optional | Local proposals require review. Confirmed skills remain self-reports. Education, qualifications, projects, certifications and general goals do not change the learned ranking. Free-text résumé notes are stripped from the exploration profile | [Parser](../backend/app/services/resume_parser.py), [explore](../frontend/src/App.tsx) → local profile, comparison and optional owner storage |
+| Evidence preparation | Group eligible snapshot facts by job and family, up to six facts per passage. SHA-256 binds canonical payload and generation. MiniLM encodes title, topic and excerpt into normalized float32 rows [10908,384] | [Corpus](../backend/app/services/evidence_corpus.py), [index](../backend/app/services/retrieval.py) → local Chroma cosine collection. Separate from the 126-label graph index |
+| Local evidence request | Job, one of four topics, optional query and limit. Encode [1,384], filter by occupation and topic, verify IDs and excerpts against freshly reconstructed passages. Return up to six, threshold 0.30 only for explicit free text. Neither ratings nor student traits form this query | [Career route](../backend/app/routes/careers.py) → [retrieve](../backend/app/services/retrieval.py) → evidence browser |
+| Consented explanation | Check origin, adult permission, catalogue generation and recomputed membership. Profile interests, preferred activities, subjects and positive skills can identify separate graph matches. For each of overview, interests, activities and skills retrieve up to six passages using fixed prompts. Join by source reference and fact. Limit to 12 options. If none match, allow a verified description alone or abstain | [Route](../backend/app/routes/recommendations.py), [ranking](../backend/app/services/ranking/learned.py), [evidence_for](../backend/app/services/explanations.py) → provider context |
+| Extractive RAG | Gemini receives the public career title and options with a category, local reason number, quote and citation ID. It chooses one to three ordered tuples with a focus. Strict schema, completion status and exact local checks reject invented or duplicate selections. The server writes the sentences, including any student wording or skill context locally | [Provider](../backend/app/services/gemini.py) → [validate_claims](../backend/app/services/explanations.py) → [panel](../frontend/src/components/ExplanationPanel.tsx). No free-form answer, rank override, graph write or automatic retry |
+| Skill comparison | Join confirmed canonical skills to usable occupation IM observations. Return ordered skill rows with source evidence. Ambiguous reports stay unresolved. Conflicting or omitted possession stays unknown. Only explicit absence with importance ≥ 3 becomes a default need. Proficiency is not inferred | [compare_skills](../backend/app/services/gap_service.py) → [learning_need_ids](../backend/app/schemas/gaps.py) → planner |
+| Roadmap | Recompute skills and validate selected objectives. Use the separate learning form’s budget, hours per week, target weeks and preferred types. Check provider, verification dates, prerequisite graph and cumulative cost. Prefer reusable feasible material, deduplicate steps and compute end week from cumulative known hours. Missing coverage is explicit | [Planner form](../frontend/src/pages/LearningPlanPage.tsx) → [resource matcher](../backend/app/services/resource_matcher.py) and [build_plan](../backend/app/services/learning_plan.py) → optional progress |
+| Account history | Explicit owner-authorized saves only. Questionnaire values are recomputed locally for recommendations and excluded from stored history. No feedback, progress or saved records flow into training | [Owner routes](../backend/app/routes/accounts.py) → SQLite and dashboard |
+
+The graph, corpus and resource catalogue serve different purposes. Evidence is reconstructed from the public catalogue, never generated from a high TransE score. The contextual profile match can reveal a preference through the public option selected for transmission. External explanation remains optional. The model does not explain its hidden factors through Gemini.
 
 ## 3. Mathematics and independent checks
 

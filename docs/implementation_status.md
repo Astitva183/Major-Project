@@ -1,5 +1,7 @@
 # Implementation status
 
+**Implementation frozen for academic review.** [System audit](system_audit.md) and [one executed pipeline](methodology_audit.md#1-executed-architecture). Only `--research` launches the optional historical simulator. The weighted checkpoint remains primary. Older milestone descriptions below are historical.
+
 ## Consolidated weighted model
 
 [Authoritative methodology](methodology_audit.md) · [Verification](verification.md). The ordinary request now runs the frozen two-hop Sum model with equal representation weights. Academic answers are required for prediction. The research selector opens explicitly. Browsing is independent. Earlier entries below describe their own commits, including superseded defaults.
@@ -8,9 +10,9 @@
 
 [Audit, issues and scope](methodology_audit.md) · [Checks](verification.md). Pinned the external CC-KG1 panel order and generation, isolated the settings test, made skip-gram loss directly testable, declared the workbook dependency and clarified which CLI actions retrain. The sampled negative exposure limits graph recovery claims. No weights, datasets, student splits, defaults or experimental estimates changed.
 
-## KGIMCS methodology integration
+## Historical KGIMCS methodology integration
 
-The [locked comparison](methodology/joint/translation/README.md) trained public representations and evaluated 12 arms on the same SCIBS development split. Five verified seed-42 two-hop variants are optional in the existing learned recommendation flow. No variant replaces the frozen MiniLM joint model. No inferred link is written into the catalogue, Neo4j or citation corpus. The original student test and release artifacts remain untouched.
+The [locked comparison](methodology/joint/translation/README.md) trained public representations and evaluated 12 arms on the same SCIBS development split. Five verified seed-42 two-hop variants are optional in the existing learned recommendation flow. At that stage no variant replaced the frozen MiniLM joint model. No inferred link is written into the catalogue, Neo4j or citation corpus. The original student test and release artifacts remain untouched.
 
 ## Targeted résumé correction
 

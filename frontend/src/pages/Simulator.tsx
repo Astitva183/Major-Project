@@ -152,8 +152,8 @@ export default function Simulator() {
         <Academic answers={answers} update={update} busy={busy} run={run} />
         {error && (
           <p role="alert">
-            Local inference unavailable. Start the research service with{" "}
-            <code>python -m ml.scibs_dev.demo serve</code> on this computer,
+            Historical simulator unavailable. Restart the launcher with{" "}
+            <code>python -m scripts.start --research</code> on this computer,
             then retry. The dashboard works without it.
           </p>
         )}

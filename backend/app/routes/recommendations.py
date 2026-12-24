@@ -113,7 +113,7 @@ def explain_recommendation(payload: ExplanationRequest, request: Request):
             503,
             detail={
                 "code": "model_unavailable",
-                "message": "Frozen model unavailable. Choose semantic graph or lexical matching.",
+                "message": "Frozen model unavailable. Restore the matching local checkpoint.",
             },
         ) from None
     except (EvidenceUnavailable, EmbeddingsUnavailable):

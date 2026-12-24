@@ -21,11 +21,9 @@ def commands(research, gemini):
     if not node or not vite.is_file():
         raise SystemExit("Install Node and run npm --prefix frontend ci first.")
     bundle = ROOT / "private/scibs-demo-v1.safetensors"
-    if research is None:
-        research = bundle.is_file() and not bundle.is_symlink()
-    if research and not bundle.is_file():
+    if research and (not bundle.is_file() or bundle.is_symlink()):
         raise SystemExit(
-            "Missing private research bundle. Omit --research. See docs/research_demo.md."
+            "Missing or unsafe private research bundle. Omit --research. See docs/research_demo.md."
         )
     offline = dict(os.environ, HF_HUB_OFFLINE="1", LLM_API_KEY="", LLM_MODEL="")
     services = {
@@ -90,7 +88,10 @@ def check_ports(ports):
 
 def run(services):
     check_ports(services)
-    print("Main learned rankings load on demand. Semantic graph is the default.", flush=True)
+    print(
+        "Primary ranking on 8000: frozen TransE Sum + weighted GMF (60 answers, 48 occupations).",
+        flush=True,
+    )
     children = {}
     stopping = False
 
@@ -140,9 +141,14 @@ def run(services):
                     raise SystemExit(f"Startup timed out on {sorted(waiting)}.")
             time.sleep(0.25)
     finally:
-        for child in children.values():
+        for port, child in children.items():
             if child.poll() is None:
-                child.terminate()
+                # Uvicorn re-raises its exit signal. SIGINT lets Python finalize
+                # local model resources, as in the offline integration runner.
+                if stopping and os.name == "posix" and port in (8000, 8011):
+                    child.send_signal(signal.SIGINT)
+                else:
+                    child.terminate()
         for child in children.values():
             try:
                 child.wait(timeout=10)
@@ -156,8 +162,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "--research",
         action=argparse.BooleanOptionalAction,
-        default=None,
-        help="Start the lab on 8011 (automatic with bundle). Main inference runs on 8000.",
+        default=False,
+        help="Enable the historical simulator on 8011. Off by default. Main inference uses 8000.",
     )
     parser.add_argument("--gemini", action="store_true", help="Allow configured adult opt-in calls")
     args = parser.parse_args()

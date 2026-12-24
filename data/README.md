@@ -12,7 +12,7 @@ Never commit real student profiles, feedback, identifiers, résumé files, API p
 
 Each directory tracks a `.gitkeep`; data files are ignored. New demo files require an explicit `.gitignore` allowlist entry and review for personal information. The current example illustrates validation and is **not** a real student, a labelled training example, or evaluation data.
 
-`storage/` is for local SQLite databases, upload staging and Chroma files. `artifacts/` is for model manifests/checkpoints. `evaluation/splits/` and `evaluation/results/` hold private or derived evaluation outputs, never invented metrics. The O*NET 31.0 archive and generated catalogue now exist locally under ignored raw/processed paths; neither is supplied by Git. No embeddings, model weights or student dataset is supplied.
+`storage/` is for local SQLite databases, upload staging and Chroma files. `artifacts/` holds local submission packages. The installed research checkpoints are in ignored `private/`. Their public integrity locks live in `ml/`. `evaluation/splits/` and `evaluation/results/` hold private or derived evaluation outputs, never invented metrics. The O*NET 31.0 archive and generated catalogue now exist locally under ignored raw/processed paths; neither is supplied by Git. No embeddings, model weights or student dataset is supplied.
 
 ## Local occupation catalogue
 

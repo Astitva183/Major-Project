@@ -67,6 +67,8 @@ React holds unsaved input in tab memory. FastAPI validates structured input. A b
 
 The public catalogue loads lazily. A generation identifier binds ranking, evidence and plan requests to consistent data. Reviewed learning resources are matched to canonical goals. The planner orders prerequisites, counts shared material once, respects known fee constraints and uses time preferences as soft criteria. It exposes missing coverage. An optional SQLite repository stores owner-scoped profiles and snapshots after consent. Composite foreign keys bind progress and feedback to the same owner's item. The [figure register](figures/README.md) contains UML sequences, schema definitions and workflows.
 
+The [system audit](system_audit.md) traces the top fictional result to 384-dimensional MiniLM queries against 10,908 Chroma records. This retrieval stage is distinct from the 32-dimensional graph used for prediction. For Aerospace Engineers, source line 2846 supports Writing at importance 4.00. With a reported absence, the planner selected the reviewed writing resource. Without that declaration the student’s skill remains unknown. No retrieval, résumé item or account history changes the predicted rating.
+
 ### 4.1 Research comparison scoring
 
 For student $u$, occupation $j$ and distinct term $t$, let $b(t,j)$ be the best eligible lexical match. Its value is 4 for a title, 3 for a description, 2 for a relationship name and 0 when unsupported. Let $I_u$ denote interests and preferred activities and $P_u$ denote subjects and reported skills.

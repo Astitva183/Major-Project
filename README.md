@@ -1,5 +1,7 @@
 # Career Compass
 
+[Final system audit](docs/system_audit.md) · [Authoritative architecture](docs/methodology_audit.md#1-executed-architecture) · [Input and evidence boundaries](docs/methodology_audit.md#2-source-to-consumer-ledger)
+
 **[Definitive methodology and architecture](docs/methodology_audit.md)** · [Worked example](docs/methodology_audit.md#4-rehearsal-with-actual-parameters) · [Supervisor demonstration](docs/methodology/joint/supervisor.md) · [Submission package](docs/release.md)
 
 Career Compass uses **Word2Vec → TransE → two student-conditioned Sum layers → joint graph and GMF interaction fusion → ordinal interest ranking**. The main API serves the verified `joint_kg_weighted` checkpoint. No model selection is required. The six academic scores come from 60 experimental prompts. The 48 mapped occupations are a small subset of the 1,016-occupation catalogue.
@@ -113,7 +115,7 @@ Open [Career Compass](http://127.0.0.1:5173/) and [local API documentation](http
 
 | Command | Services |
 |---|---|
-| `python -m scripts.start` | API and frontend with external generation disabled. Automatically adds the simulator on 8011 when the private bundle exists |
+| `python -m scripts.start` | API on 8000 and frontend on 5173 only. External generation and historical simulation are disabled |
 | `python -m scripts.start --no-research` | Skip 8011. Main application inference still runs locally on demand |
 | `python -m scripts.start --research` | Explicitly request the simulator on 8011. Requires the existing private bundle and exact graph index |
 | `python -m scripts.start --gemini` | Allows [consented Gemini requests](docs/gemini.md) with configured credentials |
@@ -175,7 +177,7 @@ For browser checks stop running servers and follow [Chrome setup](docs/professor
 | Cannot bind 5173, 8000 or 8011 | Stop the previous launcher or your own conflicting process. Do not terminate unrelated services |
 | Catalogue missing or corrupt | Confirm the pinned archive and rerun the verified import in a fresh location |
 | Semantic mapping or evidence unavailable | Check the matching catalogue generation, cached encoder and indexes. Lexical browsing remains available |
-| Missing research bundle or digest mismatch | Use `--no-research` for the dashboard walkthrough and switch to catalogue matching. Follow the [custodian guide](docs/research_demo.md) for authorized inference |
+| Missing research bundle or digest mismatch | Check the relevant checkpoint and catalogue. Browse independently while predictions are unavailable. Follow the [custodian guide](docs/research_demo.md) for authorized inference |
 | Gemini disabled, busy or timed out | Use local evidence. Check provider settings privately before any separately consented retry |
 | SQLite unavailable | Check the private directory permissions and free space. Avoid deleting an existing student database |
 

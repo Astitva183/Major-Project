@@ -1,6 +1,6 @@
 # Occupational knowledge graph (v1)
 
-[Audited graph projections](methodology_audit.md#2-source-to-consumer-ledger) separate the Neo4j mirror, 39,540 research observations, 2,082 primary panel slots and 31,632 training triples in the sampled comparison.
+[Audited graph projections](methodology_audit.md#2-source-to-consumer-ledger) separate the Neo4j mirror, 39,540 research observations, 2,082 valid one-hop MiniLM comparison slots and 31,632 training triples for the primary sampled model.
 
 For the tested Apple Silicon installation, dedicated lab commands, live
 query results and diagram, see [Neo4j lab](neo4j_lab.md).

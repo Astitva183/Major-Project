@@ -24,11 +24,10 @@ async function check() {
       .fill("writing, mathematics, biology, teaching");
     await page.locator("button[type=submit]").click();
     await page.locator(".explore-action").click();
-    await page.getByRole("button", { name: "Research comparisons" }).click();
-    await page.locator("#recommendation-strategy").selectOption("gmf");
     const cards = page.locator(".learned .preview-results > li");
-    const card = cards.filter({ hasText: "Inspect semantic matches" }).first();
+    const card = cards.first();
     await card.waitFor();
+    assert.equal(await card.getAttribute("data-code"), "17-2011.00");
     const before = await cards.locator("h2").allTextContents();
     await card.getByText(/Explain occupational evidence/).click();
     const button = card.getByRole("button", { name: "Explain this match" });
@@ -40,6 +39,7 @@ async function check() {
     );
     await button.click();
     const response = await pending;
+    assert.equal(response.request().postDataJSON().strategy, "joint_kg_weighted");
     stage = "HTTP " + response.status();
     assert.equal(calls, 1);
     assert.deepEqual(await cards.locator("h2").allTextContents(), before);
@@ -75,7 +75,7 @@ async function check() {
       );
     }
     console.log(
-      "One live GMF evidence explanation verified, claims:",
+      "One live weighted joint evidence explanation verified, claims:",
       data.claims.length,
     );
   } finally {
