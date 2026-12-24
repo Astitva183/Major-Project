@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { BASE } from "../api/base";
+import { BASE, JSON_POST } from "../api/base";
 type Candidate = {
   element_id: string;
   name: string;
@@ -24,12 +24,8 @@ export function ConceptReview({
     setMessage("Searching the supported vocabulary locally…");
     try {
       const r = await fetch(BASE + "/skills/normalize?supported=true", {
-        method: "POST",
+        ...JSON_POST,
         body: JSON.stringify({ skills: [text] }),
-        headers: { "Content-Type": "application/json" },
-        credentials: "omit",
-        cache: "no-store",
-        redirect: "error",
         signal: AbortSignal.any([
           controller.signal,
           AbortSignal.timeout(120000),

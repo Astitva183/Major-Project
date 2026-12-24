@@ -1,4 +1,4 @@
-import { BASE } from "./base";
+import { BASE, JSON_POST } from "./base";
 import type { OccupationSource } from "./careerTypes";
 import type { SkillPossession, StudentSkill } from "./types";
 
@@ -67,13 +67,9 @@ export async function compareSkills(
   const response = await fetch(
     BASE + "/careers/" + encodeURIComponent(occupationId) + "/skill-gaps",
     {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      ...JSON_POST,
       body: JSON.stringify({ generation, profile: { skills } }),
       signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
-      cache: "no-store",
-      redirect: "error",
-      credentials: "omit",
     },
   );
   const data = await response.json();

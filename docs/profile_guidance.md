@@ -1,6 +1,6 @@
 # Profile-first guidance · v1 policy fixed before implementation
 
-**Historical record.** For the current default, see [CC-SK1 training, inference and supervisor walkthrough](skill_model/README.md). Descriptions of primary ranking below refer to earlier versions.
+**Historical record.** For the current default, see [CC-SK4 methodology](primary_methodology.md). Descriptions of primary ranking below refer to earlier versions.
 
 This is a deterministic exploration policy. No SCIBS validation search, new labels or model fitting is authorized. The 70/30 split is a configurable design choice, not a measured optimum.
 

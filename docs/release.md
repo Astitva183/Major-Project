@@ -1,16 +1,20 @@
-# Final submission · academic 1.0.0 with research supplement
+# Submission source and release history
 
-**Current CC-SK4 release.** Use Career-Compass-sk4.zip and the separate local-only Career-Compass-CC-SK4-offline-assets.zip. Verify the adjacent checksums before extraction. [Restoration](skill_model/restore.md) · [Methodology and conditions](skill_model/sk4/README.md). Previous packages remain unchanged.
+**Review pending.** The current local package is `artifacts/Career-Compass-submission-REV.zip` with an adjacent SHA-256 checksum. REV is the short source commit. Use the [restoration guide](skill_model/restore.md) with the existing CC-SK4 offline assets. Begin with the [study guide](README.md) and [cleanup report](file_audit.md).
 
-**Previous SK3 release.** Follow [restoration](skill_model/restore.md) with Career-Compass-sk3.zip and the local-only Career-Compass-CC-SK3-offline-assets.zip. Verify both adjacent SHA-256 files. [Evidence-aware ranking](skill_model/sk3/README.md) replaces the default without changing academic-v1.0.0. For rollback use 5a7b955 and its SK1 assets separately.
+## Historical packages
+
+The following notes are scoped to their original revisions. The academic tag and existing packages remain separate. The original SK4 source archive was `Career-Compass-sk4.zip`.
+
+**Previous SK3 release.** Follow the restoration instructions in the original Career-Compass-sk3.zip and the local-only Career-Compass-CC-SK3-offline-assets.zip. Verify both adjacent SHA-256 files. [Evidence-aware ranking](skill_model/sk3/README.md) replaces the default without changing academic-v1.0.0. For rollback use 5a7b955 and its SK1 assets separately.
 
 **Historical CC-SK2 supplement.** The source ZIP includes [reported research results](skill_model/sk2/README.md) and excludes private models and splits. Pair it with the unchanged CC-SK1 asset bundle. The earlier Career-Compass-objectives.zip and original academic release remain intact.
 
-**Previous source and separate runtime assets.** [Two-package restoration](skill_model/restore.md) documents Career-Compass-sk2-study.zip and the local-only Career-Compass-CC-SK1-offline-assets.zip. This update does not replace academic-v1.0.0.
+**Previous source and separate runtime assets.** The archived two-package guide documents Career-Compass-sk2-study.zip and the local-only Career-Compass-CC-SK1-offline-assets.zip. This update does not replace academic-v1.0.0.
 
 ## Earlier CC-SK1 package
 
-Current source package · `artifacts/Career-Compass-skills-joint.zip` and `Career-Compass-skills-joint.zip.sha256`. Run `shasum -a 256 -c Career-Compass-skills-joint.zip.sha256` from artifacts. The ZIP comment records the source commit. [Operating requirements](skill_model/README.md#reproduction-and-operation). No private weights, student data or generated indexes are bundled.
+Earlier source package · `artifacts/Career-Compass-skills-joint.zip` and `Career-Compass-skills-joint.zip.sha256`. Run `shasum -a 256 -c Career-Compass-skills-joint.zip.sha256` from artifacts. The ZIP comment records the source commit. [Operating requirements](skill_model/README.md#reproduction-and-operation). No private weights, student data or generated indexes are bundled.
 
 ## Previous packages
 
@@ -42,4 +46,4 @@ unzip -tq ../Career-Compass-profile-guidance.zip
 shasum -a 256 ../Career-Compass-profile-guidance.zip
 ```
 
-Inspect the tracked [inventory](repository_tree.txt) before sharing. Keep the ZIP local. Exclude real environment files, credentials, uploads, study records, weights, databases, raw datasets, generated indexes and dependency caches. Blank configuration examples, annotation templates, public resource metadata, synthetic tests, aggregate reports and fictional traces are intentional. [Installation](../README.md#installation) covers public prerequisites. Reproducing live predictions requires the separately authorized private checkpoint. Without it present the archived trace explicitly as recorded evidence. No private artifact is distributed with the archive.
+Inspect the tracked [repository map and inventory commands](README.md#repository-map) before sharing. Keep the ZIP local. Exclude real environment files, credentials, uploads, study records, weights, databases, raw datasets, generated indexes and dependency caches. Blank configuration examples, annotation templates, public resource metadata, synthetic tests, aggregate reports and fictional traces are intentional. [Installation](../README.md#installation) covers public prerequisites. Reproducing live predictions requires the separately authorized private checkpoint. Without it present the archived trace explicitly as recorded evidence. No private artifact is distributed with the archive.

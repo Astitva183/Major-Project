@@ -1,6 +1,6 @@
 import { ScoreInspection } from "../components/ScoreInspection";
 import { useContext, useEffect, useState } from "react";
-import { BASE } from "../api/base";
+import { BASE, JSON_POST } from "../api/base";
 import type { StudentProfile } from "../api/types";
 import type { CareerSummary, OccupationSource } from "../api/careerTypes";
 import type { GraphReason } from "../api/graphRecommendations";
@@ -36,12 +36,8 @@ export function SkillResults({ profile }: { profile: StudentProfile }) {
     async function load() {
       try {
         const response = await fetch(BASE + "/recommendations/skills", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+          ...JSON_POST,
           body: JSON.stringify(profile),
-          credentials: "omit",
-          cache: "no-store",
-          redirect: "error",
           signal: AbortSignal.any([
             controller.signal,
             AbortSignal.timeout(90000),

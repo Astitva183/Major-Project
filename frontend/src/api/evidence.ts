@@ -1,4 +1,4 @@
-import { BASE } from "./base";
+import { BASE, JSON_POST } from "./base";
 import type { OccupationSource } from "./careerTypes";
 
 export type EvidenceTopic = "overview" | "skills" | "interests" | "activities" | "software" | "knowledge" | "tasks" | "detailed" | "preparation";
@@ -43,13 +43,9 @@ export async function retrieveEvidence(
     const response = await fetch(
       `${BASE}/careers/${encodeURIComponent(occupationId)}/evidence`,
       {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        ...JSON_POST,
         body: JSON.stringify({ topic, query: query.trim() || null }),
         signal: AbortSignal.any([signal, timeout]),
-        cache: "no-store",
-        redirect: "error",
-        credentials: "omit",
       },
     );
     const data = await response.json();

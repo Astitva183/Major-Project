@@ -15,64 +15,17 @@ Use `python -m evaluation.discipline_audit` on the prepared checkout. Compare th
 3. Open **Inspect score calculation** for Blockchain Engineers. Show how 16.09949 and −.70594 become 2.10343 after panel standardization. Add 30.06997 and 7.812 once. Explain the gradient check and the separate source overlaps.
 4. Review US group preparation, technical examples and the distinction between unknown and absent skills. Choose a learning goal. Use the offline evidence browser. Explain why the live generation rejection left the ranking unchanged. Stop the launcher with Ctrl+C. Keep the SK8 comparison below separate.
 
-## Current review · SK4 deployment and SK8 investigation
-
-Start with the [SK4 workflow](skill_model/sk4/README.md). Confirm manual or résumé preparation and optionally select an activity. Explain that retrieval supports the explanation after ranking. Then open the [SK8 walkthrough](skill_model/sk8/README.md#numerical-demonstration-and-reproducibility). Follow Programming, Python and SQL from typed concept IDs through both interactions to 16.77075. Compare the no-context ranking. Show the mechanical and electrical counterexample and the [masked comparison](skill_model/sk8/tables.md). Close with the decision to keep SK4. SK8 runs offline only.
-
-**Historical record.** For the current default, see [CC-SK4 context and supervisor walkthrough](skill_model/sk4/README.md). Descriptions of primary ranking below refer to earlier versions.
-
-For the primary system use the [weighted model demonstration](methodology/joint/supervisor.md). This earlier script demonstrates catalogue comparisons.
-
-This guide covers the earlier application and historical models. Use the [final joint methodology](methodology_audit.md) and [supervisor demonstration](methodology/joint/supervisor.md) for academic review.
-
-For the academic presentation see the [final script](viva.md) and [release setup](../README.md). For the private simulator use the exact original index build described there.
-
-For the separate [research presentation and viva](research_demo.md), the results dashboard and model walkthrough work without study files. Only the fictional simulator requires the private checkpoint service. Include port 8011 in the preflight for a live simulation.
-
-Demonstrate on loopback with fictional profiles only. Show the source of
-each suggestion and an honest abstention. No cloud provider, live Neo4j
-service or trained student model is required for the core walkthrough.
-
 ## Reproduce locally
 
-On macOS use Python 3.12, a current supported Node installation (22.12+
-required by the project), npm and Chrome. Run from the repository root.
-For Windows see [PowerShell setup](../README.md#windows-powershell-setup).
-For the complete local check install the résumé, retrieval and embedding
-extras. The optional groups use ranges, so retain the installed package
-versions with any experiment.
+Use the [current installation](../README.md#installation) and [offline asset restoration](skill_model/restore.md). For semantic review and grounded citations, prepare the local MiniLM cache and v3 index. Rehearse on loopback with fictional inputs. Keep provider calls disabled.
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-dev.lock
-python -m pip install --no-build-isolation -e '.[resume,embeddings,retrieval]'
-npm --prefix frontend ci
-```
-
-Obtain the exact [O*NET 31.0 text archive](occupation_import.md) under its
-terms and place it at `data/raw/db_31_0_text.zip`. Set the actual download
-date. Skip import and index creation if the matching artifacts already pass
-the smoke check. Building embeddings the first time downloads the pinned
-public encoder. The two evidence commands create local index data.
-
-```bash
-python -m scripts.import_onet --source-zip data/raw/db_31_0_text.zip --output-dir data/processed/onet-31.0 --retrieved-at "${RETRIEVED_AT:?Set RETRIEVED_AT to YYYY-MM-DD}"
-python -m scripts.embed_catalogue --allow-download
-python -m scripts.ingest_evidence
-python -m scripts.build_evidence_index
-HF_HUB_OFFLINE=1 python -m evaluation.verify --smoke
-```
-
-Check the [resource review window](learning_plans.md) before demonstrating
-a saved roadmap. The reviewed file ships with the repository. An active local
-file can override it. Review any stale or unreachable links before use.
+The [SK8 walkthrough](skill_model/sk8/README.md#numerical-demonstration-and-reproducibility) and [weighted-model demonstration](methodology/joint/supervisor.md) are optional historical comparisons. The browser runner needs the corresponding private assets for its research checks.
 
 ### Rehearse before presenting
 
 Stop other listeners on ports 5173 and 8000. The runner rebuilds the frontend,
 starts both loopback servers, disables Gemini, uses temporary SQLite storage
-and cleans up on exit. It expects the full offline preparation above.
+and cleans up on exit. Use `KG_DEMO=1 bash frontend/tests/local.sh` on the fully prepared research machine to include SK4 and historical integration checks.
 
 ```bash
 tools_dir=$(mktemp -d)
@@ -81,6 +34,10 @@ export NODE_PATH="$tools_dir/node_modules"
 export CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 bash frontend/tests/local.sh
 ```
+
+## Historical comparison rehearsal
+
+For the default demonstration use `python -m scripts.start` and the [primary script](#three-minute-primary-demonstration). The manual steps below document the earlier comparison interface.
 
 ### Start the demonstration
 

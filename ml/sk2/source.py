@@ -16,6 +16,15 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def split_artifact(doc: Path, work: Path, name: str) -> Path:
+    """Verify the calling study's protocol and named file against its split manifest."""
+    meta = json.loads((doc / "split.json").read_bytes())
+    assert meta["protocol"] == sha(doc / "protocol.md")
+    path = work / name
+    assert sha(path) == meta["files"][name]
+    return path
+
+
 def source():
     lock = json.loads((DOC.parent / "lock.json").read_bytes())
     assert sha(OLD / "mapping.json") == lock["mapping"]

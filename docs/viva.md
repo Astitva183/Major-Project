@@ -1,5 +1,7 @@
 # Project review script and viva bank
 
+Start with [the SK4 walkthrough](#present-cc-sk4-first) and [deployed model questions](#deployed-model-questions). Questions under historical milestones refer to their own checkpoints. Use [the experiment index](README.md#experiment-index) to distinguish each evaluation population.
+
 ## Relevance and direction
 
 **How can hidden activity retrieval rise while a policy fails?** In [SK9](skill_model/sk9/README.md), stronger direction support found more co-occurring activities but displaced confirmed skills and concentrated results within fewer families. Both safeguards were committed before comparison.
@@ -131,7 +133,7 @@ The previous answers and demonstration steps below describe research comparisons
 - **Where is retrieval used?** MiniLM maps profile text to concepts before ranking. MiniLM and Chroma also supply public passages after ranking. The 384-dimensional retrieval vectors are independent of the model’s 32-dimensional TransE vectors.
 - **Which processes are required?** The browser development server and FastAPI. The historical simulator requires `--research`. Optional provider requests require `--gemini` and per-request consent in the launcher workflow.
 
-- **Which checkpoint should I explain?** `joint_kg_weighted`, seed 42. Follow [Mathematicians through the primary computation](methodology_audit.md#4-rehearsal-with-actual-parameters).
+- **Which checkpoint belongs to the historical weighted comparison?** `joint_kg_weighted`, seed 42. Follow [Mathematicians through the primary computation](methodology_audit.md#4-rehearsal-with-actual-parameters).
 - **Were graph-test triples unseen?** Their positive labels and adjacency were withheld. A train-only rejection sampler can draw those links as negatives. Reconstructing its random stream found 3,896 distinct test positives among negatives. Evaluation filtering cannot reverse training updates.
 - **Why verify panel order if the file hash matches?** Each factor row acquires its occupation name from a separate manifest in CC-KG1. An incorrect row name could yield a valid number for the wrong career. The loader now checks the ordered code digest too.
 - **Does serving require Neo4j or a graph completion call?** The catalogue and frozen arrays carry the observed graph. Neo4j provides an independent inspection path. No missing-link prediction becomes a fact.

@@ -1,4 +1,4 @@
-import { BASE } from "./base";
+import { BASE, PUBLIC_REQUEST } from "./base";
 import type { CareerDetailResponse, CareerListResponse } from "./careerTypes";
 
 async function get<T>(path: string, signal: AbortSignal): Promise<T> {
@@ -6,9 +6,7 @@ async function get<T>(path: string, signal: AbortSignal): Promise<T> {
   try {
     const response = await fetch(`${BASE}${path}`, {
       signal: AbortSignal.any([signal, timeout]),
-      cache: "no-store",
-      redirect: "error",
-      credentials: "omit",
+      ...PUBLIC_REQUEST,
     });
     const body = await response.json();
     if (!response.ok) {

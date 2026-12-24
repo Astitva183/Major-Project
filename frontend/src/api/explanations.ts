@@ -1,5 +1,5 @@
 import type { Learned } from "./learned";
-import { BASE } from "./base";
+import { BASE, JSON_POST } from "./base";
 import type { EvidenceResponse } from "./evidence";
 import type { GraphStrategy } from "./graphRecommendations";
 import type { StudentProfile } from "./types";
@@ -29,8 +29,7 @@ export async function explain(
 ): Promise<Explanation> {
   if (!consent) throw new Error("Consent required.");
   const response = await fetch(BASE + "/recommendations/explain", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    ...JSON_POST,
     body: JSON.stringify({
       profile,
       answers,
@@ -39,9 +38,6 @@ export async function explain(
       occupation_id: occupationId,
       adult_consent: consent,
     }),
-    credentials: "omit",
-    cache: "no-store",
-    redirect: "error",
     signal: AbortSignal.any([signal, AbortSignal.timeout(120_000)]),
   });
   const data = await response.json();

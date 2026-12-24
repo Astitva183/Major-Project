@@ -1,4 +1,4 @@
-import { BASE } from "./base";
+import { BASE, PUBLIC_REQUEST } from "./base";
 import type { StudentSkill } from "./types";
 
 export const sections = [
@@ -6,7 +6,7 @@ export const sections = [
   "projects",
   "certifications",
 ] as const;
-export type Section = (typeof sections)[number];
+type Section = (typeof sections)[number];
 export type Additions = Record<Section, string[]> & { skills: StudentSkill[] };
 export type Candidate = {
   element_id: string;
@@ -62,9 +62,7 @@ export async function reviewResume(
     body: file,
     signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
     headers: { "Content-Type": type, "X-Resume-Consent": "review" },
-    credentials: "omit",
-    cache: "no-store",
-    redirect: "error",
+    ...PUBLIC_REQUEST,
     referrerPolicy: "no-referrer",
   });
   const data = await response.json().catch(() => null);

@@ -8,7 +8,7 @@ import torch
 from safetensors.torch import load_file, save
 
 from ml.joint.translation import private_write
-from ml.sk2.source import ROOT, sha
+from ml.sk2.source import ROOT, sha, split_artifact
 from ml.sk5.prepare import D, J, fit, inventory, write
 from ml.sk5.train import checked
 
@@ -125,11 +125,7 @@ def audit(g, parts):
 
 
 def artifact(name):
-    meta = json.loads((DOC / "split.json").read_bytes())
-    assert meta["protocol"] == sha(DOC / "protocol.md")
-    path = WORK / name
-    assert sha(path) == meta["files"][name]
-    return path
+    return split_artifact(DOC, WORK, name)
 
 
 def rows(label):

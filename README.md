@@ -1,42 +1,22 @@
 # Career Compass
 
-[Integration and behavior audit](docs/skill_model/behavior.md) · [Verification status](docs/verification.md) · [Source and demo restoration](docs/skill_model/restore.md). The frozen SK4 ranking is unchanged. Live Gemini availability remains unresolved. Use offline replay for a dependable demonstration.
+Career Compass helps students explore occupations across disciplines, inspect occupational evidence and build learning plans. A résumé, work history, account and questionnaire are all optional.
 
-**Start with the [deployed methodology](docs/primary_methodology.md)** for the two data-flow diagrams, KGIMCS equation comparison, checkpoint provenance, numerical walkthrough and verification limits. Select **Inspect score calculation** on a match or run `.venv/bin/python -m evaluation.primary_trace` with the prepared SK4 assets.
+**The primary ranker is CC-SK4.** Confirm skills and tools, then optionally confirm knowledge or preferred work activities. The shared GCN–GMF model ranks 920 occupations with gated evidence and bounded context. The app shows eight suggestions. Explanations use retrieved sources after ranking. These results support exploration and do not establish suitability or eligibility.
 
-[CC-SK8](docs/skill_model/sk8/README.md) tested multiple plausible occupations per constructed profile. It fell behind the matched SK7 refit on hidden activity recovery. SK4 stays in service.
+[Study guide and research index](docs/README.md) · [Authoritative architecture and mathematics](docs/primary_methodology.md) · [Cleanup report](docs/file_audit.md)
 
-**Career Compass uses CC-SK4.** Confirm skills manually or from a locally reviewed résumé. Optionally confirm study areas, knowledge or career direction. The frozen CC-SK3 GCN–GMF score receives one bounded adjustment from verified O*NET knowledge and task relationships. No academic questionnaire is required.
+## Run the demonstration
 
-[CC-SK7 research](docs/skill_model/sk7/README.md) scored occupations excluded from both graph and recommendation training. The joint model missed its promotion thresholds and remains offline.
+1. For the academic archive use the [two-package restoration guide](docs/skill_model/restore.md). For a checkout follow [installation](#installation). **Source alone cannot rank.** The authorized local CC-SK4 assets contain the matching catalogue, overlay and frozen model.
+2. From the prepared source root run `python -m evaluation.primary_trace`, then `python -m scripts.start`. Open [the local UI](http://127.0.0.1:5173/). Keep external generation disabled for offline review.
+3. Follow the [supervisor walkthrough](docs/professor_demo.md#three-minute-primary-demonstration). Select **Inspect score calculation** on a match. Local semantic search needs the cached encoder. Evidence retrieval also needs the v3 Chroma index.
 
-[CC-SK6 research findings](docs/skill_model/sk6/README.md) show how graph-generated occupation factors improved standalone GMF for occupations without positive training examples. The joint model missed its adoption thresholds. CC-SK4 remains the application default.
-
-[CC-SK5 research findings](docs/skill_model/sk5/README.md) explain why the context-conditioned neural candidate was evaluated offline and CC-SK4 retained.
-
-[Current methodology](docs/skill_model/sk4/README.md) · [Results](docs/skill_model/sk4/tables.md) · [Worked example](docs/skill_model/sk4/workflow.json) · [Supervisor demonstration](docs/skill_model/sk4/README.md#demonstration) · [Restore the local assets](docs/skill_model/restore.md)
-
-On 408 constructed public occupational queries, mean reviewed context support at five rose from .39354 to .67836. Skill support moved from .77010 to .76777. The test uses visible facts and does not validate real student suitability. Without reviewed context, ordinary scores match SK3. The source ZIP requires the separate local runtime pack.
-
-## Historical academic research only
-
-The frozen `joint_kg_weighted` component uses Word2Vec-initialized TransE, two student-conditioned Sum layers, equal graph and GMF interaction weights and an ordinal head. It receives six academic means and no résumé features.
-
-**Why this interest component?** It demonstrates the paper’s weighted vector fusion directly. On 43 reused development students it scored 0.63629 mean NDCG@10 across three seeds, below concatenated Sum (0.64351) and the matched MiniLM joint model (0.64423). This is a methodology choice. The [full comparison](docs/methodology/joint/translation/results.md) preserves every outcome. Graph training withheld positive links but could sample them as negatives. The original 44-student test covered earlier models only.
-
-[One-hop controls](docs/methodology/joint/supplement.md), the [inductive occupation study](docs/cold_start/README.md) and [previous audit](docs/final_audit.md) remain research records. The optional neural component has learned job factors and cannot score new occupations without a compatible refit.
-
-## Student workflow
-
-Explore occupations from any discipline, inspect source evidence, compare skills and plan what to learn. Browsing and exploration work without an account, résumé or employment history. Choose Research comparisons to inspect isolated predictions or inspect the experiments in Research lab. Neither workflow certifies suitability, hiring prospects or entry eligibility.
-
-[Setup](#installation) · [Start](#start-and-stop) · [Methodology](docs/skill_model/sk4/README.md) · [Dissertation](docs/dissertation.md) · [Figure register](docs/figures/README.md) · [Demonstration and viva](docs/viva.md) · [Verification](docs/verification.md) · [Deployment gates](docs/deployment.md)
-
-[SK1 historical training curves](docs/skill_model/comparison.svg) · [SK2 optimization study](docs/skill_model/sk2/README.md)
+[Measured limitations](docs/skill_model/behavior.md) · [Why CC-SK9 stayed offline](docs/skill_model/sk9/README.md) · [Verification](docs/verification.md) · [Release boundaries](docs/deployment.md)
 
 ## Architecture and technology
 
-[Primary data-flow diagram](docs/skill_model/sk4/README.md#data-flow)
+[Primary data-flow diagram](docs/primary_methodology.md#two-stages-of-one-system)
 
 | Layer | Technology and behavior |
 |---|---|
@@ -48,7 +28,7 @@ Explore occupations from any discipline, inspect source evidence, compare skills
 | Research | Joint inference in the API and historical models with a separate loopback simulator, PyTorch, PyG, safetensors, ordinal prediction and numerical baselines |
 | Graph lab | Optional Neo4j Community import and Cypher verification. The application uses the in-memory projection |
 
-See [architecture and data boundaries](docs/architecture.md), [database schema](docs/figures/schema.sql) and [project file index](docs/repository_tree.txt). The main implementation lives under `frontend/src`, `backend/app`, `scripts`, `ml` and `evaluation`.
+See [architecture and data boundaries](docs/architecture.md), [database schema](docs/figures/schema.sql) and [repository map](docs/README.md#repository-map). The main implementation lives under `frontend/src`, `backend/app`, `scripts`, `ml` and `evaluation`.
 
 ## Installation
 
@@ -87,7 +67,7 @@ Use the same interpreter for the optional extras and [PowerShell catalogue impor
 
 1. Obtain the [official O*NET 31.0 text archive](https://www.onetcenter.org/dl_files/database/db_31_0_text.zip) as `data/raw/db_31_0_text.zip`. Review the [source, checksum and licence](docs/occupation_import.md). Set the actual acquisition date. Skip rebuilding verified artifacts on a prepared machine.
 2. Import the catalogue for browsing, ranking, skill comparison and plans. Lexical and graph modes need no encoder.
-3. Install training extras and restore the matching [CC-SK4 bundle](docs/skill_model/restore.md). A source checkout alone cannot rank. MiniLM supports historical comparisons and [local evidence](docs/evidence_retrieval.md). Rebuild old evidence indexes for software support. Omit `--allow-download` when the encoder is cached.
+3. Install training extras and restore the matching [CC-SK4 bundle](docs/skill_model/restore.md). A source checkout alone cannot rank. MiniLM supports reviewed skill mapping, historical comparisons and [local evidence](docs/evidence_retrieval.md). Rebuild old evidence indexes for software support. Omit `--allow-download` when the encoder is cached.
 
 ```bash
 export RETRIEVED_AT=YYYY-MM-DD  # replace with the archive's actual download date
@@ -98,7 +78,7 @@ python -m scripts.build_evidence_index
 HF_HUB_OFFLINE=1 python -m evaluation.verify --smoke
 ```
 
-The catalogue generation hashes the acquisition date, importer and outputs. The frozen generation used the original archive retrieved on 2026-12-23. Record the true date of any new download. A different date yields a different generation even with identical source bytes. For frozen API demonstrations use the matching prepared installation. For the historical SCIBS comparison only, run `python -m ml.joint.kg_frozen spatial` and inspect `joint_kg_weighted`. This historical diagnostic also prints comparison arms. For CC-SK4 use `python -m evaluation.skills_audit` instead.
+The catalogue generation hashes the acquisition date, importer and outputs. The frozen generation used the original archive retrieved on 2026-12-23. Record the true date of any new download. A different date yields a different generation even with identical source bytes. For frozen API demonstrations use the matching prepared installation. For the historical SCIBS comparison only, run `python -m ml.joint.kg_frozen spatial` and inspect `joint_kg_weighted`. This historical diagnostic also prints comparison arms. For CC-SK4 use `python -m evaluation.primary_trace`.
 
 For the exact **private research runtime** on Apple Silicon, the original public concept vectors were built with Torch 2.16.0. In a fresh setup use these two commands in place of the ordinary embedding build above. Keep the application and PyG runtime on Torch 2.10.0. Changing numerical libraries can change the vector digest. Never overwrite a prepared research index or change a frozen digest to accept a mismatch.
 
@@ -160,11 +140,11 @@ Historical weighted inference needs `private/scibs-kg1.safetensors`. The histori
 
 ## Research lab and datasets
 
-![Earlier research dashboard before profile integration](docs/figures/frontend/after-research-1280.png)
+[Historical dashboard captures](docs/frontend_audit.md) document a prior interface. The [experiment index](docs/README.md#experiment-index) separates the occupational probes from the SCIBS questionnaire studies.
 
 | Evidence | Scope | Supported conclusion |
 |---|---|---|
-| O*NET 31.0 | 1,016 occupations, 10,050 graph entities and 251,592 observations | US occupational facts and exploration evidence. Local qualification requirements remain unverified |
+| O*NET 31.0 | 1,016 occupations, 10,050 base entities and 251,592 observations, expanded to 31,045 entities and 354,042 relationships | US occupational facts and exploration evidence. Local qualification requirements remain unverified |
 | [CC-SK4](docs/skill_model/sk4/README.md) | 399 development and 408 evaluation origins | Explicit context matching and masked activity diagnostic |
 | [CC-SK3](docs/skill_model/sk3/README.md) | 3,025 head-fitting profiles, 165 validation and 164 final | Visible exploration and 154 masked stress probes |
 | [CC-SK1](docs/skill_model/README.md) | 2,753 training queries, 460 validation and 460 test | Exploratory retrieval only. No SCIBS students |
@@ -184,6 +164,9 @@ Contains adapted information from the O*NET® 31.0 Database by USDOL/ETA under [
 python -m pytest
 ruff check .
 ruff format --check .
+# With the CC-SK4 demonstration assets
+HF_HUB_OFFLINE=1 python -m evaluation.primary_trace
+HF_HUB_OFFLINE=1 python -m evaluation.discipline_audit
 npm --prefix frontend run build
 HF_HUB_OFFLINE=1 python -m evaluation.verify --smoke
 # Prepared machine with CC-KG1 public tensors, pinned index and private model

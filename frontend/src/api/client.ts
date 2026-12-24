@@ -1,4 +1,4 @@
-import { BASE } from "./base";
+import { BASE, JSON_POST } from "./base";
 import type {
   FieldError,
   ProfileValidationResponse,
@@ -46,13 +46,9 @@ export async function validateProfile(
   const timeout = window.setTimeout(() => controller.abort(), 12_000);
   try {
     const response = await fetch(`${BASE}/profiles/validate`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      ...JSON_POST,
       body: JSON.stringify(profile),
       signal: controller.signal,
-      cache: "no-store",
-      redirect: "error",
-      credentials: "omit",
     });
     const body: unknown = await response.json().catch(() => null);
     if (!response.ok) {

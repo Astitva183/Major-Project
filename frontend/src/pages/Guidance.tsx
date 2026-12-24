@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { BASE } from "../api/base";
+import { BASE, JSON_POST } from "../api/base";
 import type { StudentProfile } from "../api/types";
 import type { GraphPreview } from "../api/graphRecommendations";
 import { AccountContext, Save } from "../components/Account";
@@ -44,16 +44,12 @@ export function Guidance({
     async function load() {
       try {
         const response = await fetch(BASE + "/recommendations/guidance", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+          ...JSON_POST,
           body: JSON.stringify({ profile, answers: academic }),
           signal: AbortSignal.any([
             controller.signal,
             AbortSignal.timeout(120000),
           ]),
-          credentials: "omit",
-          cache: "no-store",
-          redirect: "error",
         });
         const data = await response.json();
         if (!response.ok)

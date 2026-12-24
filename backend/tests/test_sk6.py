@@ -74,3 +74,34 @@ def test_sk6_training_panel_and_factor_transfer(monkeypatch, arm):
                     m.residual.fill_(1.0)
                 torch.testing.assert_close(new, m.factors(m.means)[1])
             assert m.eval()(x, c).shape == (2, 5)
+
+
+@pytest.mark.parametrize("version", ["sk6", "sk7"])
+def test_split_artifact_is_bound_to_study(version, tmp_path, monkeypatch):
+    pytest.importorskip("torch")
+    pytest.importorskip("safetensors")
+    pytest.importorskip("scipy")
+    from importlib import import_module
+
+    data = import_module(f"ml.{version}.data")
+    doc = tmp_path / "docs"
+    doc.mkdir()
+    monkeypatch.setattr(data, "DOC", doc)
+    monkeypatch.setattr(data, "WORK", tmp_path)
+    protocol = doc / "protocol.md"
+    protocol.write_text(version)
+    artifact = tmp_path / "sample.json"
+    artifact.write_text("[]")
+    manifest = {
+        "protocol": sha256(protocol.read_bytes()).hexdigest(),
+        "files": {artifact.name: sha256(artifact.read_bytes()).hexdigest()},
+    }
+    (doc / "split.json").write_text(json.dumps(manifest))
+    assert data.artifact(artifact.name) == artifact
+    protocol.write_text("changed")
+    with pytest.raises(AssertionError):
+        data.artifact(artifact.name)
+    protocol.write_text(version)
+    artifact.write_text("changed")
+    with pytest.raises(AssertionError):
+        data.artifact(artifact.name)

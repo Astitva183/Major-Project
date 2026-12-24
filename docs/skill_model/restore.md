@@ -2,38 +2,37 @@
 
 ## Current review source
 
-Use the latest verified source ZIP named Career-Compass-reliability-REV.zip where REV is the short commit ID. Keep its matching .zip.sha256 file alongside the original SK4 offline asset ZIP and checksum. From that directory, substitute the actual filename in `shasum -a 256 -c Career-Compass-reliability-REV.zip.sha256` and `unzip -q Career-Compass-reliability-REV.zip -d cc-rehearsal` in place of the historical source commands below. Use a new destination. Run the asset digest and extract with -qn as before. The archive comment identifies the full Git revision. Do not mix two source revisions.
-
-For the full tested Mac environment use `python -m pip install -c constraints-macos-arm64.txt '.[dev,training,embeddings,retrieval,llm,graph,resume]'` in the new virtual environment. Run `python -m evaluation.primary_trace` and `python -m evaluation.discipline_audit` from the source root. The latter verifies the 20 fictional examples. Prepare local MiniLM and v3 Chroma as below before `python -m evaluation.primary_index` and `python -m evaluation.primary_workflow`. These use no live provider. The extended --audit command also needs historical SK1 artifacts and raw O*NET outside the demo pack. The original archives remain valid for their respective historical revisions.
-
-For the [current methodology](../primary_methodology.md) use the current checkout plus the verified offline assets. The archived source ZIP predates inspection. A clean Apple Silicon installation can use the [version constraints](../../constraints-macos-arm64.txt) with the full extras command in the [README](../../README.md). Keep the worker isolated. Install pypdf, defusedxml and psutil inside the same virtual environment as the API and run `python -IB -c "import pypdf, defusedxml, psutil"`. The launcher warns if these imports fail. Transformers 5.27.1 rejects Tokenizers 1.0.1. The tested pin is 0.23.3. Run `python -m pip check` before starting services. The constraints list describes the tested Mac and does not guarantee another platform's wheel availability.
+Use `Career-Compass-submission-REV.zip`, where REV is the short Git revision in the filename. The [source specification](../primary_methodology.md) describes the deployed model. This review package supersedes the reliability source ZIP for new demonstrations. Keep previous packages separate.
 
 The GitHub source and source ZIP **cannot rank by themselves**. Keep the separately authorized asset ZIP local. It is a runtime data pack, not a self-contained installer or a transfer of SCIBS permissions. Use a fresh folder to avoid merging generations or overwriting work.
 
 ## Two filesets
 
-- `Career-Compass-sk4.zip` contains the Git revision, application and aggregate academic material. Its ZIP comment is the Git commit ID.
+- `Career-Compass-submission-REV.zip` contains the Git revision, application and aggregate academic material. Its ZIP comment is the Git commit ID.
 - `Career-Compass-CC-SK4-offline-assets.zip` contains exactly the verified catalogue JSONL, generation manifest, pointer, mapping, SK3 joint checkpoint with embedded evidence, the versioned public context graph, attribution and internal checksums. The [allowlist builder](../../scripts/cc_sk1_assets.py) uses --sk4 and takes no free-form source paths. SHA-256 of this local build is `a07ea125bbfb9b25a42b2677694dba0eb9b64597270aafcb25ceb000bac73ecd`. No original source ZIP, student data, prior models, training split, databases, environment, service keys or MiniLM cache is included. O*NET attribution and changes are in CC-SK4-attribution.txt and the verified manifest.
 - Both have adjacent .zip.sha256 files. Neither distribution supplies Python, Node, dependency caches, credentials or an active service.
 
-On macOS, from the folder containing the four files, choose a new empty destination.
+On macOS, from the folder containing the four files, replace REV with the actual revision and choose a new empty destination.
 
 ```sh
-shasum -a 256 -c Career-Compass-sk4.zip.sha256
+shasum -a 256 -c Career-Compass-submission-REV.zip.sha256
 shasum -a 256 -c Career-Compass-CC-SK4-offline-assets.zip.sha256
 mkdir cc-rehearsal
-unzip -q Career-Compass-sk4.zip -d cc-rehearsal
+unzip -q Career-Compass-submission-REV.zip -d cc-rehearsal
 unzip -qn Career-Compass-CC-SK4-offline-assets.zip -d cc-rehearsal
 cd cc-rehearsal/Career-Compass
 shasum -a 256 -c CC-SK4.sha256
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.lock
-python -m pip install --no-build-isolation -e '.[resume,training]' psutil==7.2.2
+python -m pip install --no-build-isolation -e '.[resume,training]'
+python -IB -c "import pypdf, defusedxml, psutil"
 python -m pip check
 npm --prefix frontend ci --no-audit --no-fund
 npm --prefix frontend run build
-HF_HUB_OFFLINE=1 python -m evaluation.skills_audit
+export HF_HUB_OFFLINE=1
+python -m evaluation.primary_trace
+python -m evaluation.discipline_audit
 python -m scripts.start
 ```
 
@@ -42,6 +41,8 @@ Dependency installation normally needs internet access. Prepare the environment 
 ## Semantic search and source evidence
 
 Try the [context walkthrough](sk4/README.md#demonstration) with an exact activity label. Skills without context retain SK3 scores. MiniLM is required for approximate matches. To roll back, restore the previous 4bac9c8 release with its SK3 asset ZIP in a different directory.
+
+For the full Apple Silicon environment follow the [tested constraints](../../README.md#installation). After preparing the encoder and index run `python -m evaluation.primary_index` and `python -m evaluation.primary_workflow` offline. The extended trace with `--audit` also needs original SK1 files and the raw archive.
 
 Only the primary ranker, ordinary comparisons, résumé parsing and the local planner are covered by the minimal setup above. To add optional services, use the [full installation](../../README.md#installation) and prepare the pinned encoder once. Keep Chroma and all derived data local.
 

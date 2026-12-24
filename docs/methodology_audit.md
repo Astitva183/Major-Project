@@ -1,4 +1,4 @@
-# Career Compass · definitive methodology and execution audit
+# Career Compass · historical weighted-model execution audit
 
 **Historical record.** For the current default, see [CC-SK4 workflow](skill_model/sk4/README.md) and the [offline SK8 graded comparison](skill_model/sk8/README.md). Descriptions of primary ranking below refer to earlier versions.
 

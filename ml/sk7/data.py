@@ -9,7 +9,7 @@ from safetensors.torch import save
 
 from backend.app.services.context_rank import graph, strengths
 from ml.joint.translation import private_write
-from ml.sk2.source import sha
+from ml.sk2.source import sha, split_artifact
 from ml.sk5.prepare import fit, write
 from ml.skills.data import (
     REL,
@@ -192,11 +192,7 @@ def queries(data):
 
 
 def artifact(name):
-    meta = json.loads((DOC / "split.json").read_bytes())
-    assert meta["protocol"] == sha(DOC / "protocol.md")
-    path = WORK / name
-    assert sha(path) == meta["files"][name]
-    return path
+    return split_artifact(DOC, WORK, name)
 
 
 def read(name):

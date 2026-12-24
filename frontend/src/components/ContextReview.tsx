@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BASE } from "../api/base";
+import { BASE, JSON_POST } from "../api/base";
 import type { ContextChoice } from "../api/types";
 
 const fields: Record<string, string> = {
@@ -40,11 +40,7 @@ export function ContextReview({
     setOptions([]);
     try {
       const res = await fetch(BASE + "/recommendations/context", {
-        method: "POST",
-        credentials: "omit",
-        redirect: "error",
-        cache: "no-store",
-        headers: { "Content-Type": "application/json" },
+        ...JSON_POST,
         body: JSON.stringify({ query }),
         signal: AbortSignal.timeout(120000),
       });

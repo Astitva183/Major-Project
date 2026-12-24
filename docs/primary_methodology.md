@@ -168,6 +168,7 @@ The [multidisciplinary diagnostic](skill_model/behavior.md) independently recomp
 | [SK6](skill_model/sk6/README.md) | Generated factors helped standalone cold GMF but hurt seen retrieval. No adequate joint gain. |
 | [SK7](skill_model/sk7/README.md) | Both generated vectors worked for unseen jobs. Strict MRR .61840 versus .61961 for GCN with evidence. |
 | [SK8](skill_model/sk8/README.md) | Graded alternatives on 904 masked queries reached .25446 NDCG@5 versus .28298 for matched SK7. |
+| [SK9](skill_model/sk9/README.md) | Across 848 origins hidden activity NDCG@5 rose from .1689 to .2317. Skill overlap and family diversity missed the adoption gates. |
 
 These tasks and denominators differ. The ordinary model retains job-specific factors. No inference is forced for the 96 outside-panel codes. The historical SCIBS questionnaire, ordinal checkpoints and score-fusion controls remain separate research artifacts.
 

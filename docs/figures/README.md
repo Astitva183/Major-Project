@@ -1,5 +1,7 @@
 # Academic figure register
 
+Use the CC-SK4 diagrams for submission. The [SK9 comparison](../architecture.md#relevance-comparison-boundary) is offline. The [interface captures](../frontend_audit.md) show earlier revisions.
+
 [Deployed CC-SK4 training and serving diagrams](../primary_methodology.md#two-stages-of-one-system) · [Full fictional score decomposition](../skill_model/primary_trace.json)
 
 [SK8 data flow](../skill_model/sk8/README.md#architecture-and-objective) · [Loss histories](../skill_model/sk8/loss.svg) · [Graded and masked comparisons](../skill_model/sk8/tables.md) · [Fictional traces](../skill_model/sk8/walk.json)
@@ -26,7 +28,7 @@
 
 [Student workflow, verification and before/after captures](../frontend_audit.md). The guided questionnaire and current research dashboard supersede earlier interface screenshots. Frozen scoring is unchanged.
 
-**Primary reference.** [Executed methodology diagram](../methodology_audit.md#1-executed-architecture) and [primary frozen calculation](../methodology_audit.md#4-rehearsal-with-actual-parameters). Read earlier diagrams within their individual study boundaries.
+**Historical weighted-model reference.** [Executed methodology diagram](../methodology_audit.md#1-executed-architecture) and [primary frozen calculation](../methodology_audit.md#4-rehearsal-with-actual-parameters). Read earlier diagrams within their individual study boundaries.
 
 **CC-KG1.** [Graph completion, propagation and fusion data flow](../methodology/joint/translation/README.md#relation-to-the-paper) and [Word2Vec, TransE and 12 student model loss curves](../methodology/joint/translation/loss.svg) accompany [public link and student results](../methodology/joint/translation/results.md). Graph test ranks and student validation rankings measure different tasks.
 

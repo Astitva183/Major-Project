@@ -1,5 +1,7 @@
 # Skills-driven occupational exploration with a shared GCN–GMF encoder
 
+**Reading order.** Begin with [the deployed method](#deployed-methodology-and-interpretation) and [the specification](primary_methodology.md). The [earlier profile and SCIBS chapters](#historical-profile-and-scibs-studies) retain their original task definitions. The 48-job ordinal comparison is separate from the current 920-job ranker.
+
 ## Direction and preparation as separate signals
 
 [Prospective study CC-SK9](skill_model/sk9/README.md) held the learned backbone fixed and replaced overlapping evidence fractions with a bounded preparation term. Each of 848 source occupations provided a desired activity and a second hidden activity. After removing the source, alternative occupations sharing the second activity were the retrieval target. The five origin-grouped folds used previously examined public information. No fresh student labels were available.
@@ -82,7 +84,7 @@ Fictional examples serve as functional counterexamples as well as demonstrations
 
 The remainder records earlier architectures, literature and experimental results in their original context. References below to ordinary guidance or the final model describe those milestones only. The original SCIBS test and later development studies do not evaluate CC-SK1.
 
-[Authoritative report and primary diagram](methodology_audit.md) · [Numerical walkthrough](methodology_audit.md#4-rehearsal-with-actual-parameters) · [Full comparison](methodology/joint/translation/results.md)
+[Historical weighted-model report and diagram](methodology_audit.md) · [Numerical walkthrough](methodology_audit.md#4-rehearsal-with-actual-parameters) · [Full comparison](methodology/joint/translation/results.md)
 
 ### Earlier abstract
 

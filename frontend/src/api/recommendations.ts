@@ -1,4 +1,4 @@
-import { BASE } from "./base";
+import { BASE, JSON_POST } from "./base";
 import type { CareerSummary, OccupationSource } from "./careerTypes";
 import type { StudentProfile } from "./types";
 
@@ -51,13 +51,9 @@ export async function previewRecommendations(
   const timeout = AbortSignal.timeout(30_000);
   try {
     const response = await fetch(`${BASE}/recommendations/preview`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      ...JSON_POST,
       body: JSON.stringify(profile),
       signal: AbortSignal.any([signal, timeout]),
-      cache: "no-store",
-      redirect: "error",
-      credentials: "omit",
     });
     const body = await response.json();
     if (!response.ok)

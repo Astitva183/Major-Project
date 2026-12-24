@@ -1,5 +1,7 @@
 # Career Compass · final system audit
 
+**Archived research record.** Release and default-model descriptions below apply to the earlier study. For the current system use the [CC-SK4 specification](primary_methodology.md).
+
 **Decision: freeze for supervised academic submission.** The audit began at [275e1c3](https://github.com/navadeep-17/Major-Project/tree/275e1c3). The [authoritative architecture](methodology_audit.md#1-executed-architecture) and [source and tensor ledger](methodology_audit.md#2-source-to-consumer-ledger) are the system specification. Earlier study diagrams and prospective protocols describe their named experiments. The [release procedure](release.md) binds the package to the corrected Git commit.
 
 ## Corrections and retention

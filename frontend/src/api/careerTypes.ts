@@ -10,7 +10,7 @@ export interface OccupationSource {
   license_url: string;
 }
 
-export interface ElementObservation {
+interface ElementObservation {
   element_id: string;
   name: string;
   description: string | null;

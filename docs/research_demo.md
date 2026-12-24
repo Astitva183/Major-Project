@@ -1,8 +1,10 @@
 # Career Compass research demonstration and viva guide
 
+**Archived research record.** Release and default-model descriptions below apply to the earlier study. For the current system use the [CC-SK4 specification](primary_methodology.md).
+
 This guide covers the earlier application and historical models. Use the [final joint methodology](methodology_audit.md) and [supervisor demonstration](methodology/joint/supervisor.md) for academic review.
 
-For the integrated walkthrough, run `.venv/bin/python -m scripts.start` and follow the [profile and method steps](../README.md#compare-interest-predictions-in-career-exploration). The lab adds numerical baselines, the graph-free control, archived metrics and architecture views. The two interfaces share scoring code and have independent input state.
+For the integrated walkthrough, run `.venv/bin/python -m scripts.start` and follow the [profile and method steps](../README.md#historical-interest-prediction-requirements). The lab adds numerical baselines, the graph-free control, archived metrics and architecture views. The two interfaces share scoring code and have independent input state.
 
 On the prepared Mac, start the offline stack with `.venv/bin/python -m scripts.start --research`. Stop with Ctrl+C. The individual commands below are available for troubleshooting. See [current verification](verification.md) before enabling external generation.
 

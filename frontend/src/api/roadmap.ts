@@ -1,4 +1,4 @@
-import { BASE } from "./base";
+import { BASE, JSON_POST } from "./base";
 import type { OccupationSource } from "./careerTypes";
 import type { Analysis, Comparison, Technical } from "./skillGaps";
 import type { StudentSkill } from "./types";
@@ -61,12 +61,8 @@ export async function createPlan(
   const res = await fetch(
     BASE + "/careers/" + encodeURIComponent(data.occupation_id) + "/roadmap",
     {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      ...JSON_POST,
       signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
-      cache: "no-store",
-      redirect: "error",
-      credentials: "omit",
       body: JSON.stringify(inputs),
     },
   );

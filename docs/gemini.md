@@ -1,5 +1,7 @@
 # Optional Gemini explanations
 
+**CC-SK4.** [Current grounding and consent flow](primary_methodology.md#student-workflow-grounding-and-qualifications) · [Offline workflow verification](../evaluation/primary_workflow.py). The server recomputes ranking, retrieves local evidence, restricts provider selections and validates complete citation tuples. A rejected response leaves the ranking intact. Earlier demonstrations below are historical.
+
 The [objective audit](skill_model/objective_audit.md) records one authorized live CC-SK1 request and verified software and general skill citations. The default launcher still disables provider use. Do not repeat live verification without permission and a current cost check.
 
 CC-SK1 recomputes membership and retrieves occupation-filtered public evidence including software. Only independently checked source overlaps or the occupational description can support contextual text. No latent values or skill proficiency claims go to Gemini. [Offline example](skill_model/trace.json). The following comparison modes remain available.

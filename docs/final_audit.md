@@ -1,5 +1,7 @@
 # Independent final audit of Career Compass
 
+**Archived research record.** Release and default-model descriptions below apply to the earlier study. For the current system use the [CC-SK4 specification](primary_methodology.md).
+
 **Decision for 28 December 2026.** Ready for a supervised academic demonstration of a working system and an exploratory interest-prediction study. Independent career suitability, a practically useful graph advantage and public deployment remain unverified. Baseline reviewed at a8fe132. The corrections in this submission leave the research code, study results, checkpoints and academic-v1.0.0 untouched.
 
 ## Findings and disposition

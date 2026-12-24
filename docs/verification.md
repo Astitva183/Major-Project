@@ -1,5 +1,9 @@
 # Implementation verification
 
+## Submission cleanup
+
+[Scope, inventory, parity, tests and restoration](file_audit.md) · [Current study guide](README.md). Earlier checks below refer to their recorded revisions.
+
 ## CC-SK9 · 24 December 2026
 
 [Report and reproduction](skill_model/sk9/README.md) · [Decision record](skill_model/sk9/protocol.md). Protocol 6a72c0d preceded candidate code and scores. The complete comparison replayed with identical estimates, folds, bootstrap intervals and gates. Warm p95 was 1.39 ms initially and 1.35 ms on replay. The separate diagnostic reconstruction stayed within 1e-5. An initial diagnostic export rejected undefined correlations for the constant fifth feature. These are now explicit JSON nulls.

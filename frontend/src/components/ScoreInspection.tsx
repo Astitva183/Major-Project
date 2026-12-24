@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BASE } from "../api/base";
+import { BASE, JSON_POST } from "../api/base";
 import type { StudentProfile } from "../api/types";
 
 type Trace = {
@@ -35,12 +35,8 @@ export function ScoreInspection({ profile, code, score }: {
     setStatus("Checking the frozen score…");
     try {
       const res = await fetch(BASE + "/recommendations/skills/inspect", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        ...JSON_POST,
         body: JSON.stringify(profile),
-        credentials: "omit",
-        cache: "no-store",
-        redirect: "error",
         signal: AbortSignal.timeout(30000),
       });
       if (!res.ok) throw new Error();

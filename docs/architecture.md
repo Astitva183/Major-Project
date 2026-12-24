@@ -1,4 +1,139 @@
-# Application architecture
+# Application architecture and service boundaries
+
+The [CC-SK4 specification](primary_methodology.md) is authoritative for [training and inference](primary_methodology.md#two-stages-of-one-system), graph lineage, score equations and numerical inspection. This companion identifies service boundaries and preserved comparison routes.
+
+## Student journey and trust boundaries
+
+~~~mermaid
+flowchart TD
+  U[Manual entry] --> C[Review and confirm concepts]
+  F[Optional consented PDF or DOCX] --> W[Local parser worker] --> C
+  L[Local MiniLM suggestions] --> C
+  C --> V[Validate student profile]
+  V --> S[POST /recommendations/skills]
+  X[Optional reviewed context] --> S
+  S --> R[One CC-SK4 ranking]
+  R --> I[Inspect the same calculation]
+  R --> Q[US qualification guidance]
+  R --> G[Skill comparison] --> P[Learning roadmap]
+  R --> E[Retrieve local evidence]
+  E --> A{Adult consent and provider enabled}
+  A -->|Yes| M[Gemini selects public evidence] --> B[Validate exact citations or abstain]
+  A -->|No| D[Local evidence only]
+  V -->|Separate sign-in and storage consent| O[Owner-scoped account routes] --> DB[(SQLite)]
+~~~
+
+The [skills service](../backend/app/services/ranking/skills.py) runs on demand. Inspection reuses the scorer. Neither qualification guidance nor generated text feeds the ranking. See the [source trace](skill_model/primary_trace.json) and [failure checks](verification.md).
+
+## Optional résumé boundary
+
+The profile page sends a consented raw PDF or DOCX to the loopback
+`POST /resumes/review` endpoint. A bounded stream feeds a short-lived
+interpreter over pipes. Optional PDF, hardened XML and process-monitoring
+dependencies load only on demand. The backend extracts section entries and
+calls the existing catalogue skill normalizer. It returns proposals with line
+numbers for transient review. There is no file store or profile write here.
+
+The student selects and edits individual entries. React merges them into the
+unsaved form atomically and invalidates prior results. A chosen concept ID
+must match its name for lexical, graph, semantic graph, comparison and local
+explanation matching. The roadmap uses the same comparison. Qualifications,
+projects and certifications are separate bounded context lists omitted from
+browser ranking requests. No eligibility or mastery inference is made.
+
+Only the existing owner-scoped profile save writes confirmed data. SQLite
+migration 3 adds skill source and optional canonical ID. Existing rows default
+to ordinary self-reports. Review consent is separate from storage, Gemini
+and research permissions. See [parser limits and workflow](resumes.md).
+
+## Student accounts and opt-in persistence
+
+The React account provider bootstraps a cookie session separately from
+anonymous clients. Only /account accepts credentialed CORS. The dashboard
+reads owner-scoped data through FastAPI and the SQLite student repository.
+Authentication, consent, record ownership and writes are checked inside
+transactions. Argon2 verification and costly ranking and planning work run
+outside write transactions. Saves recheck session and consent before commit.
+
+Students own sessions, current consent decisions, a profile and saved items.
+Skills and preferences reference the profile. Saved recommendation snapshots
+use the server's matching result and generation, including source evidence
+and embedding provenance where applicable. Saved plans must match a fresh
+server computation. Progress references one resource per saved step.
+The dashboard flags a plan as historical when its method, occupational
+generation or included resource metadata changes, reviews expire or required
+catalogues become unavailable. Historical snapshots hide course links.
+
+Feedback references an owned snapshot. Cascades erase dependent records on
+removal. Account data never enters model training or automatic recommendation
+scoring. See [the API and privacy guide](accounts.md).
+
+## Implemented boundary
+
+```text
+React student form -> typed HTTP client -> FastAPI /profiles/validate
+                                       -> Pydantic normalization -> response
+```
+
+This path is stateless. `/health`, `/profiles/validate`, `/careers`, `/careers/{occupation_id}` and `/recommendations/skills` are among the registered application routes. FastAPI also exposes its documentation/schema routes. SQLite is opened only by private account operations. Neo4j, Chroma, hosted Gemini, embeddings, and ML packages are neither imported nor contacted on startup. Configuration may mention them without creating clients.
+
+The frontend collects optional education, subjects, interests, preferred activities, goals, self-reported skill possession/proficiency and work preferences, with no discipline or career whitelist. An omitted education block normalizes to unknown details. Skill absence requires an explicit `does_not_have_skill` statement; unprovided skills do not become gaps. A target jurisdiction is separate from preferred work locations, and India is a visible opt-in suggestion, not a server default. See the [profile contract](profile_gap_review.md).
+
+In-memory state survives navigation within the tab, but not a reload. HTTP errors contain field locations and messages without echoing whole request bodies. Responses use `Cache-Control: no-store`. Operational logging excludes profile bodies and credentials. Saving requires a separate owner-scoped request.
+
+## Implemented offline data boundary
+
+`scripts/import_onet.py` reads the pinned official O*NET 31.0 archive and validates nine selected tables into a local, versioned catalogue, element/scale references, manifest and coverage report. It is never imported by application startup. It performs no downloads, student processing, graph writes or ranking. [Import contract](occupation_import.md).
+
+React browse/detail -> typed GET client -> career routes -> lazy `CatalogueRepository` -> CURRENT manifest/checksums/schema -> cached sorted summaries and byte offsets -> one-record detail seek. List searches inspect only cached title/code summaries. Full relationships are validated once when indexing; the MVP also retains eligible text facts for preview matching, without retaining all relationship statistics. Each process builds its own index; generation/file changes invalidate it. Health is liveness, not catalogue readiness. [Read-only contracts and errors](career_browsing.md).
+
+## Occupational graph construction
+
+The offline graph builder consumes a verified catalogue snapshot and preserves source observations in versioned occupation–skill/interest/activity/software edges. The separate [live Neo4j lab](neo4j_lab.md) verified the import. CC-SK4 combines the frozen graph projection with the verified [knowledge and task overlay](primary_methodology.md#graph-lineage). Lexical matching is a separate comparison. See [graph guide](knowledge_graph.md).
+
+## Canonical skill mapping
+
+The supported lookup uses the frozen skill and software vocabulary. Exact names, reviewed aliases and optional local MiniLM suggestions help students confirm canonical concepts. The general catalogue lookup remains a separate API mode. See [skill mapping](skill_normalization.md).
+
+## Evidence context (RAG retrieval)
+
+Verified occupation facts → deterministic topic passages → local MiniLM
+embeddings → career- and topic-filtered persistent Chroma retrieval →
+canonical source verification → extractive evidence response with citations.
+The optional UI panel runs separately from ranking, and no personal input
+is indexed. Independent grounding evaluation remains pending. [Evidence contract and operations](evidence_retrieval.md).
+
+## Consent-based explanation flow
+
+React result → explicit adult consent → POST /recommendations/explain →
+recompute the selected preview and any separate contextual matches → join positive reasons with retrieved O*NET
+observations or an exact public description for a learned result with no supported match → optional Gemini structured generation → exact claim validation →
+local personalization and skill comparison → cited response.
+Without either form of support, the explanation abstains. The ranker never consumes Gemini output. The SDK loads only on demand.
+[Data boundary and failure handling](gemini.md).
+
+## Standalone skill comparison
+
+Recommendation or career detail → validated skills and source generation →
+`POST /careers/{occupation_id}/skill-gaps` → verified catalogue and one
+occupation's in-memory graph neighborhood → exact canonical skill mapping →
+cited comparisons and ordered learning candidate IDs. This path has no
+ranking, provider, vector index or storage dependency. See the
+[skill comparison contract](skill_gaps.md).
+
+## Personalized roadmap
+
+Career selection → local skill comparison → student confirmation or custom
+goals → POST /careers/{occupation_id}/roadmap → recomputed comparison →
+reviewed resource matching and prerequisite ordering → cited goals,
+practice milestones and optional study estimates. Request processing is
+stateless and independent of ranking, vector retrieval and Gemini. Provider
+access occurs only in the offline importer or when a student follows a link.
+See [contracts and policy](learning_plans.md).
+
+## Research and earlier architectures
+
+The following sections describe the named experiments and retained comparison contracts. Statements about a default apply only to the indicated milestone. The [experiment index](README.md#experiment-index) lists decisions and reproduction locations.
 
 ## Relevance comparison boundary
 
@@ -24,21 +159,13 @@ flowchart TD
 
 The [SK9 decision](skill_model/sk9/README.md) leaves the dashed research paths outside application imports. Explanations have no return edge to either score.
 
-[Reliability audit](verification.md) · [Current data-flow diagrams](primary_methodology.md#two-stages-of-one-system). The backend constrains provider choices to the retrieved evidence set and verifies each complete selection locally. A rejected explanation or upstream outage leaves recommendations, preparation and learning plans available.
-
-**Active architecture.** [Training and inference diagrams](primary_methodology.md#two-stages-of-one-system) show the skills path. The optional POST /recommendations/skills/inspect reuses the ordinary profile, origin check and scoring function. It verifies each displayed total and returns no-store mathematical diagnostics. The career context endpoint adds source-linked group education, training, experience and related jobs outside scoring.
-
 [SK8 research architecture](skill_model/sk8/README.md#architecture-and-objective) uses typed graph means to generate both occupation vectors and combines normalized GCN and GMF interactions with scaled evidence. This offline experiment has no API route, startup dependency or effect on the SK4 ranking, explanations or plans.
 
-[SK7 offline diagram and tensor equations](skill_model/sk7/README.md#architecture-and-objective) describe dynamic candidate construction, two shared occupation projections and a strict training split. The application continues to use the verified SK4 pipeline below.
+[SK7 offline diagram and tensor equations](skill_model/sk7/README.md#architecture-and-objective) describe dynamic candidate construction, two shared occupation projections and a strict training split. The application continues to use the verified SK4 pipeline described above.
 
 [CC-SK6 offline architecture and tensor shapes](skill_model/sk6/README.md#architecture) show the shared 256-to-32 factor generator and supervised-only training panel. Only the GMF factor generator supports compatible unseen IDs. The complete GCN requires a known root. SK6 stays outside the application.
 
 [CC-SK5 research architecture](skill_model/sk5/README.md#architecture-and-mathematics) moves context into both neural paths. It failed the adoption comparison and stays outside application imports.
-
-## Primary route · CC-SK4
-
-[Architecture diagram, graph projection and tensor operations](skill_model/sk4/README.md#architecture-and-equations). POST /recommendations/context performs optional local concept search. The student confirms the role, key and canonical text. POST /recommendations/skills computes the unchanged SK3 skill score plus a bounded context adjustment and returns one order. GET /careers/{occupation_id}/context supplies occupational preparation and tasks. A separate, generation-scoped v3 evidence index supports local citations. Gemini remains downstream. The deployed checkpoint is unchanged, the method identifier is cc-sk4-context.
 
 ## Earlier application · CC-SK3
 
@@ -121,7 +248,7 @@ Only the weighted row below contributes optional neural predictions to guidance.
 
 [Process diagram](figures/01-stack.svg) · [Student workflow](figures/02-journey.svg) · [Explanation sequence](figures/03-evidence.svg) · [Domain classes](figures/04-classes.svg)
 
-Submit `profile` to `POST /recommendations/guidance` for profile matching. Adding a complete `answers` array selects hybrid mode. Partial arrays are omitted by the UI and rejected if sent directly. Both views return the top eight, counts, traceable reasons, method and generation. History and explanations recompute the relevant mode. Research comparisons retain the original `POST /recommendations/learned` contract described below.
+For the historical profile comparison, submit `profile` to `POST /recommendations/guidance` for profile matching. Adding a complete `answers` array selects hybrid mode. Partial arrays are omitted by the UI and rejected if sent directly. Both views return the top eight, counts, traceable reasons, method and generation. History and explanations recompute the relevant mode. Research comparisons retain the original `POST /recommendations/learned` contract described below.
 
 The learned comparison API requires 60 integers in 1–7. Missing or invalid input returns 422. On demand it checks the private bundle digest and catalogue generation, loads the locked seed-42 predictor and verifies its graph and vectors. The joint checkpoint includes graph tensors and frozen training statistics. Each process caches fixed states. Student-conditioned contexts and attention are recomputed from each request. Each request checks the checkpoint digest, panel membership, 48 distinct codes, finite bounded predictions and, for the historical bundle, equality of fusion and GMF. Joint models expose a null scalar fusion coefficient. Incompatible artifacts return 503. The UI offers retry and browsing without substituting scores. Port 8011 serves the independent lab interface only.
 
@@ -150,28 +277,6 @@ flowchart LR
 
 Run `python -m scripts.start --research` to enable 8011. Without it the archived lab charts still work. The lab is lazy-loaded at `#research`. Its separate inference process loads its own copy of the historical frozen models used by the main API. The simulator has no connection to accounts, résumé parsing, the primary API, Gemini or participant records. Joint ranking runs in the primary API and standalone verification code. The [freeze and demonstration guide](research_demo.md) documents the offline replay boundary and the limits of the questionnaire.
 
-## Student journey and trust boundaries
-
-```mermaid
-flowchart LR
-  UI[React in tab memory] -->|Optional consent| Worker[Local PDF or DOCX worker]
-  Worker --> Review[Student review]
-  Review -->|Selected self-reports| UI
-  UI -->|Validate and explore| API[FastAPI]
-  API -->|60 answers| Model[Frozen weighted Sum]
-  Model --> Results[48 ranked interests]
-  API -->|Explicit research mode| Baselines[Comparison methods]
-  Results --> Compare[Skill comparison]
-  Compare --> Plan[Reviewed learning resources]
-
-  UI -->|Sign in and opt in| Account[Private owner routes]
-  Account --> DB[(SQLite)]
-  Results -->|Optional adult consent| Check[Local evidence selection]
-  Check -->|Public facts and categories| Gemini
-  Gemini --> Validate[Validate selection and citations]
-  Validate -->|Grounded text or abstention| UI
-```
-
 ## Offline inputs and research separation
 
 ```mermaid
@@ -187,31 +292,10 @@ flowchart TD
   Private[Permissioned documents and independent annotations] --> Eval
   Eval --> Reports[Aggregate private reports]
   Study[Separate approved career judgments] --> Splits[Student-disjoint splits]
-  Splits -. approval and evidence required .-> Training[GCN and GMF blocked]
+  Splits -. approval and evidence required .-> Training[Separate student-label study pending approval]
 ```
 
 No account, upload or dashboard feedback feeds either study automatically.
-
-## Optional résumé boundary
-
-The profile page sends a consented raw PDF or DOCX to the loopback
-`POST /resumes/review` endpoint. A bounded stream feeds a short-lived
-interpreter over pipes. Optional PDF, hardened XML and process-monitoring
-dependencies load only on demand. The backend extracts section entries and
-calls the existing catalogue skill normalizer. It returns proposals with line
-numbers for transient review. There is no file store or profile write here.
-
-The student selects and edits individual entries. React merges them into the
-unsaved form atomically and invalidates prior results. A chosen concept ID
-must match its name for lexical, graph, semantic graph, comparison and local
-explanation matching. The roadmap uses the same comparison. Qualifications,
-projects and certifications are separate bounded context lists omitted from
-browser ranking requests. No eligibility or mastery inference is made.
-
-Only the existing owner-scoped profile save writes confirmed data. SQLite
-migration 3 adds skill source and optional canonical ID. Existing rows default
-to ordinary self-reports. Review consent is separate from storage, Gemini
-and research permissions. See [parser limits and workflow](resumes.md).
 
 ## Offline research boundary
 
@@ -223,63 +307,9 @@ local Chroma retrieval and frozen explanations. Neither evaluator reads
 account storage or changes production scoring. See the
 [study protocol](../evaluation/protocol.md).
 
-## Student accounts and opt-in persistence
-
-The React account provider bootstraps a cookie session separately from
-anonymous clients. Only /account accepts credentialed CORS. The dashboard
-reads owner-scoped data through FastAPI and the SQLite student repository.
-Authentication, consent, record ownership and writes are checked inside
-transactions. Argon2 verification and costly ranking and planning work run
-outside write transactions. Saves recheck session and consent before commit.
-
-Students own sessions, current consent decisions, a profile and saved items.
-Skills and preferences reference the profile. Saved recommendation snapshots
-use the server's matching result and generation, including source evidence
-and embedding provenance where applicable. Saved plans must match a fresh
-server computation. Progress references one resource per saved step.
-The dashboard flags a plan as historical when its method, occupational
-generation or included resource metadata changes, reviews expire or required
-catalogues become unavailable. Historical snapshots hide course links.
-
-Feedback references an owned snapshot. Cascades erase dependent records on
-removal. Account data never enters model training or automatic recommendation
-scoring. See [the API and privacy guide](accounts.md).
-
-## Implemented boundary
-
-```text
-React student form -> typed HTTP client -> FastAPI /profiles/validate
-                                       -> Pydantic normalization -> response
-```
-
-This path is stateless. `/health`, `/profiles/validate`, `/careers`, `/careers/{occupation_id}` and `/recommendations/preview` are registered application routes. FastAPI also exposes its documentation/schema routes. SQLite is opened only by private account operations. Neo4j, Chroma, hosted Gemini, embeddings, and ML packages are neither imported nor contacted on startup. Configuration may mention them without creating clients.
-
-The frontend collects optional education, subjects, interests, preferred activities, goals, self-reported skill possession/proficiency and work preferences, with no discipline or career whitelist. An omitted education block normalizes to unknown details. Skill absence requires an explicit `does_not_have_skill` statement; unprovided skills do not become gaps. A target jurisdiction is separate from preferred work locations, and India is a visible opt-in suggestion, not a server default. See the [profile contract](profile_gap_review.md).
-
-In-memory state survives navigation within the tab, but not a reload. HTTP errors contain field locations and messages without echoing whole request bodies. Responses use `Cache-Control: no-store`. Operational logging excludes profile bodies and credentials. No persistence was added in the profile-semantics milestone.
-
-## Scope
-
-Graph ranking, evidence retrieval, grounded explanations, comparisons and roadmaps
-are independently invoked. A provider outage leaves ranking available. Profile matching is primary. The frozen weighted model is optional.
-
-## Implemented offline data boundary
-
-`scripts/import_onet.py` reads the pinned official O*NET 31.0 archive and validates nine selected tables into a local, versioned catalogue, element/scale references, manifest and coverage report. It is never imported by application startup. It performs no downloads, student processing, graph writes or ranking. [Import contract](occupation_import.md).
-
-React browse/detail -> typed GET client -> career routes -> lazy `CatalogueRepository` -> CURRENT manifest/checksums/schema -> cached sorted summaries and byte offsets -> one-record detail seek. List searches inspect only cached title/code summaries. Full relationships are validated once when indexing; the MVP also retains eligible text facts for preview matching, without retaining all relationship statistics. Each process builds its own index; generation/file changes invalidate it. Health is liveness, not catalogue readiness. [Read-only contracts and errors](career_browsing.md).
-
 ## Implemented exploration boundary — 2026-10-12
 
 Validated React profile in tab memory -> explicit exploration action -> typed POST `/recommendations/preview` -> existing StudentProfile validation -> deterministic lexical baseline -> cached source facts from the verified catalogue snapshot -> structured matches -> results -> existing career detail. Interest/activity and preparation factors remain separate. No student cache/storage, provider or model. Source-only feature/token indexing adds memory/initial-load work but avoids relationship-file scans on warm preview requests. [Full policy and contract](recommendation_preview.md).
-
-## Occupational graph construction
-
-The offline graph builder consumes a verified catalogue snapshot and preserves source observations in versioned occupation–skill/interest/activity/software edges. The separate [live Neo4j lab](neo4j_lab.md) verified the import. Application ranking uses the in-memory graph or lexical matching. See [graph guide](knowledge_graph.md).
-
-## Canonical skill mapping
-
-The verified catalogue index also retains unique canonical skill labels and IDs. The stateless skill lookup API returns exact mappings or unresolved candidate suggestions; no student profile storage, ranking changes or external models. See [skill mapping](skill_normalization.md).
 
 ## Graph and semantic exploration
 
@@ -294,39 +324,3 @@ Permissioned explicit judgments and preassigned student-disjoint splits
 gate offline training. Validation selects checkpoints and fusion; independent
 test evaluation is separate. See [learned model architecture](learned_models.md).
 No Torch/PyG import or checkpoint load occurs on API startup.
-
-## Evidence context (RAG retrieval)
-
-Verified occupation facts → deterministic topic passages → local MiniLM
-embeddings → career- and topic-filtered persistent Chroma retrieval →
-canonical source verification → extractive evidence response with citations.
-The optional UI panel runs separately from ranking, and no personal input
-is indexed. Independent grounding evaluation remains pending. [Evidence contract and operations](evidence_retrieval.md).
-
-## Consent-based explanation flow
-
-React result → explicit adult consent → POST /recommendations/explain →
-recompute the selected preview and any separate contextual matches → join positive reasons with retrieved O*NET
-observations or an exact public description for a learned result with no supported match → optional Gemini structured generation → exact claim validation →
-local personalization and skill comparison → cited response.
-Without either form of support, the explanation abstains. The ranker never consumes Gemini output. The SDK loads only on demand.
-[Data boundary and failure handling](gemini.md).
-
-## Standalone skill comparison
-
-Recommendation or career detail → validated skills and source generation →
-`POST /careers/{occupation_id}/skill-gaps` → verified catalogue and one
-occupation's in-memory graph neighborhood → exact canonical skill mapping →
-cited comparisons and ordered learning candidate IDs. This path has no
-ranking, provider, vector index or storage dependency. See the
-[skill comparison contract](skill_gaps.md).
-
-## Personalized roadmap
-
-Career selection → local skill comparison → student confirmation or custom
-goals → POST /careers/{occupation_id}/roadmap → recomputed comparison →
-reviewed resource matching and prerequisite ordering → cited goals,
-practice milestones and optional study estimates. Request processing is
-stateless and independent of ranking, vector retrieval and Gemini. Provider
-access occurs only in the offline importer or when a student follows a link.
-See [contracts and policy](learning_plans.md).

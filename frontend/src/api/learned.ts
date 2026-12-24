@@ -1,4 +1,4 @@
-import { BASE } from "./base";
+import { BASE, JSON_POST } from "./base";
 import type { CareerSummary, OccupationSource } from "./careerTypes";
 import type { GraphReason } from "./graphRecommendations";
 import type { StudentProfile } from "./types";
@@ -51,11 +51,7 @@ export async function predict(
   signal: AbortSignal,
 ): Promise<Preview> {
   const response = await fetch(BASE + "/recommendations/learned", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    credentials: "omit",
-    cache: "no-store",
-    redirect: "error",
+    ...JSON_POST,
     body: JSON.stringify(
       inputs.strategy === PRIMARY
         ? { profile: inputs.profile, answers: inputs.answers }
