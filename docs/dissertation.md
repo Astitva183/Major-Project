@@ -1,5 +1,11 @@
 # Skills-driven occupational exploration with a shared GCN–GMF encoder
 
+## Direction and preparation as separate signals
+
+[Prospective study CC-SK9](skill_model/sk9/README.md) held the learned backbone fixed and replaced overlapping evidence fractions with a bounded preparation term. Each of 848 source occupations provided a desired activity and a second hidden activity. After removing the source, alternative occupations sharing the second activity were the retrieval target. The five origin-grouped folds used previously examined public information. No fresh student labels were available.
+
+NDCG@5 rose from .1689 to .2317 (paired difference .0627, 95% interval .0502 to .0758). Yet mean preparation overlap fell .1870 against a permitted loss of .04. Major families per five fell by .6792 despite related-occupation reranking. Different students may value those trade-offs differently. The fixed acceptance rule retained SK4. [Ablations and subgroups](skill_model/sk9/tables.md) distinguish aggregate catalogue exposure from variety within one list.
+
 ## Reliability and interpretation of SK4
 
 Across 20 designed cases, a second implementation reconstructed 18,400 frozen scores to within 0.00001. The evidence gate ranged from .997342 to .999961. In the agriculture example the three preparation terms aligned with Bioinformatics Technicians while none of the first ten occupations supported the selected crop activity. These observations motivate independent judgments of occupational relevance. They do not justify fitting to the examples. See [case records and limitations](skill_model/behavior.md). The external explanation service can fail independently of ranking. [Verification](verification.md) records successful offline checks and the unsuccessful live attempts.

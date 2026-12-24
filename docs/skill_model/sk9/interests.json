@@ -1,0 +1,368 @@
+{
+  "preparation": [
+    "Structured query language SQL",
+    "Python"
+  ],
+  "probes": [
+    {
+      "name": "Realistic",
+      "element": "1.B.1.a",
+      "df": 562,
+      "legacy_encoder_change": 1.3973608016967773,
+      "legacy": [
+        {
+          "code": "19-4031.00",
+          "match": true,
+          "score": 33.45677947998047
+        },
+        {
+          "code": "19-2011.00",
+          "match": true,
+          "score": 32.738285064697266
+        },
+        {
+          "code": "17-3021.00",
+          "match": true,
+          "score": 32.58502197265625
+        },
+        {
+          "code": "17-2051.01",
+          "match": true,
+          "score": 32.291019439697266
+        },
+        {
+          "code": "17-2072.00",
+          "match": true,
+          "score": 32.200599670410156
+        }
+      ],
+      "separate": [
+        {
+          "code": "15-1299.05",
+          "match": true,
+          "score": 11.680656433105469
+        },
+        {
+          "code": "17-2112.02",
+          "match": true,
+          "score": 11.660987854003906
+        },
+        {
+          "code": "17-2112.00",
+          "match": true,
+          "score": 11.642600059509277
+        },
+        {
+          "code": "19-2011.00",
+          "match": true,
+          "score": 11.565433502197266
+        },
+        {
+          "code": "17-2199.10",
+          "match": true,
+          "score": 11.553461074829102
+        }
+      ]
+    },
+    {
+      "name": "Investigative",
+      "element": "1.B.1.b",
+      "df": 314,
+      "legacy_encoder_change": 0.8066308498382568,
+      "legacy": [
+        {
+          "code": "19-4061.00",
+          "match": true,
+          "score": 33.23345947265625
+        },
+        {
+          "code": "19-4031.00",
+          "match": true,
+          "score": 33.131065368652344
+        },
+        {
+          "code": "13-2099.01",
+          "match": true,
+          "score": 33.11209487915039
+        },
+        {
+          "code": "15-2099.01",
+          "match": true,
+          "score": 32.74482727050781
+        },
+        {
+          "code": "19-2011.00",
+          "match": true,
+          "score": 32.74079513549805
+        }
+      ],
+      "separate": [
+        {
+          "code": "19-1029.01",
+          "match": true,
+          "score": 12.914050102233887
+        },
+        {
+          "code": "15-2051.00",
+          "match": true,
+          "score": 12.897364616394043
+        },
+        {
+          "code": "15-1221.00",
+          "match": true,
+          "score": 12.871724128723145
+        },
+        {
+          "code": "15-2021.00",
+          "match": true,
+          "score": 12.820789337158203
+        },
+        {
+          "code": "15-1299.05",
+          "match": true,
+          "score": 12.758918762207031
+        }
+      ]
+    },
+    {
+      "name": "Artistic",
+      "element": "1.B.1.c",
+      "df": 52,
+      "legacy_encoder_change": 0.9996404051780701,
+      "legacy": [
+        {
+          "code": "15-1255.01",
+          "match": true,
+          "score": 32.147377014160156
+        },
+        {
+          "code": "15-1255.00",
+          "match": true,
+          "score": 28.415159225463867
+        },
+        {
+          "code": "27-1027.00",
+          "match": true,
+          "score": 22.83738136291504
+        },
+        {
+          "code": "27-1013.00",
+          "match": true,
+          "score": 22.737186431884766
+        },
+        {
+          "code": "27-1021.00",
+          "match": true,
+          "score": 22.202045440673828
+        }
+      ],
+      "separate": [
+        {
+          "code": "15-1255.00",
+          "match": true,
+          "score": 13.609506607055664
+        },
+        {
+          "code": "15-1255.01",
+          "match": true,
+          "score": 13.555074691772461
+        },
+        {
+          "code": "27-1021.00",
+          "match": true,
+          "score": 11.267610549926758
+        },
+        {
+          "code": "19-3091.00",
+          "match": true,
+          "score": 11.142074584960938
+        },
+        {
+          "code": "27-3042.00",
+          "match": true,
+          "score": 11.109172821044922
+        }
+      ]
+    },
+    {
+      "name": "Social",
+      "element": "1.B.1.d",
+      "df": 219,
+      "legacy_encoder_change": 1.3187015056610107,
+      "legacy": [
+        {
+          "code": "19-1041.00",
+          "match": true,
+          "score": 31.61701011657715
+        },
+        {
+          "code": "15-1211.01",
+          "match": true,
+          "score": 30.941003799438477
+        },
+        {
+          "code": "25-2023.00",
+          "match": true,
+          "score": 30.52207374572754
+        },
+        {
+          "code": "13-2099.01",
+          "match": false,
+          "score": 22.877422332763672
+        },
+        {
+          "code": "19-4061.00",
+          "match": false,
+          "score": 22.819442749023438
+        }
+      ],
+      "separate": [
+        {
+          "code": "25-2023.00",
+          "match": true,
+          "score": 13.040168762207031
+        },
+        {
+          "code": "19-1041.00",
+          "match": true,
+          "score": 12.445367813110352
+        },
+        {
+          "code": "15-1211.01",
+          "match": true,
+          "score": 12.177565574645996
+        },
+        {
+          "code": "25-1021.00",
+          "match": true,
+          "score": 10.727612495422363
+        },
+        {
+          "code": "25-1063.00",
+          "match": true,
+          "score": 10.324075698852539
+        }
+      ]
+    },
+    {
+      "name": "Enterprising",
+      "element": "1.B.1.e",
+      "df": 202,
+      "legacy_encoder_change": 0.9107100367546082,
+      "legacy": [
+        {
+          "code": "13-2041.00",
+          "match": true,
+          "score": 32.770198822021484
+        },
+        {
+          "code": "13-2099.04",
+          "match": true,
+          "score": 32.615665435791016
+        },
+        {
+          "code": "27-2012.05",
+          "match": true,
+          "score": 31.79637336730957
+        },
+        {
+          "code": "13-1161.01",
+          "match": true,
+          "score": 30.890073776245117
+        },
+        {
+          "code": "41-9031.00",
+          "match": true,
+          "score": 30.815032958984375
+        }
+      ],
+      "separate": [
+        {
+          "code": "15-2051.01",
+          "match": true,
+          "score": 12.968940734863281
+        },
+        {
+          "code": "41-9031.00",
+          "match": true,
+          "score": 12.918647766113281
+        },
+        {
+          "code": "15-1299.09",
+          "match": true,
+          "score": 12.912866592407227
+        },
+        {
+          "code": "11-3021.00",
+          "match": true,
+          "score": 12.908966064453125
+        },
+        {
+          "code": "11-9041.00",
+          "match": true,
+          "score": 12.894536972045898
+        }
+      ]
+    },
+    {
+      "name": "Conventional",
+      "element": "1.B.1.f",
+      "df": 601,
+      "legacy_encoder_change": 0.9466607570648193,
+      "legacy": [
+        {
+          "code": "19-4061.00",
+          "match": true,
+          "score": 33.28037643432617
+        },
+        {
+          "code": "13-2099.01",
+          "match": true,
+          "score": 33.150901794433594
+        },
+        {
+          "code": "19-4031.00",
+          "match": true,
+          "score": 33.09196472167969
+        },
+        {
+          "code": "13-2041.00",
+          "match": true,
+          "score": 32.81068420410156
+        },
+        {
+          "code": "43-9111.00",
+          "match": true,
+          "score": 32.6400260925293
+        }
+      ],
+      "separate": [
+        {
+          "code": "19-1029.01",
+          "match": true,
+          "score": 11.666223526000977
+        },
+        {
+          "code": "15-2051.00",
+          "match": true,
+          "score": 11.649538040161133
+        },
+        {
+          "code": "15-1221.00",
+          "match": true,
+          "score": 11.623897552490234
+        },
+        {
+          "code": "15-2021.00",
+          "match": true,
+          "score": 11.572962760925293
+        },
+        {
+          "code": "15-1299.05",
+          "match": true,
+          "score": 11.511091232299805
+        }
+      ]
+    }
+  ]
+}

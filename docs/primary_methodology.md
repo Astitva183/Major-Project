@@ -1,5 +1,7 @@
 # Career Compass · deployed CC-SK4 methodology
 
+**Relevance decision.** [CC-SK9](skill_model/sk9/README.md) tested a bounded preparation term, separate confirmed direction and graph diversification on the same frozen backbone. Hidden activity retrieval improved, while preparation support and pathway variety fell beyond the [prespecified limits](skill_model/sk9/protocol.md). The deployed equation below remains unchanged. A preferred activity is a soft signal. There is no mandatory filter in the application.
+
 **Scope for academic review.** A student confirms self-reported preparation. The system retrieves eight occupations from a fixed 920-code panel using a shared GCN–GMF encoder, direct occupational evidence and optional context. The target is compatibility with documented attributes. Neither success, student preference nor eligibility has been independently established. The historical questionnaire and SCIBS experiments have no role in this path.
 
 [Measured trace](skill_model/primary_trace.json) · [Source licence](reuse.md) · [Graph manifest](skill_model/sk4/graph.json) · [Restoration](skill_model/restore.md) · [Verification](verification.md)

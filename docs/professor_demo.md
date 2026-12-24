@@ -1,5 +1,9 @@
 # Career Compass project review
 
+## Demonstrating the relevance decision
+
+Open [fictional case 12](skill_model/sk9/tables.md#fictional-leaders) and the [source walkthrough](skill_model/sk9/README.md#diagnostic-walkthroughs). Show why the activity match moved from 145 to first while retaining only Excel. Compare the US preparation group with the actual student claims. Then show the two failed gates and explain why the live interface still returns Bioinformatics Technicians for the original three inputs and crop activity. The second list is an archived experiment. Run `python -m evaluation.sk9.diagnose` to verify it locally.
+
 ## Reliability demonstration
 
 Use `python -m evaluation.discipline_audit` on the prepared checkout. Compare the Wireshark-only and mixed examples in [the audit](skill_model/behavior.md). Explain why software presence cannot establish occupational intent. Run `python -m evaluation.primary_workflow` with local retrieval ready. Identify the provider transport as simulated and show that a forged quote and an outage leave the ranking unchanged. Do not promise a live response. The most recent bounded check returned an upstream 503.

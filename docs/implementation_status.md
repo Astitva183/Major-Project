@@ -1,5 +1,7 @@
 # Implementation status
 
+**CC-SK9 · 24 December 2026 · review pending.** [Relevance and intent study](skill_model/sk9/README.md) recovered more hidden activities across 848 constructed origins. Skill support and within-list diversity missed prospective safeguards. CC-SK4 remains the only primary ranking. No retraining or deployment.
+
 **Integration reliability · 24 December 2026 · review pending.** [Twenty fictional cases](skill_model/behavior.md) exercise frozen SK4. Offline citation checks and recovery passed. Two live calls were unavailable, with upstream 503 confirmed on the second call. No tuning or ranking changes. See [verification](verification.md).
 
 **CC-SK4 interpretability · review pending.** [Authoritative methodology](primary_methodology.md) and [verification](verification.md). Score inspection, US Job Zone guidance, terminal lineage and index checks are available. Frozen predictions are unchanged. Live Gemini returned an invalid response in this audit. Offline citation validation passed. SK5–SK8 remain offline.

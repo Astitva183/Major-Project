@@ -1,5 +1,29 @@
 # Application architecture
 
+## Relevance comparison boundary
+
+~~~mermaid
+flowchart TD
+  P[Confirmed skills and tools] --> J[Shared encoder and joint GCN–GMF]
+  P --> H[Verified direct links]
+  J --> Z[Standardized joint score]
+  H --> E[Gated SK4 evidence]
+  Z --> A[SK4 serving score]
+  E --> A
+  C[Reviewed context] --> A
+  A --> R[One ranked list and inspection]
+  R --> G[Retrieval, validated explanation, preparation and plans]
+  H -.-> B[Offline bounded preparation]
+  C -.-> D[Separate knowledge and direction]
+  Z -.-> S[Offline candidate score]
+  B --> S
+  D --> S
+  S --> M[Related occupation and SOC reranking]
+  M --> T[Grouped evaluation only]
+~~~
+
+The [SK9 decision](skill_model/sk9/README.md) leaves the dashed research paths outside application imports. Explanations have no return edge to either score.
+
 [Reliability audit](verification.md) · [Current data-flow diagrams](primary_methodology.md#two-stages-of-one-system). The backend constrains provider choices to the retrieved evidence set and verifies each complete selection locally. A rejected explanation or upstream outage leaves recommendations, preparation and learning plans available.
 
 **Active architecture.** [Training and inference diagrams](primary_methodology.md#two-stages-of-one-system) show the skills path. The optional POST /recommendations/skills/inspect reuses the ordinary profile, origin check and scoring function. It verifies each displayed total and returns no-store mathematical diagnostics. The career context endpoint adds source-linked group education, training, experience and related jobs outside scoring.

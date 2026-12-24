@@ -1,5 +1,14 @@
 # Implementation verification
 
+## CC-SK9 · 24 December 2026
+
+[Report and reproduction](skill_model/sk9/README.md) · [Decision record](skill_model/sk9/protocol.md). Protocol 6a72c0d preceded candidate code and scores. The complete comparison replayed with identical estimates, folds, bootstrap intervals and gates. Warm p95 was 1.39 ms initially and 1.35 ms on replay. The separate diagnostic reconstruction stayed within 1e-5. An initial diagnostic export rejected undefined correlations for the constant fifth feature. These are now explicit JSON nulls.
+
+- The frozen checkpoint, mapping, original joint tensors, source rows, graph means and gradients passed the extended trace audit. Graph reconstruction matched 31,045 nodes and 354,042 links. Original discipline diagnostics and canonical v3 index checks passed. No new Neo4j import.
+- Real local retrieval, equivalent PDF/DOCX/manual preparation, skill and activity changes, Job Zone guidance, gap handling, roadmap replay, simulated Gemini selection, forged-quote rejection and outage isolation passed. No new live provider call.
+- Apple Silicon Python 3.12 clean source export with study files and the original asset pack passed external digest comparison, seven internal checksums, constrained installation, pip check, isolated parser imports, trace and fictional case replay. 574 backend tests passed locally and in the fresh environment with two TorchScript warnings. The standalone comparison additionally needs historical SK1 files on the research machine.
+- Ruff lint and format passed. Clean offline npm ci, TypeScript and Vite build passed. The first browser invocation lacked the external Playwright module path. With the installed package located, Chrome passed responsive flows, uploads, confirmation, eight exact scores, inspection, qualifications, learning plans, accounts and offline explanation checks. No hosted deployment or new Linux verification.
+
 ## Integration reliability from 8856940 · 24 December 2026
 
 - **Live boundary.** The previous 502 had no retained fault category. Its cause cannot be reconstructed responsibly. Following successful offline provider tests, two bounded attempts used the existing authorized Gemini 3.1 Flash-Lite configuration with a fictional adult and public matches for 15-1299.07. Both returned application HTTP 503 and identical before/after recommendations. The first identified a provider error. The second identified upstream HTTP 503. No accepted live explanation was observed. Further calls stopped. Neither provider response nor key was recorded.

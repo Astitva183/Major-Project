@@ -1,5 +1,15 @@
 # Project review script and viva bank
 
+## Relevance and direction
+
+**How can hidden activity retrieval rise while a policy fails?** In [SK9](skill_model/sk9/README.md), stronger direction support found more co-occurring activities but displaced confirmed skills and concentrated results within fewer families. Both safeguards were committed before comparison.
+
+**Did the hidden activity give an independent test?** It was absent from the query. The jobs, activity co-occurrences and trained factors still came from a familiar catalogue. The paired intervals describe variation across constructed origins only.
+
+**Why keep GMF and GCN if evidence dominates?** Both affect the joint score and have measurable gradients. Evidence plus context alone came close to SK4 on this proxy. Participation is established, and the practical incremental benefit remains uncertain.
+
+**Would Wireshark force a security role?** No. A software example supplies preparation evidence only. An explicit hard activity constraint was simulated offline. In 128 masked cases it left fewer than five alternatives.
+
 ## Reliability questions
 
 **Why did a writing-only profile return Judicial Law Clerks?** One matched input can fill the overlap fractions. The gate was near one. An occupation can score highly despite extensive preparation requirements.
