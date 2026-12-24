@@ -1,5 +1,13 @@
 # Skills-driven occupational exploration with a shared GCN–GMF encoder
 
+## Graded alternatives and masked activity recovery
+
+A unique source code is a poor definition of the only relevant occupation. We constructed partial preparation profiles with separate optional knowledge and task preferences. Among 2,369 proposed fitting queries in the first fold, 2,116 admitted at least one other occupation under the graded proxy. We therefore assigned gains to multiple occupations and sampled conservative lower-support comparisons. The joint network generated both occupation vectors from eight typed relation means, shared a student encoder and minimized the mean of listwise cross-entropy and a relevance-weighted pairwise loss.
+
+We reserved activity identifiers globally before fitting three occupation folds. For 904 eligible unseen origins, we removed the source from ranking and graded other occupations by shared reserved activity counts capped at three. CC-SK8 reached NDCG@5 .25446 versus .28298 for matched SK7, a paired difference of −.02852 with a conditional 95% interval [−.03599, −.02091]. Direct overlap plus context reached .36587. High visible proxy agreement (.96377) did not transfer to the hidden task. Pair-only reached .28906 in a single-seed diagnostic. Replacing the occupation inputs with random vectors gave .25331 while retaining real evidence. These findings provide no basis for a production switch or a claim of better guidance for students. CC-SK4 remains operational.
+
+See the [research supplement](skill_model/sk8/README.md) and [full comparisons](skill_model/sk8/tables.md). These exploratory catalogue measurements are separate from the historical SCIBS interest experiments.
+
 ## Experimental extension · Fully inductive occupation representations
 
 The [CC-SK7 experiment](skill_model/sk7/README.md) asked whether both neural branches can score occupations whose identities and incident links were absent from training. We fitted typed skip-gram and TransE on 690 occupations. Two distinct trainable linear maps projected eight 32-dimensional neighbor means into a GCN root and GMF factor. Student-conditioned messages update the root. Both branches interact with the same role-aware student representation before concatenation and fixed occupational evidence weighting. Training used 2,188 constructed examples over 547 positive occupations. The fit excluded both strict development and final occupations.

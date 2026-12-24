@@ -1,6 +1,6 @@
 # Career Compass · definitive methodology and execution audit
 
-**Historical record.** For the current default, see [CC-SK1 training, inference and supervisor walkthrough](skill_model/README.md). Descriptions of primary ranking below refer to earlier versions.
+**Historical record.** For the current default, see [CC-SK4 workflow](skill_model/sk4/README.md) and the [offline SK8 graded comparison](skill_model/sk8/README.md). Descriptions of primary ranking below refer to earlier versions.
 
 **Scope update.** [Profile-first guidance](profile_guidance.md) supersedes the single-ranking workflow below. This audit documents the preserved neural component and the application at its earlier freeze. Its 48 ratings remain directly inspectable under Research comparisons.
 

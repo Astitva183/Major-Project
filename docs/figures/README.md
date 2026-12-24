@@ -1,5 +1,7 @@
 # Academic figure register
 
+[SK8 data flow](../skill_model/sk8/README.md#architecture-and-objective) · [Loss histories](../skill_model/sk8/loss.svg) · [Graded and masked comparisons](../skill_model/sk8/tables.md) · [Fictional traces](../skill_model/sk8/walk.json)
+
 [CC-SK7 architecture](../skill_model/sk7/README.md#architecture-and-objective) · [Strict retrieval and curves](../skill_model/sk7/study.svg) · [Methods and SOC tables](../skill_model/sk7/tables.md) · [Six attribute-only traces](../skill_model/sk7/walk.json)
 
 [CC-SK6 architecture](../skill_model/sk6/README.md#architecture) · [Seen and cold recovery and training curves](../skill_model/sk6/study.svg) · [Comparisons and functional probes](../skill_model/sk6/tables.md) · [Numerical walkthrough](../skill_model/sk6/README.md#numerical-walkthrough)

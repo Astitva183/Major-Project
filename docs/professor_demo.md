@@ -1,5 +1,9 @@
 # Career Compass project review
 
+## Current review · SK4 deployment and SK8 investigation
+
+Start with the [SK4 workflow](skill_model/sk4/README.md). Confirm manual or résumé preparation and optionally select an activity. Explain that retrieval supports the explanation after ranking. Then open the [SK8 walkthrough](skill_model/sk8/README.md#numerical-demonstration-and-reproducibility). Follow Programming, Python and SQL from typed concept IDs through both interactions to 16.77075. Compare the no-context ranking. Show the mechanical and electrical counterexample and the [masked comparison](skill_model/sk8/tables.md). Close with the decision to keep SK4. SK8 runs offline only.
+
 **Historical record.** For the current default, see [CC-SK4 context and supervisor walkthrough](skill_model/sk4/README.md). Descriptions of primary ranking below refer to earlier versions.
 
 For the primary system use the [weighted model demonstration](methodology/joint/supervisor.md). This earlier script demonstrates catalogue comparisons.

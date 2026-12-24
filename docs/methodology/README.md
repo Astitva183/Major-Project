@@ -1,6 +1,6 @@
 # What does the graph contribute to occupation-interest prediction?
 
-**Historical record.** For the current default, see [CC-SK1 training, inference and supervisor walkthrough](../skill_model/README.md). Descriptions of primary ranking below refer to earlier versions.
+**Historical record.** For the current default, see [CC-SK4 workflow](../skill_model/sk4/README.md) and the [offline SK8 graded comparison](../skill_model/sk8/README.md). Descriptions of primary ranking below refer to earlier versions.
 
 [Current methodology audit](../methodology_audit.md) maps each alternative to its actual inputs, outputs and use in the application.
 

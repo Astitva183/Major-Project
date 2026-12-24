@@ -1,5 +1,7 @@
 # Application architecture
 
+[SK8 research architecture](skill_model/sk8/README.md#architecture-and-objective) uses typed graph means to generate both occupation vectors and combines normalized GCN and GMF interactions with scaled evidence. This offline experiment has no API route, startup dependency or effect on the SK4 ranking, explanations or plans.
+
 [SK7 offline diagram and tensor equations](skill_model/sk7/README.md#architecture-and-objective) describe dynamic candidate construction, two shared occupation projections and a strict training split. The application continues to use the verified SK4 pipeline below.
 
 [CC-SK6 offline architecture and tensor shapes](skill_model/sk6/README.md#architecture) show the shared 256-to-32 factor generator and supervised-only training panel. Only the GMF factor generator supports compatible unseen IDs. The complete GCN requires a known root. SK6 stays outside the application.

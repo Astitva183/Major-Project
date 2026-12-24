@@ -1,5 +1,7 @@
 # CC-SK1 · Skills-driven joint occupational retrieval
 
+[SK8 graded supervision](sk8/README.md) extends SK7 in offline experiments. The active ranking remains [SK4](sk4/README.md).
+
 **Historical SK1 record.** For the current endpoint, equations, demo and package use [CC-SK4](sk4/README.md). The original commands and trace below apply at revision 5a7b955.
 
 **Subsequent optimization.** [CC-SK2 methodology, equations and decision](sk2/README.md) records an exploratory replacement study. CC-SK1 remained deployed at that milestone. The retrained reference uses a different graph from the historical scores below.

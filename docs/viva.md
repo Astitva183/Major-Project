@@ -1,5 +1,13 @@
 # Project review script and viva bank
 
+## CC-SK8 · Why keep SK4?
+
+**How can NDCG@5 be .96377 and .25446?** The first target reuses visible inputs. The second removes the origin and counts shared activities hidden throughout fitting. Both are occupational proxies.
+
+**Did the neural branches work?** Both received gradients and changed ranks. The paired difference against graded GCN with evidence was −.00061 [−.00289, .00168]. Computation alone does not establish useful additional signal.
+
+**Why avoid adopting the strongest ablation?** The [protocol](skill_model/sk8/protocol.md) fixed the candidate before scoring. The single-seed pairwise run and direct matching baseline inform future work. Choosing a winner here would reuse the assessment for selection.
+
 ## CC-SK7 · Generating both occupation representations
 
 - **What was still fixed in SK6?** Its GCN needed a pretrained occupation root. SK7 C computes both root and GMF factor from eight typed neighbor means using separate shared matrices.

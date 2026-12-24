@@ -1,5 +1,13 @@
 # Implementation verification
 
+## CC-SK8 · 24 December 2026
+
+561 backend tests passed with two TorchScript deprecation warnings and no skips. Ruff, pip dependency checks, TypeScript and Vite build passed. Offline browser regression covered responsive profiles, résumé review, skill ranking (eight exact SK4 scores), plans, account lifecycle, research and historical frozen parity. Offline provider replay checked grounded evidence. No live Gemini request.
+
+The base 10,050 nodes and 251,592 relationships plus 20,995 overlay nodes and 102,450 relationships passed local endpoint integrity checks. SK4 observations matched the stored evidence. The offline workflow reproduced workflow.json byte for byte. Restoring the existing SK4 source and asset ZIPs in a temporary directory passed CRC, internal hashes, PDF/DOCX/manual equivalence and API top-result parity with the local interpreter. No replacement archive or live Neo4j check.
+
+[SK8 verification](../ml/sk8/verify.py) rebuilt the folds and sampling audits, validated private hashes, checked disjoint occupations and distinct inputs, reproduced all 54 corrected masked NDCG@5 values at fold/arm mean level and replayed all nine fictional traces. [Diagnostics](skill_model/sk8/diagnostics.json) store each fold’s overlap counts (mixed then uniform), distinct sparse profiles, ordered top-five changes (reduce preparation then remove context), and masked scores in seed order. See [decision and limitations](skill_model/sk8/README.md).
+
 ## CC-SK7 · 24 December 2026
 
 [Audit, decision and reproduction](skill_model/sk7/README.md). All 554 backend tests passed with two Torch deprecation warnings. Ruff, pip check, npm ls, TypeScript and Vite passed. The Chrome suite covered responsive layouts, résumé, accounts, roadmaps and optional research workflows. Reconstructed the original 920-code panel, graph and overlay offline, checked direct observations and reproduced the SK4 workflow with real local retrieval and simulated Gemini transport. Both SK4 ZIPs passed checksums and restored in a fresh temporary directory with exact recorded workflow parity using the local interpreter. No new Neo4j import or live provider call.

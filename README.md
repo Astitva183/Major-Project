@@ -1,5 +1,7 @@
 # Career Compass
 
+[CC-SK8](docs/skill_model/sk8/README.md) tested multiple plausible occupations per constructed profile. It fell behind the matched SK7 refit on hidden activity recovery. SK4 stays in service.
+
 **Career Compass uses CC-SK4.** Confirm skills manually or from a locally reviewed résumé. Optionally confirm study areas, knowledge or career direction. The frozen CC-SK3 GCN–GMF score receives one bounded adjustment from verified O*NET knowledge and task relationships. No academic questionnaire is required.
 
 [CC-SK7 research](docs/skill_model/sk7/README.md) scored occupations excluded from both graph and recommendation training. The joint model missed its promotion thresholds and remains offline.
