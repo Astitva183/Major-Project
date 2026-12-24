@@ -275,8 +275,10 @@ docs/semantic_graph_recommendations.md
 docs/skill_gaps.md
 docs/skill_model/README.md
 docs/skill_model/audit.json
+docs/skill_model/behavior.md
 docs/skill_model/cases.json
 docs/skill_model/comparison.svg
+docs/skill_model/discipline_audit.json
 docs/skill_model/invalid/lock.json
 docs/skill_model/invalid/results.json
 docs/skill_model/lock.json
@@ -362,6 +364,7 @@ evaluation/audit_lineage.py
 evaluation/cc_sk1_integrity.py
 evaluation/cold_start.py
 evaluation/compare.py
+evaluation/discipline_audit.py
 evaluation/extraction.md
 evaluation/extraction.py
 evaluation/fixtures/professor_profiles.json

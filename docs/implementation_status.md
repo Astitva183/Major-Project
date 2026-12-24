@@ -1,5 +1,7 @@
 # Implementation status
 
+**Integration reliability · 24 December 2026 · review pending.** [Twenty fictional cases](skill_model/behavior.md) exercise frozen SK4. Offline citation checks and recovery passed. Two live calls were unavailable, with upstream 503 confirmed on the second call. No tuning or ranking changes. See [verification](verification.md).
+
 **CC-SK4 interpretability · review pending.** [Authoritative methodology](primary_methodology.md) and [verification](verification.md). Score inspection, US Job Zone guidance, terminal lineage and index checks are available. Frozen predictions are unchanged. Live Gemini returned an invalid response in this audit. Offline citation validation passed. SK5–SK8 remain offline.
 
 **CC-SK8 · 24 December 2026.** [Graded relevance experiment](skill_model/sk8/README.md) completed offline. All 54 corrected fits replayed. Coverage, branch participation and warm latency passed. Ranking and robustness gates failed. Keep SK4 and its existing demo assets.

@@ -1,5 +1,7 @@
 # Application architecture
 
+[Reliability audit](verification.md) · [Current data-flow diagrams](primary_methodology.md#two-stages-of-one-system). The backend constrains provider choices to the retrieved evidence set and verifies each complete selection locally. A rejected explanation or upstream outage leaves recommendations, preparation and learning plans available.
+
 **Active architecture.** [Training and inference diagrams](primary_methodology.md#two-stages-of-one-system) show the skills path. The optional POST /recommendations/skills/inspect reuses the ordinary profile, origin check and scoring function. It verifies each displayed total and returns no-store mathematical diagnostics. The career context endpoint adds source-linked group education, training, experience and related jobs outside scoring.
 
 [SK8 research architecture](skill_model/sk8/README.md#architecture-and-objective) uses typed graph means to generate both occupation vectors and combines normalized GCN and GMF interactions with scaled evidence. This offline experiment has no API route, startup dependency or effect on the SK4 ranking, explanations or plans.

@@ -138,18 +138,19 @@ def validate_claims(draft, matches, *, contextual=False):
     seen = set()
     for choice in draft.claims:
         i = choice.reason_id
-        if i in seen or not 0 <= i < len(matches):
-            raise gemini.GenerationError("invalid")
+        if i in seen:
+            raise gemini.GenerationError("invalid", "duplicate")
+        if not 0 <= i < len(matches):
+            raise gemini.GenerationError("invalid", "reason_id")
         seen.add(i)
         reason, fact, passage = matches[i]
+        if passage is None or choice.citation != passage.evidence_id:
+            raise gemini.GenerationError("invalid", "citation")
+        if fact is None or choice.quote != fact.text:
+            raise gemini.GenerationError("invalid", "quote")
         if reason is None:
-            if (
-                not contextual
-                or choice.focus != "occupation"
-                or choice.quote != fact.text
-                or choice.citation != passage.evidence_id
-            ):
-                raise gemini.GenerationError("invalid")
+            if not contextual or choice.focus != "occupation":
+                raise gemini.GenerationError("invalid", "focus")
             claims.append(
                 Claim(
                     kind="reason",
@@ -168,12 +169,8 @@ def validate_claims(draft, matches, *, contextual=False):
             "learning",
         }
         focus = "interest" if alignment else "preparation"
-        if (
-            choice.focus != focus
-            or choice.quote != fact.text
-            or choice.citation != passage.evidence_id
-        ):
-            raise gemini.GenerationError("invalid")
+        if choice.focus != focus:
+            raise gemini.GenerationError("invalid", "focus")
         method = reason.match_method if isinstance(reason, MatchReason) else reason.match
         link = {
             "semantic": "linked by meaning",

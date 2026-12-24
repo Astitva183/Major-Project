@@ -1,5 +1,9 @@
 # Career Compass project review
 
+## Reliability demonstration
+
+Use `python -m evaluation.discipline_audit` on the prepared checkout. Compare the Wireshark-only and mixed examples in [the audit](skill_model/behavior.md). Explain why software presence cannot establish occupational intent. Run `python -m evaluation.primary_workflow` with local retrieval ready. Identify the provider transport as simulated and show that a forged quote and an outage leave the ranking unchanged. Do not promise a live response. The most recent bounded check returned an upstream 503.
+
 ## Three-minute primary demonstration
 
 1. Run `.venv/bin/python -m evaluation.primary_trace` in the prepared checkout. Show [the projection](primary_methodology.md#numerical-review) from Transferable Skills.txt row 6274 to Programming, entity 988. Use the saved trace if private assets are unavailable and identify it as recorded output.

@@ -169,6 +169,8 @@ def test_graph_and_invalid_claims(settings, graph_records, tmp_path, monkeypatch
             response = client.post(URL, json=body)
             assert response.status_code == (502 if changes else 200)
             assert "unsupported" not in response.text
+            if changes:
+                assert response.json()["detail"]["diagnostic"] == next(iter(changes))
 
 
 @pytest.mark.parametrize(
@@ -208,6 +210,8 @@ def test_sdk_failures(settings, monkeypatch, failure, code):
     with pytest.raises(gemini.GenerationError) as exc:
         gemini.generate(settings, {})
     assert str(exc.value) == code
+    if isinstance(failure, int):
+        assert exc.value.diagnostic == f"provider_{failure}"
 
 
 def test_semantic_trace(settings, graph_records, tmp_path, monkeypatch):
@@ -266,3 +270,32 @@ def test_draft_rejects_extra_claims_and_type_coercion(bad):
     match = dict(reason_id=0, citation="fixture", quote="fixture", focus="interest")
     with pytest.raises(ValidationError):
         gemini.Draft.model_validate({"claims": [match | bad]})
+
+
+@pytest.mark.parametrize(
+    "finish,body,expected",
+    [
+        ("MAX_TOKENS", "private", "truncated"),
+        ("SAFETY", "private", "finish"),
+        ("STOP", "private", "json"),
+        ("STOP", '{"claims":[]}', "schema"),
+    ],
+)
+def test_safe_diagnostics(finish, body, expected):
+    from types import SimpleNamespace
+
+    response = SimpleNamespace(candidates=[SimpleNamespace(finish_reason=finish)], text=body)
+    with pytest.raises(gemini.GenerationError) as exc:
+        gemini.parse_response(response)
+    assert exc.value.diagnostic == expected
+    assert str(exc.value) == "invalid"
+
+
+def test_schema_binds_candidates_without_cross_request_state():
+    options = [{"quote": "A", "citation": "one"}, {"quote": "B", "citation": "two"}]
+    schema = gemini.response_schema({"matches": options})
+    fields = schema["$defs"]["Selection"]["properties"]
+    assert fields["citation"]["enum"] == ["one", "two"]
+    assert fields["quote"]["enum"] == ["A", "B"]
+    assert fields["reason_id"]["maximum"] == 1
+    assert "enum" not in gemini.response_schema({})["$defs"]["Selection"]["properties"]["quote"]

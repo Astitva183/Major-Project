@@ -48,7 +48,11 @@ flowchart TD
   F --> O[Stable top eight]
   O --> X[Optional score inspection]
   O --> Q[Public occupation evidence and preparation]
-  Q --> Y[Consent and Gemini selection with local validation]
+  Q --> Y[Consent and schema-constrained Gemini selection]
+  Y --> J[Local quote, citation, focus and reason checks]
+  J -->|accepted| K[Cited explanation]
+  J -->|invalid| L[Discard and retain original results]
+  Y -->|provider failure| L
   O --> W[Compare claims and choose roadmap goals]
 ~~~
 
@@ -146,11 +150,13 @@ Run the [terminal verifier](../evaluation/primary_trace.py) from the source root
 - The [worker](../backend/app/services/resume_worker.py) processes optional bounded PDF/DOCX uploads locally. [Extraction](../backend/app/services/resume_parser.py) produces review proposals. Confirmed résumé-derived skills remain self-reports and require canonical identity. [Concept review](../backend/app/services/concept_review.py) tries exact and alias handling first. Optional local MiniLM cosine search returns up to five candidates at .55. It neither infers possession nor supplies the 32-dimensional model vectors.
 - [Scoring](../backend/app/services/ranking/skills.py) requires a recognized positive skill or software term. Conflicting statuses are blocked. Exact supported interests and activities can also enter the encoder. Free-text education, résumé notes, subjects and goals alone do not alter rank. Confirm context separately. No academic questionnaire is required. Use **Inspect score calculation** for mathematical components or POST the same profile to /recommendations/skills/inspect. Traces stay out of ordinary responses and account history. Treat them as profile-derived private data.
 - [Retrieval](../backend/app/services/retrieval.py) embeds titles, topics and excerpts using local all-MiniLM-L6-v2 (384 dimensions). Cosine search filters by occupation and topic. Recheck IDs and excerpts against canonical facts before use. [Explanation](../backend/app/services/explanations.py) reranks locally and checks generation and membership. The skills flow requests software, overview, interests, activities and skills. Confirmed context adds knowledge, detailed activities and preparation. Some matches can be absent after retrieval. A public description can stand alone. This is vector retrieval over source facts, independent of Neo4j query execution.
-- Adult consent and backend configuration are required for [Gemini](../backend/app/services/gemini.py). Only career title and candidate public quotes, category, local reason number and citation ID leave the machine. Categories and selected matches can still signal interests. No raw résumé, profile, score vector or account is sent. Reject unknown or repeated reasons, mismatched quote, focus or citation and unsupported output. Construct wording locally. Failure leaves the list accessible. See [verification](verification.md) for the rejected live attempt.
+- Adult consent and backend configuration are required for [Gemini](../backend/app/services/gemini.py). Only career title and candidate public quotes, category, local reason number and citation ID leave the machine. Categories and selected matches can still signal interests. No raw résumé, profile, score vector or account is sent. Reject unknown or repeated reasons, mismatched quote, focus or citation and unsupported output. Construct wording locally. Failure leaves the list accessible. Generation is constrained to candidate quotes and citation IDs. Local checks still reject mismatched combinations. See [verification](verification.md) for the historical 502 and subsequent upstream outage.
 - [Preparation](../frontend/src/components/Preparation.tsx) joins an occupation's zone to the source reference and shows education, training, experience and related occupations. Zone 5 commonly involves postgraduate study. The largest unsuppressed positive education share describes respondents. Job Zone statements describe groups. Neither establishes legal entry, Indian licensing or individual readiness. No training history is inferred. The separate occupational training distribution file remains outside scoring and display.
 - [Skill comparison](../backend/app/services/gap_service.py) keeps unknown, disputed, explicitly absent and reported-present observations distinct. Software examples are not mandatory requirements. [Plans](../backend/app/services/learning_plan.py) match selected objectives to reviewed resources, prerequisite chains and preferences. Missing coverage can yield no plan. Neither explanations nor learning choices change compatibility.
 
 ## Evidence and limits
+
+The [multidisciplinary diagnostic](skill_model/behavior.md) independently recomputed all components in float64 across 20 fictional cases. Inspection preserved every serving rank. A gate near one and full fractional overlap on sparse inputs can amplify isolated observations. All ten crop-interest results lacked the requested activity. Mathematical parity and source traceability alone do not validate relevance.
 
 [SK4 results](skill_model/sk4/README.md#controlled-comparison) show four-skill source MRR .93268 versus .77386 for SK3. Context support rose .39354→.67836 and skill support fell .77010→.76777. Visible evidence overlaps construction. Excluding the origin and withholding the DWA input yielded activity hit .40931 versus .36029. These are constructed occupational probes. They cannot establish individual career utility. The example above is dominated by direct evidence.
 

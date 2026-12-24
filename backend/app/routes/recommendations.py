@@ -224,4 +224,7 @@ def explain_recommendation(payload: ExplanationRequest, request: Request):
                 "Gemini is unavailable. Check the backend configuration or try later.",
             ),
         }[code]
-        raise HTTPException(status, detail={"code": code, "message": message}) from None
+        detail = {"code": code, "message": message}
+        if exc.diagnostic:
+            detail["diagnostic"] = exc.diagnostic
+        raise HTTPException(status, detail=detail) from None

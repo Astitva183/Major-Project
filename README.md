@@ -1,5 +1,7 @@
 # Career Compass
 
+[Integration and behavior audit](docs/skill_model/behavior.md) · [Verification status](docs/verification.md) · [Source and demo restoration](docs/skill_model/restore.md). The frozen SK4 ranking is unchanged. Live Gemini availability remains unresolved. Use offline replay for a dependable demonstration.
+
 **Start with the [deployed methodology](docs/primary_methodology.md)** for the two data-flow diagrams, KGIMCS equation comparison, checkpoint provenance, numerical walkthrough and verification limits. Select **Inspect score calculation** on a match or run `.venv/bin/python -m evaluation.primary_trace` with the prepared SK4 assets.
 
 [CC-SK8](docs/skill_model/sk8/README.md) tested multiple plausible occupations per constructed profile. It fell behind the matched SK7 refit on hidden activity recovery. SK4 stays in service.

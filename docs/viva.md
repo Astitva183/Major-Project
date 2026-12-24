@@ -1,5 +1,13 @@
 # Project review script and viva bank
 
+## Reliability questions
+
+**Why did a writing-only profile return Judicial Law Clerks?** One matched input can fill the overlap fractions. The gate was near one. An occupation can score highly despite extensive preparation requirements.
+
+**Does exact reconstruction establish accuracy?** It checks implementation consistency. The [20 cases](skill_model/behavior.md) have no independent human relevance labels.
+
+**Why validate a schema-constrained response again?** Two valid values may come from different rows. The backend checks their shared reason, exact quote, focus and citation. An upstream 503 supplies no usable selection. The original recommendations remain available.
+
 ## Deployed model questions
 
 **What is the graph convolution here?** The [actual equations](primary_methodology.md#training-lineage-and-mathematics) use cached reverse job means, typed forward messages and student-conditioned attention. There is no runtime neighbor sampler.

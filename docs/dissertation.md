@@ -1,5 +1,9 @@
 # Skills-driven occupational exploration with a shared GCN–GMF encoder
 
+## Reliability and interpretation of SK4
+
+Across 20 designed cases, a second implementation reconstructed 18,400 frozen scores to within 0.00001. The evidence gate ranged from .997342 to .999961. In the agriculture example the three preparation terms aligned with Bioinformatics Technicians while none of the first ten occupations supported the selected crop activity. These observations motivate independent judgments of occupational relevance. They do not justify fitting to the examples. See [case records and limitations](skill_model/behavior.md). The external explanation service can fail independently of ranking. [Verification](verification.md) records successful offline checks and the unsuccessful live attempts.
+
 ## Deployed methodology and interpretation
 
 The [methodology chapter](primary_methodology.md) defines the deployed system and maps each KGIMCS equation to code. The main study adapts occupational retrieval to students who may lack an interaction history. It uses self-reported, confirmed preparation to construct a shared latent representation. A relation-conditioned graph interaction and a job-specific multiplicative interaction share one projection. A separately trained gate scales direct evidence. Confirmed knowledge and activity choices then adjust the ranking. US preparation guidance remains separate.
