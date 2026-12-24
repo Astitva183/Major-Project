@@ -1,5 +1,9 @@
 # Implementation verification
 
+## CC-SK2 · 24 December 2026
+
+528 tests passed with no skips and two upstream TorchScript deprecation warnings. Ruff and the frontend TypeScript/Vite build passed. Offline Chrome suites covered résumé review, consent, account deletion, research parity, unified rankings, responsive layouts, skill comparisons and roadmaps. Local launcher returned HTTP 200 for frontend and health, ranked 15-1221.00 first for the fictional six-skill profile with CC-SK1 and shut down cleanly. The existing local CC-SK1 asset ZIP passed SHA-256 verification. No live provider call was made. [Research verification](skill_model/sk2/README.md) includes scoped candidate API parity and the failed adoption decision.
+
 ## Objective audit · 24 December 2026
 
 [Runtime checks and case ledger](skill_model/objective_audit.md). 518 backend tests passed with no skips. Ruff, TypeScript with unused checks, production build, pip check, npm ls and the complete offline browser runner passed. Local startup returned HTTP 200 for UI and health, top score 14.697526931762695 for the six-skill fictional case, and clean exit on interrupt. The isolated Neo4j lab verified successfully and was stopped. The v2 evidence verifier checked all 16,579 documents. All 21 resource URLs passed direct checks. One live, fictional-adult Gemini call returned 200 and validated both source families. No automatic live testing. [Asset requirements](skill_model/restore.md).

@@ -1,5 +1,15 @@
 # Project review script and viva bank
 
+## CC-SK2 review questions
+
+**Why retrain the reference?** The deployed checkpoint saw observations later withheld in this study. A matched reference puts every neural method on the same graph and query budget.
+
+**Did the optimization work?** Mean MRR rose by 0.00750. The paired interval includes zero, standalone GCN led by 0.00936, and two occupational groups lost over 0.02. All gates were mandatory, so the demonstration still runs CC-SK1.
+
+**Does the joint model need both branches?** Removing graph logits lowered MRR to 0.01666. Removing GMF lowered it only to 0.05331. Nonzero gradients establish participation. The GMF contribution remains uncertain.
+
+**Why does direct overlap win the visible task?** The query consists of recorded links. Hiding those links eliminates exact matches for the origin by construction. Neither task directly measures student satisfaction. Show the [curves and tables](skill_model/sk2/README.md#experimental-findings).
+
 ## Technical comparison and demonstration questions
 
 Use [the executed case ledger](skill_model/objective_audit.md). Confirm the six skills from projects, experience, certification and an explicit list. Compare the Docker citation against its source row. Select Python and Complex Problem Solving together. Show the electrical counterexample before discussing validation.

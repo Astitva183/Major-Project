@@ -1,5 +1,11 @@
 # Skills-driven occupational exploration with a shared GCN–GMF encoder
 
+## Controlled optimization supplement
+
+The [CC-SK2 study](skill_model/sk2/README.md) tests whether disjoint training attributes and a typed, rarity-weighted residual encoder improve occupational origin retrieval. We reserved separate graph, training-query, validation and evaluation observations from the earlier training pool. We retrained the reference because the deployed model had already seen the new evaluation links. The analysis uses the same catalogue and offers exploratory evidence only.
+
+Across 457 masked queries and three seeds, mean reciprocal rank increased from 0.04741 to 0.05491, recall at five from 0.05398 to 0.06637 and NDCG at five from 0.03391 to 0.04127. The paired MRR gain interval [−0.00237, 0.01749] includes zero. GCN alone reached 0.06427. SOC groups 19 and 47 regressed beyond the specified limit. These results support retaining CC-SK1. The [comparison tables](skill_model/sk2/tables.md) separate visible-edge retrieval from the masked task and report computational cost. Historical figures below use a different split.
+
 ## Abstract and definitive experiment
 
 Career Compass investigates whether occupational attributes can guide exploration without requiring prior employment or an academic questionnaire. The application maps explicitly confirmed skills to O*NET concepts, uses a shared neural encoder to personalize typed graph aggregation and latent factor interactions, and ranks 920 known occupations. It checks occupational facts after ranking and offers a separate comparison of declared preparation and learning objectives.

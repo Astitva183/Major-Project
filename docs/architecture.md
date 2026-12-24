@@ -1,5 +1,7 @@
 # Application architecture
 
+[CC-SK2 training diagram and tensors](skill_model/sk2/README.md#mathematical-implementation) describe the isolated development candidate. Its offline API exercise injected a local checkpoint for comparison only. The default route and all downstream components retain CC-SK1.
+
 [Current end-to-end diagram](skill_model/objective_audit.md#demonstration-from-a-fictional-adult-profile). The optional supported lookup sends a single label to the local API. Candidates never enter CC-SK1 until the student supplies a canonical choice and positive possession. Source comparisons expose separate general and software evidence. Only explicit choices add software goals to the same planner.
 
 ## CC-SK1 application

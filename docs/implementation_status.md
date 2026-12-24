@@ -1,5 +1,7 @@
 # Implementation status
 
+**24 December 2026 · [CC-SK2 evaluation complete](skill_model/sk2/README.md).** Protocol a1f3362 and validation freeze 1527d8c preceded scoring. The candidate failed the uncertainty, standalone and group safeguards. CC-SK1 remains the only primary ranker. No UI or service changes.
+
 [Objective audit](skill_model/objective_audit.md) · [Restore the two packages](skill_model/restore.md). Technical mentions, supported concept review, software comparisons and mixed practice plans are integrated. The model remains frozen. Evaluation of real-student relevance and representative extraction accuracy remains open.
 
 **Current implementation · CC-SK1.** [Primary methodology](skill_model/README.md) and [verification](verification.md). Ordinary matching now consumes confirmed skills directly through GCN and GMF. The questionnaire and profile-rank blend are historical comparisons. The owner installation includes a private frozen bundle and software-aware v2 evidence. Source archives require matching local assets.

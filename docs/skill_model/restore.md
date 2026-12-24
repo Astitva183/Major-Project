@@ -4,17 +4,17 @@ The GitHub source and source ZIP **cannot rank by themselves**. Keep the separat
 
 ## Two filesets
 
-- `Career-Compass-objectives.zip` contains the Git revision, application and aggregate academic material. Its ZIP comment is the Git commit ID.
+- `Career-Compass-sk2-study.zip` contains the Git revision, application and aggregate academic material. Its ZIP comment is the Git commit ID.
 - `Career-Compass-CC-SK1-offline-assets.zip` contains exactly the verified catalogue JSONL, generation manifest, pointer, mapping, joint-44 checkpoint, attribution and internal checksums. The [allowlist builder](../../scripts/cc_sk1_assets.py) takes no free-form source paths. SHA-256 of this local build is `0f26b3523badcc851276d0d6407daa8090bcdafd5bcbc2174bb9e66355ab9638`. No original source ZIP, student data, prior models, training split, databases, environment, service keys or MiniLM cache is included. O*NET attribution and changes are in CC-SK1-attribution.txt and the verified manifest.
 - Both have adjacent .zip.sha256 files. Neither distribution supplies Python, Node, dependency caches, credentials or an active service.
 
 On macOS, from the folder containing the four files, choose a new empty destination.
 
 ```sh
-shasum -a 256 -c Career-Compass-objectives.zip.sha256
+shasum -a 256 -c Career-Compass-sk2-study.zip.sha256
 shasum -a 256 -c Career-Compass-CC-SK1-offline-assets.zip.sha256
 mkdir cc-rehearsal
-unzip -q Career-Compass-objectives.zip -d cc-rehearsal
+unzip -q Career-Compass-sk2-study.zip -d cc-rehearsal
 unzip -qn Career-Compass-CC-SK1-offline-assets.zip -d cc-rehearsal
 cd cc-rehearsal/Career-Compass
 shasum -a 256 -c CC-SK1.sha256

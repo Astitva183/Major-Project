@@ -1,0 +1,2816 @@
+{
+  "software": {
+    "inputs": "Programming|Python|Django|PostgreSQL|Docker|Git",
+    "encoded": [
+      "Programming",
+      "Docker",
+      "Git",
+      "PostgreSQL",
+      "Python",
+      "Django"
+    ],
+    "excluded": [],
+    "SK1": {
+      "ms": 9.265959000913426,
+      "top": [
+        {
+          "title": "Computer and Information Research Scientists",
+          "score": 14.697526931762695,
+          "facts": [
+            [
+              "Programming",
+              "Transferable Skills.txt",
+              5224
+            ],
+            [
+              "Docker",
+              "Software Skills.txt",
+              6699
+            ],
+            [
+              "Git",
+              "Software Skills.txt",
+              6710
+            ],
+            [
+              "PostgreSQL",
+              "Software Skills.txt",
+              6782
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              6787
+            ],
+            [
+              "Django",
+              "Software Skills.txt",
+              6698
+            ]
+          ]
+        },
+        {
+          "title": "Data Scientists",
+          "score": 14.55570125579834,
+          "facts": [
+            [
+              "Programming",
+              "Transferable Skills.txt",
+              6674
+            ],
+            [
+              "Docker",
+              "Software Skills.txt",
+              11889
+            ],
+            [
+              "Git",
+              "Software Skills.txt",
+              11893
+            ],
+            [
+              "PostgreSQL",
+              "Software Skills.txt",
+              11927
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              11929
+            ]
+          ]
+        },
+        {
+          "title": "Information Security Engineers",
+          "score": 14.54109001159668,
+          "facts": [
+            [
+              "Programming",
+              "Transferable Skills.txt",
+              6174
+            ],
+            [
+              "Docker",
+              "Software Skills.txt",
+              10714
+            ],
+            [
+              "Git",
+              "Software Skills.txt",
+              10719
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              10765
+            ]
+          ]
+        },
+        {
+          "title": "Computer Programmers",
+          "score": 14.424256324768066,
+          "facts": [
+            [
+              "Programming",
+              "Transferable Skills.txt",
+              5674
+            ],
+            [
+              "Docker",
+              "Software Skills.txt",
+              8666
+            ],
+            [
+              "Git",
+              "Software Skills.txt",
+              8688
+            ],
+            [
+              "PostgreSQL",
+              "Software Skills.txt",
+              8807
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              8815
+            ],
+            [
+              "Django",
+              "Software Skills.txt",
+              8665
+            ]
+          ]
+        },
+        {
+          "title": "Software Developers",
+          "score": 14.39041805267334,
+          "facts": [
+            [
+              "Programming",
+              "Transferable Skills.txt",
+              5724
+            ],
+            [
+              "Docker",
+              "Software Skills.txt",
+              8975
+            ],
+            [
+              "Git",
+              "Software Skills.txt",
+              9013
+            ],
+            [
+              "PostgreSQL",
+              "Software Skills.txt",
+              9195
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              9201
+            ],
+            [
+              "Django",
+              "Software Skills.txt",
+              8974
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 0.0,
+        "gcn": 0.0,
+        "gmf": 0.0
+      }
+    },
+    "SK2": {
+      "ms": 6.746958999428898,
+      "top": [
+        {
+          "title": "Validation Engineers",
+          "score": 6.44216251373291,
+          "facts": [
+            [
+              "Docker",
+              "Software Skills.txt",
+              13658
+            ],
+            [
+              "Git",
+              "Software Skills.txt",
+              13664
+            ],
+            [
+              "PostgreSQL",
+              "Software Skills.txt",
+              13709
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              13713
+            ],
+            [
+              "Django",
+              "Software Skills.txt",
+              13657
+            ]
+          ]
+        },
+        {
+          "title": "Career/Technical Education Teachers, Middle School",
+          "score": 6.425148963928223,
+          "facts": [
+            [
+              "Docker",
+              "Software Skills.txt",
+              20076
+            ],
+            [
+              "Git",
+              "Software Skills.txt",
+              20081
+            ],
+            [
+              "PostgreSQL",
+              "Software Skills.txt",
+              20121
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              20123
+            ]
+          ]
+        },
+        {
+          "title": "Computer and Information Research Scientists",
+          "score": 6.220584869384766,
+          "facts": [
+            [
+              "Programming",
+              "Transferable Skills.txt",
+              5224
+            ],
+            [
+              "Docker",
+              "Software Skills.txt",
+              6699
+            ],
+            [
+              "Git",
+              "Software Skills.txt",
+              6710
+            ],
+            [
+              "PostgreSQL",
+              "Software Skills.txt",
+              6782
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              6787
+            ],
+            [
+              "Django",
+              "Software Skills.txt",
+              6698
+            ]
+          ]
+        },
+        {
+          "title": "Blockchain Engineers",
+          "score": 6.072587490081787,
+          "facts": [
+            [
+              "Programming",
+              "Transferable Skills.txt",
+              6274
+            ],
+            [
+              "Docker",
+              "Software Skills.txt",
+              10864
+            ],
+            [
+              "Git",
+              "Software Skills.txt",
+              10866
+            ],
+            [
+              "PostgreSQL",
+              "Software Skills.txt",
+              10886
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              10887
+            ]
+          ]
+        },
+        {
+          "title": "Web and Digital Interface Designers",
+          "score": 5.999273300170898,
+          "facts": [
+            [
+              "Programming",
+              "Transferable Skills.txt",
+              5874
+            ],
+            [
+              "Docker",
+              "Software Skills.txt",
+              10049
+            ],
+            [
+              "Git",
+              "Software Skills.txt",
+              10066
+            ],
+            [
+              "PostgreSQL",
+              "Software Skills.txt",
+              10172
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              10174
+            ],
+            [
+              "Django",
+              "Software Skills.txt",
+              10048
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 0.0,
+        "gcn": 0.0,
+        "gmf": 0.0
+      }
+    }
+  },
+  "data": {
+    "inputs": "Python|pandas|NumPy|SQL|Tableau|Mathematics",
+    "encoded": [
+      "Mathematics",
+      "NumPy",
+      "pandas",
+      "Structured query language SQL",
+      "Tableau",
+      "Python"
+    ],
+    "excluded": [],
+    "SK1": {
+      "ms": 8.627167000668123,
+      "top": [
+        {
+          "title": "Data Scientists",
+          "score": 13.863271713256836,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2670
+            ],
+            [
+              "NumPy",
+              "Software Skills.txt",
+              11922
+            ],
+            [
+              "pandas",
+              "Software Skills.txt",
+              11925
+            ],
+            [
+              "Structured query language SQL",
+              "Software Skills.txt",
+              11947
+            ],
+            [
+              "Tableau",
+              "Software Skills.txt",
+              11948
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              11929
+            ]
+          ]
+        },
+        {
+          "title": "Computer and Information Research Scientists",
+          "score": 13.584015846252441,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2090
+            ],
+            [
+              "pandas",
+              "Software Skills.txt",
+              6774
+            ],
+            [
+              "Structured query language SQL",
+              "Software Skills.txt",
+              6808
+            ],
+            [
+              "Tableau",
+              "Software Skills.txt",
+              6810
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              6787
+            ]
+          ]
+        },
+        {
+          "title": "Bioinformatics Scientists",
+          "score": 13.37656021118164,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3970
+            ],
+            [
+              "Structured query language SQL",
+              "Software Skills.txt",
+              15820
+            ],
+            [
+              "Tableau",
+              "Software Skills.txt",
+              15821
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              15806
+            ]
+          ]
+        },
+        {
+          "title": "Information Security Engineers",
+          "score": 13.048382759094238,
+          "facts": [
+            [
+              "Structured query language SQL",
+              "Software Skills.txt",
+              10779
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              10765
+            ]
+          ]
+        },
+        {
+          "title": "Validation Engineers",
+          "score": 12.802441596984863,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3170
+            ],
+            [
+              "Structured query language SQL",
+              "Software Skills.txt",
+              13730
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              13713
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 0.8116822838783264,
+        "gcn": 42.76923370361328,
+        "gmf": 5.5711894035339355
+      }
+    },
+    "SK2": {
+      "ms": 6.568833006895147,
+      "top": [
+        {
+          "title": "Digital Forensics Analysts",
+          "score": 6.539045333862305,
+          "facts": [
+            [
+              "Structured query language SQL",
+              "Software Skills.txt",
+              10846
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              10837
+            ]
+          ]
+        },
+        {
+          "title": "Blockchain Engineers",
+          "score": 6.313419342041016,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2510
+            ],
+            [
+              "Structured query language SQL",
+              "Software Skills.txt",
+              10899
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              10887
+            ]
+          ]
+        },
+        {
+          "title": "Computer Network Architects",
+          "score": 6.239566326141357,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2150
+            ],
+            [
+              "Structured query language SQL",
+              "Software Skills.txt",
+              7468
+            ],
+            [
+              "Tableau",
+              "Software Skills.txt",
+              7475
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              7436
+            ]
+          ]
+        },
+        {
+          "title": "Data Scientists",
+          "score": 6.2385334968566895,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2670
+            ],
+            [
+              "NumPy",
+              "Software Skills.txt",
+              11922
+            ],
+            [
+              "pandas",
+              "Software Skills.txt",
+              11925
+            ],
+            [
+              "Structured query language SQL",
+              "Software Skills.txt",
+              11947
+            ],
+            [
+              "Tableau",
+              "Software Skills.txt",
+              11948
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              11929
+            ]
+          ]
+        },
+        {
+          "title": "Computer and Information Research Scientists",
+          "score": 6.238026142120361,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2090
+            ],
+            [
+              "pandas",
+              "Software Skills.txt",
+              6774
+            ],
+            [
+              "Structured query language SQL",
+              "Software Skills.txt",
+              6808
+            ],
+            [
+              "Tableau",
+              "Software Skills.txt",
+              6810
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              6787
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 2.5716867446899414,
+        "gcn": 76.23206329345703,
+        "gmf": 9.147969245910645
+      }
+    }
+  },
+  "mechanical": {
+    "inputs": "AutoCAD|MATLAB|Mechanical Design|Mathematics|Science|Operations Analysis",
+    "encoded": [
+      "Mathematics",
+      "Science",
+      "Operations Analysis",
+      "Autodesk AutoCAD",
+      "The MathWorks MATLAB"
+    ],
+    "excluded": [
+      "Mechanical Design"
+    ],
+    "SK1": {
+      "ms": 8.495083005982451,
+      "top": [
+        {
+          "title": "Chemical Engineers",
+          "score": 11.70047664642334,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2910
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              2912
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              7266
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              12756
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              12804
+            ]
+          ]
+        },
+        {
+          "title": "Computer Hardware Engineers",
+          "score": 11.500144958496094,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2990
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              7466
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              12963
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              13055
+            ]
+          ]
+        },
+        {
+          "title": "Microsystems Engineers",
+          "score": 11.45541000366211,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3410
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              3412
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              8516
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              14291
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              14364
+            ]
+          ]
+        },
+        {
+          "title": "Soil and Plant Scientists",
+          "score": 11.227270126342773,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3890
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              3892
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              9716
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              15562
+            ]
+          ]
+        },
+        {
+          "title": "Photonics Engineers",
+          "score": 11.186649322509766,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3430
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              3432
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              8566
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              14376
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              14422
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 2.033278226852417,
+        "gcn": 99.14466857910156,
+        "gmf": 13.756208419799805
+      }
+    },
+    "SK2": {
+      "ms": 7.236167002702132,
+      "top": [
+        {
+          "title": "Computer Hardware Engineers",
+          "score": 7.2171125411987305,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2990
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              7466
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              12963
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              13055
+            ]
+          ]
+        },
+        {
+          "title": "Photonics Engineers",
+          "score": 7.216712951660156,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3430
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              3432
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              8566
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              14376
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              14422
+            ]
+          ]
+        },
+        {
+          "title": "Marine Engineers and Naval Architects",
+          "score": 7.139629364013672,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3210
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              3212
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              8016
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              13782
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              13813
+            ]
+          ]
+        },
+        {
+          "title": "Geoscientists, Except Hydrologists and Geographers",
+          "score": 7.114074230194092,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              4350
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              4352
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              10866
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              16616
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              16742
+            ]
+          ]
+        },
+        {
+          "title": "Fire-Prevention and Protection Engineers",
+          "score": 7.109537124633789,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3110
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              3112
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              7766
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              13423
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 4.460722923278809,
+        "gcn": 132.77951049804688,
+        "gmf": 16.048595428466797
+      }
+    }
+  },
+  "electrical": {
+    "inputs": "LabVIEW|MATLAB|ngspice|Circuit Design|Science|Troubleshooting",
+    "encoded": [
+      "Science",
+      "Troubleshooting",
+      "National Instruments LabVIEW",
+      "The MathWorks MATLAB",
+      "ngspice"
+    ],
+    "excluded": [
+      "Circuit Design"
+    ],
+    "SK1": {
+      "ms": 8.444792008958757,
+      "top": [
+        {
+          "title": "Biochemists and Biophysicists",
+          "score": 11.832921981811523,
+          "facts": [
+            [
+              "Science",
+              "Essential Skills.txt",
+              3912
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              15661
+            ]
+          ]
+        },
+        {
+          "title": "Soil and Plant Scientists",
+          "score": 11.816359519958496,
+          "facts": [
+            [
+              "Science",
+              "Essential Skills.txt",
+              3892
+            ]
+          ]
+        },
+        {
+          "title": "Chemical Engineers",
+          "score": 11.754271507263184,
+          "facts": [
+            [
+              "Science",
+              "Essential Skills.txt",
+              2912
+            ],
+            [
+              "National Instruments LabVIEW",
+              "Software Skills.txt",
+              12794
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              12804
+            ]
+          ]
+        },
+        {
+          "title": "Atmospheric and Space Scientists",
+          "score": 11.55168628692627,
+          "facts": [
+            [
+              "Science",
+              "Essential Skills.txt",
+              4212
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              16331
+            ]
+          ]
+        },
+        {
+          "title": "Photonics Engineers",
+          "score": 11.470213890075684,
+          "facts": [
+            [
+              "Science",
+              "Essential Skills.txt",
+              3432
+            ],
+            [
+              "National Instruments LabVIEW",
+              "Software Skills.txt",
+              14402
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              14422
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 2.2140517234802246,
+        "gcn": 108.71212768554688,
+        "gmf": 14.897085189819336
+      }
+    },
+    "SK2": {
+      "ms": 7.474166006431915,
+      "top": [
+        {
+          "title": "Geoscientists, Except Hydrologists and Geographers",
+          "score": 7.637047290802002,
+          "facts": [
+            [
+              "Science",
+              "Essential Skills.txt",
+              4352
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              16742
+            ]
+          ]
+        },
+        {
+          "title": "Computer Hardware Engineers",
+          "score": 7.3664679527282715,
+          "facts": [
+            [
+              "National Instruments LabVIEW",
+              "Software Skills.txt",
+              13028
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              13055
+            ]
+          ]
+        },
+        {
+          "title": "Materials Scientists",
+          "score": 7.320389747619629,
+          "facts": [
+            [
+              "Science",
+              "Essential Skills.txt",
+              4252
+            ],
+            [
+              "National Instruments LabVIEW",
+              "Software Skills.txt",
+              16439
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              16449
+            ]
+          ]
+        },
+        {
+          "title": "Fire-Prevention and Protection Engineers",
+          "score": 7.31756591796875,
+          "facts": [
+            [
+              "Science",
+              "Essential Skills.txt",
+              3112
+            ]
+          ]
+        },
+        {
+          "title": "Mechatronics Engineers",
+          "score": 7.276753902435303,
+          "facts": [
+            [
+              "Science",
+              "Essential Skills.txt",
+              3392
+            ],
+            [
+              "National Instruments LabVIEW",
+              "Software Skills.txt",
+              14267
+            ],
+            [
+              "The MathWorks MATLAB",
+              "Software Skills.txt",
+              14276
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 4.572405815124512,
+        "gcn": 129.29934692382812,
+        "gmf": 15.806947708129883
+      }
+    }
+  },
+  "commerce": {
+    "inputs": "Excel|QuickBooks|Power BI|Writing|Mathematics|Management of Financial Resources",
+    "encoded": [
+      "Writing",
+      "Mathematics",
+      "Management of Financial Resources",
+      "Intuit QuickBooks",
+      "Microsoft Excel",
+      "Microsoft Power BI"
+    ],
+    "excluded": [],
+    "SK1": {
+      "ms": 8.829375001369044,
+      "top": [
+        {
+          "title": "Accountants and Auditors",
+          "score": 8.345104217529297,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              1746
+            ],
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              1750
+            ],
+            [
+              "Intuit QuickBooks",
+              "Software Skills.txt",
+              4966
+            ],
+            [
+              "Microsoft Excel",
+              "Software Skills.txt",
+              4987
+            ]
+          ]
+        },
+        {
+          "title": "Budget Analysts",
+          "score": 8.097246170043945,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              1806
+            ],
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              1810
+            ],
+            [
+              "Management of Financial Resources",
+              "Transferable Skills.txt",
+              4546
+            ],
+            [
+              "Microsoft Excel",
+              "Software Skills.txt",
+              5201
+            ],
+            [
+              "Microsoft Power BI",
+              "Software Skills.txt",
+              5205
+            ]
+          ]
+        },
+        {
+          "title": "Bookkeeping, Accounting, and Auditing Clerks",
+          "score": 7.99267578125,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              11666
+            ],
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              11670
+            ],
+            [
+              "Intuit QuickBooks",
+              "Software Skills.txt",
+              26921
+            ],
+            [
+              "Microsoft Excel",
+              "Software Skills.txt",
+              26931
+            ]
+          ]
+        },
+        {
+          "title": "Transportation, Storage, and Distribution Managers",
+          "score": 7.705727577209473,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              446
+            ],
+            [
+              "Microsoft Excel",
+              "Software Skills.txt",
+              1402
+            ]
+          ]
+        },
+        {
+          "title": "Payroll and Timekeeping Clerks",
+          "score": 7.667221546173096,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              11706
+            ],
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              11710
+            ],
+            [
+              "Intuit QuickBooks",
+              "Software Skills.txt",
+              27006
+            ],
+            [
+              "Microsoft Excel",
+              "Software Skills.txt",
+              27015
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 2.2981624603271484,
+        "gcn": 115.1197509765625,
+        "gmf": 15.629858016967773
+      }
+    },
+    "SK2": {
+      "ms": 7.774541998514906,
+      "top": [
+        {
+          "title": "Credit Analysts",
+          "score": 5.585920810699463,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              1826
+            ],
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              1830
+            ],
+            [
+              "Microsoft Excel",
+              "Software Skills.txt",
+              5259
+            ]
+          ]
+        },
+        {
+          "title": "Budget Analysts",
+          "score": 5.406364440917969,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              1806
+            ],
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              1810
+            ],
+            [
+              "Management of Financial Resources",
+              "Transferable Skills.txt",
+              4546
+            ],
+            [
+              "Microsoft Excel",
+              "Software Skills.txt",
+              5201
+            ],
+            [
+              "Microsoft Power BI",
+              "Software Skills.txt",
+              5205
+            ]
+          ]
+        },
+        {
+          "title": "Financial Managers",
+          "score": 5.15350341796875,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              246
+            ],
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              250
+            ],
+            [
+              "Management of Financial Resources",
+              "Transferable Skills.txt",
+              646
+            ],
+            [
+              "Intuit QuickBooks",
+              "Software Skills.txt",
+              1030
+            ],
+            [
+              "Microsoft Excel",
+              "Software Skills.txt",
+              1036
+            ]
+          ]
+        },
+        {
+          "title": "Securities, Commodities, and Financial Services Sales Agents",
+          "score": 5.078672885894775,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              11306
+            ],
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              11310
+            ],
+            [
+              "Management of Financial Resources",
+              "Transferable Skills.txt",
+              28296
+            ],
+            [
+              "Microsoft Excel",
+              "Software Skills.txt",
+              26098
+            ]
+          ]
+        },
+        {
+          "title": "Payroll and Timekeeping Clerks",
+          "score": 5.010418891906738,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              11706
+            ],
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              11710
+            ],
+            [
+              "Intuit QuickBooks",
+              "Software Skills.txt",
+              27006
+            ],
+            [
+              "Microsoft Excel",
+              "Software Skills.txt",
+              27015
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 5.56310510635376,
+        "gcn": 153.5329132080078,
+        "gmf": 20.347820281982422
+      }
+    }
+  },
+  "health": {
+    "inputs": "Active Listening|Social Perceptiveness|Service Orientation|Science|Speaking|Critical Thinking",
+    "encoded": [
+      "Active Listening",
+      "Speaking",
+      "Science",
+      "Critical Thinking",
+      "Social Perceptiveness",
+      "Service Orientation"
+    ],
+    "excluded": [],
+    "SK1": {
+      "ms": 9.429500001715496,
+      "top": [
+        {
+          "title": "Dermatologists",
+          "score": 9.340907096862793,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              8104
+            ],
+            [
+              "Speaking",
+              "Essential Skills.txt",
+              8108
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              8112
+            ],
+            [
+              "Critical Thinking",
+              "Essential Skills.txt",
+              8114
+            ],
+            [
+              "Social Perceptiveness",
+              "Transferable Skills.txt",
+              20252
+            ],
+            [
+              "Service Orientation",
+              "Transferable Skills.txt",
+              20262
+            ]
+          ]
+        },
+        {
+          "title": "Urologists",
+          "score": 8.981812477111816,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              8344
+            ],
+            [
+              "Speaking",
+              "Essential Skills.txt",
+              8348
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              8352
+            ],
+            [
+              "Critical Thinking",
+              "Essential Skills.txt",
+              8354
+            ],
+            [
+              "Social Perceptiveness",
+              "Transferable Skills.txt",
+              20852
+            ],
+            [
+              "Service Orientation",
+              "Transferable Skills.txt",
+              20862
+            ]
+          ]
+        },
+        {
+          "title": "Physical Medicine and Rehabilitation Physicians",
+          "score": 8.980695724487305,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              8364
+            ],
+            [
+              "Speaking",
+              "Essential Skills.txt",
+              8368
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              8372
+            ],
+            [
+              "Critical Thinking",
+              "Essential Skills.txt",
+              8374
+            ],
+            [
+              "Social Perceptiveness",
+              "Transferable Skills.txt",
+              20902
+            ],
+            [
+              "Service Orientation",
+              "Transferable Skills.txt",
+              20912
+            ]
+          ]
+        },
+        {
+          "title": "Pediatricians, General",
+          "score": 8.964824676513672,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              8224
+            ],
+            [
+              "Speaking",
+              "Essential Skills.txt",
+              8228
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              8232
+            ],
+            [
+              "Critical Thinking",
+              "Essential Skills.txt",
+              8234
+            ],
+            [
+              "Social Perceptiveness",
+              "Transferable Skills.txt",
+              20552
+            ],
+            [
+              "Service Orientation",
+              "Transferable Skills.txt",
+              20562
+            ]
+          ]
+        },
+        {
+          "title": "Anesthesiologists",
+          "score": 8.961997032165527,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              8084
+            ],
+            [
+              "Speaking",
+              "Essential Skills.txt",
+              8088
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              8092
+            ],
+            [
+              "Critical Thinking",
+              "Essential Skills.txt",
+              8094
+            ],
+            [
+              "Social Perceptiveness",
+              "Transferable Skills.txt",
+              20202
+            ],
+            [
+              "Service Orientation",
+              "Transferable Skills.txt",
+              20212
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 3.4011237621307373,
+        "gcn": 166.85577392578125,
+        "gmf": 23.63334846496582
+      }
+    },
+    "SK2": {
+      "ms": 9.382291988003999,
+      "top": [
+        {
+          "title": "Histology Technicians",
+          "score": 6.289764404296875,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              8624
+            ],
+            [
+              "Speaking",
+              "Essential Skills.txt",
+              8628
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              8632
+            ],
+            [
+              "Critical Thinking",
+              "Essential Skills.txt",
+              8634
+            ]
+          ]
+        },
+        {
+          "title": "Veterinary Technologists and Technicians",
+          "score": 6.2775349617004395,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              8864
+            ],
+            [
+              "Speaking",
+              "Essential Skills.txt",
+              8868
+            ],
+            [
+              "Critical Thinking",
+              "Essential Skills.txt",
+              8874
+            ],
+            [
+              "Social Perceptiveness",
+              "Transferable Skills.txt",
+              22152
+            ],
+            [
+              "Service Orientation",
+              "Transferable Skills.txt",
+              22162
+            ]
+          ]
+        },
+        {
+          "title": "Histotechnologists",
+          "score": 6.251169204711914,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              8584
+            ],
+            [
+              "Speaking",
+              "Essential Skills.txt",
+              8588
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              8592
+            ],
+            [
+              "Critical Thinking",
+              "Essential Skills.txt",
+              8594
+            ]
+          ]
+        },
+        {
+          "title": "Diagnostic Medical Sonographers",
+          "score": 6.151826858520508,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              8664
+            ],
+            [
+              "Speaking",
+              "Essential Skills.txt",
+              8668
+            ],
+            [
+              "Critical Thinking",
+              "Essential Skills.txt",
+              8674
+            ],
+            [
+              "Social Perceptiveness",
+              "Transferable Skills.txt",
+              21652
+            ],
+            [
+              "Service Orientation",
+              "Transferable Skills.txt",
+              21662
+            ]
+          ]
+        },
+        {
+          "title": "Oral and Maxillofacial Surgeons",
+          "score": 6.136791229248047,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              7504
+            ],
+            [
+              "Speaking",
+              "Essential Skills.txt",
+              7508
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              7512
+            ],
+            [
+              "Critical Thinking",
+              "Essential Skills.txt",
+              7514
+            ],
+            [
+              "Social Perceptiveness",
+              "Transferable Skills.txt",
+              18752
+            ],
+            [
+              "Service Orientation",
+              "Transferable Skills.txt",
+              18762
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 6.108816623687744,
+        "gcn": 181.4268798828125,
+        "gmf": 22.241052627563477
+      }
+    }
+  },
+  "creative": {
+    "inputs": "Photoshop|Adobe Illustrator|Writing|Active Listening|Fine Arts|Design",
+    "encoded": [
+      "Active Listening",
+      "Writing",
+      "Adobe Photoshop",
+      "Adobe Illustrator"
+    ],
+    "excluded": [
+      "Fine Arts",
+      "Design"
+    ],
+    "SK1": {
+      "ms": 9.0332919935463,
+      "top": [
+        {
+          "title": "Special Effects Artists and Animators",
+          "score": 11.909730911254883,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              6744
+            ],
+            [
+              "Writing",
+              "Essential Skills.txt",
+              6746
+            ],
+            [
+              "Adobe Photoshop",
+              "Software Skills.txt",
+              20895
+            ],
+            [
+              "Adobe Illustrator",
+              "Software Skills.txt",
+              20892
+            ]
+          ]
+        },
+        {
+          "title": "Desktop Publishers",
+          "score": 11.630245208740234,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              12444
+            ],
+            [
+              "Writing",
+              "Essential Skills.txt",
+              12446
+            ],
+            [
+              "Adobe Photoshop",
+              "Software Skills.txt",
+              28202
+            ],
+            [
+              "Adobe Illustrator",
+              "Software Skills.txt",
+              28198
+            ]
+          ]
+        },
+        {
+          "title": "Art Directors",
+          "score": 11.537603378295898,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              6684
+            ],
+            [
+              "Writing",
+              "Essential Skills.txt",
+              6686
+            ],
+            [
+              "Adobe Photoshop",
+              "Software Skills.txt",
+              20773
+            ],
+            [
+              "Adobe Illustrator",
+              "Software Skills.txt",
+              20770
+            ]
+          ]
+        },
+        {
+          "title": "Fine Artists, Including Painters, Sculptors, and Illustrators",
+          "score": 10.90975284576416,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              6724
+            ],
+            [
+              "Adobe Photoshop",
+              "Software Skills.txt",
+              20838
+            ],
+            [
+              "Adobe Illustrator",
+              "Software Skills.txt",
+              20835
+            ]
+          ]
+        },
+        {
+          "title": "Editors",
+          "score": 10.76911449432373,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              7224
+            ],
+            [
+              "Writing",
+              "Essential Skills.txt",
+              7226
+            ],
+            [
+              "Adobe Photoshop",
+              "Software Skills.txt",
+              21792
+            ],
+            [
+              "Adobe Illustrator",
+              "Software Skills.txt",
+              21789
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 1.9247535467147827,
+        "gcn": 109.2057113647461,
+        "gmf": 13.174219131469727
+      }
+    },
+    "SK2": {
+      "ms": 8.463042002404109,
+      "top": [
+        {
+          "title": "Prepress Technicians and Workers",
+          "score": 5.882018089294434,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              15844
+            ],
+            [
+              "Adobe Photoshop",
+              "Software Skills.txt",
+              30409
+            ],
+            [
+              "Adobe Illustrator",
+              "Software Skills.txt",
+              30405
+            ]
+          ]
+        },
+        {
+          "title": "Proofreaders and Copy Markers",
+          "score": 5.607040882110596,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              12544
+            ],
+            [
+              "Writing",
+              "Essential Skills.txt",
+              12546
+            ],
+            [
+              "Adobe Photoshop",
+              "Software Skills.txt",
+              28401
+            ],
+            [
+              "Adobe Illustrator",
+              "Software Skills.txt",
+              28398
+            ]
+          ]
+        },
+        {
+          "title": "Editors",
+          "score": 5.16989803314209,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              7224
+            ],
+            [
+              "Writing",
+              "Essential Skills.txt",
+              7226
+            ],
+            [
+              "Adobe Photoshop",
+              "Software Skills.txt",
+              21792
+            ],
+            [
+              "Adobe Illustrator",
+              "Software Skills.txt",
+              21789
+            ]
+          ]
+        },
+        {
+          "title": "Desktop Publishers",
+          "score": 5.1329193115234375,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              12444
+            ],
+            [
+              "Writing",
+              "Essential Skills.txt",
+              12446
+            ],
+            [
+              "Adobe Photoshop",
+              "Software Skills.txt",
+              28202
+            ],
+            [
+              "Adobe Illustrator",
+              "Software Skills.txt",
+              28198
+            ]
+          ]
+        },
+        {
+          "title": "News Analysts, Reporters, and Journalists",
+          "score": 5.097601890563965,
+          "facts": [
+            [
+              "Active Listening",
+              "Essential Skills.txt",
+              7184
+            ],
+            [
+              "Writing",
+              "Essential Skills.txt",
+              7186
+            ],
+            [
+              "Adobe Photoshop",
+              "Software Skills.txt",
+              21674
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 5.413360118865967,
+        "gcn": 135.1947479248047,
+        "gmf": 18.384258270263672
+      }
+    }
+  },
+  "short": {
+    "inputs": "Writing",
+    "encoded": [
+      "Writing"
+    ],
+    "excluded": [],
+    "SK1": {
+      "ms": 8.314874998177402,
+      "top": [
+        {
+          "title": "Clinical Data Managers",
+          "score": 9.956266403198242,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              2706
+            ]
+          ]
+        },
+        {
+          "title": "Lawyers",
+          "score": 9.435794830322266,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              5306
+            ]
+          ]
+        },
+        {
+          "title": "Clinical Research Coordinators",
+          "score": 9.185529708862305,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              806
+            ]
+          ]
+        },
+        {
+          "title": "Industrial-Organizational Psychologists",
+          "score": 9.015514373779297,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              4466
+            ]
+          ]
+        },
+        {
+          "title": "Medical and Health Services Managers",
+          "score": 8.802568435668945,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              766
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 2.7040014266967773,
+        "gcn": 132.02806091308594,
+        "gmf": 18.51658821105957
+      }
+    },
+    "SK2": {
+      "ms": 6.926540998392738,
+      "top": [
+        {
+          "title": "Diagnostic Medical Sonographers",
+          "score": 3.0251519680023193,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              8666
+            ]
+          ]
+        },
+        {
+          "title": "Geneticists",
+          "score": 3.009138584136963,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              4006
+            ]
+          ]
+        },
+        {
+          "title": "Judicial Law Clerks",
+          "score": 3.001136302947998,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              5326
+            ]
+          ]
+        },
+        {
+          "title": "Clinical Research Coordinators",
+          "score": 2.976799488067627,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              806
+            ]
+          ]
+        },
+        {
+          "title": "Speech-Language Pathology Assistants",
+          "score": 2.938283681869507,
+          "facts": [
+            [
+              "Writing",
+              "Essential Skills.txt",
+              9486
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 5.905000686645508,
+        "gcn": 156.0145721435547,
+        "gmf": 21.48651885986328
+      }
+    }
+  },
+  "ambiguous": {
+    "inputs": "Java",
+    "encoded": [],
+    "excluded": [
+      "Java"
+    ]
+  },
+  "unsupported": {
+    "inputs": "unlisted example 987",
+    "encoded": [],
+    "excluded": [
+      "unlisted example 987"
+    ]
+  },
+  "empty": {
+    "inputs": "",
+    "encoded": [],
+    "excluded": []
+  },
+  "ai": {
+    "inputs": "Python|TensorFlow|PyTorch|Machine Learning|Programming|Mathematics",
+    "encoded": [
+      "Mathematics",
+      "Programming",
+      "PyTorch",
+      "Python",
+      "TensorFlow"
+    ],
+    "excluded": [
+      "Machine Learning"
+    ],
+    "SK1": {
+      "ms": 8.129082998493686,
+      "top": [
+        {
+          "title": "Computer and Information Research Scientists",
+          "score": 12.811378479003906,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2090
+            ],
+            [
+              "Programming",
+              "Transferable Skills.txt",
+              5224
+            ],
+            [
+              "PyTorch",
+              "Software Skills.txt",
+              6788
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              6787
+            ],
+            [
+              "TensorFlow",
+              "Software Skills.txt",
+              6811
+            ]
+          ]
+        },
+        {
+          "title": "Data Scientists",
+          "score": 12.734590530395508,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2670
+            ],
+            [
+              "Programming",
+              "Transferable Skills.txt",
+              6674
+            ],
+            [
+              "PyTorch",
+              "Software Skills.txt",
+              11930
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              11929
+            ],
+            [
+              "TensorFlow",
+              "Software Skills.txt",
+              11949
+            ]
+          ]
+        },
+        {
+          "title": "Bioinformatics Scientists",
+          "score": 12.67595100402832,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3970
+            ],
+            [
+              "Programming",
+              "Transferable Skills.txt",
+              9924
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              15806
+            ]
+          ]
+        },
+        {
+          "title": "Industrial Engineers",
+          "score": 12.54253101348877,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3130
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              13538
+            ]
+          ]
+        },
+        {
+          "title": "Validation Engineers",
+          "score": 12.413065910339355,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3170
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              13713
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 0.8995550870895386,
+        "gcn": 42.798622131347656,
+        "gmf": 6.120799541473389
+      }
+    },
+    "SK2": {
+      "ms": 7.195540994871408,
+      "top": [
+        {
+          "title": "Database Architects",
+          "score": 6.889154434204102,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2210
+            ],
+            [
+              "Programming",
+              "Transferable Skills.txt",
+              5524
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              8096
+            ]
+          ]
+        },
+        {
+          "title": "Financial Quantitative Analysts",
+          "score": 6.707318305969238,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              1990
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              6005
+            ]
+          ]
+        },
+        {
+          "title": "Statisticians",
+          "score": 6.679962635040283,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2630
+            ],
+            [
+              "Programming",
+              "Transferable Skills.txt",
+              6574
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              11788
+            ]
+          ]
+        },
+        {
+          "title": "Blockchain Engineers",
+          "score": 6.635132312774658,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2510
+            ],
+            [
+              "Programming",
+              "Transferable Skills.txt",
+              6274
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              10887
+            ]
+          ]
+        },
+        {
+          "title": "Computer and Information Research Scientists",
+          "score": 6.602912425994873,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2090
+            ],
+            [
+              "Programming",
+              "Transferable Skills.txt",
+              5224
+            ],
+            [
+              "PyTorch",
+              "Software Skills.txt",
+              6788
+            ],
+            [
+              "Python",
+              "Software Skills.txt",
+              6787
+            ],
+            [
+              "TensorFlow",
+              "Software Skills.txt",
+              6811
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 2.9677562713623047,
+        "gcn": 88.977783203125,
+        "gmf": 10.885379791259766
+      }
+    }
+  },
+  "civil": {
+    "inputs": "AutoCAD|Autodesk Civil 3D|Autodesk Revit|Mathematics|Science|Operations Analysis",
+    "encoded": [
+      "Mathematics",
+      "Science",
+      "Operations Analysis",
+      "Autodesk AutoCAD",
+      "Autodesk Revit"
+    ],
+    "excluded": [
+      "Autodesk Civil 3D"
+    ],
+    "SK1": {
+      "ms": 8.416124997893348,
+      "top": [
+        {
+          "title": "Computer Hardware Engineers",
+          "score": 11.306731224060059,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2990
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              7466
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              12963
+            ]
+          ]
+        },
+        {
+          "title": "Microsystems Engineers",
+          "score": 11.189477920532227,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3410
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              3412
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              8516
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              14291
+            ]
+          ]
+        },
+        {
+          "title": "Chemical Engineers",
+          "score": 11.125000953674316,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              2910
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              2912
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              7266
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              12756
+            ]
+          ]
+        },
+        {
+          "title": "Mechanical Engineering Technologists and Technicians",
+          "score": 10.989587783813477,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3750
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              3752
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              15306
+            ],
+            [
+              "Autodesk Revit",
+              "Software Skills.txt",
+              15309
+            ]
+          ]
+        },
+        {
+          "title": "Electrical Engineers",
+          "score": 10.941448211669922,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3010
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              3012
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              7516
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              13078
+            ],
+            [
+              "Autodesk Revit",
+              "Software Skills.txt",
+              13080
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 1.961989402770996,
+        "gcn": 96.22425842285156,
+        "gmf": 13.1717529296875
+      }
+    },
+    "SK2": {
+      "ms": 7.698625006014481,
+      "top": [
+        {
+          "title": "Marine Engineers and Naval Architects",
+          "score": 7.041796684265137,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3210
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              3212
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              8016
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              13782
+            ]
+          ]
+        },
+        {
+          "title": "Fuel Cell Engineers",
+          "score": 6.825023174285889,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3270
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              3272
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              8166
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              13945
+            ]
+          ]
+        },
+        {
+          "title": "Electrical and Electronic Engineering Technologists and Technicians",
+          "score": 6.806151866912842,
+          "facts": [
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              14935
+            ],
+            [
+              "Autodesk Revit",
+              "Software Skills.txt",
+              14936
+            ]
+          ]
+        },
+        {
+          "title": "Mechanical Engineers",
+          "score": 6.804111957550049,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3250
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              3252
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              8116
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              13855
+            ],
+            [
+              "Autodesk Revit",
+              "Software Skills.txt",
+              13857
+            ]
+          ]
+        },
+        {
+          "title": "Fire-Prevention and Protection Engineers",
+          "score": 6.776310920715332,
+          "facts": [
+            [
+              "Mathematics",
+              "Essential Skills.txt",
+              3110
+            ],
+            [
+              "Science",
+              "Essential Skills.txt",
+              3112
+            ],
+            [
+              "Operations Analysis",
+              "Transferable Skills.txt",
+              7766
+            ],
+            [
+              "Autodesk AutoCAD",
+              "Software Skills.txt",
+              13423
+            ],
+            [
+              "Autodesk Revit",
+              "Software Skills.txt",
+              13424
+            ]
+          ]
+        }
+      ],
+      "change": {
+        "student": 4.840733051300049,
+        "gcn": 139.06846618652344,
+        "gmf": 17.63224220275879
+      }
+    }
+  }
+}

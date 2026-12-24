@@ -1,5 +1,7 @@
 # Academic figure register
 
+[CC-SK2 experimental architecture](../skill_model/sk2/README.md#mathematical-implementation) · [Training curves and masked comparisons](../skill_model/sk2/comparison.svg) · [Locked comparison and fictional cases](../skill_model/sk2/tables.md). The experimental architecture did not enter the application.
+
 [Current full workflow including normalization, technical comparison and roadmap](../skill_model/objective_audit.md#demonstration-from-a-fictional-adult-profile).
 
 **Current figures** · [CC-SK1 graph and prediction data flow](../skill_model/README.md#data-flow) · [Training, validation and retrieval](../skill_model/comparison.svg) · [Numerical trace](../skill_model/trace.json)

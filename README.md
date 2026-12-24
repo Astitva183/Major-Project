@@ -1,5 +1,7 @@
 # Career Compass
 
+**CC-SK1 remains the application model.** The [CC-SK2 controlled study](docs/skill_model/sk2/README.md) improved mean masked retrieval over a retrained reference but missed three adoption criteria. [Results and curves](docs/skill_model/sk2/comparison.svg) cover constructed O*NET queries only.
+
 [Objective audit and live checks](docs/skill_model/objective_audit.md) · [Restore the separate local assets](docs/skill_model/restore.md). **The source archive alone cannot produce CC-SK1 rankings.**
 
 [Primary methodology and results](docs/skill_model/README.md) · [Fictional numerical trace](docs/skill_model/trace.json) · [Architecture](docs/architecture.md) · [Supervisor demonstration](docs/skill_model/README.md#supervisor-demonstration) · [Submission package](docs/release.md)

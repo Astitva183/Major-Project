@@ -1,5 +1,7 @@
 # CC-SK1 · Skills-driven joint occupational retrieval
 
+**Subsequent optimization.** [CC-SK2 methodology, equations and decision](sk2/README.md) records an exploratory replacement study. The deployed model remains CC-SK1. The retrained reference uses a different graph from the historical scores below.
+
 [Objective audit and execution record](objective_audit.md) · [Diverse fictional profiles](cases.json) · [Restoration instructions](restore.md). The frozen method below is unchanged. The current live verification and mixed roadmap are in the audit. The original numerical reproduction below remains an offline test.
 
 **Current methodology and dissertation results.** Can a model recover a known occupation from a partial set of its recorded attributes when those links are hidden? The answer is sometimes. The joint model recovers the recorded origin in its first five choices about 6% of the time. We do not know whether students find the suggestions relevant.
