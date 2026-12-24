@@ -48,11 +48,6 @@ export function ProfilePage({
   const [answers, setAnswers] = useState<number[]>(() => Array(60).fill(0));
   const count = answers.filter(Boolean).length;
   const form = useRef<HTMLFormElement>(null);
-  const questions = useRef<HTMLHeadingElement>(null);
-  function showQuestions() {
-    questions.current?.focus({ preventScroll: true });
-    questions.current?.scrollIntoView({ block: "start" });
-  }
   const [context, setContext] = useState({
     qualifications: initial?.qualifications?.join("\n") ?? "",
     projects: initial?.projects?.join("\n") ?? "",
@@ -202,13 +197,11 @@ export function ProfilePage({
         <h1>Plan your career exploration</h1>
         <p className="intro">
           Add skills manually or confirm suggestions from a résumé. Your
-          reported skills, interests, preferred activities, subjects and field
-          of study help rank careers. No academic questionnaire is required.
+          confirmed skills drive the ranking. Exact O*NET interests and work
+          activities can supplement them. Education, subjects and notes stay
+          outside this model.
         </p>
         <div className="preview-actions">
-          <button className="button" onClick={showQuestions}>
-            Academic questionnaire · optional · {count}/60 <Icon name="arrow" />
-          </button>
           <a className="button" href="#career">
             Browse the catalogue
           </a>
@@ -791,24 +784,8 @@ export function ProfilePage({
                   className="button primary profile-matches"
                   onClick={() => onExplore(result.profile, answers)}
                 >
-                  {count === 60
-                    ? "View combined matches"
-                    : "Find career matches"}
+                  Find career matches
                 </button>
-                <button
-                  type="button"
-                  className="button"
-                  onClick={showQuestions}
-                >
-                  {count === 60
-                    ? "Review academic answers"
-                    : "Continue to questionnaire"}
-                </button>
-                <p>
-                  {count === 60
-                    ? "Your combined view is limited to the 48-occupation panel. Wider matches remain available."
-                    : "Your profile works on its own. Partial questionnaire answers are ignored."}
-                </p>
               </section>
             ) : null}
           </div>
@@ -870,69 +847,73 @@ export function ProfilePage({
           </div>
         </aside>
       </div>
-      <section
-        className="career-group research academic-entry"
-        aria-labelledby="questionnaire-title"
-      >
-        <span className="eyebrow">OPTIONAL · EXPERIMENTAL</span>
-        <h2 id="questionnaire-title" tabIndex={-1} ref={questions}>
-          Academic questionnaire
-        </h2>
-        <p>
-          Complete 60 prompts to add predicted interest to matching careers
-          within a 48-occupation panel. These original prompts follow SCIBS
-          scoring conventions and have not been validated as an assessment.
-        </p>
-        <p className="field-help">
-          Answers stay in this tab until cleared or reloaded and go to the local
-          backend for prediction and related checks. Saved profiles, history and
-          Gemini exclude answers. Saving a prediction records its score and
-          position.
-        </p>
-        <Academic
-          answers={answers}
-          busy={pending}
-          update={(next) => {
-            onInvalidate(true);
-            setAnswers(next);
-          }}
-        />
-        <div className="question-finish">
-          <strong role="status">
-            {count === 60
-              ? "All six domains complete"
-              : 60 - count + " answers remaining"}
-          </strong>
-          {result && count < 60 && (
-            <button
-              type="button"
-              disabled={pending}
-              onClick={() => onExplore(result.profile, answers)}
-            >
-              Use profile only
-            </button>
-          )}
-          {result ? (
-            <button
-              type="button"
-              className="lab-run explore-action"
-              disabled={count !== 60 || pending}
-              onClick={() => onExplore(result.profile, answers)}
-            >
-              View combined matches
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="lab-run"
-              disabled={pending}
-              onClick={() => form.current?.requestSubmit()}
-            >
-              Validate profile to continue
-            </button>
-          )}
-        </div>
-      </section>
+      <details className="career-group research-only">
+        <summary>Historical research · academic questionnaire</summary>
+        <section
+          className="career-group research academic-entry"
+          aria-labelledby="questionnaire-title"
+        >
+          <span className="eyebrow">OPTIONAL · EXPERIMENTAL</span>
+          <h2 id="questionnaire-title" tabIndex={-1}>
+            Academic questionnaire
+          </h2>
+          <p>
+            Only for Research comparisons on the results page. Complete 60
+            prompts to compare predicted interest within a 48-occupation panel.
+            These original prompts follow SCIBS scoring conventions and have not
+            been validated as an assessment.
+          </p>
+          <p className="field-help">
+            Answers stay in this tab until cleared or reloaded and go to the
+            local backend for prediction and related checks. Saved profiles,
+            history and Gemini exclude answers. Saving a prediction records its
+            score and position.
+          </p>
+          <Academic
+            answers={answers}
+            busy={pending}
+            update={(next) => {
+              onInvalidate(true);
+              setAnswers(next);
+            }}
+          />
+          <div className="question-finish">
+            <strong role="status">
+              {count === 60
+                ? "All six domains complete"
+                : 60 - count + " answers remaining"}
+            </strong>
+            {result && count < 60 && (
+              <button
+                type="button"
+                disabled={pending}
+                onClick={() => onExplore(result.profile, answers)}
+              >
+                Use profile only
+              </button>
+            )}
+            {result ? (
+              <button
+                type="button"
+                className="lab-run explore-action"
+                disabled={count !== 60 || pending}
+                onClick={() => onExplore(result.profile, answers)}
+              >
+                Continue to results
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="lab-run"
+                disabled={pending}
+                onClick={() => form.current?.requestSubmit()}
+              >
+                Validate profile to continue
+              </button>
+            )}
+          </div>
+        </section>
+      </details>
     </>
   );
 }

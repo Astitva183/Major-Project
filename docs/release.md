@@ -1,6 +1,10 @@
 # Final submission · academic 1.0.0 with research supplement
 
-The latest local source package is `artifacts/Career-Compass-profile-guidance.zip` with companion `Career-Compass-profile-guidance.zip.sha256`. It includes [profile-first guidance](profile_guidance.md), the [frontend review and captures](frontend_audit.md), [system audit](system_audit.md) and the [consolidated weighted model implementation](methodology_audit.md), original studies and fictional trace. Verify from `artifacts` with `shasum -a 256 -c Career-Compass-profile-guidance.zip.sha256`. Earlier archives remain separate.
+Current source package · `artifacts/Career-Compass-skills-joint.zip` and `Career-Compass-skills-joint.zip.sha256`. Run `shasum -a 256 -c Career-Compass-skills-joint.zip.sha256` from artifacts. The ZIP comment records the source commit. [Operating requirements](skill_model/README.md#reproduction-and-operation). No private weights, student data or generated indexes are bundled.
+
+## Previous packages
+
+The previous local source package is `artifacts/Career-Compass-profile-guidance.zip` with companion `Career-Compass-profile-guidance.zip.sha256`. It includes [profile-first guidance](profile_guidance.md), the [frontend review and captures](frontend_audit.md), [system audit](system_audit.md) and the [consolidated weighted model implementation](methodology_audit.md), original studies and fictional trace. Verify from `artifacts` with `shasum -a 256 -c Career-Compass-profile-guidance.zip.sha256`. Earlier archives remain separate.
 
 The final ZIP includes the [cold-start study](cold_start/README.md), [numerical audit](verification.md#targeted-corrective-audit) and Unicode correction in addition to the [audited application](final_audit.md) with corrections to résumé review, label matching and the displayed GMF input dimension, plus the [locked plan](methodology/joint/supplement-plan.md) at `c7331b4`, [aggregate research results](methodology/joint/supplement.md) at `b57a256`, their analysis source and updated academic documents. The original tag `academic-v1.0.0` still identifies `c5bdf5a`. Its separate ZIP has SHA-256 `8ff472ef79d3246503225a3f4f3304e830a0e07aab9dca90f5b914f4cdbbd19c`.
 

@@ -94,21 +94,24 @@ async function main() {
       await page.locator(".explore-action").click();
       await page.getByRole("heading", { name: "Your career matches" }).waitFor();
       assert.equal(await page.locator("#recommendation-strategy").count(),0);
+      await button("Research comparisons").click();
       if (kgMethods.length) {
+        await page.locator(".learned .preview-results > li").first().waitFor({timeout:90000});
+        await picker.selectOption("historical");
         await page.locator(".guidance .preview-results > li").first().waitFor();
         await layout();
         if (!savedHybrid) {
           await save("Save recommendation");
           savedHybrid = true;
         }
+        await picker.selectOption("joint_kg_weighted");
       }
-      await button("Research comparisons").click();
       await page.getByRole("heading", { name: "Your occupational interest ranking" }).waitFor();
       assert.equal(await picker.inputValue(), "joint_kg_weighted");
     };
     const entry = page.locator(".academic-entry");
-    await page.getByRole("button", { name: /^Academic questionnaire/ }).press("Enter");
-    await entry.locator("h2:focus").waitFor();
+    await page.locator(".research-only > summary").press("Enter");
+    await entry.locator("h2").waitFor();
     const responseBox = entry.locator(".lab-question select").first();
     await responseBox.selectOption("6");
     await button("Next domain").press("Enter");
@@ -129,7 +132,7 @@ async function main() {
     await page.locator("button[type=submit]").click();
     await page.locator(".profile-matches").waitFor();
     assert(await page.locator(".explore-action").isDisabled());
-    await button("Continue to questionnaire").click();
+    await entry.scrollIntoViewIfNeeded();
     for (let section = 0; section < 6; section++) {
       for (let i = 0; i < 10; i++) {
         if (section === 2 && i === 3) continue;
@@ -163,7 +166,8 @@ async function main() {
       "Sports enthusiast",
     ]) {
       await nav("profile");
-      await page.getByRole("button", { name: /^Academic questionnaire/ }).click();
+      await page.locator(".research-only > summary").waitFor();
+      if (!(await page.locator(".research-only").evaluate((el) => el.open))) await page.locator(".research-only > summary").click();
       await button(preset).click();
       await layout();
       const primary = "joint_kg_weighted";

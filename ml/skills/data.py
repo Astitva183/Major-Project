@@ -73,16 +73,9 @@ def build():
             degree.subtract(held)
         for i, (r, file, row) in observations[j].items():
             (reserved if i in held else train).append([j, r, i, file, row])
+    masked = {(j, i) for j, _, i, *_ in reserved}
     for j, d in enumerate(observations):
-        keys = [
-            i
-            for i in d
-            if all(
-                j != k or i not in ids
-                for part in ("test", "validation")
-                for k, ids in queries[part]
-            )
-        ]
+        keys = [i for i in d if (j, i) not in masked]
         for _ in range(3):
             ids = draw(j, keys)
             if ids:
@@ -102,6 +95,15 @@ def audit(data):
     edges = {(j, i) for j, r, i, *_ in data["train"]}
     withheld = {(j, i) for j, r, i, *_ in data["reserved"]}
     assert not edges & withheld
+    uses = Counter(i for _, i in edges)
+    assert all(uses[i] >= 2 for _, i in withheld)
+    required = {
+        (j, i) for part in ("train", "reserved") for j, r, i, *_ in data[part] if r in (2, 3, 5)
+    }
+    assert all(any((j, i) in required for i in ids) for rows in q.values() for j, ids in rows)
+    assert all(
+        file and row >= 2 for part in ("train", "reserved") for _, _, _, file, row in data[part]
+    )
     assert len(edges) == len(data["train"])
     assert withheld == {
         (j, i) for split in ["validation", "test"] for j, ids in q[split] for i in ids
@@ -141,7 +143,8 @@ def read():
 if __name__ == "__main__":
     data = build()
     result = audit(data)
+    if result != json.loads((DOC / "audit.json").read_bytes()):
+        raise ValueError("Source/split mismatch")
     print(result)
     WORK.mkdir(mode=0o700, parents=True, exist_ok=True)
     (WORK / "split.json").write_text(json.dumps(data))
-    (DOC / "audit.json").write_text(json.dumps(result, indent=2) + "\n")

@@ -1,5 +1,7 @@
 # Evidence retrieval and grounded source extracts
 
+**Corpus and index v2.** The software topic adds exact workplace examples with file, row and element ID. They carry no importance scores. Re-ingest and rebuild a v1 installation. CC-SK1 can query a matched software name locally alongside the four previous topics.
+
 Career Compass uses **vector retrieval over source-backed O*NET facts**. MiniLM embeds a query locally. ChromaDB searches the selected occupation and topic. The backend checks the returned IDs and text against canonical catalogue passages. The evidence browser makes no hosted calls. The separately consented [Gemini workflow](gemini.md) selects evidence from validated options and the backend renders the cited sentences.
 
 The system does not run live Neo4j GraphRAG. Neo4j mirrors the public graph for inspection. Frozen graph tensors support the primary ranking. An in-memory graph match can supply separate profile context, but retrieval queries target ChromaDB. Neither retrieval nor Gemini revises the ranking.

@@ -89,7 +89,7 @@ def check_ports(ports):
 def run(services):
     check_ports(services)
     print(
-        "Profile matching on 8000. Optional joint_kg_weighted for up to 48 occupations.",
+        "CC-SK1 skill ranking on 8000 requires the verified local bundle. SCIBS is research only.",
         flush=True,
     )
     children = {}

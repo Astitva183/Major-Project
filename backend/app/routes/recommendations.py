@@ -6,7 +6,7 @@ from backend.app.repositories.catalogue import CatalogueUnavailable
 from backend.app.routes.careers import unavailable
 from backend.app.schemas.explanations import Explanation, ExplanationRequest
 from backend.app.schemas.graph_preview import GraphPreview, GraphPreviewRequest
-from backend.app.schemas.guidance import GuidancePreview, GuidanceRequest
+from backend.app.schemas.guidance import GuidancePreview, GuidanceRequest, SkillPreview
 from backend.app.schemas.learned import LearnedPreview, LearnedRequest
 from backend.app.schemas.preview import RecommendationPreview
 from backend.app.schemas.profiles import StudentProfile
@@ -95,10 +95,32 @@ def student_guidance(payload: GuidanceRequest, request: Request):
         ) from None
 
 
+@router.post("/skills", response_model=SkillPreview)
+def skills(profile: StudentProfile, request: Request):
+    from backend.app.services.ranking.skills import ModelUnavailable, skills_preview
+
+    origin = request.headers.get("origin")
+    if origin is not None and origin not in request.app.state.settings.allowed_origins:
+        raise HTTPException(403, "Untrusted origin.")
+    try:
+        return skills_preview(profile, request.app.state)
+    except CatalogueUnavailable as exc:
+        raise unavailable(exc) from exc
+    except ModelUnavailable:
+        raise HTTPException(
+            503,
+            "Skills model unavailable. Restore the verified CC-SK1 bundle. No fallback.",
+        ) from None
+
+
 def unified_preview(payload, request):
     """Shared recomputation for server-owned history."""
     from backend.app.schemas.learned import LEARNED
 
+    if payload.strategy == "skills_joint":
+        if payload.answers is not None:
+            raise HTTPException(422, "Unexpected academic responses.")
+        return skills(payload.profile, request)
     if payload.strategy in ("profile", "hybrid"):
         if (payload.answers is not None) != (payload.strategy == "hybrid"):
             raise HTTPException(422, "Questionnaire and ranking mode do not match.")

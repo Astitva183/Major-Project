@@ -4,9 +4,9 @@ from typing import Literal
 
 from pydantic import Field
 
-from backend.app.schemas.careers import OccupationSource
+from backend.app.schemas.careers import CareerSummary, OccupationSource
 from backend.app.schemas.common import Schema
-from backend.app.schemas.graph_preview import GraphSuggestion
+from backend.app.schemas.graph_preview import GraphReason, GraphSuggestion
 from backend.app.schemas.learned import AcademicAnswers
 from backend.app.schemas.preview import InputNotice
 from backend.app.schemas.profiles import StudentProfile
@@ -45,3 +45,24 @@ class GuidancePreview(Schema):
     seed: int | None = None
     suggestions: list[GuidanceRow] = Field(max_length=8)
     input_notices: list[InputNotice]
+
+
+class SkillRow(Schema):
+    rank: int
+    occupation: CareerSummary
+    score: float = Field(allow_inf_nan=False)
+    reasons: list[GraphReason]
+
+
+class SkillPreview(Schema):
+    strategy: Literal["skills_joint"] = "skills_joint"
+    method: Literal["cc-sk1-masked"] = "cc-sk1-masked"
+    generation: str
+    checkpoint: str
+    candidates: int
+    encoded: list[str]
+    excluded: list[str]
+    suggestions: list[SkillRow]
+    source: OccupationSource
+    attribution: str
+    persisted: Literal[False] = False

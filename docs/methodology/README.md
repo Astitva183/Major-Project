@@ -1,5 +1,7 @@
 # What does the graph contribute to occupation-interest prediction?
 
+**Historical record.** For the current default, see [CC-SK1 training, inference and supervisor walkthrough](../skill_model/README.md). Descriptions of primary ranking below refer to earlier versions.
+
 [Current methodology audit](../methodology_audit.md) maps each alternative to its actual inputs, outputs and use in the application.
 
 **KGIMCS implementation.** [Word2Vec and TransE through weighted joint prediction](joint/translation/README.md) documents the existing application's additional research strategies, graph split, equation choices, negative findings and independent numerical checks.

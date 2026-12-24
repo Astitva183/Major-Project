@@ -41,13 +41,15 @@ export function ExplanationPanel(input: ExplanationInput) {
   return (
     <details className="career-group evidence-panel">
       <summary>
-        {input.answers ? "Explain occupational evidence" : "Why this career?"} ·
-        Optional Gemini explanation
+        {input.answers || input.strategy === "skills_joint"
+          ? "Explain occupational evidence"
+          : "Why this career?"}{" "}
+        · Optional Gemini explanation
       </summary>
       {!result && (
         <>
           <p>
-            {input.answers &&
+            {(input.answers || input.strategy === "skills_joint") &&
               "Gemini selects supporting evidence. It cannot change the ranking or explain hidden factors and receives no questionnaire items, predictions or ranks. "}
             Our backend rechecks your profile locally. Google Gemini receives
             this career, public O*NET facts and which categories matched your
@@ -106,9 +108,9 @@ export function ExplanationPanel(input: ExplanationInput) {
               : "Why this appeared"}
           </h4>
           <p className="field-help">
-            Gemini selected the occupational matches below. The backend verified their
-            sources and added your answers locally. This does not establish
-            suitability.
+            Gemini selected the occupational matches below. The backend verified
+            their sources and added your answers locally. This does not
+            establish suitability.
           </p>
           {result.claims.map(({ kind, text, citation }, i) => (
             <div key={i} className="evidence-passage">

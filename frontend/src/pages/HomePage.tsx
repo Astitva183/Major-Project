@@ -9,7 +9,7 @@ const steps = [
   [
     "results",
     "Check the evidence",
-    "Inspect O*NET matches. Optionally add academic interest predictions for up to 48 occupations.",
+    "Review experimental skill rankings and inspect the underlying O*NET sources.",
   ],
   [
     "plan",

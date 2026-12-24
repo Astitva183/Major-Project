@@ -1,5 +1,7 @@
 # Career Compass project review
 
+**Historical record.** For the current default, see [CC-SK1 training, inference and supervisor walkthrough](skill_model/README.md). Descriptions of primary ranking below refer to earlier versions.
+
 For the primary system use the [weighted model demonstration](methodology/joint/supervisor.md). This earlier script demonstrates catalogue comparisons.
 
 This guide covers the earlier application and historical models. Use the [final joint methodology](methodology_audit.md) and [supervisor demonstration](methodology/joint/supervisor.md) for academic review.

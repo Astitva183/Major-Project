@@ -1,5 +1,13 @@
 # Implementation verification
 
+## CC-SK1 prepared Mac
+
+514 backend tests passed without skips. Ruff lint and format, strict unused TypeScript checks, production build, pip check and npm dependency inventory passed. Full offline Chrome runner with KG_DEMO, JOINT_DEMO and RESEARCH_DEMO enabled passed, including the new [six-skill browser test](../frontend/tests/skills.cjs) at 1280, 768, 390 and 320 pixels. The browser compares all eight code and numeric score attributes exactly to the response. Visible scores round to three decimals. [Trace](skill_model/trace.json) checks the same API against direct inference, PDF/DOCX and manual parity, counterfactuals, citation selection and roadmap output.
+
+The v2 Chroma smoke check compared all 16,579 documents, IDs and metadata to reconstructed public passages. No live Gemini call. The software provenance test now checks the original examples separately from lexical facts. Historical browser tests explicitly open research controls. [Results and correction disclosure](skill_model/README.md#results) supersede the invalid first fit. No new SCIBS evaluation.
+
+## Earlier verification records
+
 ## Profile-first verification
 
 [Policy, screenshots and arithmetic](profile_guidance.md). On the prepared Mac all 510 backend tests passed without skips, including the exact registered route set updated for guidance. Ruff checks, unused TypeScript checks and Vite passed. The offline Chrome harness used a disposable database on port 8027 because 8000 was occupied. Set `TEST_API_PORT=8027 KG_DEMO=1 JOINT_DEMO=1 RESEARCH_DEMO=1` for `bash frontend/tests/local.sh` with the documented Chrome paths. Widths checked were 1280, 768, 390 and 320 CSS pixels.

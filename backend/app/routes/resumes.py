@@ -67,12 +67,14 @@ def review(data, kind, repository):
             )
             raise HTTPException(422, message)
         snapshot = repository.snapshot()
+        from backend.app.services.software import software
+
         return Review(
             generation=snapshot.generation,
             vocabulary=[
                 Concept.model_validate(c, from_attributes=True) for c in snapshot.skill_concepts
             ],
-            **proposals(text, snapshot.skill_concepts),
+            **proposals(text, snapshot.skill_concepts, software(repository, snapshot.generation)),
         )
     except CatalogueUnavailable as exc:
         raise unavailable(exc) from exc

@@ -1,5 +1,13 @@
 # Application architecture
 
+## CC-SK1 application
+
+[Current model and data-flow diagram](skill_model/README.md#data-flow). ProfilePage → ResultsPage → SkillResults → POST /recommendations/skills → [verified local inference](../backend/app/services/ranking/skills.py). The payload is the validated profile with résumé notes removed. The output names the encoded and omitted terms, catalogue generation and checkpoint digest. The API sorts raw logits before joining independent O*NET overlaps. History and optional explanation recompute the selected strategy. No simulator, academic response, semantic mapping or provider is needed to rank. Only a user choosing a comparison can invoke the older endpoints.
+
+## Historical ranking designs
+
+The diagrams and API descriptions below preserve prior versions. The research registry default only applies inside comparisons.
+
 ## Profile-first application
 
 ```mermaid

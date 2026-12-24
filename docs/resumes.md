@@ -1,5 +1,7 @@
 # Optional résumé review
 
+**CC-SK1 update.** Explicit skills lists also use the graph software vocabulary. Exact names, SQL, CSS, HTML and Excel expansions are review proposals. Java can offer multiple vendor concepts. Software IDs include the category ID and hash of the source example. Only checked and merged positive claims may enter the shared encoder. General skill fuzzy suggestions still require a canonical choice. Unsupported terms can remain unresolved. No inference of programming proficiency from project prose.
+
 Run the [local O*NET import](occupation_import.md) and install the parser extra in the backend environment.
 
 ```sh

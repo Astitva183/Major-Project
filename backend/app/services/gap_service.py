@@ -19,9 +19,17 @@ def compare_skills(snapshot: Snapshot, occupation_id: str, profile: StudentProfi
     except (OSError, ValueError, KeyError) as exc:
         raise CatalogueUnavailable("catalogue_corrupt") from exc
 
+    from backend.app.services.software import identifier, key
+
+    tools = {key(n["name"]): identifier(n) for n in graph.nodes if n["kind"] == "Software"}
+    outside = []
     reports = {}
     unresolved = []
     for skill in profile.skills:
+        tool = tools.get(key(skill.name))
+        if tool and skill.canonical_element_id in (None, tool):
+            outside.append(skill.name)
+            continue
         mapping = reported_mapping(skill, snapshot.skill_concepts)
         if mapping.status != "exact":
             unresolved.append(mapping)
@@ -81,5 +89,5 @@ def compare_skills(snapshot: Snapshot, occupation_id: str, profile: StudentProfi
         attribution=snapshot.attribution,
         comparisons=comparisons,
         unresolved=unresolved,
-        outside_evidence=[names[key] for key in reports if key not in observed],
+        outside_evidence=outside + [names[k] for k in reports if k not in observed],
     )

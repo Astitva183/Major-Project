@@ -50,7 +50,7 @@ async function check() {
     });
     await page.goto("http://127.0.0.1:5173/#profile");
     stage = "fictional profile";
-    await page.getByRole("button", { name: /^Academic questionnaire/ }).click();
+    await page.locator(".research-only > summary").click();
     await page.getByRole("button", { name: "Spatial thinker" }).click();
     await page
       .locator("[name=interests]")

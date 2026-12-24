@@ -1,8 +1,18 @@
-# Profile-first career exploration with optional student-conditioned GCN–GMF interest prediction
+# Skills-driven occupational exploration with a shared GCN–GMF encoder
+
+## Abstract and definitive experiment
+
+Career Compass investigates whether occupational attributes can guide exploration without requiring prior employment or an academic questionnaire. The application maps explicitly confirmed skills to O*NET concepts, uses a shared neural encoder to personalize typed graph aggregation and latent factor interactions, and ranks 920 known occupations. It checks occupational facts after ranking and offers a separate comparison of declared preparation and learning objectives.
+
+The [methods and results chapter](skill_model/README.md) supplies the complete data flow, formulation, experiment, uncertainty analysis, figures and numerical example. The weak target is the source of a partial public occupational profile. Under a prespecified observation split, the jointly trained model achieved mean reciprocal rank .05105 (95% query bootstrap .04026–.06259) and recall at five .06087. Standalone GCN achieved .05452 and .06449 respectively. The paired MRR difference against the control lacking occupation neighborhoods includes zero. A corrected rerun after a masking defect makes this exploratory evidence. Independent student relevance and employment outcomes remain unmeasured.
+
+## Historical profile and SCIBS studies
+
+The remainder records earlier architectures, literature and experimental results in their original context. References below to ordinary guidance or the final model describe those milestones only. The original SCIBS test and later development studies do not evaluate CC-SK1.
 
 [Authoritative report and primary diagram](methodology_audit.md) · [Numerical walkthrough](methodology_audit.md#4-rehearsal-with-actual-parameters) · [Full comparison](methodology/joint/translation/results.md)
 
-## Abstract
+### Earlier abstract
 
 Career Compass ranks occupations from student-confirmed profile evidence, with an optional academic interest component. The system matches canonical skills and study-related text to observed O*NET relationships. Complete academic answers enable a second order on shared candidates. Word2Vec initializes TransE for the neural component. Two student-conditioned Sum layers and learned GMF factors interact with the same student vector. Their equal-weight vector average feeds an ordinal head trained with ordinal and pairwise losses. The new profile and hybrid policies have no independent relevance estimates.
 

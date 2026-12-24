@@ -157,7 +157,9 @@ def review_line(raw, words):
     return "" if any(category(ch).startswith("C") for ch in line) else line
 
 
-def proposals(text, concepts):
+def proposals(text, concepts, software=None):
+    from backend.app.services.software import software_match
+
     result = {key: [] for key in HEADINGS if key != "other"}
     seen = set()
     section = "other"
@@ -186,7 +188,7 @@ def proposals(text, concepts):
             # In "Writing: beginner" retain the skill, never infer proficiency.
             line = (
                 f"{heading.strip()}, {rest.strip()}"
-                if label_key(heading) in label_keys
+                if label_key(heading) in label_keys or software_match(heading, software or {})
                 else rest.strip()
             )
         if not line or CONTACT.search(line):
@@ -205,13 +207,13 @@ def proposals(text, concepts):
         for term in terms:
             term = term.strip(" .-")
             identity = ("skills", term.casefold())
-            if not 2 <= len(term) <= 120 or identity in seen:
+            if not 1 <= len(term) <= 120 or identity in seen:
                 continue
             if attempts >= 150 or len(result["skills"]) >= 50:
                 break
             attempts += 1
             seen.add(identity)
-            mapping = map_skill(term, concepts)
+            mapping = software_match(term, software or {}) or map_skill(term, concepts)
             if mapping.candidates:
                 result["skills"].append({"line": number, "mapping": mapping})
     return result

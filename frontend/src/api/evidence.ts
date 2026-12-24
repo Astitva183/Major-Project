@@ -1,7 +1,7 @@
 import { BASE } from "./base";
 import type { OccupationSource } from "./careerTypes";
 
-export type EvidenceTopic = "overview" | "skills" | "interests" | "activities";
+export type EvidenceTopic = "overview" | "skills" | "interests" | "activities" | "software";
 
 export interface EvidenceResponse {
   status: "ready" | "insufficient_evidence";

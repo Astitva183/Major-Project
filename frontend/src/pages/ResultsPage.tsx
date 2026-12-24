@@ -10,6 +10,7 @@ import { SkillGapPanel } from "../components/SkillGapPanel";
 import { ExplanationPanel } from "../components/ExplanationPanel";
 import { EvidencePanel } from "../components/EvidencePanel";
 import { SourceNote } from "../components/SourceNote";
+import { SkillResults } from "./SkillResults";
 import { Guidance } from "./Guidance";
 import { LearnedResults } from "./LearnedResults";
 import { methods, PRIMARY, type Learned } from "../api/learned";
@@ -298,17 +299,14 @@ export function ResultsPage({
   profile: StudentProfile | null;
   answers: number[];
 }) {
-  type Strategy = "lexical" | GraphStrategy | Learned;
+  type Strategy = "historical" | "lexical" | GraphStrategy | Learned;
   const [comparison, setComparison] = useState<Strategy | null>(null);
   const strategy = comparison ?? PRIMARY;
   if (!profile)
     return (
       <section className="career-page">
         <h1>Start with your profile</h1>
-        <p>
-          Add interests, study areas or skills and validate your profile.
-          Academic answers are optional.
-        </p>
+        <p>Confirm your skills and validate your profile.</p>
         <div className="preview-actions">
           <a className="button primary" href="#profile">
             Your profile
@@ -349,6 +347,9 @@ export function ResultsPage({
               <option value="semantic_graph">
                 Semantic graph matching (local model)
               </option>
+              <option value="historical">
+                Historical profile / academic blend
+              </option>
               <optgroup label="Experimental · questionnaire required">
                 {Object.entries(methods).map(([key, name]) => (
                   <option key={key} value={key}>
@@ -366,6 +367,8 @@ export function ResultsPage({
         )}
       </div>
       {comparison === null ? (
+        <SkillResults profile={profile} />
+      ) : strategy === "historical" ? (
         <Guidance profile={profile} answers={answers} />
       ) : strategy === "lexical" ? (
         <LexicalResultsPage profile={profile} />

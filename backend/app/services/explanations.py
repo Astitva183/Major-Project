@@ -5,7 +5,7 @@ from backend.app.schemas.explanations import Claim, Explanation
 from backend.app.schemas.learned import LEARNED
 from backend.app.schemas.preview import MatchReason
 from backend.app.services import gemini
-from backend.app.services.evidence_corpus import EvidenceUnavailable
+from backend.app.services.evidence_corpus import EvidenceUnavailable, public_facts
 from backend.app.services.graph_service import GRAPH_SCHEMA
 from backend.app.services.ranking.baseline import preview
 from backend.app.services.ranking.graph import preview_graph
@@ -22,6 +22,19 @@ LABELS = {
 
 
 def ranked_reasons(payload, state, snapshot):
+    if payload.strategy == "skills_joint":
+        from backend.app.services.ranking.skills import skills_preview
+
+        if payload.answers is not None or payload.generation != snapshot.generation:
+            raise gemini.GenerationError("stale")
+        result = skills_preview(payload.profile, state)
+        for item in result.suggestions:
+            if (
+                result.generation == payload.generation
+                and item.occupation.occupation_id == payload.occupation_id
+            ):
+                return item.reasons
+        raise gemini.GenerationError("stale")
     if payload.strategy in ("profile", "hybrid"):
         from backend.app.services.ranking.guidance import guidance
 
@@ -171,8 +184,20 @@ def evidence_for(payload, state):
     code = payload.occupation_id
     facts = []
     generations = set()
-    for topic in ("overview", "interests", "activities", "skills"):
-        result = retrieve(snapshot, state.chroma_path, code, EvidenceRequest(topic=topic, limit=6))
+    neural = payload.strategy == "skills_joint"
+    topics = ["overview", "interests", "activities", "skills"]
+    if neural:
+        topics.insert(0, "software")
+    source = list(public_facts(snapshot, code)) if neural else snapshot.facts[code]
+    for topic in topics:
+        query = (
+            next((r.node_name for r in reasons if r.node_kind == "Software"), None)
+            if topic == "software"
+            else None
+        )
+        result = retrieve(
+            snapshot, state.chroma_path, code, EvidenceRequest(topic=topic, limit=6, query=query)
+        )
         generations.add(result.index_generation)
         if len(generations) != 1 or result.catalogue_generation != snapshot.generation:
             raise EvidenceUnavailable()
@@ -180,16 +205,19 @@ def evidence_for(payload, state):
             if passage.occupation_id != code or passage.topic != topic:
                 raise EvidenceUnavailable()
             for ref in passage.references:
-                for fact in snapshot.facts[code]:
+                for fact in source:
                     if (
                         source_key(ref) == source_key(fact)
                         and ref.source_field == fact.source_field
                     ):
                         facts.append((fact, passage))
     matches = [
-        (r, f, p) for r in reasons for f, p in facts if r.contribution > 0 and supports(r, f)
+        (r, f, p)
+        for r in reasons
+        for f, p in facts
+        if (neural or r.contribution > 0) and supports(r, f)
     ][:12]
-    if not matches and payload.strategy in LEARNED:
+    if not matches and (neural or payload.strategy in LEARNED):
         # A public description may be cited without asserting any student alignment.
         matches = [
             (None, f, p)
@@ -213,7 +241,9 @@ def explain(payload, state):
     code = payload.occupation_id
     context = compose(matches, matches[0][2].title)
     draft = gemini.generate(settings, context)
-    claims = validate_claims(draft, matches, contextual=payload.strategy in LEARNED)
+    claims = validate_claims(
+        draft, matches, contextual=payload.strategy in LEARNED or payload.strategy == "skills_joint"
+    )
     claims.extend(skill_context(payload.profile, snapshot, facts))
     return Explanation(
         occupation_id=code,

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from backend.app.schemas.evidence import EvidencePassage, SourceReference
 
-SCHEMA = "onet-evidence-corpus-v1"
+SCHEMA = "onet-evidence-corpus-v2"
 TOPICS = {
     "title": "overview",
     "description": "overview",
@@ -16,6 +16,7 @@ TOPICS = {
     "specific_interest_areas": "interests",
     "essential_skills": "skills",
     "transferable_skills": "skills",
+    "software_skills": "software",
     "work_activities": "activities",
 }
 CHUNK_SIZE = 6
@@ -45,10 +46,29 @@ def atomic_write(path, data):
         temp.unlink(missing_ok=True)
 
 
+def public_facts(snapshot, code):
+    from backend.app.repositories.occupation_facts import OccupationFact
+
+    yield from snapshot.facts[code]
+    for row in snapshot.detail(code).software_skills or []:
+        yield OccupationFact(
+            row.workplace_example,
+            "software_skills.workplace_example",
+            row.source_file,
+            row.source_row,
+            row.element_id,
+            None,
+            None,
+            None,
+            0,
+            frozenset(),
+        )
+
+
 def occupation_passages(snapshot, occupation_id):
     summary = next(item for item in snapshot.summaries if item.occupation_id == occupation_id)
     groups = {}
-    for fact in snapshot.facts[occupation_id]:
+    for fact in public_facts(snapshot, occupation_id):
         family = fact.source_field.split(".")[0]
         if family in TOPICS:
             groups.setdefault(family, []).append(fact)

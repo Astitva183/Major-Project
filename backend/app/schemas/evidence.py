@@ -7,7 +7,7 @@ from pydantic import Field
 from backend.app.schemas.careers import CatalogueSchema, OccupationSource
 from backend.app.schemas.common import Schema, ShortText
 
-Topic = Literal["overview", "skills", "interests", "activities"]
+Topic = Literal["overview", "skills", "interests", "activities", "software"]
 
 
 class EvidenceRequest(Schema):

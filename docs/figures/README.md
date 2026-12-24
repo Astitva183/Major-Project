@@ -1,6 +1,10 @@
 # Academic figure register
 
-**Current figures** · [Application architecture](../architecture.md#profile-first-application) · [Data flow and example](../profile_guidance.md#data-flow) · [Desktop](hybrid-desktop.png) · [Mobile](hybrid-mobile.png). Earlier UI plates predate profile-first guidance.
+**Current figures** · [CC-SK1 graph and prediction data flow](../skill_model/README.md#data-flow) · [Training, validation and retrieval](../skill_model/comparison.svg) · [Numerical trace](../skill_model/trace.json)
+
+## Historical figures
+
+**Previous figures** · [Application architecture](../architecture.md#profile-first-application) · [Data flow and example](../profile_guidance.md#data-flow) · [Desktop](hybrid-desktop.png) · [Mobile](hybrid-mobile.png). Earlier UI plates predate profile-first guidance.
 
 [Student workflow, verification and before/after captures](../frontend_audit.md). The guided questionnaire and current research dashboard supersede earlier interface screenshots. Frozen scoring is unchanged.
 

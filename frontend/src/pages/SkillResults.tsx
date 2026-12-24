@@ -1,0 +1,162 @@
+import { useContext, useEffect, useState } from "react";
+import { BASE } from "../api/base";
+import type { StudentProfile } from "../api/types";
+import type { CareerSummary, OccupationSource } from "../api/careerTypes";
+import type { GraphReason } from "../api/graphRecommendations";
+import { AccountContext, Save } from "../components/Account";
+import { SkillGapPanel } from "../components/SkillGapPanel";
+import { EvidencePanel } from "../components/EvidencePanel";
+import { ExplanationPanel } from "../components/ExplanationPanel";
+import { SourceNote } from "../components/SourceNote";
+
+type Result = {
+  strategy: "skills_joint";
+  generation: string;
+  source: OccupationSource;
+  encoded: string[];
+  excluded: string[];
+  candidates: number;
+  suggestions: {
+    rank: number;
+    occupation: CareerSummary;
+    score: number;
+    reasons: GraphReason[];
+  }[];
+};
+
+export function SkillResults({ profile }: { profile: StudentProfile }) {
+  const { session } = useContext(AccountContext);
+  const [result, setResult] = useState<Result>();
+  const [error, setError] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      try {
+        const response = await fetch(BASE + "/recommendations/skills", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(profile),
+          credentials: "omit",
+          cache: "no-store",
+          redirect: "error",
+          signal: AbortSignal.any([
+            controller.signal,
+            AbortSignal.timeout(90000),
+          ]),
+        });
+        const data = await response.json();
+        if (
+          !response.ok ||
+          data.strategy !== "skills_joint" ||
+          data.persisted !== false
+        )
+          throw new Error();
+        if (!controller.signal.aborted) setResult(data);
+      } catch {
+        if (!controller.signal.aborted)
+          setError(
+            "Skills ranking unavailable. Check the local API and CC-SK1 model bundle. No alternate ranking was used.",
+          );
+      }
+    }
+    void load();
+    return () => controller.abort();
+  }, [profile]);
+  return (
+    <section className="career-page preview-page skill-ranking">
+      <h1>Your career matches</h1>
+      <a href="#profile">Edit your profile</a>
+      {error ? (
+        <p role="alert">{error}</p>
+      ) : !result ? (
+        <p role="status">Checking skills against the local model…</p>
+      ) : (
+        <>
+          <div className="learned-policy">
+            <strong>Experimental skill compatibility · GCN–GMF</strong>
+            {result.encoded.length > 0 ? (
+              <>
+                <p>Model inputs · {result.encoded.join(", ")}</p>
+                <p>
+                  Top {result.suggestions.length} of {result.candidates}{" "}
+                  occupations. Higher scores indicate stronger matches to
+                  patterns learned from O*NET. These scores do not measure
+                  proficiency or predict success. Source overlaps below are
+                  separate checks and do not explain neural weights.
+                </p>
+              </>
+            ) : (
+              <p role="status">
+                Confirm at least one recognized skill such as Programming,
+                Writing or Python to rank careers. You can also{" "}
+                <a href="#career">browse all careers</a>.
+              </p>
+            )}
+            {result.excluded.length > 0 && (
+              <p>
+                Unconfirmed, conflicting or unmatched ·{" "}
+                {result.excluded.join(", ")}
+              </p>
+            )}
+            <SourceNote source={result.source} />
+          </div>
+          <ol className="career-results preview-results">
+            {result.suggestions.map(({ rank, occupation, score, reasons }) => {
+              const code = occupation.occupation_id;
+              const context = {
+                profile,
+                generation: result.generation,
+                strategy: result.strategy,
+              };
+              return (
+                <li key={code} data-code={code} data-score={score}>
+                  <span className="small-muted">
+                    Rank {rank} · O*NET {code} · Compatibility score{" "}
+                    {score.toFixed(3)}
+                  </span>
+                  <h2>
+                    <a href={"#career/" + code + "?from=results"}>
+                      {occupation.title}
+                    </a>
+                  </h2>
+                  <p>{occupation.description}</p>
+                  {reasons.length ? (
+                    <details>
+                      <summary>
+                        Check {reasons.length} direct source overlaps
+                      </summary>
+                      <ul>
+                        {reasons.map((r) => (
+                          <li key={r.node_uid}>
+                            {r.node_name} · {r.source_file}, row {r.source_row}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  ) : (
+                    <p>No direct overlap in the reviewed observations.</p>
+                  )}
+                  <EvidencePanel occupationId={code} />
+                  <ExplanationPanel {...context} occupationId={code} />
+                  <SkillGapPanel
+                    showBookmark={!!session?.storage}
+                    occupationId={code}
+                    generation={result.generation}
+                    skills={profile.skills}
+                  />
+                  {session?.storage && (
+                    <Save
+                      path="recommendation"
+                      label="Save recommendation"
+                      body={{ ...context, occupation_id: code }}
+                    />
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </>
+      )}
+    </section>
+  );
+}

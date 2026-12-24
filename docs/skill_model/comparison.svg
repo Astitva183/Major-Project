@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="780" viewBox="0 0 960 780"><rect width="100%" height="100%" fill="white"/><g font-family="sans-serif" font-size="15" fill="#17334a">
+<text x="25" y="30">CC-SK1   /   Three-seed means   /   2,753 training queries and 460 validation queries</text>
+<polyline fill="none" stroke="#14529c" stroke-width="4" points="60,62 90,62"/>
+<text x="96" y="67">gcn</text>
+<polyline fill="none" stroke="#993969" stroke-width="4" points="235,62 265,62"/>
+<text x="271" y="67">gmf</text>
+<polyline fill="none" stroke="#00765a" stroke-width="4" points="410,62 440,62"/>
+<text x="446" y="67">joint</text>
+<polyline fill="none" stroke="#6b6474" stroke-width="4" points="585,62 615,62"/>
+<text x="621" y="67">free</text>
+<polyline fill="none" stroke="#996320" stroke-width="4" points="760,62 790,62"/>
+<text x="796" y="67">randomized</text>
+<text x="75" y="100">Training cross entropy</text>
+<polyline fill="none" stroke="#dde5ea" stroke-width="1" points="75,330 417,330"/>
+<text x="27" y="335">0</text>
+<polyline fill="none" stroke="#dde5ea" stroke-width="1" points="75,280 417,280"/>
+<text x="27" y="285">2</text>
+<polyline fill="none" stroke="#dde5ea" stroke-width="1" points="75,230 417,230"/>
+<text x="27" y="235">4</text>
+<polyline fill="none" stroke="#dde5ea" stroke-width="1" points="75,180 417,180"/>
+<text x="27" y="185">6</text>
+<polyline fill="none" stroke="#dde5ea" stroke-width="1" points="75,130 417,130"/>
+<text x="27" y="135">8</text>
+<polyline fill="none" stroke="#14529c" stroke-width="2" points="75,159.81 93,166.01 111,171.80 129,178.15 147,183.76 165,188.00 183,192.29 201,196.94 219,200.47 237,203.05 255,205.34 273,207.24 291,209.07 309,210.67 327,212.15 345,213.44 363,214.57 381,215.37 399,216.16 417,217.07"/>
+<polyline fill="none" stroke="#993969" stroke-width="2" points="75,159.38 93,159.49 111,160.41 129,164.41 147,170.81 165,177.64 183,185.41 201,194.03 219,203.19 237,212.40 255,221.10 273,229.15 291,236.50 309,243.28 327,249.54 345,255.09 363,260.20 381,264.82 399,268.97 417,272.82"/>
+<polyline fill="none" stroke="#00765a" stroke-width="2" points="75,159.77 93,165.94 111,172.40 129,179.52 147,186.07 165,193.33 183,201.13 201,209.39 219,216.57 237,222.79 255,228.52 273,233.90 291,239.06 309,243.92 327,248.76 345,253.29 363,257.58 381,261.72 399,265.68 417,269.47"/>
+<polyline fill="none" stroke="#6b6474" stroke-width="2" points="75,159.37 93,159.54 111,160.58 129,164.19 147,170.44 165,177.73 183,185.87 201,194.82 219,204.15 237,213.59 255,222.64 273,231.01 291,238.69 309,245.84 327,252.33 345,258.13 363,263.36 381,268.03 399,272.20 417,276.07"/>
+<polyline fill="none" stroke="#996320" stroke-width="2" points="75,159.37 93,159.49 111,160.27 129,163.71 147,170.10 165,177.34 183,185.88 201,195.22 219,204.81 237,214.23 255,223.05 273,231.25 291,238.68 309,245.58 327,251.89 345,257.49 363,262.58 381,267.15 399,271.28 417,275.10"/>
+<text x="75" y="353">1</text>
+<text x="225" y="353">Epoch</text>
+<text x="405" y="353">20</text>
+<text x="540" y="100">Validation MRR</text>
+<polyline fill="none" stroke="#dde5ea" stroke-width="1" points="540,330 882,330"/>
+<text x="492" y="335">0</text>
+<polyline fill="none" stroke="#dde5ea" stroke-width="1" points="540,280 882,280"/>
+<text x="492" y="285">0.02</text>
+<polyline fill="none" stroke="#dde5ea" stroke-width="1" points="540,230 882,230"/>
+<text x="492" y="235">0.04</text>
+<polyline fill="none" stroke="#dde5ea" stroke-width="1" points="540,180 882,180"/>
+<text x="492" y="185">0.06</text>
+<polyline fill="none" stroke="#dde5ea" stroke-width="1" points="540,130 882,130"/>
+<text x="492" y="135">0.08</text>
+<polyline fill="none" stroke="#14529c" stroke-width="2" points="540,281.19 558,285.28 576,266.17 594,251.39 612,227.77 630,229.49 648,207.76 666,194.84 684,190.02 702,186.62 720,189.88 738,191.79 756,189.43 774,190.57 792,194.40 810,195.25 828,194.33 846,198.81 864,195.30 882,196.27"/>
+<polyline fill="none" stroke="#993969" stroke-width="2" points="540,298.24 558,287.79 576,284.28 594,285.71 612,278.42 630,272.02 648,260.83 666,254.35 684,244.10 702,241.16 720,233.76 738,225.87 756,235.56 774,237.58 792,236.23 810,238.75 828,235.93 846,237.01 864,246.02 882,248.20"/>
+<polyline fill="none" stroke="#00765a" stroke-width="2" points="540,280.06 558,284.76 576,264.24 594,247.70 612,227.77 630,224.20 648,207.91 666,211.57 684,219.08 702,221.03 720,227.46 738,228.63 756,232.19 774,237.65 792,241.18 810,239.94 828,243.01 846,242.59 864,243.24 882,247.01"/>
+<polyline fill="none" stroke="#6b6474" stroke-width="2" points="540,298.28 558,287.24 576,290.31 594,286.06 612,277.28 630,274.30 648,260.88 666,254.58 684,242.67 702,241.27 720,240.48 738,235.89 756,235.08 774,234.79 792,232.63 810,234.84 828,238.28 846,238.18 864,240.40 882,244.78"/>
+<polyline fill="none" stroke="#996320" stroke-width="2" points="540,307.58 558,298.59 576,292.06 594,289.21 612,279.32 630,264.72 648,252.78 666,246.75 684,241.63 702,240.88 720,242.39 738,236.79 756,242.37 774,242.91 792,243.15 810,244.28 828,243.42 846,245.32 864,247.79 882,247.88"/>
+<text x="540" y="353">1</text>
+<text x="690" y="353">Epoch</text>
+<text x="870" y="353">20</text>
+<text x="25" y="406">Exploratory test MRR   /   460 withheld origins   /   95% query bootstrap intervals</text>
+<text x="25" y="445">uniform</text>
+<polyline fill="none" stroke="#87a2b1" stroke-width="13" points="150,440 213.17283478753916,440"/>
+<polyline fill="none" stroke="#101820" stroke-width="2" points="198.26859865036022,440 230.83015774352066,440"/>
+<text x="852" y="445">0.00702</text>
+<text x="25" y="480">lexical</text>
+<polyline fill="none" stroke="#87a2b1" stroke-width="13" points="150,475 170.56153446462636,475"/>
+<polyline fill="none" stroke="#101820" stroke-width="2" points="166.48004364007815,475 175.81627377500268,475"/>
+<text x="852" y="480">0.00228</text>
+<text x="25" y="515">direct</text>
+<polyline fill="none" stroke="#87a2b1" stroke-width="13" points="150,510 160.9917977932006,510"/>
+<polyline fill="none" stroke="#101820" stroke-width="2" points="160.60661811324587,510 161.46857118772726,510"/>
+<text x="852" y="515">0.00122</text>
+<text x="25" y="550">MiniLM</text>
+<polyline fill="none" stroke="#87a2b1" stroke-width="13" points="150,545 246.9991178478401,545"/>
+<polyline fill="none" stroke="#101820" stroke-width="2" points="212.52047780590718,545 289.6903280996605,545"/>
+<text x="852" y="550">0.01078</text>
+<text x="25" y="585">gcn</text>
+<polyline fill="none" stroke="#14529c" stroke-width="13" points="150,580 640.6397837130296,580"/>
+<polyline fill="none" stroke="#101820" stroke-width="2" points="541.9401092353,580 744.131963895242,580"/>
+<text x="852" y="585">0.05452</text>
+<text x="25" y="620">gmf</text>
+<polyline fill="none" stroke="#993969" stroke-width="13" points="150,615 546.7377713826429,615"/>
+<polyline fill="none" stroke="#101820" stroke-width="2" points="472.9158199687349,615 632.6675713510544,615"/>
+<text x="852" y="620">0.04408</text>
+<text x="25" y="655">joint</text>
+<polyline fill="none" stroke="#00765a" stroke-width="13" points="150,650 609.42537294453,650"/>
+<polyline fill="none" stroke="#101820" stroke-width="2" points="512.3811952309732,650 713.3157380470057,650"/>
+<text x="852" y="655">0.05105</text>
+<text x="25" y="690">free</text>
+<polyline fill="none" stroke="#6b6474" stroke-width="13" points="150,685 571.1914364277961,685"/>
+<polyline fill="none" stroke="#101820" stroke-width="2" points="489.49354312621665,685 665.5121681351015,685"/>
+<text x="852" y="690">0.04680</text>
+<text x="25" y="725">randomized</text>
+<polyline fill="none" stroke="#996320" stroke-width="13" points="150,720 518.1807848852695,720"/>
+<polyline fill="none" stroke="#101820" stroke-width="2" points="452.45013494741187,720 587.5070398355962,720"/>
+<text x="852" y="725">0.04091</text>
+<text x="150" y="763">0</text>
+<text x="690" y="763">0.06</text>
+</g></svg>

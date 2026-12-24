@@ -53,11 +53,13 @@ backend/app/services/ranking/baseline.py
 backend/app/services/ranking/graph.py
 backend/app/services/ranking/guidance.py
 backend/app/services/ranking/learned.py
+backend/app/services/ranking/skills.py
 backend/app/services/resource_matcher.py
 backend/app/services/resume_parser.py
 backend/app/services/resume_worker.py
 backend/app/services/retrieval.py
 backend/app/services/skill_normalizer.py
+backend/app/services/software.py
 backend/tests/__init__.py
 backend/tests/fixtures/README.md
 backend/tests/fixtures/onet31_synthetic.json
@@ -88,6 +90,7 @@ backend/tests/test_scibs.py
 backend/tests/test_scibs_demo.py
 backend/tests/test_scibs_dev.py
 backend/tests/test_skill_gaps.py
+backend/tests/test_skill_model.py
 backend/tests/test_skill_normalizer.py
 backend/tests/test_translation.py
 data/README.md
@@ -254,6 +257,15 @@ docs/scibs_dev/parameters.csv
 docs/scibs_dev/sweep.md
 docs/semantic_graph_recommendations.md
 docs/skill_gaps.md
+docs/skill_model/README.md
+docs/skill_model/audit.json
+docs/skill_model/comparison.svg
+docs/skill_model/invalid/lock.json
+docs/skill_model/invalid/results.json
+docs/skill_model/lock.json
+docs/skill_model/protocol.md
+docs/skill_model/results.json
+docs/skill_model/trace.json
 docs/skill_normalization.md
 docs/system_audit.md
 docs/verification.md
@@ -280,6 +292,7 @@ evaluation/review.py
 evaluation/run_metrics.py
 evaluation/scibs.md
 evaluation/scibs_results.md
+evaluation/skill_trace.py
 evaluation/splits/.gitkeep
 evaluation/study.md
 evaluation/templates/approval.json
@@ -331,6 +344,7 @@ frontend/src/pages/ProfilePage.tsx
 frontend/src/pages/Research.tsx
 frontend/src/pages/ResultsPage.tsx
 frontend/src/pages/Simulator.tsx
+frontend/src/pages/SkillResults.tsx
 frontend/src/pages/research.css
 frontend/src/styles.css
 frontend/tests/accounts.cjs
@@ -342,6 +356,7 @@ frontend/tests/learned.cjs
 frontend/tests/local.sh
 frontend/tests/research.cjs
 frontend/tests/resumes.cjs
+frontend/tests/skills.cjs
 frontend/tsconfig.json
 frontend/vite.config.ts
 ml/__init__.py
@@ -391,6 +406,12 @@ ml/scibs_dev/experiment.py
 ml/scibs_dev/freeze.json
 ml/scibs_dev/local.py
 ml/scibs_dev/network.py
+ml/skills/__init__.py
+ml/skills/data.py
+ml/skills/figures.py
+ml/skills/model.py
+ml/skills/report.py
+ml/skills/study.py
 ml/train.py
 pyproject.toml
 requirements-dev.lock

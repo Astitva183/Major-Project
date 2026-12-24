@@ -15,7 +15,11 @@ from backend.app.schemas.profiles import StudentProfile
 class ExplanationRequest(Schema):
     profile: StudentProfile
     occupation_id: ShortText
-    strategy: Literal["lexical", "graph", "semantic_graph"] | LearnedStrategy | GuidanceStrategy
+    strategy: (
+        Literal["skills_joint", "lexical", "graph", "semantic_graph"]
+        | LearnedStrategy
+        | GuidanceStrategy
+    )
     answers: AcademicAnswers | None = None
     generation: ShortText
     adult_consent: StrictBool

@@ -41,6 +41,7 @@ export function EvidencePanel({ occupationId }: { occupationId: string }) {
           <option value="overview">Overview</option>
           <option value="skills">Skills</option>
           <option value="interests">Interests</option>
+          <option value="software">Software</option>
           <option value="activities">Work activities</option>
         </select>
         <label htmlFor={`${id}-query`}>Optional search terms (not personal data)</label>

@@ -3,15 +3,16 @@
 import json
 from collections import defaultdict
 from time import perf_counter
+
 import numpy as np
 import torch
-from torch.nn.functional import normalize
 from safetensors.torch import load
+from torch.nn.functional import normalize
 
 from backend.app.repositories.occupation_facts import raw_tokens
-from backend.app.services.embeddings import local_encoder, encode
-from ml.skills.data import DOC, WORK, read, digest
-from ml.skills.study import sha, ranks, restore, xy
+from backend.app.services.embeddings import encode, local_encoder
+from ml.skills.data import DOC, WORK, digest, read
+from ml.skills.study import ranks, restore, sha, xy
 
 
 @torch.no_grad()

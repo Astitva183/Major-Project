@@ -7,7 +7,8 @@ import type { StudentProfile } from "./types";
 export interface ExplanationInput {
   occupationId: string;
   generation: string;
-  strategy: "profile" | "hybrid" | "lexical" | GraphStrategy | Learned;
+  strategy:
+    "skills_joint" | "profile" | "hybrid" | "lexical" | GraphStrategy | Learned;
   answers?: number[];
   profile: StudentProfile;
 }

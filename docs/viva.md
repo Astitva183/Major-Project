@@ -1,5 +1,24 @@
 # Project review script and viva bank
 
+## Present CC-SK1 first
+
+Use the [five-minute walkthrough](skill_model/README.md#supervisor-demonstration) and [curves](skill_model/comparison.svg). Show the Docker source, manually repeat the confirmed skills, then compare Writing alone.
+
+- **What is the label?** The occupation from which six observations were drawn. No student rated these examples.
+- **Where do skills affect both branches?** The pooled vector sets the relation weights and multiplies both the aggregated graph vector and the learned job factor.
+- **Why no ordinal head?** The target is a nominal code. Softmax cross entropy compares competing origins. The served score is a raw logit.
+- **How was leakage limited?** Partition before embedding or query fitting, reject near duplicates and exclude all known links from noise. Support checks and the rejection mask use membership only.
+- **Did fusion win?** No. GCN had higher mean MRR. The joint model met its functional gate. The no-job-graph comparison is inconclusive.
+- **Why weak direct overlap?** The benchmark hides exactly those edges. Only one origin is credited, even if several careers share the skills.
+- **Can it score new occupations?** No. The factor table covers 920 codes. The inductive SCIBS study remains separate.
+- **What changed after seeing test scores?** We fixed absent-message masking, repeated the identical protocol and retained both records. We cannot claim fresh confirmation.
+- **Can Gemini explain hidden factors?** No. It selects retrieved facts after consent. Its response cannot update scores.
+- **What would validate the application?** Independently reviewed real student judgments with consent, fresh splits and short-input comparisons.
+
+## Historical viva material
+
+The previous answers and demonstration steps below describe research comparisons only.
+
 ## Defending the audited computation
 
 - **What actually changes the order?** Supported profile paths add points. The optional questionnaire changes only the neural input and can change the combined order. Confirming a résumé skill changes profile points without altering the raw neural prediction.

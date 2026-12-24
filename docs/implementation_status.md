@@ -1,6 +1,12 @@
 # Implementation status
 
-**Profile-first guidance is current.** [Policy and walkthrough](profile_guidance.md). Confirmed profile paths rank occupations without a questionnaire. Complete answers add the weighted model on the supported intersection. Earlier freezes describe historical workflows.
+**Current implementation · CC-SK1.** [Primary methodology](skill_model/README.md) and [verification](verification.md). Ordinary matching now consumes confirmed skills directly through GCN and GMF. The questionnaire and profile-rank blend are historical comparisons. The owner installation includes a private frozen bundle and software-aware v2 evidence. Source archives require matching local assets.
+
+## Historical milestone log
+
+Statements of priority or completion below refer to the corresponding earlier revisions.
+
+**Earlier profile-first guidance.** [Policy and walkthrough](profile_guidance.md). Confirmed profile paths rank occupations without a questionnaire. Complete answers add the weighted model on the supported intersection. Earlier freezes describe historical workflows.
 
 [Student workflow, verification and before/after captures](frontend_audit.md). The guided questionnaire and current research dashboard supersede earlier interface screenshots. Frozen scoring is unchanged.
 

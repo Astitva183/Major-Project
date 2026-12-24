@@ -23,7 +23,7 @@ from backend.app.services.evidence_corpus import (
     read_corpus,
 )
 
-INDEX_SCHEMA = "chroma-occupational-evidence-v1"
+INDEX_SCHEMA = "chroma-occupational-evidence-v2"
 MIN_SIMILARITY = 0.30  # Provisional threshold, not a validated relevance guarantee.
 
 
@@ -143,6 +143,7 @@ def retrieve(snapshot, root, occupation_id, request, encoder=None):
                 "skills": "skills relevant to the occupation",
                 "interests": "career interests and preferences",
                 "activities": "work activities and tasks",
+                "software": "software and technology",
             }[request.topic]
         )
         try:

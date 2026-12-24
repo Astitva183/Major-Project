@@ -23,6 +23,10 @@ const assert = require("node:assert/strict");
           r.url().endsWith("/recommendations/guidance"),
       );
       await trigger.click();
+      if (!(await page.locator("#recommendation-strategy").count())) {
+        await button("Research comparisons").click();
+        await page.locator("#recommendation-strategy").selectOption("historical");
+      }
       const response = await pending;
       assert.equal(response.status(), 200);
       assert.equal(response.headers()["cache-control"], "no-store");
@@ -58,6 +62,7 @@ const assert = require("node:assert/strict");
     await page.goto("http://127.0.0.1:5173/#profile");
     const interests = page.locator("[name=interests]");
     await interests.fill("mathematics");
+    await page.locator(".research-only summary").first().click();
     await page
       .locator(".academic-entry .lab-question select")
       .first()

@@ -1,10 +1,12 @@
 # Career Compass
 
-[Previous frontend audit](docs/frontend_audit.md) · [Current walkthrough](docs/profile_guidance.md#numerical-walkthrough) · [Earlier system audit](docs/system_audit.md) · [Application architecture](docs/architecture.md#profile-first-application) · [Input and evidence boundaries](docs/methodology_audit.md#2-source-to-consumer-ledger)
+[Primary methodology and results](docs/skill_model/README.md) · [Fictional numerical trace](docs/skill_model/trace.json) · [Architecture](docs/architecture.md) · [Supervisor demonstration](docs/skill_model/README.md#supervisor-demonstration) · [Submission package](docs/release.md)
 
-**[Frozen neural methodology](docs/methodology_audit.md)** · [Worked example](docs/methodology_audit.md#4-rehearsal-with-actual-parameters) · [Supervisor demonstration](docs/methodology/joint/supervisor.md) · [Submission package](docs/release.md)
+**Career Compass uses CC-SK1 for ordinary career exploration.** Confirm skills manually or review a local résumé. A shared skill encoder drives graph convolution and generalized matrix factorization directly. The joint model ranks 920 known occupations. Browse all 1,016 independently. A recognized positive skill is required to get a ranking. No questionnaire or account is required.
 
-Career Compass recommends occupations from **confirmed résumé or manual skills, interests, activities and study areas** using observed O*NET graph relationships and MiniLM. The [profile-first method and numerical example](docs/profile_guidance.md) cover the 1,016-occupation catalogue. Complete academic responses optionally add a trained interest signal within the intersection with 48 mapped occupations. The default exploration policy weights normalized profile rank at 70% and normalized interest rank at 30%. Neither order has independently validated career relevance.
+On 460 exploratory O*NET queries, the joint approach averaged .05105 MRR across three seeds. GCN averaged .05452. These measurements concern recovery of a recorded source occupation. Real student relevance, proficiency and career suitability remain unvalidated. [See limitations and the masking correction](docs/skill_model/README.md#results).
+
+### Historical academic research only
 
 The frozen `joint_kg_weighted` component uses Word2Vec-initialized TransE, two student-conditioned Sum layers, equal graph and GMF interaction weights and an ordinal head. It receives six academic means and no résumé features.
 
@@ -16,19 +18,19 @@ The frozen `joint_kg_weighted` component uses Word2Vec-initialized TransE, two s
 
 Explore occupations from any discipline, inspect source evidence, compare skills and plan what to learn. Browsing and exploration work without an account, résumé or employment history. Choose Research comparisons to inspect isolated predictions or inspect the experiments in Research lab. Neither workflow certifies suitability, hiring prospects or entry eligibility.
 
-[Setup](#installation) · [Start](#start-and-stop) · [Methodology](docs/methodology_audit.md) · [Dissertation](docs/dissertation.md) · [Figure register](docs/figures/README.md) · [Demonstration and viva](docs/viva.md) · [Verification](docs/verification.md) · [Deployment gates](docs/deployment.md)
+[Setup](#installation) · [Start](#start-and-stop) · [Methodology](docs/skill_model/README.md) · [Dissertation](docs/dissertation.md) · [Figure register](docs/figures/README.md) · [Demonstration and viva](docs/viva.md) · [Verification](docs/verification.md) · [Deployment gates](docs/deployment.md)
 
-![Fictional hybrid result in Chrome](docs/figures/hybrid-desktop.png)
+![Current training and retrieval results](docs/skill_model/comparison.svg)
 
 ## Architecture and technology
 
-[Primary data-flow diagram](docs/profile_guidance.md#data-flow)
+[Primary data-flow diagram](docs/skill_model/README.md#data-flow)
 
 | Layer | Technology and behavior |
 |---|---|
 | Student UI | React 19, TypeScript, Vite, responsive forms, explicit consent and source inspection |
 | Local API | Python, FastAPI, Pydantic, validated requests, no-store responses and optional isolated PDF/DOCX parsing |
-| Ranking | Semantic graph profile points over eligible codes, optional matched-panel rank fusion with the frozen joint interest model |
+| Ranking | CC-SK1 masked skill pooling, Word2Vec and TransE features, relation-aware GCN and GMF, one concatenated compatibility head |
 | Evidence | [MiniLM and ChromaDB vector retrieval](docs/evidence_retrieval.md) over verified O*NET facts. Gemini can select evidence after consent. Neo4j is outside the retrieval path |
 | Accounts | SQLite, Argon2id, session cookies, owner-scoped records, consent withdrawal and deletion |
 | Research | Joint inference in the API and historical models with a separate loopback simulator, PyTorch, PyG, safetensors, ordinal prediction and numerical baselines |
@@ -71,7 +73,7 @@ Use the same interpreter for the optional extras and [PowerShell catalogue impor
 
 1. Obtain the [official O*NET 31.0 text archive](https://www.onetcenter.org/dl_files/database/db_31_0_text.zip) as `data/raw/db_31_0_text.zip`. Review the [source, checksum and licence](docs/occupation_import.md). Set the actual acquisition date. Skip rebuilding verified artifacts on a prepared machine.
 2. Import the catalogue for browsing, ranking, skill comparison and plans. Lexical and graph modes need no encoder.
-3. Profile ranking requires the pinned [MiniLM encoder](docs/semantic_graph_recommendations.md) for semantic mapping. Add the local [evidence index](docs/evidence_retrieval.md) for retrieval. Omit `--allow-download` when the model is already cached.
+3. Install training extras and restore the matching private CC-SK1 bundle or [reproduce the frozen fit](docs/skill_model/README.md#reproduction-and-operation) on the original generation. A source checkout alone cannot rank. MiniLM supports historical comparisons and [local evidence](docs/evidence_retrieval.md). Rebuild old evidence indexes for software support. Omit `--allow-download` when the encoder is cached.
 
 ```bash
 export RETRIEVED_AT=YYYY-MM-DD  # replace with the archive's actual download date
@@ -99,7 +101,7 @@ No credentials are required by default. For optional integrations copy [.env.exa
 |---|---|
 | `CATALOGUE_PATH`, `EMBEDDING_PATH`, `EVIDENCE_PATH`, `CHROMA_PATH` | Local public data and index locations, resolved from the repository root |
 | `PROFILE_DB_PATH` | Private, unsynced SQLite file. Use a disposable file for demonstrations |
-| `GUIDANCE_PROFILE_PERCENT` | Optional backend integer 51–99, default 70. The remainder weights academic rank in the shared panel. Keep fixed during evaluation |
+| `GUIDANCE_PROFILE_PERCENT` | Historical comparison only. Backend integer 51–99, default 70. The remainder weights academic rank in the shared panel. Keep fixed during evaluation |
 | `ALLOWED_ORIGINS` | JSON list of trusted UI origins. Keep the loopback defaults for the launcher |
 | `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY` | Optional backend-only Gemini configuration. Confirm audience, authorization, billing and quota before use |
 | `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` | Only for an authorized [separate graph lab](docs/neo4j_lab.md) |
@@ -130,15 +132,15 @@ On macOS without activation use `.venv/bin/python` in place of `python`. Keep th
 
 1. Browse the [occupation catalogue](docs/career_browsing.md) or enter education, interests, activities, subjects and skills. A sparse profile can trigger a request for more information.
 2. Optionally import a [text PDF or DOCX](docs/resumes.md). Review proposed skills, education, projects and certifications. Confirm, edit or discard. Imported claims are self-reports. Scans require a text export.
-3. Validate and select **Find career matches**. To include academic interest, complete all six domains or use a fictional preset and select **View combined matches**. Use **See wider profile matches** to return to the catalogue order. Inspect O*NET evidence and optionally consent as an adult to Gemini selection.
+3. Confirm Programming, Python, PostgreSQL, Git, Django and Docker for the fictional demonstration. Validate and select **Find career matches**. Inspect direct overlaps separately. Optionally consent as an adult to Gemini evidence selection.
 4. [Compare skills](docs/skill_gaps.md) and choose [roadmap objectives](docs/learning_plans.md). Unknown information stays unknown. The reviewed starter set covers 17 learning resources across 14 skills. Unsupported objectives remain visible.
 5. Use the [dashboard](docs/accounts.md) for optional saving, bookmarks, progress, feedback and deletion. Account information and feedback are excluded from research training.
 
-## Interest prediction requirements
+## Historical interest prediction requirements
 
-For the fictional demo enter mathematics as an interest and compare the result before and after confirming Programming. Repeat with **Spatial thinker**. The app ignores partial questionnaires. The 60 original prompts are unvalidated. See [verified arithmetic](docs/profile_guidance.md#numerical-walkthrough).
+For historical reproduction only, expand the research section beneath the profile form, choose a fictional preset and open **Research comparisons** on results. Select the historical blend to inspect the previous 70/30 policy. These prompts are unvalidated. [Earlier example](docs/profile_guidance.md#numerical-walkthrough).
 
-Only the academic component requires the matching training runtime and authorized owner-only `private/scibs-kg1.safetensors`. The profile path works without that checkpoint. Both views use the local semantic index. Browsing is independent. History excludes raw answers. No participant file or simulator process is required.
+Historical weighted inference needs `private/scibs-kg1.safetensors`. The historical blend also needs the semantic index. None of these inputs are required for CC-SK1 ranking.
 
 **Research comparisons** exposes lexical, graph, semantic, conventional GCN, standalone GMF, legacy blends, the earlier MiniLM joint models and sampled ablations. The MiniLM joint comparisons use `private/scibs-joint-v1.safetensors`. The historical simulator uses `private/scibs-demo-v1.safetensors` and its pinned graph index. Return to career matches or submit a new profile to leave comparison mode. See the [API contract](docs/architecture.md#unified-career-exploration).
 
@@ -149,9 +151,10 @@ Only the academic component requires the matching training runtime and authorize
 | Evidence | Scope | Supported conclusion |
 |---|---|---|
 | O*NET 31.0 | 1,016 occupations, 10,050 graph entities and 251,592 observations | US occupational facts and exploration evidence. Local qualification requirements remain unverified |
+| [CC-SK1](docs/skill_model/README.md) | 2,753 training queries, 460 validation and 460 test | Exploratory retrieval only. No SCIBS students |
 | [Original SCIBS comparison](evaluation/scibs_results.md) | 292 source records, 291 after duplicate handling, 48 provisional mappings, 44 held-out students | Ridge led original test NDCG@10 at 0.5830 |
 | [Development comparison](docs/scibs_dev/README.md) | 204 training and 43 validation students, 48 configurations, three seeds | GMF with 66 predictors plus 66 missingness flags led validation NDCG@10 at 0.6572. No new test comparison |
-| [Primary weighted Sum](docs/methodology/joint/translation/results.md) | Three seeds, 43 reused validation students | NDCG@5 0.61919, NDCG@10 0.63629, MAE 0.77653 and mean student RMSE 0.99446 |
+| [Historical weighted Sum](docs/methodology/joint/translation/results.md) | Three seeds, 43 reused validation students | NDCG@5 0.61919, NDCG@10 0.63629, MAE 0.77653 and mean student RMSE 0.99446 |
 | [Historical MiniLM joint study](docs/methodology/joint/results.md) | Same 204 training and 43 reused validation students, six composites, three seeds | Ordinal 0.64496 and combined 0.65055 mean NDCG@10. Optimized conventional GCN reached 0.65272 on these inputs |
 | [Historical research simulator](docs/research_demo.md) | Fictional questionnaire scenarios, seed 42, six columns of predictions | Demonstrates local model behavior. The selected fusion equals GMF. No assessment or independent evaluation |
 

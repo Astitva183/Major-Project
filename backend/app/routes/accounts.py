@@ -259,6 +259,8 @@ def save_recommendation(payload: SaveRecommendation, request: Request):
                     embedding_revision=data.embedding_revision,
                     graph_generation=data.graph_generation,
                 )
+            elif payload.strategy == "skills_joint":
+                saved.update(checkpoint=data.checkpoint, candidates=data.candidates)
             elif payload.strategy != "lexical":
                 saved["embedding_revision"] = data.embedding_revision
                 saved["embedding_model"] = data.embedding_model

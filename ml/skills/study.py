@@ -139,7 +139,13 @@ def main():
     meta = json.dumps(dict(nodes=d["nodes"], codes=d["codes"], generation=d["generation"])).encode()
     private_write(WORK / "mapping.json", meta)
     record = dict(mapping=sha(meta), split=digest(d), selected=chosen["file"], runs=runs, **stats)
-    (DOC / "lock.json").write_text(json.dumps(record, indent=2) + "\n")
+    private_write(WORK / "replay.json", json.dumps(record, indent=2).encode())
+    expected = json.loads((DOC / "lock.json").read_bytes())
+    for item in [record, expected]:
+        for run in item["runs"]:
+            run.pop("seconds")
+    if record != expected:
+        raise ValueError("Replay differs from frozen release. Do not serve it.")
 
 
 if __name__ == "__main__":

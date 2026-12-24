@@ -42,6 +42,19 @@ def test_corpus_provenance_and_determinism(tmp_path, snapshot):
     assert {p.occupation_id for p in rows} == set(snapshot.offsets)
     for passage in rows:
         assert passage.references
+        if passage.topic == "software":
+            examples = snapshot.detail(passage.occupation_id).software_skills
+            assert all(
+                any(
+                    r.source_file == s.source_file
+                    and r.source_row == s.source_row
+                    and r.element_id == s.element_id
+                    and s.workplace_example in passage.excerpt
+                    for s in examples
+                )
+                for r in passage.references
+            )
+            continue
         facts = snapshot.facts[passage.occupation_id]
         for ref in passage.references:
             assert any(

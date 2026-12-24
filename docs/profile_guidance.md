@@ -1,5 +1,7 @@
 # Profile-first guidance · v1 policy fixed before implementation
 
+**Historical record.** For the current default, see [CC-SK1 training, inference and supervisor walkthrough](skill_model/README.md). Descriptions of primary ranking below refer to earlier versions.
+
 This is a deterministic exploration policy. No SCIBS validation search, new labels or model fitting is authorized. The 70/30 split is a configurable design choice, not a measured optimum.
 
 1. Use the student-confirmed profile only. Manual and reviewed résumé skills have the same weight. Require reported possession and an exact canonical skill (check any supplied ID against its label), or an unambiguous exact O*NET software example. Ambiguous, conflicting, absent and unknown reports earn no skill points. Only explicit absence can create a default learning need. No proficiency inference.

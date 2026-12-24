@@ -1,6 +1,8 @@
 # Optional Gemini explanations
 
-Current profile and hybrid requests recompute the selected ranking and require a matched observation in retrieved evidence. The description-only fallback below applies to isolated learned comparisons. Run `HF_HUB_OFFLINE=1 .venv/bin/python -m evaluation.guidance_check` to verify both modes without contacting Google.
+CC-SK1 recomputes membership and retrieves occupation-filtered public evidence including software. Only independently checked source overlaps or the occupational description can support contextual text. No latent values or skill proficiency claims go to Gemini. [Offline example](skill_model/trace.json). The following comparison modes remain available.
+
+Historical profile and hybrid requests recompute the selected ranking and require a matched observation in retrieved evidence. The description-only fallback below applies to isolated learned comparisons. Run `HF_HUB_OFFLINE=1 .venv/bin/python -m evaluation.guidance_check` to verify both modes without contacting Google.
 
 ## Evidence on experimental interest results
 

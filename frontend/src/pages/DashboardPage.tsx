@@ -214,6 +214,13 @@ function SavedCard({ item, update }: { item: SavedItem; update: Update }) {
                 This does not assess suitability.
               </p>
             )}
+            {item.strategy === "skills_joint" && (
+              <p>
+                Experimental compatibility {item.payload.score?.toFixed(3)} ·{" "}
+                {item.payload.candidates} occupations. Direct source overlaps
+                are displayed separately.
+              </p>
+            )}
             {item.payload.profile_points != null && (
               <p>
                 Profile points {item.payload.profile_points.toFixed(3)} ·

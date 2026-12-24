@@ -48,7 +48,11 @@ class Career(Schema):
 class SaveRecommendation(Career):
     profile: StudentProfile
     generation: ShortText
-    strategy: Literal["lexical", "graph", "semantic_graph"] | LearnedStrategy | GuidanceStrategy
+    strategy: (
+        Literal["skills_joint", "lexical", "graph", "semantic_graph"]
+        | LearnedStrategy
+        | GuidanceStrategy
+    )
     answers: AcademicAnswers | None = None
 
 
