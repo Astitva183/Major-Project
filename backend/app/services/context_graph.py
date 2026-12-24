@@ -1,0 +1,87 @@
+"""Immutable public O*NET 31.0 overlay. No profile data or external I/O."""
+
+import gzip
+import json
+from functools import lru_cache
+from hashlib import sha256
+
+from backend.app.core.config import PROJECT_ROOT
+from backend.app.repositories.occupation_facts import OccupationFact
+
+DOC = PROJECT_ROOT / "docs/skill_model/sk4"
+WORK = PROJECT_ROOT / "private/cc-sk4"
+FILE = WORK / "context.json.gz"
+GEN = "9cbedaf6d58a7e1df82a9f61e0416ccbfb9197aaf99f3dbad4695c2ac515b5bd"
+VERSION = "onet-context-v1:" + GEN
+TYPES = {
+    "Knowledge": "HAS_KNOWLEDGE",
+    "Task": "PERFORMS_TASK",
+    "DWA": "MAPS_TO_DWA",
+    "JobZone": "IN_JOB_ZONE",
+    "Education": "REPORTS_EDUCATION",
+    "Family": "SOC_PREFIX",
+    "Occupation": "RELATED_TO",
+}
+
+
+def canonical(z):
+    return json.dumps(z, sort_keys=True, separators=(",", ":")).encode()
+
+
+@lru_cache(maxsize=1)
+def _load(stamp):
+    raw = FILE.read_bytes()
+    if sha256(raw).hexdigest() != json.loads((DOC / "graph.json").read_bytes())["sha256"]:
+        raise ValueError("Corrupt context graph")
+    z = json.loads(gzip.decompress(raw))
+    if z["version"] != VERSION:
+        raise ValueError("Context version mismatch")
+    return z
+
+
+def graph():
+    if FILE.is_symlink():
+        raise ValueError("Invalid context path")
+    stat = FILE.stat()
+    return _load((stat.st_ino, stat.st_size, stat.st_ctime_ns))
+
+
+def available(row):
+    return row.get("recommend_suppress") != "Y" and row.get("not_relevant") != "Y"
+
+
+def unique(z, code):
+    seen = set()
+    for r in z["rows"][code]:
+        if r["key"] in seen or not available(r):
+            continue
+        seen.add(r["key"])
+        yield r, z["nodes"][r["key"]]
+
+
+def facts(snapshot, code):
+    if snapshot.generation != GEN:
+        return
+    for r, n in unique(graph(), code):
+        kind = n["kind"]
+        if kind not in ("Knowledge", "Task", "DWA", "JobZone", "Education"):
+            continue
+        text = n["name"]
+        if kind == "Education":
+            if r["value"] <= 0:
+                continue
+            text = f"Education response share {r['value']:g}% — {text}"
+        if kind == "JobZone":
+            text = f"Typical preparation group — {text}"
+        yield OccupationFact(
+            text,
+            kind.lower() + ".name",
+            r["source_file"],
+            r["source_row"],
+            r["key"],
+            r["date"],
+            r.get("scale_id"),
+            r.get("value"),
+            0,
+            frozenset(),
+        )

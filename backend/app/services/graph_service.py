@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 
 from backend.app.repositories.catalogue import CatalogueRepository, Snapshot
+from backend.app.services.context_graph import TYPES
 
 GRAPH_SCHEMA = "onet-graph-v1"
 ENTITY_KINDS = {
@@ -151,7 +152,7 @@ def _write_graph(tx, graph):
         },
     ).consume()
 
-    for kind in ("Occupation", "Skill", "Interest", "Activity", "Software"):
+    for kind in ("Skill", "Interest", "Activity", "Software", *TYPES):
         rows = [node for node in graph.nodes if node["kind"] == kind]
         # Labels are from this fixed whitelist, never from student or catalogue text.
         for batch in _batches(rows):
@@ -165,7 +166,7 @@ def _write_graph(tx, graph):
                 rows=batch,
             ).consume()
 
-    for kind in RELATIONSHIPS.values():
+    for kind in (*RELATIONSHIPS.values(), *TYPES.values()):
         rows = [edge for edge in graph.relationships if edge["type"] == kind]
         for batch in _batches(rows):
             result = tx.run(
