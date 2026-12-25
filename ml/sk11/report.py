@@ -133,7 +133,9 @@ def roles(model, existing, panel, origins):
     wanted = held, none, torch.cat([area, wide], 1)
 
     def changed(score):
-        a, b = (score(*s).argsort(1, descending=True, stable=True)[:, :K] for s in (known, wanted))
+        a, b = (
+            score(*s).argsort(dim=1, descending=True, stable=True)[:, :K] for s in (known, wanted)
+        )
         return float(1 - (a[:, :, None] == b[:, None]).any(2).float().mean())
 
     return {"CC-SK11": changed(model), "CC-SK10": changed(existing.sk10)}
@@ -222,8 +224,9 @@ def main():
                 check.setdefault(name, {})[task] = by_origin(value, y, origins)
 
     def average(source, names, chosen_tasks=tuple(tasks)):
-        rows = [source[n][t] for n in names for t in chosen_tasks]
-        return np.nanmean(np.stack(rows), 0)
+        # An occupation without labels for a task is averaged over the tasks it has.
+        rows = np.ma.masked_invalid([source[n][t] for n in names for t in chosen_tasks])
+        return rows.mean(0).filled(np.nan)
 
     def arm(name):
         return [f"{name}-{s}" for s in SEEDS]
