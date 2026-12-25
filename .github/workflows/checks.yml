@@ -51,6 +51,7 @@ jobs:
       - run: npm --prefix frontend run build
       - name: Backend tests
         # A stuck test prints where it is waiting and fails, instead of using up the job.
+        timeout-minutes: 10
         run: python -m pytest -v -rs --durations=10 -o faulthandler_timeout=90 -o faulthandler_exit_on_timeout=true
       - name: Rebuild the model, or explain and leave nothing behind
         # Other processors round differently, so the expected result here is the explanation.

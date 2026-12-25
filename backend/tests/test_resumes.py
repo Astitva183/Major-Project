@@ -160,6 +160,8 @@ def test_local_review(client, make, mime, tmp_path, caplog, parsers):
         (b"%PDF-", "text/plain", 415),
         (b"x" * (MAX_BYTES + 1), PDF, 413),
     ],
+    # Without names, the last test is called after its two megabytes, which Windows refuses.
+    ids=["empty", "cut", "broken zip", "zip as pdf", "pdf as docx", "text", "too large"],
 )
 def test_invalid_uploads(client, data, mime, code, parsers):
     assert send(client, data, mime).status_code == code
