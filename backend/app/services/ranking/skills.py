@@ -6,9 +6,10 @@ from hashlib import sha256
 
 from backend.app.core.config import PROJECT_ROOT
 from backend.app.repositories.occupation_facts import label_key
-from backend.app.schemas.guidance import GraphReason, SkillPreview, SkillRow
+from backend.app.schemas.guidance import Basis, GraphReason, SkillPreview, SkillRow
 from backend.app.services.ranking import ModelUnavailable
 from backend.app.services.ranking.graph import _graph_index
+from backend.app.services.ranking.present import family, preparation, profile_strength
 from backend.app.services.software import identifier, key
 
 ROOT = PROJECT_ROOT / "private/cc-sk3"
@@ -74,7 +75,7 @@ def features(profile, nodes):
     return dict(sorted(found.items())), omitted
 
 
-def overlaps(code, graph, nodes, found):
+def overlaps(code, graph, nodes, found, counts=None):
     for i, (field, text) in found.items():
         n = nodes[i]
         for edge in graph.incoming[n["uid"]]:
@@ -99,6 +100,7 @@ def overlaps(code, graph, nodes, found):
                 similarity=None,
                 observation_weight=1,
                 contribution=0,
+                shared_by=None if counts is None else counts[i],
             )
             break
 
@@ -126,16 +128,14 @@ def skills_preview(profile, state, *, diagnostics=None):
                 choices[item.role, item.key] = item.name
         except (ValueError, OSError) as exc:
             raise ModelUnavailable from exc
+    counts = model.evidence.visible.sum(1).tolist()
     if any(field == "skills" for field, _ in found.values()):
         import torch
 
         with torch.inference_mode():
             x = torch.tensor([list(found)])
-            if diagnostics is None:
-                scores = model(x)[0]
-            else:
-                trace = {}
-                scores = model(x, trace)[0]
+            trace = {}
+            scores = model(x, trace)[0]
             points = torch.zeros_like(scores)
             if choices:
                 try:
@@ -166,7 +166,7 @@ def skills_preview(profile, state, *, diagnostics=None):
                             scores[j].item(),
                         )
                     )
-            reasons = list(overlaps(code, graph, d["nodes"], found))
+            reasons = list(overlaps(code, graph, d["nodes"], found, counts))
             for (role, key_id), label in choices.items():
                 strength, r = supported[key_id].get(code, (0, None))
                 if strength <= 0:
@@ -193,10 +193,19 @@ def skills_preview(profile, state, *, diagnostics=None):
                         similarity=None,
                         observation_weight=strength,
                         contribution=0,
+                        shared_by=len(supported[key_id]),
                     )
                 )
+            direct = trace["bonus"][0, j].item()
             rows.append(
                 SkillRow(
+                    basis=Basis(
+                        skills=direct,
+                        context=points[j].item(),
+                        learned=scores[j].item() - direct - points[j].item(),
+                    ),
+                    family=family(code),
+                    preparation=preparation(code),
                     context_points=points[j].item(),
                     rank=rank,
                     occupation=jobs[code],
@@ -211,6 +220,7 @@ def skills_preview(profile, state, *, diagnostics=None):
         encoded=[d["nodes"][i]["name"] for i in found] if rows else [],
         context_used=[f"{role} · {label}" for (role, _), label in choices.items()] if rows else [],
         excluded=excluded,
+        profile_strength=profile_strength(found, choices, counts, len(d["codes"])),
         suggestions=rows,
         source=snap.source,
         attribution=snap.attribution,

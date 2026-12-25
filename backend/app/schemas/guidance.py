@@ -26,9 +26,44 @@ class GraphReason(CatalogueSchema):
     similarity: float | None
     observation_weight: float = Field(ge=0, le=1)
     contribution: float = Field(ge=0, le=1)
+    # Number of ranked careers that list the same concept. Lower means more distinctive.
+    shared_by: int | None = None
+
+
+class Basis(Schema):
+    """Additive parts of one score, in the ranker's own units. Never percentages."""
+
+    skills: float
+    context: float
+    learned: float
+
+
+class Preparation(Schema):
+    """Typical preparation reported for US workers. Not an entry requirement."""
+
+    zone: str
+    label: str
+    education: str | None = None
+    education_share: float | None = None
+
+
+class Family(Schema):
+    code: str
+    title: str
+
+
+class ProfileStrength(Schema):
+    level: Literal["none", "sparse", "limited", "good"]
+    recognized: int
+    distinctive: int
+    context: int
+    suggestions: list[str]
 
 
 class SkillRow(Schema):
+    basis: Basis
+    family: Family
+    preparation: Preparation | None = None
     context_points: float = Field(default=0, ge=0, le=8.001)
     rank: int
     occupation: CareerSummary
@@ -45,6 +80,7 @@ class SkillPreview(Schema):
     candidates: int
     encoded: list[str]
     excluded: list[str]
+    profile_strength: ProfileStrength
     suggestions: list[SkillRow]
     source: OccupationSource
     attribution: str
