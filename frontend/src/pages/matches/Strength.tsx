@@ -1,7 +1,10 @@
-import type { Matches } from "../../api/matches";
+import { useState } from "react";
+import type { Matches, Question } from "../../api/matches";
 import type { StudentProfile } from "../../api/types";
 import { unusedInRanking } from "../../lib/ranking";
 import { count, listNames, nameKey, shortName } from "../../lib/text";
+import { MAX_CONTEXTS } from "../../state/draft";
+import { useStore } from "../../state/store";
 
 const headings = {
   none: "We couldn’t match any of your skills yet",
@@ -27,7 +30,7 @@ function leftOut(data: Matches, { skills }: StudentProfile) {
 
 /** Plain words for how much the profile gave us to work with. */
 export function StrengthNotice({ data, ranked }: { data: Matches; ranked: StudentProfile }) {
-  const { level, recognized, suggestions } = data.profile_strength;
+  const { level, recognized, suggestions, questions = [] } = data.profile_strength;
   if (level === "good") return null;
   const { tools } = leftOut(data, ranked);
   const only = level === "none" && tools.length > 0;
@@ -54,9 +57,10 @@ export function StrengthNotice({ data, ranked }: { data: Matches; ranked: Studen
           <li key={tip}>{tip}</li>
         ))}
       </ul>
+      {questions.length > 0 && <Questions questions={questions} />}
       <div className="row">
         <a className="button small" href="#profile">
-          Add to my profile
+          {questions.length ? "Add something else" : "Add to my profile"}
         </a>
         {level === "none" && (
           <a className="button small" href="#career">
@@ -65,6 +69,61 @@ export function StrengthNotice({ data, ranked }: { data: Matches; ranked: Studen
         )}
       </div>
     </section>
+  );
+}
+
+/** Asked because the answers would separate the careers now in front. Nothing is ticked first. */
+function Questions({ questions }: { questions: Question[] }) {
+  const { draft, putSkill, setContexts } = useStore();
+  const [ticked, setTicked] = useState<string[]>([]);
+  function add() {
+    const chosen = questions.filter((q) => ticked.includes(q.key));
+    for (const q of chosen)
+      if (q.kind === "skill")
+        putSkill({
+          name: q.name,
+          canonical_element_id: q.key,
+          possession: "has_skill",
+          proficiency: "unknown",
+          source: "self_reported",
+        });
+    const enjoyed = chosen.filter((q) => q.kind === "activity");
+    if (enjoyed.length)
+      setContexts(
+        [
+          ...draft.contexts,
+          ...enjoyed.map(({ key, name }) => ({ role: "activity", key, name, confirmed: true })),
+        ].slice(0, MAX_CONTEXTS) as typeof draft.contexts,
+      );
+  }
+  return (
+    <fieldset className="questions">
+      <legend>Do any of these fit you?</legend>
+      <p className="fine">
+        These would help most to tell your matches apart. Tick only what’s true. Leaving one blank
+        doesn’t count against you.
+      </p>
+      {questions.map((q) => (
+        <label key={q.key} className="check">
+          <input
+            type="checkbox"
+            checked={ticked.includes(q.key)}
+            onChange={(e) =>
+              setTicked((now) =>
+                e.target.checked ? [...now, q.key] : now.filter((key) => key !== q.key),
+              )
+            }
+          />
+          <span>
+            {q.kind === "skill" ? "I’ve used or practised " : "I’d enjoy this: "}
+            <strong>{shortName(q.name)}</strong>
+          </span>
+        </label>
+      ))}
+      <button type="button" className="button small" disabled={!ticked.length} onClick={add}>
+        Add what I ticked
+      </button>
+    </fieldset>
   );
 }
 

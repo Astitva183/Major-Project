@@ -97,6 +97,21 @@ run(async (browser) => {
     assert.equal(await page.locator(".match-list > li").count(), 8);
     await page.locator(".strength").waitFor();
     await fits(page, "matches");
+    if (id === "commerce") {
+      // A question is only an offer: nothing is ticked, and only a tick adds a skill.
+      const asked = page.locator(".questions input");
+      assert.equal(await asked.count(), 4);
+      assert.equal(await page.locator(".questions input:checked").count(), 0);
+      const add = page.locator(".questions button");
+      assert(await add.isDisabled());
+      await asked.first().check();
+      await add.click();
+      await page.getByRole("heading", { name: "Your profile has changed" }).waitFor();
+      await page.getByRole("button", { name: /matches/i }).click();
+      await page.locator(".match-list > li").nth(7).waitFor();
+      const data = page.locator(".strength");
+      await data.getByText("These matches use 2 skills").waitFor();
+    }
     const detail = page.locator(".match-detail");
     // Nothing on a match reads as a percentage or names the ranking method.
     assert.doesNotMatch(

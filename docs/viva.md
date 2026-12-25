@@ -33,3 +33,9 @@ Start with `python -m scripts.start`. Use a fictional student.
 **Why not let a second model judge the first?** That would be one more model to trust and one more request with student data. A word check gives the same answer every time and can be explained on paper.
 
 **What happens with very few skills?** The list is weak and the interface says so.
+
+**Does the GCN add anything beyond GMF?** Not measurably in the served model. In the rejected CC-SK11 it did on development careers (+.008, .004 to .012), but there GMF added nothing measurable to the GCN. We report both.
+
+**Why was CC-SK11 rejected when its average was higher?** Its rules were fixed before scoring. It might rank skills-only profiles worse and favoured careers with long attribute lists. An average cannot excuse that.
+
+**Is Neo4j part of the ranking?** The graph is, the database is not. Both come from the same catalogue, and a check rebuilds the model's inputs from all 93,805 links.

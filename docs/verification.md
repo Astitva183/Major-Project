@@ -1,6 +1,6 @@
 # Verification
 
-Run on 25 December 2026 on Apple Silicon, macOS, Python 3.12.16.
+Run on 26 December 2026 on Apple Silicon, macOS, Python 3.12.16.
 
 ```sh
 export HF_HUB_OFFLINE=1
@@ -20,11 +20,11 @@ python frontend/tests/local.py    # browser suites, on Windows, Linux or a Mac
 
 | Check | Result |
 | --- | --- |
-| Backend tests | 506 passed on this Mac |
+| Backend tests | 509 passed on this Mac |
 | Backend tests on GitHub | [Passed on Windows and Ubuntu](https://github.com/Astitva183/Major-Project/actions/runs/51825456173), with Ruff, the production build and `evaluation.verify` |
 | Ruff, TypeScript, production build | Passed |
 | Browser suites | Journeys, explanation, résumés, accounts and skills passed against a fresh server and database |
-| Served scores | Recomputed in float64 without the model's own code for 21 profiles × 920 careers. Largest difference 1.5 × 10⁻⁶ |
+| Served scores | Recomputed in float64 without the model's own code for 21 profiles × 920 careers. Largest difference 1.5 × 10⁻⁶. All 93,805 graph links rebuild the stored neighbourhoods |
 | Rebuild from public data | Graph, mapping and model byte-identical |
 | CC-SK4 baseline | 36 published score vectors matched exactly |
 | Source catalogue and graph | 10,050 nodes and 251,592 relationships matched the manifest |
