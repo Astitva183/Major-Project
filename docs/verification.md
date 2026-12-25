@@ -30,7 +30,7 @@ bash frontend/tests/local.sh
 
 Not checked: live Gemini calls, other processors, Safari, Firefox, screen readers, and use by students.
 
-The recorded results of scripts retired with CC-SK4 remain in `docs/skill_model`. The scripts are at commit `8ad303f`. The [earlier consolidation record](https://github.com/navadeep-17/Major-Project/blob/07152780e841032726a7634de2ef6de03bc5a07e/docs/verification.md) describes the previous cleanup.
+The recorded results of scripts retired with CC-SK4 remain in `docs/skill_model`. The scripts are at commit `51e7d87`. The [earlier consolidation record](https://github.com/navadeep-17/Major-Project/blob/07152780e841032726a7634de2ef6de03bc5a07e/docs/verification.md) describes the previous cleanup.
 
 ## Recovery
 

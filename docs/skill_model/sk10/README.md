@@ -93,4 +93,4 @@ python -m evaluation.primary_trace    # recompute 21 × 920 scores by hand
 python -m evaluation.disciplines      # fictional check
 ```
 
-`python -m ml.sk10.train` refits all 24 models in about three minutes when `private/cc-sk10` is absent, and stops if any digest differs. The rejected rounds are at commits `6d07e73` and `9383516`. Archived plans are kept byte for byte, so links inside the second plan still point to where its files used to be.
+`python -m ml.sk10.train` refits all 24 models in about three minutes when `private/cc-sk10` is absent, and stops if any digest differs. The rejected rounds are at commits `762ec1a` and `d5dda99`. Archived plans are kept byte for byte, so links inside the second plan still point to where its files used to be. It also names commit `6d07e73`, which is `762ec1a` here. Commit messages were edited before publication. Contents, dates and order were not.
