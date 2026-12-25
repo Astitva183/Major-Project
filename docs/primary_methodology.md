@@ -125,16 +125,42 @@ flowchart TD
   C --> Q{Quote and source row<br/>recheck}
   Q -->|pass| E[Cited explanation]
   Q -->|fail| N[No explanation shown]
-  C -.optional, adult consent.-> G[Gemini orders public quotes]
-  G -->|identifier, quote and citation must match| C
-  G -->|failure| E2[Local explanation and ranking stay]
+  E -.optional, adult consent.-> G[Gemini writes from numbered evidence]
+  G --> W{Every sentence checked<br/>against its cited rows}
+  W -->|pass| S[Shown with its sources,<br/>above the local explanation]
+  W -->|fail| E2[Local explanation and ranking stay]
 ~~~
 
-- **Explanation.** The [service](../backend/app/services/explanations.py) writes every sentence locally from a cited source row. Gemini is optional. It receives the career title and public quotes, never the profile, résumé or scores, and may only choose which evidence comes first.
+- **Explanation.** The [service](../backend/app/services/explanations.py) writes these sentences locally from cited source rows. Text by Gemini is optional, separate and described below.
 - **Retrieval.** Ranked matches join their exact source row. [MiniLM and Chroma](../backend/app/services/retrieval.py) serve free-text search and find tasks close to a student's tools. They shortlist passages of one occupation, then compare single statements, with a cosine floor of .35. They never affect the score.
 - **Skill comparison.** [Unknown stays unknown](../backend/app/services/gap_service.py). A skill the student did not mention is an open question. Reading order comes from O*NET importance, how distinctive an item is, and job-posting flags.
 - **Learning plan.** [Plans](../backend/app/services/learning_plan.py) use reviewed resources only and say when none exists. Each goal also gets a practice step that quotes one of the career's own tasks. A resource is flagged 90 days after review and withdrawn after a year.
 - **Résumé.** [Parsing](../backend/app/services/resume_parser.py) runs in a local worker. It proposes, and the student confirms.
+
+### Text written by Gemini
+
+An adult can ask for a short summary with five topics: how confirmed skills line up with the career, how it relates to what the student chose, what the work involves, what to explore next, and which reviewed resources fit. [`synthesis.py`](../backend/app/services/synthesis.py) builds the request and [`sentence_check.py`](../backend/app/services/sentence_check.py) decides what is shown.
+
+**Sent.** The career title and up to 27 numbered evidence rows taken from the local explanation: O*NET names and statements, O*NET definitions, and the titles, kinds and providers of resources that the learning plan would pick for the open items. A row about the student adds one label, such as "confirmed skill", "study area" or "not mentioned". Names are O*NET's own, never what was typed. The page lists these names before the student agrees.
+
+**Not sent.** Résumé, notes, education text, account, proficiency, unmatched entries, O*NET ratings, scores, ranks and links.
+
+**Checked.** Gemini returns sentences, each with a topic and the rows it used. A sentence is refused if it breaks one rule:
+
+| Rule | A sentence must |
+|---|---|
+| Evidence | Cite one to five known rows, at least one of its own topic, and name something from each. A skill may be tied to a task only where the local matcher already tied them |
+| Source | Take every word from its cited rows, the career title or a fixed list of about 260 ordinary words such as "involves" or "relates". Word endings may differ. Qualifications and resource titles appear in full |
+| Order | Cite one task at most and keep that task's words in order |
+| Claim | Never mention suitability, guarantees, pay, licences, likelihood, percentages, scores or missing skills, even if a source does. Only an exact copy of a whole row is exempt |
+| Student | Say "not mentioned", "not yet" or "not sure" exactly as the student's answer was. After "you", use only words such as "confirmed", "chose" or "may" |
+| Shape | Be one plain sentence of 5 to 40 words, at most 280 characters, without quotes, markup or links |
+
+The source rule replaces separate lists of names, numbers and tools. An invented one is not in the sources, so it is refused.
+
+**Dropped or refused.** One bad sentence removes its topic. The rest is shown only if no other topic failed, at least two remain, and one of them is about the student's own skills or choices. Otherwise nothing by Gemini is shown and the local explanation stays, as it does after a timeout or an unreadable answer.
+
+**Limits.** This compares words, not meaning. A sentence can recombine true words into something false, and one of 102 written false sentences did: "use pruning hooks, shears and knives to repair fences", from a source that lists both but not together. Mild opinions made of ordinary words, such as "this work is worth considering", also pass. The page therefore prints the cited text under every sentence and says that it can still be wrong. The rule is also strict: honest sentences in Gemini's own words are usually refused. [Measurements](verification.md#check-on-text-written-by-gemini).
 
 ## Relation to the base paper
 

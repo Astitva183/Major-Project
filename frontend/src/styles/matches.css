@@ -217,6 +217,15 @@ mark {
   padding-top: var(--s4);
   border-top: 1.5px solid var(--rule);
 }
+.narrative {
+  padding-bottom: var(--s4);
+  border-bottom: 1.5px solid var(--rule);
+}
+.cited {
+  display: grid;
+  gap: var(--s1);
+  margin-top: var(--s1);
+}
 
 /* Text for screen readers is positioned, and would widen the page if it left this box. */
 .compare-scroll,
