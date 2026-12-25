@@ -14,7 +14,7 @@ ROLES = ("have", "want")
 FEATURES = ("skills", "importance", "studied", "wanted_activity", "wanted_skill")
 # Relations a role's global factor reads. Knowledge can be held or wanted.
 READS = ((2, 3, 5, 6), (0, 1, 2, 3, 4, 5, 6, 7))
-LEVEL = False  # Fixed student length. Decided on development for the second plan.
+LEVEL = False  # Fixed student length, tried after the rejection and not adopted.
 BUFFERS = ("concept", "relation", "idf", "kind", "size", "triples", "strength", "moved", "vague")
 
 

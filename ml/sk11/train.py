@@ -50,7 +50,7 @@ EPOCHS = 60
 ORIGIN = 12.0
 MIX = (0.5, 0.25, 0.25)
 SHARE = 0.5  # Weight of each branch ranking alone.
-LEAN = 0.0  # Weight of the penalty on favouring occupations with long attribute lists.
+LEAN = 0.0  # Penalty on favouring long attribute lists, tried after the rejection.
 
 
 def embed(panel, jobs=None, ordered=False):
