@@ -21,7 +21,8 @@ python frontend/tests/local.py    # browser suites, on Windows, Linux or a Mac
 | Check | Result |
 | --- | --- |
 | Backend tests | 509 passed on this Mac |
-| Backend tests on GitHub | [Passed on Windows and Ubuntu](https://github.com/Astitva183/Major-Project/actions/runs/51825456173), with Ruff, the production build and `evaluation.verify` |
+| Backend tests on GitHub | [Passed on Windows and Ubuntu](https://github.com/Astitva183/Major-Project/actions/runs/51828554744), with Ruff, the production build and `evaluation.verify` |
+| Application on GitHub | [Passed on Windows and Ubuntu](https://github.com/Astitva183/Major-Project/actions/runs/51828554744): the model trained there with `--local`, the application started and ranked, and the browser suites passed in Chrome and, on Windows, Edge |
 | Ruff, TypeScript, production build | Passed |
 | Browser suites | Journeys, explanation, résumés, accounts and skills passed against a fresh server and database |
 | Served scores | Recomputed in float64 without the model's own code for 21 profiles × 920 careers. Largest difference 1.5 × 10⁻⁶. All 93,805 graph links rebuild the stored neighbourhoods |
@@ -31,7 +32,9 @@ python frontend/tests/local.py    # browser suites, on Windows, Linux or a Mac
 | Evidence index | 30,782 passages. A separate rebuild gave the same corpus digest |
 | Offline workflow | Résumé, ranking, explanation, comparison and plan joined. Missing consent, an invented skill and a provider outage were refused and the ranking did not change |
 
-Not checked: the running application and its browser suites on Windows and Linux (the GitHub job for them needs a model built on a Mac, and GitHub had no Mac free), live Gemini calls, Safari, Firefox, screen readers, and use by students.
+The two GitHub links are for the Windows and Linux fixes alone. Runs on later code are listed under [Checks](https://github.com/Astitva183/Major-Project/actions).
+
+Not checked: live Gemini calls, Safari, Firefox, screen readers, and use by students.
 
 ## Check on text written by Gemini
 
