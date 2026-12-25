@@ -196,6 +196,10 @@ def main():
         models[f"{r['arm']}-{r['seed']}"] = restore(load_file(WORK / r["file"]), r["arm"])
     chosen = lock["selected"].split(".")[0]
     tasks = probes(panel, origins, 778 if group == "test" else 777, allowed=existing.place >= 0)
+    # The application ranks only with at least one skill. See amendment.md.
+    for name, (student, y, label) in tasks.items():
+        usable = (student[0] >= 0).any(1)
+        tasks[name] = tuple(x[usable] for x in student), y[usable], label
     external = None
     if group == "test":  # Development must not see the independent labels.
         from ml.sk11.programmes import relevance
