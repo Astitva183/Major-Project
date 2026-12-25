@@ -70,6 +70,18 @@ def commands(gemini):
     return services
 
 
+def encoder_ready():
+    """Look for the pinned encoder on disk. Nothing is downloaded or loaded."""
+    from backend.app.services.embeddings import MODEL_ID, MODEL_REVISION
+
+    try:
+        from huggingface_hub import try_to_load_from_cache
+    except ImportError:
+        return False
+    found = try_to_load_from_cache(MODEL_ID, "modules.json", revision=MODEL_REVISION)
+    return isinstance(found, str)
+
+
 def check_ports(ports):
     for port in ports:
         with socket.socket() as sock:
@@ -115,7 +127,7 @@ def run(services):
         while not stopping:
             for port, child in list(children.items()):
                 if child.poll() is not None:
-                    raise SystemExit(f"Service on {port} exited. See README troubleshooting.")
+                    raise SystemExit(f"Service on {port} exited. Its message is above.")
             if waiting:
                 for port in list(waiting):
                     with socket.socket() as sock:
@@ -165,6 +177,12 @@ if __name__ == "__main__":
         print(
             "Optional résumé parsing unavailable. Install .[resume] inside this virtual "
             "environment. The isolated worker ignores user-site packages.",
+            file=sys.stderr,
+        )
+    if not encoder_ready():
+        print(
+            "Search by meaning is off, so only exact and partly typed skill names are found. "
+            "Run python -m scripts.fetch_encoder once to turn it on.",
             file=sys.stderr,
         )
     os.umask(0o077)

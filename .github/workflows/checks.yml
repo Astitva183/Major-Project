@@ -16,44 +16,23 @@ env:
   PYTHONUNBUFFERED: "1"
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
   HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  # The processor build of PyTorch. The default Linux build adds gigabytes of GPU libraries.
+  PIP_EXTRA_INDEX_URL: https://download.pytorch.org/whl/cpu
   EXTRAS: ".[dev,training,resume,embeddings,retrieval,llm,graph]"
+  PACK: artifacts/Career-Compass-CC-SK10-offline-assets.zip
 
 jobs:
-  model:
-    # Apple Silicon repeats the published weights, so the pack is rebuilt from public data here.
-    name: Rebuild model (macOS)
-    runs-on: macos-15
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: |
-            pyproject.toml
-            constraints-macos-arm64.txt
-      - run: python -m pip install -c constraints-macos-arm64.txt "$EXTRAS"
-      - run: python -m scripts.restore_model
-      - run: python -m evaluation.primary_trace
-      - run: python -m scripts.model_assets
-      - uses: actions/upload-artifact@v7
-        with:
-          name: model-pack
-          path: artifacts/Career-Compass-CC-SK10-offline-assets.zip
-          retention-days: 14
-          compression-level: 0
-          if-no-files-found: error
-
   test:
     name: Tests (${{ matrix.os }})
-    needs: model
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-15]
+        os: [windows-latest, ubuntu-latest]
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -66,68 +45,13 @@ jobs:
           node-version: "24"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - name: Install Python packages
-        shell: bash
-        run: |
-          extra=()
-          if [ "$RUNNER_OS" = Linux ]; then extra=(--extra-index-url https://download.pytorch.org/whl/cpu); fi
-          python -m pip install "${extra[@]}" "$EXTRAS"
+      - run: python -m pip install "$EXTRAS"
       - run: npm --prefix frontend ci --no-audit --no-fund
-      - uses: actions/download-artifact@v8
-        with:
-          name: model-pack
-          path: artifacts
-      - name: Restore the model from the pack
-        run: python -m scripts.restore_model --pack artifacts/Career-Compass-CC-SK10-offline-assets.zip
-      - uses: actions/cache@v6
-        with:
-          path: ~/.cache/huggingface
-          key: minilm-c9745ed-${{ runner.os }}
-      - name: Fetch the pinned MiniLM encoder
-        run: python -c "from backend.app.services.embeddings import load_encoder; load_encoder(allow_download=True)"
-      - run: ruff check .
-      - run: ruff format --check .
+      - run: ruff check . && ruff format --check .
+      - run: npm --prefix frontend run build
       - run: python -m pytest -rs
-        env:
-          HF_HUB_OFFLINE: "1"
-      - name: Check served scores with independent arithmetic
-        run: python -m evaluation.primary_trace
-      - name: Start and stop the application
-        run: python frontend/tests/launch.py
-      - name: Browser suites
-        run: python frontend/tests/local.py
-      - name: Browser suites in Edge
-        if: runner.os == 'Windows'
-        run: python frontend/tests/local.py
-        env:
-          BROWSER_CHANNEL: msedge
-      - name: Tracked files are unchanged
-        shell: bash
-        run: git diff --exit-code
-
-  rebuild:
-    # Other processors round differently. A failed rebuild must say so and leave nothing behind.
-    name: Rebuild or explain (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, ubuntu-latest]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: pyproject.toml
-      - name: Install Python packages
-        shell: bash
-        run: |
-          extra=()
-          if [ "$RUNNER_OS" = Linux ]; then extra=(--extra-index-url https://download.pytorch.org/whl/cpu); fi
-          python -m pip install "${extra[@]}" ".[training]"
-      - shell: bash
+      - name: Rebuild the model, or explain and leave nothing behind
+        # Other processors round differently, so the expected result here is the explanation.
         run: |
           if python -m scripts.restore_model 2>&1 | tee restore.log; then
             echo "This system repeats the published weights."
@@ -137,12 +61,57 @@ jobs:
             test -z "$(find private -name '.restore-*')"
             test -f private/cc-sk4/context.json.gz
           fi
+          rm restore.log
+      - run: python -m evaluation.verify
+      - name: Tracked files are unchanged
+        run: git diff --exit-code && test -z "$(git status --porcelain)"
 
-  evidence:
-    name: Evidence search (Windows)
+  model:
+    # Only Apple Silicon repeats the published weights. The pack is kept, so later runs reuse it.
+    name: Rebuild the model from public data (Mac)
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - id: pack
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.PACK }}
+          key: pack-${{ hashFiles('docs/skill_model/sk10/lock.json', 'scripts/model_assets.py', 'scripts/restore_model.py', 'scripts/import_onet.py', 'ml/sk4/build.py', 'ml/sk10/*.py') }}
+      - uses: actions/setup-python@v7
+        if: steps.pack.outputs.cache-hit != 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: constraints-macos-arm64.txt
+      - name: Rebuild, check and pack
+        if: steps.pack.outputs.cache-hit != 'true'
+        run: |
+          sysctl -n machdep.cpu.brand_string
+          python -m pip install -c constraints-macos-arm64.txt "$EXTRAS"
+          python -m scripts.restore_model
+          python -m evaluation.primary_trace
+          python -m scripts.model_assets
+      - uses: actions/upload-artifact@v7
+        with:
+          name: model-pack
+          path: ${{ env.PACK }}
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error
+
+  app:
+    name: Application (${{ matrix.os }})
     needs: model
-    runs-on: windows-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -150,13 +119,39 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: pyproject.toml
-      - run: python -m pip install $env:EXTRAS
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python -m pip install "$EXTRAS"
+      - run: npm --prefix frontend ci --no-audit --no-fund
       - uses: actions/download-artifact@v8
         with:
           name: model-pack
           path: artifacts
-      - run: python -m scripts.restore_model --pack artifacts/Career-Compass-CC-SK10-offline-assets.zip
-      - run: python -m scripts.ingest_evidence
-      - run: python -m scripts.build_evidence_index --allow-download
-      - run: python -m evaluation.primary_index
-      - run: python -m evaluation.primary_workflow
+      - run: python -m scripts.restore_model --pack "$PACK"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: minilm-c9745ed-${{ runner.os }}
+      - run: python -m scripts.fetch_encoder
+      - name: Check served scores with independent arithmetic
+        run: python -m evaluation.primary_trace
+      - name: Start, rank and stop as a student would
+        run: python frontend/tests/launch.py
+      - name: Browser suites in Chrome
+        run: python frontend/tests/local.py
+      - name: Browser suites in Edge
+        if: runner.os == 'Windows'
+        run: python frontend/tests/local.py
+        env:
+          BROWSER_CHANNEL: msedge
+      - name: Build and check evidence search
+        run: |
+          python -m scripts.ingest_evidence
+          python -m scripts.build_evidence_index
+          python -m evaluation.primary_index
+          python -m evaluation.primary_workflow
+      - name: Tracked files are unchanged
+        run: git diff --exit-code && test -z "$(git status --porcelain)"
