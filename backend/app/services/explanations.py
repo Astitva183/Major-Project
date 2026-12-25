@@ -20,6 +20,7 @@ from backend.app.services.evidence_corpus import (
     source_key,
 )
 from backend.app.services.gap_service import compare_skills
+from backend.app.services.ranking.present import most_common
 from backend.app.services.retrieval import MIN_SIMILARITY, rank_statements
 
 LABELS = {
@@ -300,7 +301,7 @@ def match_claim(item, evidence):
         return cite(item, text, "skills")
     label = LABELS.get(reason.input_field)
     opening = f"You chose {entry} as your {label}." if label else f"You chose {entry}."
-    section = "interests" if reason.input_field in ALIGNMENT else "skills"
+    section = "skills" if reason.input_field == "skills" else "interests"
     if reason.node_kind == "DWA":
         text = f"{opening} O*NET links this activity to the tasks of this career."
         if reason.shared_by:
@@ -342,7 +343,8 @@ def preparation_claims(pairs):
             )
             break
     education = [(f, p) for f, p in facts if f.source_field == "education.name"]
-    if education:
+    typical = most_common([(fact.element_id, fact.value) for fact, _ in education])
+    if typical:
         fact, passage = max(education, key=lambda r: r[0].value)
         level = fact.text.partition(" — ")[2]
         yield cite(

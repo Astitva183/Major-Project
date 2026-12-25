@@ -131,9 +131,9 @@ flowchart TD
 ~~~
 
 - **Explanation.** The [service](../backend/app/services/explanations.py) writes every sentence locally from a cited source row. Gemini is optional. It receives the career title and public quotes, never the profile, résumé or scores, and may only choose which evidence comes first.
-- **Retrieval.** [MiniLM and Chroma](../backend/app/services/retrieval.py) shortlist passages of one occupation, then compare single statements. They never affect the score.
+- **Retrieval.** Ranked matches join their exact source row. [MiniLM and Chroma](../backend/app/services/retrieval.py) serve free-text search and find tasks close to a student's tools. They shortlist passages of one occupation, then compare single statements, with a cosine floor of .35. They never affect the score.
 - **Skill comparison.** [Unknown stays unknown](../backend/app/services/gap_service.py). A skill the student did not mention is an open question. Reading order comes from O*NET importance, how distinctive an item is, and job-posting flags.
-- **Learning plan.** [Plans](../backend/app/services/learning_plan.py) use reviewed resources only and say when none exists.
+- **Learning plan.** [Plans](../backend/app/services/learning_plan.py) use reviewed resources only and say when none exists. Each goal also gets a practice step that quotes one of the career's own tasks. A resource is flagged 90 days after review and withdrawn after a year.
 - **Résumé.** [Parsing](../backend/app/services/resume_parser.py) runs in a local worker. It proposes, and the student confirms.
 
 ## Relation to the base paper

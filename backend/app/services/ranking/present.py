@@ -37,18 +37,30 @@ def family(code):
     return Family(code=code[:2], title=FAMILIES[code[:2]])
 
 
+def most_common(levels):
+    """The largest published share, or None when a withheld level could be larger.
+
+    O*NET withholds imprecise shares. In 55 careers those could exceed every published one.
+    """
+    if not levels:
+        return None
+    name, share = max(levels, key=lambda level: level[1])
+    withheld = 100 - sum(value for _, value in levels)
+    return (name, share) if share > 0 and share >= withheld else None
+
+
 def preparation(code):
     """Read the reviewed overlay. Missing observations stay missing."""
     zone = None
-    best = None
+    levels = []
     for row, node in unique(graph(), code):
         if node["kind"] == "JobZone":
             zone = (row["key"].split(":")[1], node["name"].split(": ", 1)[-1])
-        if node["kind"] == "Education" and row["value"] > 0:
-            if best is None or row["value"] > best[1]:
-                best = (node["name"], row["value"])
+        if node["kind"] == "Education":
+            levels.append((node["name"], row["value"]))
     if zone is None:
         return None
+    best = most_common(levels)
     return Preparation(
         zone=zone[0],
         label=zone[1],
