@@ -66,7 +66,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     application.state.settings = settings
     application.state.catalogue = CatalogueRepository(settings.catalogue_path)
-    application.state.embedding_path = settings.embedding_path
     application.state.chroma_path = settings.chroma_path
     application.add_middleware(ScopedCORS, origins=settings.allowed_origins)
 

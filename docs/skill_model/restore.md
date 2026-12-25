@@ -17,10 +17,8 @@ The catalogue identity includes its acquisition date, so the import reuses the r
 Ranking and local explanations work without this step. Free-text evidence search, and choosing tasks by meaning, need MiniLM and Chroma.
 
 ```sh
-python -m scripts.embed_catalogue --allow-download
-export HF_HUB_OFFLINE=1
 python -m scripts.ingest_evidence
-python -m scripts.build_evidence_index
+python -m scripts.build_evidence_index --allow-download
 ```
 
 ## A machine that cannot rebuild
