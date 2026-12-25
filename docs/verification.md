@@ -20,8 +20,9 @@ python frontend/tests/local.py    # browser suites, on Windows, Linux or a Mac
 
 | Check | Result |
 | --- | --- |
-| Backend tests | 434 passed on this Mac |
-| Backend tests on GitHub | [Passed on Windows and Ubuntu](https://github.com/Astitva183/Major-Project/actions/runs/51825456173), with Ruff, the production build and `evaluation.verify` |
+| Backend tests | 436 passed on this Mac |
+| Backend tests on GitHub | [Passed on Windows and Ubuntu](https://github.com/Astitva183/Major-Project/actions/runs/51828554744), with Ruff, the production build and `evaluation.verify` |
+| Application on GitHub | [Passed on Windows and Ubuntu](https://github.com/Astitva183/Major-Project/actions/runs/51828554744): the model trained there with `--local`, the application started and ranked, and the browser suites passed in Chrome and, on Windows, Edge |
 | Ruff, TypeScript, production build | Passed |
 | Browser suites | Journeys, résumés, accounts and skills passed against a fresh server and database |
 | Served scores | Recomputed in float64 without the model's own code for 21 profiles × 920 careers. Largest difference 1.5 × 10⁻⁶ |
@@ -31,7 +32,7 @@ python frontend/tests/local.py    # browser suites, on Windows, Linux or a Mac
 | Evidence index | 30,782 passages. A separate rebuild gave the same corpus digest |
 | Offline workflow | Résumé, ranking, explanation, comparison and plan joined. Missing consent, a forged quote and a provider outage were refused and the ranking did not change |
 
-Not checked: the running application and its browser suites on Windows and Linux (the GitHub job for them needs a model built on a Mac, and GitHub had no Mac free), live Gemini calls, Safari, Firefox, screen readers, and use by students.
+Not checked: live Gemini calls, Safari, Firefox, screen readers, and use by students.
 
 The recorded results of scripts retired with CC-SK4 remain in `docs/skill_model`. The scripts are at commit `51e7d87`. The [earlier consolidation record](https://github.com/navadeep-17/Major-Project/blob/07152780e841032726a7634de2ef6de03bc5a07e/docs/verification.md) describes the previous cleanup.
 
