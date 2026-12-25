@@ -102,6 +102,12 @@ jobs:
       - run: python -m scripts.fetch_encoder
       - name: Check served scores with independent arithmetic
         run: python -m evaluation.primary_trace
+      - name: Build and check evidence search
+        run: |
+          python -m scripts.ingest_evidence
+          python -m scripts.build_evidence_index
+          python -m evaluation.primary_index
+          python -m evaluation.primary_workflow
       - name: Start, rank and stop as a student would
         run: python frontend/tests/launch.py
       - name: Browser suites in Chrome
@@ -111,11 +117,5 @@ jobs:
         run: python frontend/tests/local.py
         env:
           BROWSER_CHANNEL: msedge
-      - name: Build and check evidence search
-        run: |
-          python -m scripts.ingest_evidence
-          python -m scripts.build_evidence_index
-          python -m evaluation.primary_index
-          python -m evaluation.primary_workflow
       - name: Tracked files are unchanged
         run: git diff --exit-code && test -z "$(git status --porcelain)"
