@@ -111,7 +111,6 @@ threadpoolctl==3.8.0
 tokenizers==0.23.3
 tomlkit==0.15.3
 torch==2.10.0
-torch-geometric==2.8.1
 tqdm==4.70.2
 transformers==5.27.1
 truststore==0.10.5

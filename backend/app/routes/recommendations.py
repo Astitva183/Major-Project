@@ -6,94 +6,10 @@ from backend.app.repositories.catalogue import CatalogueUnavailable
 from backend.app.routes.careers import unavailable
 from backend.app.schemas.common import Schema, ShortText
 from backend.app.schemas.explanations import Explanation, ExplanationRequest
-from backend.app.schemas.graph_preview import GraphPreview, GraphPreviewRequest
-from backend.app.schemas.guidance import GuidancePreview, GuidanceRequest, ScoreTrace, SkillPreview
-from backend.app.schemas.learned import LearnedPreview, LearnedRequest
-from backend.app.schemas.preview import RecommendationPreview
+from backend.app.schemas.guidance import ScoreTrace, SkillPreview
 from backend.app.schemas.profiles import StudentProfile
-from backend.app.services.ranking.baseline import preview
 
 router = APIRouter(prefix="/recommendations", tags=["recommendations"])
-
-
-@router.post("/preview", response_model=RecommendationPreview)
-def recommendation_preview(profile: StudentProfile, request: Request):
-    try:
-        return preview(profile, request.app.state.catalogue)
-    except CatalogueUnavailable as exc:
-        raise unavailable(exc) from exc
-
-
-@router.post("/graph", response_model=GraphPreview)
-def graph_preview(payload: GraphPreviewRequest, request: Request):
-    from backend.app.services.embeddings import EmbeddingsUnavailable
-    from backend.app.services.ranking.graph import preview_graph
-
-    try:
-        return preview_graph(
-            payload.profile,
-            request.app.state.catalogue,
-            payload.strategy,
-            request.app.state.embedding_path,
-        )
-    except CatalogueUnavailable as exc:
-        raise unavailable(exc) from exc
-    except EmbeddingsUnavailable as exc:
-        raise HTTPException(
-            status_code=503,
-            detail={
-                "code": "embeddings_unavailable",
-                "message": "Build the matching local embedding index or explicitly use graph mode.",
-            },
-        ) from exc
-
-
-@router.post("/learned", response_model=LearnedPreview)
-def learned(payload: LearnedRequest, request: Request):
-    from backend.app.services.embeddings import EmbeddingsUnavailable
-    from backend.app.services.ranking.learned import ModelUnavailable, learned_preview
-
-    origin = request.headers.get("origin")
-    if origin is not None and origin not in request.app.state.settings.allowed_origins:
-        raise HTTPException(403, "Untrusted origin.")
-    if payload.answers is None:
-        raise HTTPException(422, "Complete all 60 questionnaire items for interest prediction.")
-    try:
-        return learned_preview(payload, request.app.state)
-    except CatalogueUnavailable as exc:
-        raise unavailable(exc) from exc
-    except ModelUnavailable:
-        raise HTTPException(
-            503,
-            "Model unavailable. Check the checkpoint and catalogue. No predictions returned.",
-        ) from None
-    except EmbeddingsUnavailable:
-        raise HTTPException(
-            503, "Semantic index unavailable. Choose a single model or lexical matching."
-        ) from None
-
-
-@router.post("/guidance", response_model=GuidancePreview)
-def student_guidance(payload: GuidanceRequest, request: Request):
-    from backend.app.services.embeddings import EmbeddingsUnavailable
-    from backend.app.services.ranking.guidance import guidance
-    from backend.app.services.ranking.learned import ModelUnavailable
-
-    origin = request.headers.get("origin")
-    if origin is not None and origin not in request.app.state.settings.allowed_origins:
-        raise HTTPException(403, "Untrusted origin.")
-    try:
-        return guidance(payload, request.app.state)
-    except CatalogueUnavailable as exc:
-        raise unavailable(exc) from exc
-    except EmbeddingsUnavailable:
-        raise HTTPException(
-            503, "Local semantic index unavailable. Restore the index or browse careers."
-        ) from None
-    except ModelUnavailable:
-        raise HTTPException(
-            503, "Academic predictions unavailable. Use wider profile matches."
-        ) from None
 
 
 class ContextSearch(Schema):
@@ -148,34 +64,6 @@ def _skills(profile, request, traces=None):
         ) from None
 
 
-def unified_preview(payload, request):
-    """Shared recomputation for server-owned history."""
-    from backend.app.schemas.learned import LEARNED
-
-    if payload.strategy == "skills_joint":
-        if payload.answers is not None:
-            raise HTTPException(422, "Unexpected academic responses.")
-        return skills(payload.profile, request)
-    if payload.strategy in ("profile", "hybrid"):
-        if (payload.answers is not None) != (payload.strategy == "hybrid"):
-            raise HTTPException(422, "Questionnaire and ranking mode do not match.")
-        return student_guidance(
-            GuidanceRequest(profile=payload.profile, answers=payload.answers), request
-        )
-    if payload.strategy in LEARNED:
-        return learned(
-            LearnedRequest(
-                profile=payload.profile, answers=payload.answers, strategy=payload.strategy
-            ),
-            request,
-        )
-    if payload.strategy == "lexical":
-        return recommendation_preview(payload.profile, request)
-    return graph_preview(
-        GraphPreviewRequest(profile=payload.profile, strategy=payload.strategy), request
-    )
-
-
 @router.post("/explain", response_model=Explanation)
 def explain_recommendation(payload: ExplanationRequest, request: Request):
     origin = request.headers.get("origin")
@@ -189,7 +77,7 @@ def explain_recommendation(payload: ExplanationRequest, request: Request):
     from backend.app.services.evidence_corpus import EvidenceUnavailable
     from backend.app.services.explanations import explain
     from backend.app.services.gemini import GenerationError
-    from backend.app.services.ranking.learned import ModelUnavailable
+    from backend.app.services.ranking import ModelUnavailable
 
     try:
         return explain(payload, request.app.state)

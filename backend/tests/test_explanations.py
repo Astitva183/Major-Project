@@ -10,13 +10,13 @@ from backend.app.core.config import Settings
 from backend.app.main import create_app
 from backend.app.services import gemini, retrieval
 from backend.app.services.evidence_corpus import ingest
-from backend.tests import test_graph_ranking, test_recommendations
+from backend.tests import test_recommendations
 from backend.tests.test_careers import publish
 from backend.tests.test_evidence import FixtureEncoder
 
 records = test_recommendations.records
 catalogue = test_recommendations.catalogue
-graph_records = test_graph_ranking.graph_records
+ranked_catalogue = test_recommendations.ranked_catalogue
 URL = "/recommendations/explain"
 
 
@@ -32,7 +32,7 @@ def settings(tmp_path):
 
 
 @pytest.fixture
-def client(settings, catalogue):
+def client(settings, catalogue, ranked_catalogue):
     publish(settings.catalogue_path, catalogue)
     with TestClient(create_app(settings)) as client:
         yield client
@@ -40,11 +40,11 @@ def client(settings, catalogue):
 
 def request_body(client, profile=None):
     profile = profile or {"interests": ["AGRICULTURE"], "goals": ["private fixture goal"]}
-    data = client.post("/recommendations/preview", json=profile).json()
+    data = client.post("/recommendations/skills", json=profile).json()
     return dict(
         profile=profile,
         occupation_id=data["suggestions"][0]["occupation"]["occupation_id"],
-        strategy="lexical",
+        strategy="skills_joint",
         generation=data["generation"],
         adult_consent=True,
     )
@@ -125,7 +125,7 @@ def test_sdk_to_cited_result(client, tmp_path, monkeypatch, possession, expected
         )
 
     monkeypatch.setattr(httpx.HTTPTransport, "handle_request", respond)
-    before = client.post("/recommendations/preview", json=body["profile"]).json()
+    before = client.post("/recommendations/skills", json=body["profile"]).json()
     response = client.post(URL, json=body)
     assert response.status_code == 200, response.text
     assert len(calls) == 1 and calls[0]["generationConfig"]["responseJsonSchema"]
@@ -134,43 +134,33 @@ def test_sdk_to_cited_result(client, tmp_path, monkeypatch, possession, expected
     result = response.json()
     assert not result["persisted"] and "fixture-only" not in response.text
     reason, skill = result["claims"]
-    assert "AGRICULTURE" in reason["text"]
+    assert "WRITING" in reason["text"]
     assert reason["citation"]["excerpt"] in reason["text"]
     assert skill["kind"] == expected and "Writing" in skill["citation"]["excerpt"]
-    assert before == client.post("/recommendations/preview", json=body["profile"]).json()
+    assert before == client.post("/recommendations/skills", json=body["profile"]).json()
 
 
-def test_graph_and_invalid_claims(settings, graph_records, tmp_path, monkeypatch):
-    publish(settings.catalogue_path, graph_records)
-    with TestClient(create_app(settings)) as client:
-        index(client, tmp_path, monkeypatch)
-        profile = {"interests": ["Fixture broad interest"]}
-        data = client.post("/recommendations/graph", json={"profile": profile}).json()
-        body = dict(
-            profile=profile,
-            occupation_id=data["suggestions"][0]["occupation"]["occupation_id"],
-            generation=data["graph_generation"],
-            strategy="graph",
-            adult_consent=True,
-        )
-        for changes in [
-            {},
-            {"citation": "wrong"},
-            {"focus": "preparation"},
-            {"quote": "unsupported"},
-            {"reason_id": -1},
-            {"reason_id": 10},
-        ]:
+def test_invalid_claims(client, tmp_path, monkeypatch):
+    index(client, tmp_path, monkeypatch)
+    body = request_body(client)
+    for changes in [
+        {},
+        {"citation": "wrong"},
+        {"focus": "interest"},
+        {"quote": "unsupported"},
+        {"reason_id": -1},
+        {"reason_id": 10},
+    ]:
 
-            def generate(_, context, changes=changes):
-                return gemini.Draft.model_validate(draft(context, **changes))
+        def generate(_, context, changes=changes):
+            return gemini.Draft.model_validate(draft(context, **changes))
 
-            monkeypatch.setattr(gemini, "generate", generate)
-            response = client.post(URL, json=body)
-            assert response.status_code == (502 if changes else 200)
-            assert "unsupported" not in response.text
-            if changes:
-                assert response.json()["detail"]["diagnostic"] == next(iter(changes))
+        monkeypatch.setattr(gemini, "generate", generate)
+        response = client.post(URL, json=body)
+        assert response.status_code == (502 if changes else 200)
+        assert "unsupported" not in response.text
+        if changes:
+            assert response.json()["detail"]["diagnostic"] == next(iter(changes))
 
 
 @pytest.mark.parametrize(
@@ -212,40 +202,6 @@ def test_sdk_failures(settings, monkeypatch, failure, code):
     assert str(exc.value) == code
     if isinstance(failure, int):
         assert exc.value.diagnostic == f"provider_{failure}"
-
-
-def test_semantic_trace(settings, graph_records, tmp_path, monkeypatch):
-    pytest.importorskip("numpy")
-    from backend.app.services import embeddings
-    from backend.app.services.graph_service import graph_from_snapshot
-    from backend.app.services.ranking import graph
-    from backend.tests.test_embeddings import FixtureEncoder as ConceptEncoder
-
-    settings.embedding_path = tmp_path / "concepts"
-    publish(settings.catalogue_path, graph_records)
-    with TestClient(create_app(settings)) as client:
-        index(client, tmp_path, monkeypatch)
-        snapshot = client.app.state.catalogue.snapshot()
-        embeddings.build_index(
-            graph_from_snapshot(snapshot), settings.embedding_path, ConceptEncoder()
-        )
-        monkeypatch.setattr(graph, "local_encoder", ConceptEncoder)
-        body = dict(profile={"interests": ["organizing"]}, strategy="semantic_graph")
-        data = client.post("/recommendations/graph", json=body).json()
-        body.update(
-            occupation_id=data["suggestions"][0]["occupation"]["occupation_id"],
-            generation=data["graph_generation"],
-            adult_consent=True,
-        )
-
-        def select(_, context):
-            assert "organizing" not in json.dumps(context)
-            return gemini.Draft.model_validate(draft(context))
-
-        monkeypatch.setattr(gemini, "generate", select)
-        result = client.post(URL, json=body)
-        assert result.status_code == 200
-        assert "linked by meaning" in result.json()["claims"][0]["text"]
 
 
 def test_missing_support_never_sent(client, tmp_path, monkeypatch):

@@ -1,18 +1,27 @@
-"""Train and lock before running report.py."""
+"""Development graph and representation controls used in SK3 and SK4."""
 
 import json
 import random
-from time import perf_counter
 
-import numpy as np
 import torch
-from safetensors.torch import save
 from torch.nn import functional as F
+from torch.nn.functional import normalize
 
-from ml.joint.translation import distance, private_write, word2vec
-from ml.sk2.diagnose import stats as geometry
+from ml.representations import distance, word2vec
 from ml.sk2.source import DOC, WORK, sha, source
 from ml.skills.model import noise
+
+
+def geometry(matrix):
+    x = matrix.double()
+    z = normalize(x)
+    p = torch.linalg.svdvals(x - x.mean(0)).square()
+    p = p / p.sum()
+    return dict(
+        mean_cosine=float((z.sum(0).square().sum() - len(z)) / (len(z) * (len(z) - 1))),
+        effective_rank=float((-(p * p.clamp_min(1e-30).log()).sum()).exp()),
+        norm=x.norm(dim=1).mean().item(),
+    )
 
 
 def encode(d, edges, mask, variant):
@@ -55,23 +64,3 @@ def development():
     data = json.loads((WORK / "development.json").read_bytes())
     d["train"] = data["graph"]
     return d, data, torch.tensor([[j, r, len(d["codes"]) + i] for j, r, i, *_ in d["train"]])
-
-
-if __name__ == "__main__":
-    torch.set_num_threads(1)
-    d, _, edges = development()
-    mask = torch.from_numpy(np.load(WORK / "mask.npy"))
-    results = {}
-    for variant in ["sorted", "shuffled"]:
-        start = perf_counter()
-        e, r, metrics = encode(d, edges, mask, variant)
-        file = WORK / (variant + ".safetensors")
-        private_write(file, save(dict(entity=e, relation=r)))
-        results[variant] = dict(
-            seconds=perf_counter() - start,
-            sha=sha(file),
-            jobs=geometry(e[: len(mask)]),
-            concepts=geometry(e[len(mask) :]),
-            **metrics,
-        )
-    (DOC / "embedding.json").write_text(json.dumps(results, indent=2) + "\n")

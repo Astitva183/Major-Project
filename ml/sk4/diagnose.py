@@ -6,7 +6,7 @@ import torch
 
 from backend.app.services.context_graph import DOC, graph
 from backend.app.services.context_rank import strengths
-from ml.sk2.diagnose import stats
+from ml.sk2.pretrain import geometry as stats
 from ml.sk4.study import load
 
 

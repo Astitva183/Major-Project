@@ -1,15 +1,11 @@
-import type { Learned } from "./learned";
 import { BASE, JSON_POST } from "./base";
 import type { EvidenceResponse } from "./evidence";
-import type { GraphStrategy } from "./graphRecommendations";
 import type { StudentProfile } from "./types";
 
 export interface ExplanationInput {
   occupationId: string;
   generation: string;
-  strategy:
-    "skills_joint" | "profile" | "hybrid" | "lexical" | GraphStrategy | Learned;
-  answers?: number[];
+  strategy: "skills_joint";
   profile: StudentProfile;
 }
 
@@ -23,7 +19,7 @@ export interface Explanation {
 }
 
 export async function explain(
-  { occupationId, profile, strategy, generation, answers }: ExplanationInput,
+  { occupationId, profile, strategy, generation }: ExplanationInput,
   consent: boolean,
   signal: AbortSignal,
 ): Promise<Explanation> {
@@ -32,7 +28,6 @@ export async function explain(
     ...JSON_POST,
     body: JSON.stringify({
       profile,
-      answers,
       strategy,
       generation,
       occupation_id: occupationId,

@@ -24,7 +24,7 @@ The compass icon/illustration and CSS are local project assets. There are no rem
 | Student–career labels | Consent/access approval, provenance, protected storage location, label protocol |
 | GCN/GMF reference code | Original paper and code, exact revision, license, modifications |
 
-The [pinned encoder](semantic_graph_recommendations.md), [reviewed resource metadata](learning_plans.md), [SCIBS authorization record](../evaluation/acquisition.md) and [literature review](dissertation.md) document the distinct uses. The study data and trained weights remain private. The academic figures use original Mermaid sources rendered with Mermaid 11 and browser screenshots of the project.
+The [pinned encoder](https://github.com/navadeep-17/Major-Project/blob/8514cfe487a5445526dd615a8b9f3d47231ab086/docs/semantic_graph_recommendations.md), [reviewed resource metadata](https://github.com/navadeep-17/Major-Project/blob/8514cfe487a5445526dd615a8b9f3d47231ab086/docs/learning_plans.md), [SCIBS authorization record](https://github.com/navadeep-17/Major-Project/blob/8514cfe487a5445526dd615a8b9f3d47231ab086/evaluation/acquisition.md) and [literature review](dissertation.md) document the distinct uses. The study data and trained weights remain private. The academic figures use original Mermaid sources rendered with Mermaid 11 and browser screenshots of the project.
 
 ## Incorporated data: O*NET® 31.0 Database
 
@@ -32,7 +32,7 @@ Owner/source: U.S. Department of Labor, Employment and Training Administration (
 
 The [database terms](https://www.onetcenter.org/license_db.html) permit copying/adaptation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), requiring source/version credit, a license link and indication of modifications. The database license does not grant rights to career-exploration instruments or arbitrary website content. No questionnaire or Interest Profiler instrument was copied. Developer registration is optional.
 
-Attribution carried in every generated manifest: contains information from the O*NET 31.0 Database by USDOL/ETA, used under CC BY 4.0; O*NET® is a trademark of USDOL/ETA. This project normalized and reorganized selected files; USDOL/ETA has not approved, endorsed or tested the modifications. See [selected tables and transformations](occupation_import.md). Source archive and derived catalogue are local ignored files. Synthetic fixtures were authored for parser testing and contain no source excerpts or personal information.
+Attribution carried in every generated manifest: contains information from the O*NET 31.0 Database by USDOL/ETA, used under CC BY 4.0; O*NET® is a trademark of USDOL/ETA. This project normalized and reorganized selected files; USDOL/ETA has not approved, endorsed or tested the modifications. See [selected tables and transformations](https://github.com/navadeep-17/Major-Project/blob/8514cfe487a5445526dd615a8b9f3d47231ab086/docs/occupation_import.md). Source archive and derived catalogue are local ignored files. Synthetic fixtures were authored for parser testing and contain no source excerpts or personal information.
 
 ## Evidence retrieval
 

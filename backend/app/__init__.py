@@ -1,1 +1,1 @@
-"""Career guidance API foundation."""
+"""Career Compass student exploration API."""

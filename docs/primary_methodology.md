@@ -1,6 +1,6 @@
 # Career Compass · deployed CC-SK4 methodology
 
-**Relevance decision.** [CC-SK9](skill_model/sk9/README.md) tested a bounded preparation term, separate confirmed direction and graph diversification on the same frozen backbone. Hidden activity retrieval improved, while preparation support and pathway variety fell beyond the [prespecified limits](skill_model/sk9/protocol.md). The deployed equation below remains unchanged. A preferred activity is a soft signal. There is no mandatory filter in the application.
+**Relevance decision.** [CC-SK9](https://github.com/navadeep-17/Major-Project/blob/8514cfe487a5445526dd615a8b9f3d47231ab086/docs/skill_model/sk9/README.md) tested a bounded preparation term, separate confirmed direction and graph diversification on the same frozen backbone. Hidden activity retrieval improved, while preparation support and pathway variety fell beyond the [prespecified limits](https://github.com/navadeep-17/Major-Project/blob/8514cfe487a5445526dd615a8b9f3d47231ab086/docs/skill_model/sk9/protocol.md). The deployed equation below remains unchanged. A preferred activity is a soft signal. There is no mandatory filter in the application.
 
 **Scope for academic review.** A student confirms self-reported preparation. The system retrieves eight occupations from a fixed 920-code panel using a shared GCN–GMF encoder, direct occupational evidence and optional context. The target is compatibility with documented attributes. Neither success, student preference nor eligibility has been independently established. The historical questionnaire and SCIBS experiments have no role in this path.
 
@@ -60,7 +60,7 @@ flowchart TD
 
 ## Graph lineage
 
-The [import guide](occupation_import.md) defines the licensed source, archive hash and acquisition date. Generation 9cbedaf6… is the original 2026-12-23 import. Preserve the full generation in the manifest, mapping and responses. A newly dated import requires compatible assets. The online join key is the O*NET-SOC code, including decimal suffix. A concept UID combines graph generation and typed identity. Software examples additionally distinguish individual terms. Never join by display name alone across channels.
+The [import guide](https://github.com/navadeep-17/Major-Project/blob/8514cfe487a5445526dd615a8b9f3d47231ab086/docs/occupation_import.md) defines the licensed source, archive hash and acquisition date. Generation 9cbedaf6… is the original 2026-12-23 import. Preserve the full generation in the manifest, mapping and responses. A newly dated import requires compatible assets. The online join key is the O*NET-SOC code, including decimal suffix. A concept UID combines graph generation and typed identity. Software examples additionally distinguish individual terms. Never join by display name alone across channels.
 
 | Representation | Contents and purpose |
 |---|---|
@@ -84,7 +84,7 @@ Electrical Engineers linked through task row 3231 to activity rows 4101 and 4103
 
 ## Training lineage and mathematics
 
-**Initialization.** [SK1 encode](../ml/skills/study.py) concatenates each job's retained concept names in training-edge order, then appends one document per concept in UID order. No résumé or job title corpus enters this fit. Entity rows 0–919 are jobs, row 920+i is concept i. [Word2Vec](../ml/joint/translation.py) case-folds and extracts Unicode alphanumeric runs excluding underscores. Lexically sorted vocabulary 10,288, tokens 231,486, directed pairs 869,834 within two positions on either side, excluding self and crossing no document boundary.
+**Initialization.** [SK1 encode](../ml/skills/study.py) concatenates each job's retained concept names in training-edge order, then appends one document per concept in UID order. No résumé or job title corpus enters this fit. Entity rows 0–919 are jobs, row 920+i is concept i. [Word2Vec](../ml/representations.py) case-folds and extracts Unicode alphanumeric runs excluding underscores. Lexically sorted vocabulary 10,288, tokens 231,486, directed pairs 869,834 within two positions on either side, excluding self and crossing no document boundary.
 
 For center w and context c minimize softplus(−w·c) + Σ softplus(w·n) with five replacement samples proportional to frequency^0.75. Seed 908, Adam .01, batches 2,048, five epochs. Normalize each mean input-word vector to unit length, giving 9,644×32. This is a custom skip-gram implementation. It does not use MiniLM for initialization.
 
@@ -158,17 +158,17 @@ Run the [terminal verifier](../evaluation/primary_trace.py) from the source root
 
 ## Evidence and limits
 
-The [multidisciplinary diagnostic](skill_model/behavior.md) independently recomputed all components in float64 across 20 fictional cases. Inspection preserved every serving rank. A gate near one and full fractional overlap on sparse inputs can amplify isolated observations. All ten crop-interest results lacked the requested activity. Mathematical parity and source traceability alone do not validate relevance.
+The [multidisciplinary diagnostic](https://github.com/navadeep-17/Major-Project/blob/8514cfe487a5445526dd615a8b9f3d47231ab086/docs/skill_model/behavior.md) independently recomputed all components in float64 across 20 fictional cases. Inspection preserved every serving rank. A gate near one and full fractional overlap on sparse inputs can amplify isolated observations. All ten crop-interest results lacked the requested activity. Mathematical parity and source traceability alone do not validate relevance.
 
-[SK4 results](skill_model/sk4/README.md#controlled-comparison) show four-skill source MRR .93268 versus .77386 for SK3. Context support rose .39354→.67836 and skill support fell .77010→.76777. Visible evidence overlaps construction. Excluding the origin and withholding the DWA input yielded activity hit .40931 versus .36029. These are constructed occupational probes. They cannot establish individual career utility. The example above is dominated by direct evidence.
+[SK4 results](https://github.com/navadeep-17/Major-Project/blob/8514cfe487a5445526dd615a8b9f3d47231ab086/docs/skill_model/sk4/README.md#controlled-comparison) show four-skill source MRR .93268 versus .77386 for SK3. Context support rose .39354→.67836 and skill support fell .77010→.76777. Visible evidence overlaps construction. Excluding the origin and withholding the DWA input yielded activity hit .40931 versus .36029. These are constructed occupational probes. They cannot establish individual career utility. The example above is dominated by direct evidence.
 
 | Preserved offline experiment | Finding and boundary |
 |---|---|
-| [SK5](skill_model/sk5/README.md) | Neural context lowered source MRR by .05409 on 206 queries. |
-| [SK6](skill_model/sk6/README.md) | Generated factors helped standalone cold GMF but hurt seen retrieval. No adequate joint gain. |
-| [SK7](skill_model/sk7/README.md) | Both generated vectors worked for unseen jobs. Strict MRR .61840 versus .61961 for GCN with evidence. |
-| [SK8](skill_model/sk8/README.md) | Graded alternatives on 904 masked queries reached .25446 NDCG@5 versus .28298 for matched SK7. |
-| [SK9](skill_model/sk9/README.md) | Across 848 origins hidden activity NDCG@5 rose from .1689 to .2317. Skill overlap and family diversity missed the adoption gates. |
+| [SK5](https://github.com/navadeep-17/Major-Project/blob/8514cfe487a5445526dd615a8b9f3d47231ab086/docs/skill_model/sk5/README.md) | Neural context lowered source MRR by .05409 on 206 queries. |
+| [SK6](https://github.com/navadeep-17/Major-Project/blob/8514cfe487a5445526dd615a8b9f3d47231ab086/docs/skill_model/sk6/README.md) | Generated factors helped standalone cold GMF but hurt seen retrieval. No adequate joint gain. |
+| [SK7](https://github.com/navadeep-17/Major-Project/blob/8514cfe487a5445526dd615a8b9f3d47231ab086/docs/skill_model/sk7/README.md) | Both generated vectors worked for unseen jobs. Strict MRR .61840 versus .61961 for GCN with evidence. |
+| [SK8](https://github.com/navadeep-17/Major-Project/blob/8514cfe487a5445526dd615a8b9f3d47231ab086/docs/skill_model/sk8/README.md) | Graded alternatives on 904 masked queries reached .25446 NDCG@5 versus .28298 for matched SK7. |
+| [SK9](https://github.com/navadeep-17/Major-Project/blob/8514cfe487a5445526dd615a8b9f3d47231ab086/docs/skill_model/sk9/README.md) | Across 848 origins hidden activity NDCG@5 rose from .1689 to .2317. Skill overlap and family diversity missed the adoption gates. |
 
 These tasks and denominators differ. The ordinary model retains job-specific factors. No inference is forced for the 96 outside-panel codes. The historical SCIBS questionnaire, ordinal checkpoints and score-fusion controls remain separate research artifacts.
 

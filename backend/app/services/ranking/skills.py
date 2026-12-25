@@ -6,10 +6,9 @@ from hashlib import sha256
 
 from backend.app.core.config import PROJECT_ROOT
 from backend.app.repositories.occupation_facts import label_key
-from backend.app.schemas.graph_preview import GraphReason
-from backend.app.schemas.guidance import SkillPreview, SkillRow
+from backend.app.schemas.guidance import GraphReason, SkillPreview, SkillRow
+from backend.app.services.ranking import ModelUnavailable
 from backend.app.services.ranking.graph import _graph_index
-from backend.app.services.ranking.learned import ModelUnavailable
 from backend.app.services.software import identifier, key
 
 ROOT = PROJECT_ROOT / "private/cc-sk3"

@@ -1,15 +1,43 @@
 """Paired evaluation on a fixed judged pool per independent unit."""
 
+import hashlib
 import json
-import math
 import platform
 import random
 import statistics
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
+from pydantic import BaseModel, ConfigDict
+
 from backend.app.core.config import PROJECT_ROOT
-from ml.prepare_dataset import root_path, sha256
+
+
+class Contract(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+
+def root_path(value):
+    path = Path(value).expanduser()
+    return (path if path.is_absolute() else PROJECT_ROOT / path).resolve()
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def require(condition):
+    if not condition:
+        raise ValueError("Study contract not satisfied")
+
+
+def private_folder(path):
+    folder = root_path(path)
+    require(
+        folder.is_relative_to(PROJECT_ROOT / "private") or not folder.is_relative_to(PROJECT_ROOT)
+    )
+    return folder
+
 
 SEED = 42
 REPLICATES = 1000
@@ -26,40 +54,10 @@ def interval(values):
     return result
 
 
-def scores(order, labels, ks):
-    if (
-        len(set(order)) != len(order)
-        or set(order) - labels.keys()
-        or any(v not in (0, 1) for v in labels.values())
-        or not ks
-        or min(ks) < 1
-    ):
-        raise ValueError("Invalid candidate list")
-    positive = sum(labels.values())
-    hits = [labels[key] for key in order]
-    result = {
-        "abstention": int(not order),
-        "mrr": next((1 / i for i, v in enumerate(hits, 1) if v), 0) if positive else None,
-    }
-    for k in ks:
-        n = sum(hits[:k])
-        result[f"precision@{k}"] = n / k
-        result[f"recall@{k}"] = n / positive if positive else None
-        ideal = sum(1 / math.log2(i + 2) for i in range(min(k, positive)))
-        dcg = sum(h / math.log2(i + 2) for i, h in enumerate(hits[:k]))
-        result[f"ndcg@{k}"] = dcg / ideal if ideal else None
-    return result
-
-
-def aggregate(rows):
-    return {key: interval([row[key] for row in rows]) for key in rows[0]} if rows else {}
-
-
 def provenance():
     versions = {}
     for package in (
         "torch",
-        "torch-geometric",
         "sentence-transformers",
         "chromadb",
         "numpy",
@@ -79,7 +77,7 @@ def provenance():
         "platform": platform.system(),
         "machine": platform.machine(),
         "packages": versions,
-        "protocol_sha256": sha256(Path(__file__).with_name("protocol.md").read_bytes()),
+        "protocol_sha256": sha256(Path(__file__).with_name("extraction.md").read_bytes()),
         "code_sha256": sha256(
             b"".join(str(p.relative_to(PROJECT_ROOT)).encode() + p.read_bytes() for p in files)
         ),

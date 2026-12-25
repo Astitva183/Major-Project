@@ -107,3 +107,15 @@ def test_query_audit_detects_leaks():
     data["queries"]["train"] = [[2, [0, 1, 2, 3, 4, 11]]]
     with pytest.raises(AssertionError):
         audit(data)
+
+
+def test_cross_split_near_duplicate_rules():
+    pytest.importorskip("numpy")
+    from ml.sk2.split import Block
+
+    b = Block()
+    b.extend([(0, [1, 2, 3]), (1, [4, 5, 6, 7, 8, 9])])
+    assert not b.accepts([1, 2, 4])
+    assert not b.accepts([1, 2, 3, 4, 5, 6])
+    assert not b.accepts([4, 5, 6, 7, 8, 10, 11, 12, 13])
+    assert b.accepts([1, 2, 4, 5, 6, 7])

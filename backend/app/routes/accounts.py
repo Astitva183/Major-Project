@@ -10,7 +10,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from backend.app.repositories import student
 from backend.app.repositories.catalogue import CatalogueUnavailable
 from backend.app.routes.careers import unavailable
-from backend.app.routes.recommendations import unified_preview
+from backend.app.routes.recommendations import skills
 from backend.app.routes.resources import roadmap
 from backend.app.schemas.accounts import (
     Career,
@@ -22,8 +22,6 @@ from backend.app.schemas.accounts import (
     SaveRecommendation,
     SaveRoadmap,
 )
-from backend.app.schemas.guidance import GuidancePreview
-from backend.app.schemas.learned import LearnedPreview
 from backend.app.schemas.profiles import StudentProfile
 
 router = APIRouter(prefix="/account", tags=["account"])
@@ -226,12 +224,8 @@ def bookmark(payload: Career, request: Request):
 def save_recommendation(payload: SaveRecommendation, request: Request):
     with private(request, True):
         pass
-    data = unified_preview(payload, request)
-    generation = (
-        data.graph_generation
-        if payload.strategy in ("graph", "semantic_graph")
-        else data.generation
-    )
+    data = skills(payload.profile, request)
+    generation = data.generation
     for result in data.suggestions:
         if (
             result.occupation.occupation_id == payload.occupation_id
@@ -240,30 +234,7 @@ def save_recommendation(payload: SaveRecommendation, request: Request):
             saved = result.model_dump(mode="json")
             saved["source"] = data.source.model_dump(mode="json")
             saved["attribution"] = data.attribution
-            if isinstance(data, LearnedPreview):
-                saved.update(
-                    checkpoint=data.checkpoint,
-                    seed=data.seed,
-                    gcn_weight=data.gcn_weight,
-                    panel_size=data.panel_size,
-                    candidates=len(data.suggestions),
-                )
-            elif isinstance(data, GuidancePreview):
-                if result.rating is None:
-                    saved.pop("rating")
-                saved.update(
-                    candidates=data.candidates,
-                    profile_percent=data.profile_percent,
-                    seed=data.seed,
-                    checkpoint=data.checkpoint,
-                    embedding_revision=data.embedding_revision,
-                    graph_generation=data.graph_generation,
-                )
-            elif payload.strategy == "skills_joint":
-                saved.update(checkpoint=data.checkpoint, candidates=data.candidates)
-            elif payload.strategy != "lexical":
-                saved["embedding_revision"] = data.embedding_revision
-                saved["embedding_model"] = data.embedding_model
+            saved.update(checkpoint=data.checkpoint, candidates=data.candidates)
             with private(request, True) as (user, _):
                 user.save(
                     "recommendation",

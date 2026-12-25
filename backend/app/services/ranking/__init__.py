@@ -1,1 +1,5 @@
-"""Ranking strategies independent of explanation generation."""
+"""CC-SK4 ranking and inspection."""
+
+
+class ModelUnavailable(Exception):
+    """Fail closed without exposing checkpoint or profile data."""

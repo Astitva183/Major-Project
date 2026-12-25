@@ -14,17 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 HOST = "127.0.0.1"
 
 
-def commands(research, gemini):
+def commands(gemini):
     frontend = ROOT / "frontend"
     vite = frontend / "node_modules/vite/bin/vite.js"
     node = shutil.which("node")
     if not node or not vite.is_file():
         raise SystemExit("Install Node and run npm --prefix frontend ci first.")
-    bundle = ROOT / "private/scibs-demo-v1.safetensors"
-    if research and (not bundle.is_file() or bundle.is_symlink()):
-        raise SystemExit(
-            "Missing or unsafe private research bundle. Omit --research. See docs/research_demo.md."
-        )
     offline = dict(os.environ, HF_HUB_OFFLINE="1", LLM_API_KEY="", LLM_MODEL="")
     services = {
         8000: (
@@ -68,8 +63,6 @@ def commands(research, gemini):
             | {"VITE_API_BASE_URL": f"http://{HOST}:8000"},
         ),
     }
-    if research:
-        services[8011] = (ROOT, [sys.executable, "-m", "ml.scibs_dev.demo", "serve"], offline)
     return services
 
 
@@ -89,7 +82,7 @@ def check_ports(ports):
 def run(services):
     check_ports(services)
     print(
-        "CC-SK4 skill ranking on 8000 requires the verified local bundle. SCIBS is research only.",
+        "CC-SK4 skill ranking on 8000 requires the verified local bundle.",
         flush=True,
     )
     children = {}
@@ -112,14 +105,6 @@ def run(services):
         while not stopping:
             for port, child in list(children.items()):
                 if child.poll() is not None:
-                    if port == 8011:
-                        print(
-                            "Research lab simulator unavailable. The main API remains active.",
-                            flush=True,
-                        )
-                        waiting.discard(port)
-                        del children[port]
-                        continue
                     raise SystemExit(f"Service on {port} exited. See README troubleshooting.")
             if waiting:
                 for port in list(waiting):
@@ -134,18 +119,14 @@ def run(services):
                 )
                 announced = True
             elif waiting and time.monotonic() > deadline:
-                if waiting == {8011}:
-                    children[8011].terminate()
-                    waiting.clear()
-                else:
-                    raise SystemExit(f"Startup timed out on {sorted(waiting)}.")
+                raise SystemExit(f"Startup timed out on {sorted(waiting)}.")
             time.sleep(0.25)
     finally:
         for port, child in children.items():
             if child.poll() is None:
                 # Uvicorn re-raises its exit signal. SIGINT lets Python finalize
                 # local model resources, as in the offline integration runner.
-                if stopping and os.name == "posix" and port in (8000, 8011):
+                if stopping and os.name == "posix" and port == 8000:
                     child.send_signal(signal.SIGINT)
                 else:
                     child.terminate()
@@ -159,12 +140,6 @@ def run(services):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--research",
-        action=argparse.BooleanOptionalAction,
-        default=False,
-        help="Enable the historical simulator on 8011. Off by default. Main inference uses 8000.",
-    )
     parser.add_argument("--gemini", action="store_true", help="Allow configured adult opt-in calls")
     args = parser.parse_args()
     parser_check = subprocess.run(
@@ -178,4 +153,4 @@ if __name__ == "__main__":
             file=sys.stderr,
         )
     os.umask(0o077)
-    run(commands(args.research, args.gemini))
+    run(commands(args.gemini))

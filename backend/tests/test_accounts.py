@@ -11,9 +11,10 @@ from backend.app.core.config import Settings
 from backend.app.main import create_app
 from backend.app.repositories import student
 from backend.app.services import resource_matcher as matcher
-from backend.tests import test_graph_ranking, test_recommendations
+from backend.tests import test_recommendations
+from backend.tests.test_careers import publish
 
-graph_records = test_graph_ranking.graph_records
+ranked_catalogue = test_recommendations.ranked_catalogue
 records = test_recommendations.records
 catalogue = test_recommendations.catalogue
 APP_HEADERS = {"X-Student-Request": "1", "Origin": "http://localhost:5173"}
@@ -21,7 +22,7 @@ APP_HEADERS = {"X-Student-Request": "1", "Origin": "http://localhost:5173"}
 
 @pytest.fixture
 def settings(tmp_path, catalogue, monkeypatch):
-    test_recommendations.publish(tmp_path / "catalogue", catalogue)
+    publish(tmp_path / "catalogue", catalogue)
     local = tmp_path / "resources.json"
     course = next(
         r
@@ -239,16 +240,16 @@ def test_ownership_and_account_deletion(client, credentials, settings):
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
-def test_history_and_opt_in_feedback(client, settings, credentials):
+def test_history_and_opt_in_feedback(client, settings, credentials, ranked_catalogue):
     sign_in(client, credentials)
     enable(client)
     profile = {"interests": ["agriculture"]}
-    preview = client.post("/recommendations/preview", json=profile).json()
+    preview = client.post("/recommendations/skills", json=profile).json()
     body = dict(
         occupation_id="19-0000.00",
         generation=preview["generation"],
         profile=profile,
-        strategy="lexical",
+        strategy="skills_joint",
     )
     assert (
         client.post("/account/recommendation", json=body | {"generation": "old"}).status_code == 409
@@ -268,7 +269,7 @@ def test_history_and_opt_in_feedback(client, settings, credentials):
         assert client.post("/account/feedback", json=data).is_success
     with student.transaction(settings.profile_db_path) as db:
         for row in db.execute("SELECT * FROM feedback"):
-            assert row["version"] == preview["method"] and row["strategy"] == "lexical"
+            assert row["version"] == preview["method"] and row["strategy"] == "skills_joint"
     assert client.post("/account/feedback/withdraw").is_success
     assert dashboard(client)["items"][1]["ratings"] == {}
 
@@ -308,29 +309,16 @@ def test_profile_update_and_new_consent(client, credentials):
     assert dashboard(client)["profile"] is None
 
 
-def test_graph_history(tmp_path, graph_records, settings, credentials):
-    settings.catalogue_path = tmp_path / "graph"
-    test_recommendations.publish(settings.catalogue_path, graph_records)
-    with new_client(settings) as client:
-        check_graph_save(client, credentials)
-
-
-def check_graph_save(client, credentials):
+def test_reject_historical_save(client, credentials):
     sign_in(client, credentials)
     enable(client)
-    profile = {"interests": ["Fixture broad interest"]}
-    preview = client.post("/recommendations/graph", json={"profile": profile}).json()
-    first = preview["suggestions"][0]
-    body = dict(
-        occupation_id=first["occupation"]["occupation_id"],
-        profile=profile,
-        strategy="graph",
-        generation=preview["graph_generation"],
+    assert (
+        client.post(
+            "/account/recommendation",
+            json=dict(profile={}, occupation_id="19-0000.00", generation="old", strategy="graph"),
+        ).status_code
+        == 422
     )
-    assert client.post("/account/recommendation", json=body).is_success
-    saved = dashboard(client)["items"][0]
-    assert saved["strategy"] == "graph" and saved["payload"]["source"] == preview["source"]
-    assert saved["payload"]["reasons"] == first["reasons"]
 
 
 def test_resume_claim_requires_explicit_owner_save(client, credentials, settings):

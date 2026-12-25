@@ -7,7 +7,7 @@ import torch
 from safetensors.torch import load, load_file, save
 from torch.nn import functional as F
 
-from ml.joint.translation import private_write
+from ml.representations import private_write
 from ml.sk2.source import OLD, sha
 from ml.sk3.data import DOC, WORK, write
 from ml.sk3.model import Evidence, Head, Ranker, restore

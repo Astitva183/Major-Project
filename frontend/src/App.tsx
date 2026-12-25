@@ -1,15 +1,13 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { DashboardPage } from "./pages/DashboardPage";
 import { Icon } from "./components/Icon";
 import { CareerBrowsePage } from "./pages/CareerBrowsePage";
 import { LearningPlanPage } from "./pages/LearningPlanPage";
 import { ProfilePage } from "./pages/ProfilePage";
-import { ResultsPage } from "./pages/ResultsPage";
+import { SkillResults } from "./pages/SkillResults";
 import type { StudentProfile } from "./api/types";
 
 import { HomePage } from "./pages/HomePage";
-
-const Research = lazy(() => import("./pages/Research"));
 
 const navigation = [
   { id: "home", label: "Home", icon: "compass" },
@@ -26,7 +24,6 @@ const navigation = [
     icon: "plan",
   },
   { id: "dashboard", label: "Dashboard", icon: "profile" },
-  { id: "research", label: "Research lab", icon: "results" },
 ] as const;
 const readPage = () => window.location.hash.slice(1) || "home";
 
@@ -42,11 +39,9 @@ export default function App() {
     profile: StudentProfile;
     version: number;
   } | null>(null);
-  const [answers, setAnswers] = useState<number[]>([]);
   const [exploration, setExploration] = useState(0);
-  function explore(profile: StudentProfile, values: number[]) {
+  function explore(profile: StudentProfile) {
     setExploration((n) => n + 1);
-    setAnswers(values);
     // These free-text notes are for validation and optional owner storage only.
     setPreviewProfile({
       ...profile,
@@ -127,11 +122,6 @@ export default function App() {
         </header>
         <main id="main-content" tabIndex={-1}>
           {page === "home" && <HomePage />}
-          {page === "research" && (
-            <Suspense fallback={<p role="status">Opening research lab…</p>}>
-              <Research />
-            </Suspense>
-          )}
           <div hidden={page !== "profile"}>
             <ProfilePage
               key={draft?.version ?? 0}
@@ -141,16 +131,14 @@ export default function App() {
               onValidated={setValidatedSkills}
               onInvalidate={(keepSkills) => {
                 setPreviewProfile(null);
-                setAnswers([]);
                 if (!keepSkills) setValidatedSkills([]);
               }}
             />
           </div>
           <div hidden={page !== "results"}>
-            <ResultsPage
+            <SkillResults
               key={exploration}
               profile={previewProfile}
-              answers={answers}
             />
           </div>
           {section === "career" ? (
@@ -167,7 +155,6 @@ export default function App() {
             <DashboardPage
               edit={(profile) => {
                 setPreviewProfile(null);
-                setAnswers([]);
                 setValidatedSkills([]);
                 setDraft({ profile, version: Date.now() });
                 location.hash = "#profile";

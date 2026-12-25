@@ -1,0 +1,13 @@
+{
+  "python-envs.defaultEnvManager": "ms-python.python:venv",
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/.venv": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.ruff_cache": true,
+    "**/*.egg-info": true,
+    "frontend/dist": true,
+    "build": true
+  }
+}

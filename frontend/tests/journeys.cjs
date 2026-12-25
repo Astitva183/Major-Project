@@ -68,18 +68,13 @@ const origin = "http://127.0.0.1:5173/";
       await fill("field_of_study", profile.education.field_of_study);
       for (const k of ["interests", "subjects"])
         await fill(k, profile[k].join(", "));
-      if (profile.skills) {
-        await page.locator(".skill-name input").fill(profile.skills[0].name);
-        await page
-          .locator(".skill-possession select")
-          .selectOption(profile.skills[0].possession);
-      }
+      const skill = {commerce:"Mathematics",engineering:"Programming",health:"Active Listening"}[id];
+      await page.locator(".skill-name input").fill(skill);
+      await page.locator(".skill-possession select").selectOption("has_skill");
       if (id === "commerce") await layout("profile");
       await page.locator("button[type=submit]").click();
       await page.locator(".success-heading h2:focus").waitFor();
       await page.locator(".profile-matches").click();
-      await page.getByRole("button", { name: "Research comparisons" }).click();
-      await page.locator("#recommendation-strategy").selectOption("lexical");
       const first = page.locator(".preview-results > li").first();
       await first.locator("h2 a").waitFor();
       if (id === "health") {
@@ -97,38 +92,10 @@ const origin = "http://127.0.0.1:5173/";
           .click({ timeout: 90000 });
         await first.locator("article .evidence-id").first().waitFor();
       }
-      if (id !== "engineering") {
-        for (const method of ["graph", "semantic_graph"]) {
-          const pending = page.waitForResponse(
-            (r) =>
-              r.url().endsWith("/recommendations/graph") &&
-              r.request().method() === "POST",
-            { timeout: 120000 },
-          );
-          await page.locator("#recommendation-strategy").selectOption(method);
-          const response = await pending;
-          assert.equal(response.status(), 200);
-          const result = await response.json();
-          assert(result.method.includes(method.replace("_", "-")));
-          if (id === "health" && method === "graph") {
-            assert.equal(result.status, "insufficient_information");
-            await page.getByText("Try more specific inputs").waitFor();
-            assert.equal(
-              await page.locator(".preview-results > li").count(),
-              0,
-            );
-          } else {
-            assert.equal(result.status, "ready");
-            await page.locator(".concept-path").first().waitFor();
-            assert.equal(
-              await page.locator(".preview-results > li").count(),
-              result.suggestions.length,
-            );
-          }
-          await layout(method);
-        }
-      }
-      await page.locator(".preview-actions a[href='#profile']").click();
+      assert.equal(await page.locator(".preview-results > li").count(), 8);
+      assert.equal(await page.locator("#recommendation-strategy, .academic-entry").count(), 0);
+      await layout("skills");
+      await page.locator(".skill-ranking > a[href='#profile']").click();
       await fill("interests", "");
 
       await page.locator("nav a[href='#results']").click();

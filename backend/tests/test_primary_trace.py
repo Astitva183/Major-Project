@@ -16,8 +16,8 @@ def test_reference_identity():
 
 def test_score_reconstruction_and_fail_closed():
     torch = pytest.importorskip("torch")
+    from backend.app.services.ranking import ModelUnavailable
     from backend.app.services.ranking.inspection import decompose
-    from backend.app.services.ranking.learned import ModelUnavailable
     from ml.sk3.model import Evidence, Head
     from ml.sk3.model import Ranker as Full
     from ml.skills.model import Ranker

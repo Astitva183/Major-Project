@@ -1,11 +1,5 @@
 # Implementation status
 
-**CC-SK4 remains active. Academic review is pending.** [Study guide](README.md) · [Authoritative methodology](primary_methodology.md) · [Cleanup and checks](file_audit.md) · [Earlier milestones](milestones.md)
+CC-SK4 is the only ranker exposed by the application. The student reviews manual or extracted claims, resolves conflicts and confirms canonical concepts. The API supports context lookup, scoring, score inspection and optional grounded explanations. Comparison, preparation guidance, gap review and learning plans follow ranking. Optional accounts support consent, saved outputs and deletion. Older snapshots can remain visible as history.
 
-- Students can browse 1,016 occupations. Manual entry and optional résumé review lead to confirmed self-reports. The skills endpoint scores 920 supported occupations and returns one list of eight. Unknown skills stay unknown.
-- The frozen SK1 joint encoder and SK3 gated evidence head supply the base ranking. Reviewed knowledge and task observations add up to eight points. No questionnaire or degree is required. The enriched graph has 31,045 entities and 354,042 relationships.
-- The local v3 Chroma index contains 30,782 passages. Optional consented Gemini selection is validated after ranking. Offline replay passed. The last recorded live attempt encountered upstream HTTP 503. Local evidence, preparation guidance, gaps and plans remain available independently.
-- The [SK9 decision](skill_model/sk9/README.md) retained SK4 because preparation overlap and within-list diversity failed the prospective thresholds. SK2 and SK5–SK9 are offline. SCIBS and earlier profile methods remain documented research comparisons.
-- No independent student suitability validation, representative résumé extraction benchmark, local licensing determination or production approval. The latest changes consolidate request options, research integrity checks and documentation. No model or ranking changes.
-
-See [verification](verification.md) for dated evidence and [deployment gates](deployment.md) for outstanding requirements.
+The application uses the frozen SK3 evidence checkpoint with the SK4 context overlay. No questionnaire, alternate model selector or research service is required. The [method](primary_methodology.md) describes the evaluation boundary. [Verification](verification.md) records the consolidation for review. Academic sign-off is pending.

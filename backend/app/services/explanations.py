@@ -2,14 +2,8 @@
 
 from backend.app.schemas.evidence import EvidenceRequest
 from backend.app.schemas.explanations import Claim, Explanation
-from backend.app.schemas.learned import LEARNED
-from backend.app.schemas.preview import MatchReason
 from backend.app.services import gemini
 from backend.app.services.evidence_corpus import EvidenceUnavailable, public_facts
-from backend.app.services.graph_service import GRAPH_SCHEMA
-from backend.app.services.ranking.baseline import preview
-from backend.app.services.ranking.graph import preview_graph
-from backend.app.services.ranking.learned import learned_preview
 from backend.app.services.retrieval import retrieve
 from backend.app.services.skill_normalizer import reported_mapping
 
@@ -30,57 +24,17 @@ LABELS = {
 
 
 def ranked_reasons(payload, state, snapshot):
-    if payload.strategy == "skills_joint":
-        from backend.app.services.ranking.skills import skills_preview
+    from backend.app.services.ranking.skills import skills_preview
 
-        if payload.answers is not None or payload.generation != snapshot.generation:
-            raise gemini.GenerationError("stale")
-        result = skills_preview(payload.profile, state)
-        for item in result.suggestions:
-            if (
-                result.generation == payload.generation
-                and item.occupation.occupation_id == payload.occupation_id
-            ):
-                return item.reasons
+    if payload.generation != snapshot.generation:
         raise gemini.GenerationError("stale")
-    if payload.strategy in ("profile", "hybrid"):
-        from backend.app.services.ranking.guidance import guidance
-
-        if (payload.answers is not None) != (payload.strategy == "hybrid"):
-            raise gemini.GenerationError("stale")
-        result = guidance(payload, state)
-        if result.generation == payload.generation == snapshot.generation:
-            for row in result.suggestions:
-                if row.occupation.occupation_id == payload.occupation_id:
-                    return row.reasons
-        raise gemini.GenerationError("stale")
-    if payload.strategy in LEARNED:
-        if not payload.answers or payload.generation != snapshot.generation:
-            raise gemini.GenerationError("stale")
-        result = learned_preview(payload, state, for_explanation=True)
-        for item in result.suggestions:
-            if (
-                result.generation == snapshot.generation
-                and item.occupation.occupation_id == payload.occupation_id
-            ):
-                return item.reasons
-        raise gemini.GenerationError("stale")
-    if payload.strategy == "lexical":
-        result = preview(payload.profile, state.catalogue)
-        generation = result.generation
-        expected = snapshot.generation
-    else:
-        result = preview_graph(
-            payload.profile, state.catalogue, payload.strategy, state.embedding_path
-        )
-        generation = result.graph_generation
-        expected = f"{GRAPH_SCHEMA}:{snapshot.generation}"
-    if generation == expected == payload.generation:
-        for item in result.suggestions:
-            if item.occupation.occupation_id == payload.occupation_id:
-                if payload.strategy == "lexical":
-                    return item.interest_alignment + item.existing_preparation
-                return item.reasons
+    result = skills_preview(payload.profile, state)
+    for item in result.suggestions:
+        if (
+            result.generation == payload.generation
+            and item.occupation.occupation_id == payload.occupation_id
+        ):
+            return item.reasons
     raise gemini.GenerationError("stale")
 
 
@@ -91,8 +45,6 @@ def source_key(row):
 def supports(reason, fact):
     if source_key(reason) != source_key(fact):
         return False
-    if isinstance(reason, MatchReason):
-        return reason.source_field == fact.source_field and reason.fact_text == fact.text
     return reason.node_name == fact.text
 
 
@@ -171,21 +123,10 @@ def validate_claims(draft, matches, *, contextual=False):
         focus = "interest" if alignment else "preparation"
         if choice.focus != focus:
             raise gemini.GenerationError("invalid", "focus")
-        method = reason.match_method if isinstance(reason, MatchReason) else reason.match
-        link = {
-            "semantic": "linked by meaning",
-            "explicit_alias": "matched through a wording variant",
-        }.get(method, "matched")
-        factor = "interest alignment" if alignment else "existing preparation"
         text = (
-            f"Your {LABELS[reason.input_field]} “{reason.input_text}” was {link} to "
-            f"“{choice.quote}” in O*NET. This contributed to {factor}."
+            f"Your {LABELS[reason.input_field]} “{reason.input_text}” was matched to "
+            f"“{choice.quote}” in O*NET. This is a separate source match."
         )
-        if contextual:
-            text = (
-                f"Your {LABELS[reason.input_field]} “{reason.input_text}” was {link} to "
-                f"“{choice.quote}” in O*NET. This is a separate source match."
-            )
         if reason.input_field in {
             "field",
             "subject",
@@ -211,14 +152,11 @@ def evidence_for(payload, state):
     code = payload.occupation_id
     facts = []
     generations = set()
-    neural = payload.strategy == "skills_joint"
-    topics = ["overview", "interests", "activities", "skills"]
-    if neural:
-        topics.insert(0, "software")
-        if payload.profile.contexts:
-            topics.extend(["knowledge", "detailed", "preparation"])
-            reasons = sorted(reasons, key=lambda r: r.node_kind not in ("Knowledge", "DWA"))
-    source = list(public_facts(snapshot, code)) if neural else snapshot.facts[code]
+    topics = ["software", "overview", "interests", "activities", "skills"]
+    if payload.profile.contexts:
+        topics.extend(["knowledge", "detailed", "preparation"])
+        reasons = sorted(reasons, key=lambda r: r.node_kind not in ("Knowledge", "DWA"))
+    source = list(public_facts(snapshot, code))
     for topic in topics:
         query = (
             next((r.node_name for r in reasons if r.node_kind == "Software"), None)
@@ -244,13 +182,8 @@ def evidence_for(payload, state):
                         and ref.source_field == fact.source_field
                     ):
                         facts.append((fact, passage))
-    matches = [
-        (r, f, p)
-        for r in reasons
-        for f, p in facts
-        if (neural or r.contribution > 0) and supports(r, f)
-    ][:12]
-    if not matches and (neural or payload.strategy in LEARNED):
+    matches = [(r, f, p) for r in reasons for f, p in facts if supports(r, f)][:12]
+    if not matches:
         # A public description may be cited without asserting any student alignment.
         matches = [
             (None, f, p)
@@ -274,9 +207,7 @@ def explain(payload, state):
     code = payload.occupation_id
     context = compose(matches, matches[0][2].title)
     draft = gemini.generate(settings, context)
-    claims = validate_claims(
-        draft, matches, contextual=payload.strategy in LEARNED or payload.strategy == "skills_joint"
-    )
+    claims = validate_claims(draft, matches, contextual=True)
     preparation = next(((f, p) for f, p in facts if f.source_field == "jobzone.name"), None)
     if preparation:
         f, p = preparation

@@ -3,7 +3,7 @@
 import math
 
 from backend.app.schemas.guidance import ScoreTrace
-from backend.app.services.ranking.learned import ModelUnavailable
+from backend.app.services.ranking import ModelUnavailable
 
 
 def decompose(model, trace, nodes, indices, code, j, context, score):

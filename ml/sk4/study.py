@@ -8,7 +8,7 @@ from safetensors.torch import load_file
 
 from backend.app.services.context_graph import DOC, WORK, graph
 from backend.app.services.context_rank import adjustment, strengths
-from ml.joint.translation import private_write
+from ml.representations import private_write
 from ml.sk2.pretrain import development
 from ml.sk2.source import sha
 from ml.sk3.data import WORK as SK3

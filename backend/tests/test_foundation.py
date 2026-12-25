@@ -55,7 +55,7 @@ with TestClient(create_app(Settings(_env_file=None))) as client:
 for module in ["neo4j", "chromadb", "sentence_transformers", "torch", "google.genai",
                "pypdf", "defusedxml", "psutil"]:
     assert module not in sys.modules
-allowed = {"backend.app.services.ranking", "backend.app.services.ranking.baseline"}
+allowed = {"backend.app.services.ranking"}
 assert not any(
     name.startswith("backend.app.services.") and name not in allowed for name in sys.modules
 )
@@ -92,10 +92,6 @@ def test_only_implemented_routes_registered(client):
         "/careers/{occupation_id}/evidence",
         "/careers/{occupation_id}/skill-gaps",
         "/careers/{occupation_id}/roadmap",
-        "/recommendations/preview",
-        "/recommendations/graph",
-        "/recommendations/learned",
-        "/recommendations/guidance",
         "/recommendations/context",
         "/careers/{occupation_id}/context",
         "/recommendations/skills",
@@ -460,3 +456,8 @@ def test_inspection_origin(client):
     )
     assert response.status_code == 403
     assert response.headers["cache-control"] == "no-store"
+
+
+@pytest.mark.parametrize("method", ["preview", "graph", "guidance", "learned"])
+def test_retired_methods_are_not_registered(client, method):
+    assert client.post(f"/recommendations/{method}", json={}).status_code == 404

@@ -7,7 +7,7 @@ from fastapi import HTTPException
 
 from backend.tests import test_careers, test_resumes
 from evaluation.extraction import aggregate, counts, evaluate, table
-from ml.prepare_dataset import sha256
+from evaluation.metrics import sha256
 
 client = test_careers.client
 records = test_careers.records

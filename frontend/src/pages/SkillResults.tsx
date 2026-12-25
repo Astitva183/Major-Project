@@ -3,12 +3,20 @@ import { useContext, useEffect, useState } from "react";
 import { BASE, JSON_POST } from "../api/base";
 import type { StudentProfile } from "../api/types";
 import type { CareerSummary, OccupationSource } from "../api/careerTypes";
-import type { GraphReason } from "../api/graphRecommendations";
 import { AccountContext, Save } from "../components/Account";
 import { SkillGapPanel } from "../components/SkillGapPanel";
 import { EvidencePanel } from "../components/EvidencePanel";
 import { ExplanationPanel } from "../components/ExplanationPanel";
 import { SourceNote } from "../components/SourceNote";
+
+
+type GraphReason = {
+  input_field: string;
+  node_uid: string;
+  node_name: string;
+  source_file: string;
+  source_row: number;
+};
 
 type Result = {
   strategy: "skills_joint";
@@ -27,7 +35,21 @@ type Result = {
   }[];
 };
 
-export function SkillResults({ profile }: { profile: StudentProfile }) {
+export function SkillResults({ profile }: { profile: StudentProfile | null }) {
+  if (!profile) return (
+    <section className="career-page">
+      <h1>Start with your profile</h1>
+      <p>Confirm your skills and validate your profile.</p>
+      <div className="preview-actions">
+        <a className="button primary" href="#profile">Your profile</a>
+        <a className="button" href="#career">Browse careers</a>
+      </div>
+    </section>
+  );
+  return <Matches profile={profile} />;
+}
+
+function Matches({ profile }: { profile: StudentProfile }) {
   const { session } = useContext(AccountContext);
   const [result, setResult] = useState<Result>();
   const [error, setError] = useState("");

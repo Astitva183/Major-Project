@@ -5,8 +5,6 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, StrictBool, field_validator
 
 from backend.app.schemas.common import Schema, ShortText
-from backend.app.schemas.guidance import GuidanceStrategy
-from backend.app.schemas.learned import AcademicAnswers, LearnedStrategy
 from backend.app.schemas.learning import PlanRequest, Roadmap
 from backend.app.schemas.profiles import StudentProfile
 
@@ -48,12 +46,7 @@ class Career(Schema):
 class SaveRecommendation(Career):
     profile: StudentProfile
     generation: ShortText
-    strategy: (
-        Literal["skills_joint", "lexical", "graph", "semantic_graph"]
-        | LearnedStrategy
-        | GuidanceStrategy
-    )
-    answers: AcademicAnswers | None = None
+    strategy: Literal["skills_joint"]
 
 
 class SaveRoadmap(Schema):

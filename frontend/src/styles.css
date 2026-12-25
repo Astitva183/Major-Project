@@ -11,13 +11,6 @@
   max-width: 1000px;
   margin: 0 auto;
 }
-.strategy-picker {
-  margin-bottom: 24px;
-}
-.strategy-picker select {
-  max-width: 380px;
-  margin-top: 6px;
-}
 .career-page h1 {
   max-width: none;
   overflow-wrap: anywhere;
@@ -1271,7 +1264,7 @@ h4 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
-.home li, .comparison-counts div, .strategy-picker {
+.home li, .comparison-counts div {
   border-radius: 14px;
   border: 1px solid #d7e3e5;
   padding: 1.4rem;
@@ -1292,14 +1285,11 @@ h4 {
   background: #edf8f4;
   border-color: #278374;
 }
-.strategy-picker { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.strategy-picker select { margin: 0; width: 100%; }
+
+
 .preview-results > li { border-top: 4px solid #36867c; padding: clamp(14px, 2.2vw, 32px); }
 .preview-results h2 { font-size: 23px; }
 .preview-page, .career-page { overflow-wrap: anywhere; }
-.concept-path { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
-.concept-path > span:not([aria-hidden]) { border-radius: 8px; background: #edf6f4; padding: .45rem .7rem; }
-.concept-path > span:first-child { background: #edf3fa; }
 .evidence-passage details {
   margin-top: .75rem;
   border-left: 3px solid #42897b;
@@ -1326,63 +1316,26 @@ h4 {
   .login-form input, .career-page input, .career-page select { font-size: 16px; }
 }
 
-.learned h1 { font-size: clamp(25px,3vw,36px); }
 .learned-policy { padding: 1.2rem 1.4rem; background: #e8f4f0; border-left: 4px solid #10695e; border-radius: 8px; }
 .learned-policy small { overflow-wrap: anywhere; }
-.learned-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,215px),1fr)); gap: .7rem; margin: 1rem 0; font-variant-numeric: tabular-nums; }
-.learned-metrics div { display: grid; padding: .85rem 1rem; gap: .35rem; color: #174b48; background: #e8f4f0; border-radius: 8px; }
-.learned-metrics div+div { color: #25465a; background: #edf3f8; }
-.learned-metrics strong { font-size: 14px; }
+
+
+
+
 
 
 /* Guidance, sources and study progress */
 .sidebar :focus-visible { outline-color: #91ecd5; }
-.nav-item[href="#research"] { border: 1px solid #53717e; margin-top: .45rem; }
+
 summary { cursor: pointer; }
-summary:focus-visible, h2[tabindex]:focus-visible, [tabindex="0"]:focus-visible,
-.academic-entry h2:focus, .lab-domains + h3:focus {
+summary:focus-visible, h2[tabindex]:focus-visible, [tabindex="0"]:focus-visible {
   outline: 3px solid #23736c;
   outline-offset: 3px;
 }
 .success-panel details { margin: 1rem 0; }
 .success-panel button { margin: .25rem .5rem .25rem 0; }
-.academic-entry.research {
-  max-width: none;
-  padding: clamp(16px, 3vw, 34px);
-  border-top: 4px solid #10695e;
-  margin: 1rem 0;
-}
-.academic-entry h2, .research h3, .lab-progress { scroll-margin-top: 24px; }
-.question-finish {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  background: #eaf6f2;
-  border-radius: 12px;
-  padding: 1rem;
-}
-.question-finish button { margin: 0; }
-.strategy-picker[data-expanded="false"] {
-  justify-content: flex-end;
-  background: transparent;
-  border: none;
-  padding: 0;
-  margin-bottom: 12px;
-}
 .learned-policy p { margin: .6rem 0; }
 .learned-policy summary { color: #15574e; font-weight: 600; }
-.learned-metrics > div:only-child {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-.learned-metrics span { font-weight: 700; font-size: 18px; }
-.learned .career-group { padding: 12px 16px; margin: 8px 0; box-shadow: none; }
-.learned .career-group > summary { font-size: 16px; }
-.learned .career-group[open] { border-color: #458377; }
 .evidence-panel p, .skill-panel p, .plan-output article p { margin: .7rem 0; line-height: 1.65; }
 .evidence-passage details ul { padding-left: 1.25rem; overflow-wrap: anywhere; }
 .evidence-passage h4 { color: #185469; font-size: 16px; }
@@ -1392,8 +1345,8 @@ summary:focus-visible, h2[tabindex]:focus-visible, [tabindex="0"]:focus-visible,
 .plan-output article .milestone { padding: .8rem; background: #edf7f3; border-radius: 8px; }
 .activity select { min-height: 44px; }
 @media (max-width: 700px) {
-  .nav-item[href="#research"] { margin: 0; }
-  .preview-actions .button, .question-finish button { width: 100%; }
+
+  .preview-actions .button { width: 100%; }
   .profile-aside { display: none; }
 }
 

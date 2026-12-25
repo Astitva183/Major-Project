@@ -8,7 +8,7 @@ import type {
 } from "../api/types";
 import { ContextReview } from "../components/ContextReview";
 import { ConceptReview } from "../components/ConceptReview";
-import { Academic } from "../components/Academic";
+
 import { ResumeReview } from "../components/ResumeReview";
 import { sections, type Additions } from "../api/resumes";
 import { Save } from "../components/Account";
@@ -43,14 +43,12 @@ export function ProfilePage({
 }: {
   initial?: StudentProfile;
   active: boolean;
-  onExplore: (profile: StudentProfile, answers: number[]) => void;
+  onExplore: (profile: StudentProfile) => void;
   onValidated: (skills: StudentProfile["skills"]) => void;
   onInvalidate: (keepSkills?: boolean) => void;
 }) {
   const [choices, setChoices] = useState(initial?.contexts ?? []);
-  const [answers, setAnswers] = useState<number[]>(() => Array(60).fill(0));
-  const count = answers.filter(Boolean).length;
-  const form = useRef<HTMLFormElement>(null);
+
   const [context, setContext] = useState({
     qualifications: initial?.qualifications?.join("\n") ?? "",
     projects: initial?.projects?.join("\n") ?? "",
@@ -216,7 +214,7 @@ export function ProfilePage({
       {active && <ResumeReview merge={merge} disabled={pending} />}
       <div className="profile-layout">
         <form
-          ref={form}
+
           onSubmit={handleSubmit}
           onChange={clearStatus}
           aria-busy={pending}
@@ -817,7 +815,7 @@ export function ProfilePage({
                 <button
                   type="button"
                   className="button primary profile-matches"
-                  onClick={() => onExplore(result.profile, answers)}
+                  onClick={() => onExplore(result.profile)}
                 >
                   Find career matches
                 </button>
@@ -882,73 +880,6 @@ export function ProfilePage({
           </div>
         </aside>
       </div>
-      <details className="career-group research-only">
-        <summary>Historical research · academic questionnaire</summary>
-        <section
-          className="career-group research academic-entry"
-          aria-labelledby="questionnaire-title"
-        >
-          <span className="eyebrow">OPTIONAL · EXPERIMENTAL</span>
-          <h2 id="questionnaire-title" tabIndex={-1}>
-            Academic questionnaire
-          </h2>
-          <p>
-            Only for Research comparisons on the results page. Complete 60
-            prompts to compare predicted interest within a 48-occupation panel.
-            These original prompts follow SCIBS scoring conventions and have not
-            been validated as an assessment.
-          </p>
-          <p className="field-help">
-            Answers stay in this tab until cleared or reloaded and go to the
-            local backend for prediction and related checks. Saved profiles,
-            history and Gemini exclude answers. Saving a prediction records its
-            score and position.
-          </p>
-          <Academic
-            answers={answers}
-            busy={pending}
-            update={(next) => {
-              onInvalidate(true);
-              setAnswers(next);
-            }}
-          />
-          <div className="question-finish">
-            <strong role="status">
-              {count === 60
-                ? "All six domains complete"
-                : 60 - count + " answers remaining"}
-            </strong>
-            {result && count < 60 && (
-              <button
-                type="button"
-                disabled={pending}
-                onClick={() => onExplore(result.profile, answers)}
-              >
-                Use profile only
-              </button>
-            )}
-            {result ? (
-              <button
-                type="button"
-                className="lab-run explore-action"
-                disabled={count !== 60 || pending}
-                onClick={() => onExplore(result.profile, answers)}
-              >
-                Continue to results
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="lab-run"
-                disabled={pending}
-                onClick={() => form.current?.requestSubmit()}
-              >
-                Validate profile to continue
-              </button>
-            )}
-          </div>
-        </section>
-      </details>
     </>
   );
 }

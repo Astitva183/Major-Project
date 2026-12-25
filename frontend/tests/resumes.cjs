@@ -140,11 +140,9 @@ const input = (i) => ({
     assert.deepEqual(profile.qualifications, ["Design studies"]);
     const preview = page.waitForRequest(
       (r) =>
-        r.url().endsWith("/recommendations/preview") && r.method() === "POST",
+        r.url().endsWith("/recommendations/skills") && r.method() === "POST",
     );
     await page.locator(".profile-matches").click();
-    await page.getByRole("button", { name: "Research comparisons" }).click();
-    await page.locator("#recommendation-strategy").selectOption("lexical");
     const sent = (await preview).postDataJSON();
     assert.deepEqual(sent.projects, []);
     assert.deepEqual(sent.qualifications, []);

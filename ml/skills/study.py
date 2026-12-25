@@ -7,8 +7,8 @@ import torch
 from safetensors.torch import load, save
 from torch.nn import functional as F
 
-from ml.joint.translation import digest as sha
-from ml.joint.translation import distance, private_write, word2vec
+from ml.representations import digest as sha
+from ml.representations import distance, private_write, word2vec
 from ml.skills.data import DOC, WORK, digest, read
 from ml.skills.model import Ranker, noise, projection, restore, triples
 

@@ -51,11 +51,12 @@ const assert = require("node:assert/strict");
     await page
       .locator(".skill-possession select")
       .selectOption("does_not_have_skill");
+    await page.getByText("+ Add a skill", {exact:true}).click();
+    await page.locator(".skill-name input").last().fill("Active Listening");
+    await page.locator(".skill-possession select").last().selectOption("has_skill");
     await page.locator("button[type=submit]").click();
     await save("Save profile");
     await page.locator(".profile-matches").click();
-    await page.getByRole("button", { name: "Research comparisons" }).click();
-    await page.locator("#recommendation-strategy").selectOption("lexical");
     await save("Save recommendation");
     await save("Bookmark career");
     await page.locator(".preview-results .plan-link").first().click();
@@ -102,8 +103,6 @@ const assert = require("node:assert/strict");
     await page.locator("[name=interests]").fill("accounting, finance");
     await page.locator("button[type=submit]").click();
     await page.locator(".profile-matches").click();
-    await page.getByRole("button", { name: "Research comparisons" }).click();
-    await page.locator("#recommendation-strategy").selectOption("lexical");
     await page.locator(".preview-results > li").first().waitFor();
     await go("dashboard");
     await page.getByText("Interests · agriculture", { exact: true }).waitFor();

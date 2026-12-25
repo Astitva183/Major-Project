@@ -9,7 +9,6 @@ from safetensors.torch import load_file
 from torch.nn.functional import normalize
 
 from backend.app.services.embeddings import encode, local_encoder
-from ml.sk2.fit import checkpoint
 from ml.sk2.source import OLD, sha
 from ml.sk3.data import DOC, WORK, write
 from ml.sk3.fit import historical, tensor
@@ -163,8 +162,6 @@ def main():
         )
     )
     models = {a: historical(a) for a in ["joint", "gcn", "gmf", "free", "randomized"]}
-    old = json.loads((DOC.parent / "sk2/lock.json").read_bytes())
-    models["SK2"] = checkpoint(next(r for r in old["runs"] if r["file"] == old["selected"]))
     frozen = restore(load_file(WORK / "joint.safetensors"))
     ev = frozen.evidence
     models["SK3"] = frozen

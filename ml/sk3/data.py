@@ -8,7 +8,7 @@ from itertools import combinations
 import torch
 from safetensors.torch import save
 
-from ml.joint.translation import private_write
+from ml.representations import private_write
 from ml.sk2.pretrain import development, encode
 from ml.sk2.source import ROOT, sha
 from ml.sk3.model import Evidence

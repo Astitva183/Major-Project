@@ -11,9 +11,7 @@ from pydantic import Field
 from backend.app.core.config import get_settings
 from backend.app.repositories.catalogue import CatalogueRepository
 from backend.app.routes.resumes import MAX_BYTES, review
-from evaluation.metrics import interval, write_report
-from evaluation.panel import private_folder, require
-from ml.prepare_dataset import Contract, sha256
+from evaluation.metrics import Contract, interval, private_folder, require, sha256, write_report
 
 
 class Reference(Contract):

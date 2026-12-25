@@ -19,7 +19,7 @@ def normalize(payload: SkillNormalizationRequest, request: Request, supported: b
             from fastapi import HTTPException
 
             from backend.app.services.concept_review import EmbeddingsUnavailable, review
-            from backend.app.services.ranking.learned import ModelUnavailable
+            from backend.app.services.ranking import ModelUnavailable
 
             if len(payload.skills) != 1:
                 raise HTTPException(422, "Review one term at a time.")
