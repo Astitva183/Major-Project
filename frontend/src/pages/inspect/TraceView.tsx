@@ -131,11 +131,15 @@ export function TraceView({ trace }: { trace: Trace }) {
               <tbody>
                 {trace.links.map((g) => (
                   <tr key={g.relation}>
-                    <th scope="row">{label(g.relation.toLowerCase())}</th>
+                    <th scope="row">
+                      {g.relation === "MAPS_TO_DWA"
+                        ? "Has detailed task activity"
+                        : label(g.relation.toLowerCase())}
+                    </th>
                     <td>{g.count}</td>
                     <td>{show(g.score)}</td>
                     <td>{show(g.attention)}</td>
-                    <td>{g.examples.join(", ")}</td>
+                    <td>{g.examples.map((name) => name.replace(/\.$/, "")).join("; ")}</td>
                   </tr>
                 ))}
               </tbody>
