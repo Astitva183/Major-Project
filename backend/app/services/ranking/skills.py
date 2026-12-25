@@ -112,7 +112,8 @@ def skills_preview(profile, state, *, diagnostics=None):
     rows = []
     from backend.app.services.context_graph import GEN, TYPES, VERSION
     from backend.app.services.context_graph import graph as context_graph
-    from backend.app.services.context_rank import adjustment, coefficient, strengths
+    from backend.app.services.context_rank import strengths
+    from ml.sk4.context import adjustment, coefficient
 
     choices = {}
     if profile.contexts:

@@ -4,8 +4,8 @@ import hashlib
 
 import torch
 
-from backend.app.services.context_rank import adjustment, coefficient
 from evaluation.discipline_audit import CASES, GEN, bundle, features, profile
+from ml.sk4.context import adjustment, coefficient
 
 EXTRA = [
     ("Computer Science", "Programming|Systems Analysis", None),

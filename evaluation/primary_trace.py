@@ -9,12 +9,12 @@ from safetensors.torch import load_file
 
 from backend.app.schemas.profiles import StudentProfile
 from backend.app.services.context_graph import DOC, GEN, graph, unique, zone_reference
-from backend.app.services.context_rank import adjustment, coefficient
 from backend.app.services.ranking.inspection import decompose
 from backend.app.services.ranking.skills import bundle, features
 from ml.sk2.source import OLD, ROOT, sha, source
 from ml.sk3.data import public
 from ml.sk3.fit import historical
+from ml.sk4.context import adjustment, coefficient
 from ml.skills.data import REL, CatalogueRepository, GraphIndex, get_settings, graph_from_snapshot
 from ml.skills.model import projection
 

@@ -232,7 +232,7 @@ def audit(client):
         ctx = [context(code, p.contexts) for code in codes]
         points = torch.tensor([row[0] for row in ctx], dtype=torch.float32)
         # Reproduce the operational float32 addition separately from scalar reconstruction.
-        from backend.app.services.context_rank import adjustment
+        from ml.sk4.context import adjustment
 
         actual = 8 * adjustment([(c.role, c.key) for c in p.contexts], codes)
         torch.testing.assert_close(points, actual, rtol=0, atol=1e-6)
