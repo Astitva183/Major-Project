@@ -50,6 +50,7 @@ EPOCHS = 60
 ORIGIN = 12.0
 MIX = (0.5, 0.25, 0.25)
 SHARE = 0.5  # Weight of each branch ranking alone.
+LEAN = 0.0  # Weight of the penalty on favouring occupations with long attribute lists.
 
 
 def embed(panel, jobs=None, ordered=False):
@@ -191,6 +192,11 @@ def fit(panel, state, arm, seed):
             if model.arm == "joint":
                 direct = trace["features"] @ trace["weights"]
                 loss = loss + SHARE * sum(listwise(trace[b] + direct) for b in ("gcn", "gmf"))
+            if LEAN:
+                usual = trace["gcn"].mean(0) + trace["gmf"].mean(0)
+                links = trace["graph"].observed.sum(0).log()
+                pair = torch.stack([usual, links])
+                loss = loss + LEAN * torch.corrcoef(pair)[0, 1].square()
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()

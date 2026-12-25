@@ -14,6 +14,7 @@ ROLES = ("have", "want")
 FEATURES = ("skills", "importance", "studied", "wanted_activity", "wanted_skill")
 # Relations a role's global factor reads. Knowledge can be held or wanted.
 READS = ((2, 3, 5, 6), (0, 1, 2, 3, 4, 5, 6, 7))
+LEVEL = False  # Fixed student length. Decided on development for the second plan.
 BUFFERS = ("concept", "relation", "idf", "kind", "size", "triples", "strength", "moved", "vague")
 
 
@@ -61,6 +62,7 @@ class Ranker(nn.Module):
         self.jobs, self.arm = jobs, arm if arm in ("gcn", "gmf", "evidence") else "joint"
         self.roles = arm != "roleless"
         self.hops = 1 if arm == "one_hop" else 2
+        self.level = LEVEL
         for name in BUFFERS:
             self.register_buffer(name, tables[name])
         relations = len(self.relation)
@@ -118,7 +120,11 @@ class Ranker(nn.Module):
             k, b = self.pool(concept, torch.cat([studied, wanted], 1), 0)
             have = torch.tanh(self.held(h) + self.studied(k))
             want = 0 * have
-        return torch.stack([have, want]), (a, b, c)
+        both = torch.stack([have, want])
+        if self.level:
+            # One length for every profile, so a short one does not silence the network.
+            both = both * (WIDTH**0.5 / 2) / both.square().sum((0, 2), keepdim=True).sqrt()
+        return both, (a, b, c)
 
     def occupations(self, g, concept):
         # TransE says occupation + relation = concept, so an occupation is concept - relation.
