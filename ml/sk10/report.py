@@ -176,7 +176,8 @@ def main():
     torch.set_num_threads(4)
     assert not (DOC / "results.json").exists(), "Test occupations were already scored."
     lock = json.loads((DOC / "lock.json").read_bytes())
-    assert digest((DOC / "protocol.md").read_bytes()) == lock["protocol"]
+    for name in ("protocol", "confirmation"):
+        assert digest((DOC / f"{name}.md").read_bytes()) == lock[name]
     panel = load()
     origins = partition(len(panel.codes))["test"]
     from backend.app.services.embeddings import encode, local_encoder

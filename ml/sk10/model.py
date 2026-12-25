@@ -52,6 +52,11 @@ class Ranker(nn.Module):
         self.register_buffer(
             "idf", 1 + torch.log((self.jobs + 1) / (observed.sum(1) + 1)), persistent=False
         )
+        # Occupations with long attribute lists collect matches by chance.
+        size = observed.sum(0)
+        self.register_buffer(
+            "discount", (size.median() / size.clamp_min(1)).sqrt().clamp_max(1), persistent=False
+        )
         relations = typed.size(1)
         # Shared student encoder.
         self.attend = nn.Linear(WIDTH, 1, bias=False)
@@ -99,7 +104,7 @@ class Ranker(nn.Module):
         general = (self.kind == 0)[:, None]
         study = torch.where(self.kind[c.clamp_min(0)] == 2, c, -1)
         direction = torch.where(self.kind[c.clamp_min(0)] == 3, c, -1)
-        return torch.stack(
+        found = torch.stack(
             [
                 # Shrink overlap on short profiles, where one lucky match means little.
                 share(x, self.observed) * count / (count + 2),
@@ -109,6 +114,7 @@ class Ranker(nn.Module):
             ],
             -1,
         )
+        return found * self.discount[:, None]
 
     def forward(self, x, c, trace=None):
         p, pool = self.student(x, c)

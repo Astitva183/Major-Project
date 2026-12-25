@@ -90,10 +90,16 @@ def load(snapshot=None):
 
 
 def partition(jobs):
-    """Occupations whose labels may be fitted, used for selection, and scored once."""
+    """Occupations whose labels may be fitted, used for selection, and scored once.
+
+    The first test group was opened by the first evaluation, so it now joins training. The
+    confirmation group is drawn from occupations that had never been scored as held out.
+    """
     order = list(range(jobs))
     random.Random(10010).shuffle(order)
-    return dict(train=order[:552], development=order[552:690], test=order[690:])
+    unscored, development, opened = order[:552], order[552:690], order[690:]
+    random.Random(10011).shuffle(unscored)
+    return dict(train=unscored[230:] + opened, development=development, test=unscored[:230])
 
 
 def pad(rows, width):
