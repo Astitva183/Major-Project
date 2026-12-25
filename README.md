@@ -38,7 +38,7 @@ As on a Mac, but leave out `-c constraints-macos-arm64.txt` and add `--pack` to 
 
 Open http://127.0.0.1:5173. The API runs on port 8000 and Ctrl+C stops both.
 
-- **`restore_model`** retrains the ranker from public O*NET data on a Mac and checks every digest. Other processors round differently, so they need the [prepared pack](docs/skill_model/restore.md#windows-linux-and-intel-macs).
+- **`restore_model`** retrains the ranker from public O*NET data on a Mac and checks every digest. Other processors round differently, so they need the [prepared pack](docs/skill_model/restore.md#windows-linux-and-intel-macs). Without a pack, use `--local` instead of `--pack …` to train a near-identical model there.
 - **`fetch_encoder`** downloads a small public language model once (about 90 MB), so that "maths" finds Mathematics.
 - **Evidence search** needs [one more step](docs/skill_model/restore.md#evidence-search).
 - **Gemini** is off unless configured and started with `--gemini`.

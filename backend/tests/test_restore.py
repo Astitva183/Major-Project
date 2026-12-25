@@ -106,6 +106,30 @@ def test_pack_never_replaces_a_different_model(pack):
     assert model.read_bytes() == b"mine"
 
 
+def test_a_model_trained_here_is_served_and_labelled(tmp_path, monkeypatch):
+    from backend.app.services.ranking import skills
+
+    lock = tmp_path / "lock.json"
+    lock.write_text(json.dumps({"checkpoint": "theirs", "mapping": "m"}), encoding="utf-8")
+    monkeypatch.setattr(skills, "LOCK", lock)
+    monkeypatch.setattr(skills, "ROOT", tmp_path)
+    assert skills.expected()["checkpoint"] == "theirs"
+    assert skills.published("theirs")
+    (tmp_path / "local.json").write_text('{"checkpoint": "ours"}', encoding="utf-8")
+    assert skills.expected() == {"checkpoint": "ours", "mapping": "m"}
+    assert not skills.published("ours")
+
+
+def test_a_local_model_is_never_mistaken_for_the_published_one(tmp_path, monkeypatch):
+    folder = tmp_path / "cc-sk10"
+    folder.mkdir()
+    (folder / "local.json").write_text('{"checkpoint": "ours"}', encoding="utf-8")
+    monkeypatch.setattr(restore_model, "PRIVATE", tmp_path)
+    assert restore_model.expected_model() == "ours"
+    with pytest.raises(SystemExit, match="trained here"):
+        restore_model.current()
+
+
 def test_missing_or_damaged_pack_is_explained(tmp_path):
     damaged = tmp_path / "damaged.zip"
     damaged.write_bytes(b"not a zip")
