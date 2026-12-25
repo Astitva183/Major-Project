@@ -1,4 +1,4 @@
-"""CC-SK4 recommendation and inspection contracts."""
+"""Recommendation and inspection contracts."""
 
 from typing import Literal
 
@@ -64,7 +64,7 @@ class SkillRow(Schema):
     basis: Basis
     family: Family
     preparation: Preparation | None = None
-    context_points: float = Field(default=0, ge=0, le=8.001)
+    context_points: float = Field(default=0, ge=0)
     rank: int
     occupation: CareerSummary
     score: float = Field(allow_inf_nan=False)
@@ -73,7 +73,7 @@ class SkillRow(Schema):
 
 class SkillPreview(Schema):
     strategy: Literal["skills_joint"] = "skills_joint"
-    method: Literal["cc-sk4-context"] = "cc-sk4-context"
+    method: Literal["cc-sk10-joint"] = "cc-sk10-joint"
     context_used: list[str] = Field(default_factory=list)
     generation: str
     checkpoint: str
@@ -88,23 +88,28 @@ class SkillPreview(Schema):
 
 
 class ScoreTrace(Schema):
+    """Every quantity behind one score. score = gcn + gmf + sum(evidence)."""
+
     occupation_id: str
     concepts: list[str]
     pool: list[float]
+    context: list[str]
     student: list[float]
     root: list[float]
     attention: dict[str, float]
     neighborhood: list[float]
-    gcn: float
-    gmf: float
-    raw: float
+    factor: list[float]
+    raw_gcn: float
+    raw_gmf: float
     mean: float
     std: float
-    standardized: float
-    features: list[float]
-    coefficients: list[float]
-    gate: float
-    evidence: float
-    context: float
+    scale: float
+    gcn: float
+    gmf: float
+    learned: float
+    size_correction: float
+    features: dict[str, float]
+    weights: dict[str, float]
+    evidence: dict[str, float]
     score: float
     reconstructed: float

@@ -1,4 +1,7 @@
-"""Build a local-only, allowlisted public demonstration archive after owner approval."""
+"""Pack the served model for a machine that cannot rebuild it. Local file only, no upload.
+
+Unzip it over the repository root. Every path is on a fixed allowlist of public assets.
+"""
 
 import hashlib
 import json
@@ -17,11 +20,11 @@ def main():
     os.umask(0o077)
     catalogue = PROJECT_ROOT / "data/processed/onet-31.0"
     snapshot = CatalogueRepository(catalogue).snapshot()
-    label = "CC-SK4"
+    label = "CC-SK10"
     root = CURRENT
     docs = PROJECT_ROOT / "docs/skill_model"
-    lock = json.loads((docs / "sk3/lock.json").read_bytes())
-    checkpoint = "joint.safetensors"
+    lock = json.loads((docs / "sk10/lock.json").read_bytes())
+    checkpoint = "model.safetensors"
     sha = lock["checkpoint"]
     mapping = json.loads(checked(root / "mapping.json", lock["mapping"]))
     assert mapping["generation"] == snapshot.generation and len(mapping["codes"]) == 920
@@ -66,7 +69,7 @@ def main():
                 + manifest["license_terms_url"]
                 + "\nhttps://creativecommons.org/licenses/by/4.0/\n"
                 "Career Compass filtered, mapped and embedded public occupational "
-                "observations to learn a source-retrieval ranker. No endorsement implied.\n"
+                "observations to train an occupation ranker. No endorsement implied.\n"
             ).encode(),
         )
         archive.writestr(

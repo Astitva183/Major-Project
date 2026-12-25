@@ -9,8 +9,7 @@ import json
 import torch
 
 from backend.app.services.ranking.skills import features
-from evaluation.discipline_audit import CASES, profile
-from evaluation.parity import EXTRA
+from evaluation.cases import CASES, EXTRA, profile
 from ml.sk4.context import adjustment, coefficient
 from ml.sk10.data import CONTEXT, DOC, LENGTH, WORK, load, pad
 from ml.sk10.report import deployed
