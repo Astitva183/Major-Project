@@ -34,7 +34,7 @@ On a Mac where `restore_model` succeeds, write the pack:
 python -m scripts.model_assets
 ```
 
-It writes `artifacts/Career-Compass-CC-SK10-offline-assets.zip` (18 MB) with the catalogue, context graph, mapping, model, attribution and checksums. It uploads nothing and holds no student data. Each GitHub check run also attaches the same files as `model-pack` for 14 days.
+It writes `artifacts/Career-Compass-CC-SK10-offline-assets.zip` (18 MB) with the catalogue, context graph, mapping, model, attribution and checksums. It uploads nothing and holds no student data. 
 
 On the other computer, do not unzip it. Run:
 
@@ -43,5 +43,13 @@ python -m scripts.restore_model --pack Career-Compass-CC-SK10-offline-assets.zip
 ```
 
 This works offline. Every file is compared with this repository before it is written. A changed file is refused, and a different model already in place is never replaced.
+
+**No pack?** Train the same recipe on that computer. It needs the internet once and a few minutes:
+
+```sh
+python -m scripts.restore_model --local
+```
+
+The result is kept only if it ranks the development careers within .005 of the published model. The order can differ slightly from the documented examples, and *How matches are calculated* then says that the model was trained on this computer. Published measurements describe the published model only.
 
 The earlier CC-SK4 pack does not match this version.
