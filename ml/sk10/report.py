@@ -1,5 +1,6 @@
-"""Score test occupations once against the locked runs, then apply the adoption rules."""
+"""Apply the adoption rules on development, then once on the reserved occupations."""
 
+import argparse
 import json
 from time import perf_counter
 
@@ -12,11 +13,13 @@ from backend.app.services.context_graph import DOC as SK4_DOC
 from ml.representations import digest
 from ml.sk3.model import restore as restore_sk3
 from ml.sk3.model import standardize
-from ml.sk10.data import CONTEXT, DOC, LENGTH, WORK, Sampler, load, pad, partition, probes
+from ml.sk10.data import CONTEXT, DOC, LENGTH, WORK, Sampler, general, load, pad, partition, probes
 from ml.sk10.model import restore
 from ml.sk10.train import ndcg, predict, without
 
 K = 8
+# Third evaluation of this design family, so the 5% error rate is split three ways.
+TAIL = 2.5 / 3
 
 
 def deployed():
@@ -122,8 +125,8 @@ def by_origin(values, y):
 
 
 def interval(delta, seed=1010):
-    draws = np.random.default_rng(seed).integers(len(delta), size=(2000, len(delta)))
-    low, high = np.percentile(delta[draws].mean(1), [2.5, 97.5])
+    draws = np.random.default_rng(seed).integers(len(delta), size=(10000, len(delta)))
+    low, high = np.percentile(delta[draws].mean(1), [TAIL, 100 - TAIL])
     return [float(delta.mean()), float(low), float(high)]
 
 
@@ -173,13 +176,20 @@ def latency(fn, x, c):
 
 @torch.no_grad()
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--open", action="store_true", help="Score the reserved occupations")
+    group = "test" if parser.parse_args().open else "development"
+    target_file = DOC / ("results.json" if group == "test" else "readiness.json")
+    assert not target_file.exists(), f"{target_file.name} was already written."
     torch.set_num_threads(4)
-    assert not (DOC / "results.json").exists(), "Test occupations were already scored."
     lock = json.loads((DOC / "lock.json").read_bytes())
-    for name in ("protocol", "confirmation"):
-        assert digest((DOC / f"{name}.md").read_bytes()) == lock[name]
+    assert digest((DOC / "protocol.md").read_bytes()) == lock["protocol"]
+    assert digest((DOC / "final.md").read_bytes()) == lock["plan"]
+    if group == "test":
+        ready = json.loads((DOC / "readiness.json").read_bytes())
+        assert ready["checkpoint"] == lock["checkpoint"] and all(ready["gates"].values())
     panel = load()
-    origins = partition(len(panel.codes))["test"]
+    origins = partition(len(panel.codes))[group]
     from backend.app.services.embeddings import encode, local_encoder
 
     semantic = torch.tensor(encode(local_encoder(), [n["name"] for n in panel.nodes]))
@@ -192,7 +202,12 @@ def main():
         arm = r["arm"] if r["arm"] in ("gcn", "gmf", "evidence") else "joint"
         models[r["file"].split(".")[0]] = restore(load_file(WORK / r["file"]), arm)
     chosen = lock["selected"].split(".")[0]
-    tasks = {**probes(panel, origins, 778), "sk4_queries": previous(panel, set(origins))}
+    seed = 778 if group == "test" else 777
+    tasks = {
+        **probes(panel, origins, seed),
+        "sk4_queries": previous(panel, set(origins)),
+        "general": general(panel, origins, seed),
+    }
     table, overall, primary = {}, {}, {}
     for task, (x, c, y) in tasks.items():
         outputs = batches(existing.scores, x, c)
@@ -203,7 +218,7 @@ def main():
             table.setdefault(name, {})[task] = {k: float(v.mean()) for k, v in rows.items()}
             overall.setdefault(name, {})[task] = whole
             primary.setdefault(name, {})[task] = by_origin(rows["ndcg"], y)
-    main_tasks = [t for t in tasks if t != "sk4_queries"]
+    main_tasks = [t for t in tasks if t not in ("sk4_queries", "general")]
     average = {n: np.mean([v[t] for t in main_tasks], 0) for n, v in primary.items()}
     families = np.array([panel.codes[j][:2] for j in sorted(origins)])
     gain = average[chosen] - average["CC-SK4"]
@@ -248,9 +263,12 @@ def main():
         "families": all(v[1] >= -0.05 for v in per_family.values() if v[0] >= 8),
         "sk4_queries": against["sk4_queries"][1] > 0,
         "latency": speed[1] < 100,
+        "general": against["general"][1] > 0,
     }
     record = dict(
+        group=group,
         origins=len(origins),
+        checkpoint=lock["checkpoint"],
         selected=chosen,
         primary={n: float(v.mean()) for n, v in average.items()},
         gain=whole,
@@ -266,9 +284,9 @@ def main():
         tasks=table,
         overall=overall,
         gates=gates,
-        adopted=all(gates.values()),
+        adopted=group == "test" and all(gates.values()),
     )
-    (DOC / "results.json").write_text(json.dumps(record, indent=1) + "\n")
+    target_file.write_text(json.dumps(record, indent=1) + "\n")
     for name in ["CC-SK4", "CC-SK3", "Direct overlap", "Rarity overlap", "MiniLM", chosen]:
         print(f"{name:<18}", {t: round(table[name][t]["ndcg"], 4) for t in tasks})
     print("primary gain", whole, "\ncomponents", comparisons, "\ngates", gates)

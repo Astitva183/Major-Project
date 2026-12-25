@@ -201,7 +201,7 @@ def main():
     private_write(WORK / "model.safetensors", (WORK / chosen["file"]).read_bytes())
     record = dict(
         protocol=digest((DOC / "protocol.md").read_bytes()),
-        confirmation=digest((DOC / "confirmation.md").read_bytes()),
+        plan=digest((DOC / "final.md").read_bytes()),
         generation=panel.generation,
         mapping=digest(mapping),
         graph=digest((WORK / "graph.safetensors").read_bytes()),

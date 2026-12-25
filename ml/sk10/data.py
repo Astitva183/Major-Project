@@ -21,7 +21,7 @@ WORK = PROJECT_ROOT / "private/cc-sk10"
 RELATIONS = [*REL, "HAS_KNOWLEDGE", "MAPS_TO_DWA"]
 GRADE = {"Primary-Short": 3.0, "Primary-Long": 2.0, "Supplemental": 1.0}
 # The occupation that supplied a query is relevant too, at twice the closest related tier.
-ORIGIN = 6.0
+ORIGIN = 12.0
 KINDS = {"Skill": 0, "Software": 1, "Knowledge": 2}
 DIRECTION = 3
 LENGTH = 16
@@ -92,14 +92,14 @@ def load(snapshot=None):
 def partition(jobs):
     """Occupations whose labels may be fitted, used for selection, and scored once.
 
-    The first test group was opened by the first evaluation, so it now joins training. The
-    confirmation group is drawn from occupations that had never been scored as held out.
+    The groups opened by the first two evaluations train the model. The last 322 occupations
+    were never scored as held out and are reserved for the final evaluation.
     """
     order = list(range(jobs))
     random.Random(10010).shuffle(order)
-    unscored, development, opened = order[:552], order[552:690], order[690:]
-    random.Random(10011).shuffle(unscored)
-    return dict(train=unscored[230:] + opened, development=development, test=unscored[:230])
+    rest, development, first = order[:552], order[552:690], order[690:]
+    random.Random(10011).shuffle(rest)
+    return dict(train=rest[:230] + first, development=development, test=rest[230:])
 
 
 def pad(rows, width):
@@ -181,3 +181,19 @@ def probes(panel, origins, seed, repeats=3):
             torch.tensor([r[0] for r in rows]),
         )
     return tasks
+
+
+def general(panel, origins, seed, repeats=3):
+    """Four of an occupation's own rated general skills and nothing else."""
+    sampler = Sampler(panel, seed)
+    rows = [
+        (j, sampler.pick(sampler.rows[j]["Skill"], 4))
+        for j in origins
+        for _ in range(repeats)
+        if len(sampler.rows[j]["Skill"]) >= 4
+    ]
+    return (
+        pad([skills for _, skills in rows], LENGTH),
+        pad([[] for _ in rows], CONTEXT),
+        torch.tensor([j for j, _ in rows]),
+    )
