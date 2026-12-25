@@ -192,211 +192,46 @@ export function ProfilePage({
     }
   }
 
+  const reviewed =
+    result?.profile.skills.filter(
+      (skill) => skill.possession === "has_skill",
+    ) ?? [];
+  const reported = skills.filter(
+    (skill) => skill.name.trim() && skill.possession === "has_skill",
+  );
   return (
     <>
       <header className="page-intro">
-        <span className="eyebrow">YOUR STUDENT PROFILE</span>
-        <h1>Plan your career exploration</h1>
+        <span className="eyebrow">01 / MY SKILLS</span>
+        <h1>What can you do?</h1>
         <p className="intro">
-          Add skills manually or confirm suggestions from a résumé. Your
-          confirmed skills drive the ranking. Exact O*NET interests and work
-          activities can supplement them. To use a field, subject or goal,
-          search and confirm its meaning under Review study areas and career
-          direction. Free-text education, subjects, goals and résumé notes alone
-          do not affect ranking.
+          Think of a class, a project or something you do for fun. Add a skill
+          below or review suggestions from your résumé. No work experience
+          needed.
         </p>
-        <div className="preview-actions">
-          <a className="button" href="#career">
-            Browse the catalogue
-          </a>
-        </div>
       </header>
       {active && <ResumeReview merge={merge} disabled={pending} />}
       <div className="profile-layout">
         <form
-
           onSubmit={handleSubmit}
           onChange={clearStatus}
           aria-busy={pending}
         >
           <div className="form-card">
             <div className="form-heading">
-              <h2>Your student profile</h2>
-              <span className="small-muted">All sections optional</span>
+              <h2>Your skills</h2>
+              <span className="small-muted">Your own assessment</span>
             </div>
             <fieldset disabled={pending} className="form-fields">
               <legend className="sr-only">Student profile details</legend>
               <section
-                className="form-section"
-                aria-labelledby="education-heading"
+                className="form-section skill-entry"
+                aria-label="Add skills"
               >
-                <div className="section-heading">
-                  <span className="section-number">01</span>
-                  <div>
-                    <h3 id="education-heading">Your education</h3>
-                    <p>
-                      Share what you know. You can leave any detail unanswered.
-                    </p>
-                  </div>
-                </div>
-                <div className="field-grid">
-                  <label>
-                    Education level <span className="optional">Optional</span>
-                    <input
-                      name="level"
-                      defaultValue={initial?.education.level ?? ""}
-                      maxLength={120}
-                      placeholder="e.g. Secondary school, Bachelor’s"
-                      autoComplete="off"
-                    />
-                  </label>
-                  <label>
-                    Field of study <span className="optional">Optional</span>
-                    <input
-                      name="field_of_study"
-                      defaultValue={initial?.education.field_of_study ?? ""}
-                      maxLength={120}
-                      placeholder="e.g. Arts, Agriculture — leave blank if undecided"
-                      autoComplete="off"
-                    />
-                  </label>
-                  <label className="full-width">
-                    Current stage
-                    <select
-                      name="stage"
-                      defaultValue={initial?.education.stage ?? "unknown"}
-                    >
-                      <option value="unknown">
-                        Not answered / not sure yet
-                      </option>
-                      <option value="studying">Currently studying</option>
-                      <option value="completed">Completed my studies</option>
-                      <option value="exploring">Exploring what to study</option>
-                    </select>
-                  </label>
-                  <label className="full-width">
-                    Subjects studied or currently studying{" "}
-                    <span className="optional">Optional</span>
-                    <input
-                      name="subjects"
-                      defaultValue={initial?.subjects.join(", ") ?? ""}
-                      placeholder="e.g. Biology, Economics, Literature"
-                      aria-describedby="subjects-help"
-                    />
-                    <span className="field-help" id="subjects-help">
-                      Separate subjects with commas. Up to 50, 120 characters
-                      each. This describes study exposure, not grades or
-                      mastery.
-                    </span>
-                  </label>
-                </div>
-              </section>
-
-              <section
-                className="form-section"
-                aria-labelledby="interests-heading"
-              >
-                <div className="section-heading">
-                  <span className="section-number">02</span>
-                  <div>
-                    <h3 id="interests-heading">What draws you in?</h3>
-                    <p>
-                      List specific interests and activities. Project notes
-                      alone do not affect the ranking.
-                    </p>
-                  </div>
-                </div>
-                <label>
-                  Interests <span className="optional">Optional</span>
-                  <textarea
-                    name="interests"
-                    defaultValue={initial?.interests.join(", ") ?? ""}
-                    rows={2}
-                    placeholder="e.g. Helping people, Sustainable farming, Visual storytelling"
-                    aria-describedby="interests-help"
-                  />
-                  <span className="field-help" id="interests-help">
-                    Separate interests with commas or new lines. Up to 50, 120
-                    characters each.
-                  </span>
-                </label>
-                <ContextReview
-                  items={choices}
-                  update={(next) => {
-                    setChoices(next);
-                    clearStatus();
-                  }}
-                />
-                <details className="exploration-details">
-                  <summary>Preferred activities and goals (optional)</summary>
-                  <div className="field-grid">
-                    <label className="full-width">
-                      Activities you enjoy or want to try
-                      <textarea
-                        name="preferred_activities"
-                        defaultValue={
-                          initial?.preferred_activities.join(", ") ?? ""
-                        }
-                        rows={2}
-                        placeholder="e.g. Making things, Working with animals"
-                        aria-describedby="exploration-help"
-                      />
-                    </label>
-                    <label className="full-width">
-                      What would you like to explore or work towards?
-                      <textarea
-                        name="goals"
-                        defaultValue={initial?.goals.join(", ") ?? ""}
-                        rows={2}
-                        placeholder="e.g. Explore study options, Learn a practical skill"
-                        aria-describedby="exploration-help"
-                      />
-                    </label>
-                    <p id="exploration-help" className="field-help full-width">
-                      Separate entries with commas or new lines. Up to 50 per
-                      field, 120 characters each. These are your preferences,
-                      not an aptitude assessment.
-                    </p>
-                  </div>
-                </details>
-                <details
-                  className="career-group profile-context"
-                  open={
-                    sections.some((field) => context[field].length > 0) ||
-                    undefined
-                  }
-                >
-                  <summary>Qualifications, projects and certifications</summary>
-                  <p className="field-help">
-                    Optional self-reports for your profile. Add one per line, up
-                    to 15 per section and 120 characters each. These entries do
-                    not establish skills or affect ranking. Enter studied
-                    subjects above separately.
-                  </p>
-                  {sections.map((field) => (
-                    <label key={field}>
-                      {field[0].toUpperCase() + field.slice(1)}
-                      <textarea
-                        name={field}
-                        rows={2}
-                        value={context[field]}
-                        onChange={(e) =>
-                          setContext({ ...context, [field]: e.target.value })
-                        }
-                      />
-                    </label>
-                  ))}
-                </details>
-                <div className="skills-heading">
-                  <h4>
-                    Skills <span className="optional">Optional</span>
-                  </h4>
-                  <span className="small-muted">Your own assessment</span>
-                </div>
                 <p className="field-help" id="skills-help">
-                  Confirm at least one supported skill for career matches. A
-                  skill you leave out stays unknown. “I do not have this skill”
-                  is different from “Not sure.”
+                  Choose “I have this skill” for skills you want to use for
+                  matches. Editing a skill name resets your answer so you can
+                  confirm it again.
                 </p>
                 {skills.map((skill, index) => (
                   <div className="skill-row" key={skill.id}>
@@ -415,6 +250,8 @@ export function ProfilePage({
                                 ? {
                                     ...item,
                                     name: event.target.value,
+                                    possession: "unknown",
+                                    proficiency: "unknown",
                                     source: "self_reported",
                                     canonical_element_id: undefined,
                                   }
@@ -555,118 +392,301 @@ export function ProfilePage({
                   + Add a skill
                 </button>
               </section>
+              <div className="direction">
+                <ContextReview
+                  items={choices}
+                  update={(next) => {
+                    setChoices(next);
+                    clearStatus();
+                  }}
+                />
+              </div>
+              <details className="background-fields" open={!!initial}>
+                <summary>Education, notes and preferences (optional)</summary>
+                <p>
+                  Keep these details for your profile. To influence matches,
+                  confirm a study area or activity above.
+                </p>
+                <section
+                  className="form-section"
+                  aria-labelledby="education-heading"
+                >
+                  <div className="section-heading">
+                    <span className="section-number">01</span>
+                    <div>
+                      <h3 id="education-heading">Your education</h3>
+                      <p>
+                        Share what you know. You can leave any detail
+                        unanswered.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="field-grid">
+                    <label>
+                      Education level <span className="optional">Optional</span>
+                      <input
+                        name="level"
+                        defaultValue={initial?.education.level ?? ""}
+                        maxLength={120}
+                        placeholder="e.g. Secondary school, Bachelor’s"
+                        autoComplete="off"
+                      />
+                    </label>
+                    <label>
+                      Field of study <span className="optional">Optional</span>
+                      <input
+                        name="field_of_study"
+                        defaultValue={initial?.education.field_of_study ?? ""}
+                        maxLength={120}
+                        placeholder="e.g. Arts, Agriculture — leave blank if undecided"
+                        autoComplete="off"
+                      />
+                    </label>
+                    <label className="full-width">
+                      Current stage
+                      <select
+                        name="stage"
+                        defaultValue={initial?.education.stage ?? "unknown"}
+                      >
+                        <option value="unknown">
+                          Not answered / not sure yet
+                        </option>
+                        <option value="studying">Currently studying</option>
+                        <option value="completed">Completed my studies</option>
+                        <option value="exploring">
+                          Exploring what to study
+                        </option>
+                      </select>
+                    </label>
+                    <label className="full-width">
+                      Subjects studied or currently studying{" "}
+                      <span className="optional">Optional</span>
+                      <input
+                        name="subjects"
+                        defaultValue={initial?.subjects.join(", ") ?? ""}
+                        placeholder="e.g. Biology, Economics, Literature"
+                        aria-describedby="subjects-help"
+                      />
+                      <span className="field-help" id="subjects-help">
+                        Separate subjects with commas. Up to 50, 120 characters
+                        each. This describes study exposure, not grades or
+                        mastery.
+                      </span>
+                    </label>
+                  </div>
+                </section>
 
-              <section
-                className="form-section"
-                aria-labelledby="preferences-heading"
-              >
-                <div className="section-heading">
-                  <span className="section-number">03</span>
-                  <div>
-                    <h3 id="preferences-heading">Room for your preferences</h3>
-                    <p>
-                      Everything here is optional. It’s okay to be undecided.
-                    </p>
+                <section
+                  className="form-section"
+                  aria-labelledby="interests-heading"
+                >
+                  <div className="section-heading">
+                    <span className="section-number">02</span>
+                    <div>
+                      <h3 id="interests-heading">What draws you in?</h3>
+                      <p>
+                        List specific interests and activities. Project notes
+                        alone do not affect the ranking.
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <div className="field-grid">
-                  <label className="full-width">
-                    Country or region for pathway guidance
-                    <input
-                      name="target_jurisdiction"
-                      maxLength={120}
-                      value={jurisdiction}
-                      onChange={(event) => setJurisdiction(event.target.value)}
-                      placeholder="Leave blank if undecided"
-                      aria-describedby="jurisdiction-help"
+                  <label>
+                    Interests <span className="optional">Optional</span>
+                    <textarea
+                      name="interests"
+                      defaultValue={initial?.interests.join(", ") ?? ""}
+                      rows={2}
+                      placeholder="e.g. Helping people, Sustainable farming, Visual storytelling"
+                      aria-describedby="interests-help"
                     />
+                    <span className="field-help" id="interests-help">
+                      Separate interests with commas or new lines. Up to 50, 120
+                      characters each.
+                    </span>
                   </label>
-                  <div className="full-width jurisdiction-suggestion">
-                    <p id="jurisdiction-help" className="field-help">
-                      India is suggested for this early version. Choose it, type
-                      another country or region, or leave this unanswered. This
-                      is about where you want to explore pathways, not your
-                      citizenship or current location.
+                  <details className="exploration-details">
+                    <summary>Preferred activities and goals (optional)</summary>
+                    <div className="field-grid">
+                      <label className="full-width">
+                        Activities you enjoy or want to try
+                        <textarea
+                          name="preferred_activities"
+                          defaultValue={
+                            initial?.preferred_activities.join(", ") ?? ""
+                          }
+                          rows={2}
+                          placeholder="e.g. Making things, Working with animals"
+                          aria-describedby="exploration-help"
+                        />
+                      </label>
+                      <label className="full-width">
+                        What would you like to explore or work towards?
+                        <textarea
+                          name="goals"
+                          defaultValue={initial?.goals.join(", ") ?? ""}
+                          rows={2}
+                          placeholder="e.g. Explore study options, Learn a practical skill"
+                          aria-describedby="exploration-help"
+                        />
+                      </label>
+                      <p
+                        id="exploration-help"
+                        className="field-help full-width"
+                      >
+                        Separate entries with commas or new lines. Up to 50 per
+                        field, 120 characters each. These are your preferences,
+                        not an aptitude assessment.
+                      </p>
+                    </div>
+                  </details>
+                  <details
+                    className="career-group profile-context"
+                    open={
+                      sections.some((field) => context[field].length > 0) ||
+                      undefined
+                    }
+                  >
+                    <summary>
+                      Qualifications, projects and certifications
+                    </summary>
+                    <p className="field-help">
+                      Optional self-reports for your profile. Add one per line,
+                      up to 15 per section and 120 characters each. These
+                      entries do not establish skills or affect ranking. Enter
+                      studied subjects above separately.
                     </p>
-                    <button
-                      type="button"
-                      className="text-button"
-                      onClick={() => {
-                        clearStatus();
-                        setJurisdiction("India");
-                      }}
-                    >
-                      Use India
-                    </button>
+                    {sections.map((field) => (
+                      <label key={field}>
+                        {field[0].toUpperCase() + field.slice(1)}
+                        <textarea
+                          name={field}
+                          rows={2}
+                          value={context[field]}
+                          onChange={(e) =>
+                            setContext({ ...context, [field]: e.target.value })
+                          }
+                        />
+                      </label>
+                    ))}
+                  </details>
+                </section>
+                <section
+                  className="form-section"
+                  aria-labelledby="preferences-heading"
+                >
+                  <div className="section-heading">
+                    <span className="section-number">03</span>
+                    <div>
+                      <h3 id="preferences-heading">
+                        Room for your preferences
+                      </h3>
+                      <p>
+                        Everything here is optional. It’s okay to be undecided.
+                      </p>
+                    </div>
                   </div>
-                  <label className="full-width">
-                    Work environments
-                    <input
-                      name="work_environments"
-                      defaultValue={
-                        initial?.preferences.work_environments.join(", ") ?? ""
-                      }
-                      placeholder="e.g. Outdoors, A studio, A laboratory"
-                      aria-describedby="preferences-help"
-                    />
-                  </label>
-                  <label className="full-width">
-                    Preferred locations
-                    <input
-                      name="locations"
-                      defaultValue={
-                        initial?.preferences.locations.join(", ") ?? ""
-                      }
-                      placeholder="Cities, regions, or countries you would consider"
-                      aria-describedby="preferences-help"
-                    />
-                  </label>
-                  <p id="preferences-help" className="field-help full-width">
-                    Separate entries with commas. Up to 30 per field, 120
-                    characters each.
-                  </p>
-                  <label>
-                    Open to relocating?
-                    <select
-                      name="willing_to_relocate"
-                      defaultValue={
-                        initial?.preferences.willing_to_relocate == null
-                          ? ""
-                          : initial.preferences.willing_to_relocate
-                            ? "yes"
-                            : "no"
-                      }
-                    >
-                      <option value="">Not sure yet</option>
-                      <option value="yes">Yes</option>
-                      <option value="no">No</option>
-                    </select>
-                  </label>
-                  <label>
-                    Open to further study?
-                    <select
-                      name="further_study"
-                      defaultValue={
-                        initial?.preferences.further_study == null
-                          ? ""
-                          : initial.preferences.further_study
-                            ? "yes"
-                            : "no"
-                      }
-                    >
-                      <option value="">Not sure yet</option>
-                      <option value="yes">Yes</option>
-                      <option value="no">No</option>
-                    </select>
-                  </label>
-                </div>
-              </section>
+                  <div className="field-grid">
+                    <label className="full-width">
+                      Country or region for pathway guidance
+                      <input
+                        name="target_jurisdiction"
+                        maxLength={120}
+                        value={jurisdiction}
+                        onChange={(event) =>
+                          setJurisdiction(event.target.value)
+                        }
+                        placeholder="Leave blank if undecided"
+                        aria-describedby="jurisdiction-help"
+                      />
+                    </label>
+                    <div className="full-width jurisdiction-suggestion">
+                      <p id="jurisdiction-help" className="field-help">
+                        India is suggested for this early version. Choose it,
+                        type another country or region, or leave this
+                        unanswered. This is about where you want to explore
+                        pathways, not your citizenship or current location.
+                      </p>
+                      <button
+                        type="button"
+                        className="text-button"
+                        onClick={() => {
+                          clearStatus();
+                          setJurisdiction("India");
+                        }}
+                      >
+                        Use India
+                      </button>
+                    </div>
+                    <label className="full-width">
+                      Work environments
+                      <input
+                        name="work_environments"
+                        defaultValue={
+                          initial?.preferences.work_environments.join(", ") ??
+                          ""
+                        }
+                        placeholder="e.g. Outdoors, A studio, A laboratory"
+                        aria-describedby="preferences-help"
+                      />
+                    </label>
+                    <label className="full-width">
+                      Preferred locations
+                      <input
+                        name="locations"
+                        defaultValue={
+                          initial?.preferences.locations.join(", ") ?? ""
+                        }
+                        placeholder="Cities, regions, or countries you would consider"
+                        aria-describedby="preferences-help"
+                      />
+                    </label>
+                    <p id="preferences-help" className="field-help full-width">
+                      Separate entries with commas. Up to 30 per field, 120
+                      characters each.
+                    </p>
+                    <label>
+                      Open to relocating?
+                      <select
+                        name="willing_to_relocate"
+                        defaultValue={
+                          initial?.preferences.willing_to_relocate == null
+                            ? ""
+                            : initial.preferences.willing_to_relocate
+                              ? "yes"
+                              : "no"
+                        }
+                      >
+                        <option value="">Not sure yet</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                      </select>
+                    </label>
+                    <label>
+                      Open to further study?
+                      <select
+                        name="further_study"
+                        defaultValue={
+                          initial?.preferences.further_study == null
+                            ? ""
+                            : initial.preferences.further_study
+                              ? "yes"
+                              : "no"
+                        }
+                      >
+                        <option value="">Not sure yet</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                      </select>
+                    </label>
+                  </div>
+                </section>
+              </details>
             </fieldset>
             <div className="submit-section">
               <p>
-                Ready to check your profile?
+                Ready to review?
                 <span>
-                  This step validates your entries. It does not save them.
+                  Check your answers before finding matches. Nothing is saved.
                 </span>
               </p>
               <button
@@ -680,7 +700,7 @@ export function ProfilePage({
                   </>
                 ) : (
                   <>
-                    Validate profile <Icon name="arrow" size={18} />
+                    Review my skills <Icon name="arrow" size={18} />
                   </>
                 )}
               </button>
@@ -689,7 +709,7 @@ export function ProfilePage({
           <div aria-live="polite" aria-atomic="true" className="status-region">
             {pending ? (
               <p className="loading-text" role="status">
-                Checking your profile with the validation service…
+                Checking your answers…
               </p>
             ) : null}
             {result ? (
@@ -697,20 +717,44 @@ export function ProfilePage({
                 <div className="success-heading">
                   <Icon name="check" />
                   <h2 ref={outcome} tabIndex={-1}>
-                    Profile validated
+                    Review your answers
                   </h2>
                 </div>
-                <p>
-                  Validation alone does not save changes or generate
-                  recommendations.
-                </p>
+                {reviewed.length > 0 ? (
+                  <>
+                    <p>
+                      You reported these skills. Check the list before finding
+                      matches.
+                    </p>
+                    <ul className="skill-tags">
+                      {reviewed.map((s, index) => (
+                        <li key={index}>{s.name}</li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <p>
+                    Mark at least one skill as “I have this skill” to get
+                    matches, or <a href="#career">browse careers</a>.
+                  </p>
+                )}
+                {!!result.profile.contexts?.length && (
+                  <div className="reviewed-choices">
+                    <strong>Interests and study choices you confirmed</strong>
+                    <ul>
+                      {result.profile.contexts.map((choice) => (
+                        <li key={choice.role + choice.key}>{choice.name}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 <Save
                   path="profile"
                   body={result.profile}
                   label="Save profile"
                 />
                 <details>
-                  <summary>Review validated profile</summary>
+                  <summary>See all answers</summary>
                   <dl className="profile-summary">
                     <div>
                       <dt>Education</dt>
@@ -815,6 +859,7 @@ export function ProfilePage({
                 <button
                   type="button"
                   className="button primary profile-matches"
+                  disabled={!reviewed.length}
                   onClick={() => onExplore(result.profile)}
                 >
                   Find career matches
@@ -848,34 +893,35 @@ export function ProfilePage({
           </p>
         </form>
 
-        <aside className="profile-aside" aria-label="About this project">
+        <aside className="profile-aside" aria-label="Skills summary">
           <div className="journey-card">
-            <span className="eyebrow">YOUR NEXT STEPS</span>
-            <h2>From skills to a plan</h2>
-            <p>
-              Start with a skill you have. Confirm the intended concept before
-              exploring your CC-SK4 matches.
-            </p>
-            <ul className="future-list">
-              <li>
-                <span>01</span> Review your profile
-              </li>
-              <li>
-                <span>02</span> Explore evidence for matches
-              </li>
-              <li>
-                <span>03</span> Compare skills and plan study
-              </li>
-            </ul>
+            <span className="eyebrow">YOUR SUMMARY</span>
+            <h2>
+              {reported.length} {reported.length === 1 ? "skill" : "skills"}{" "}
+              reported
+            </h2>
+            {reported.length ? (
+              <ul className="skill-tags">
+                {reported.map((skill) => (
+                  <li key={skill.id}>{skill.name}</li>
+                ))}
+              </ul>
+            ) : (
+              <p>
+                Try a skill like Writing, Active Listening or Programming. Start
+                with one you’ve actually used.
+              </p>
+            )}
+            <p>{choices.length} confirmed study or activity choices</p>
           </div>
           <div className="scope-note">
-            <span className="small-dot" />
             <div>
-              <h3>Planning your next step</h3>
+              <h3>What counts toward a match?</h3>
               <p>
-                Choose a career to compare skills and build a learning plan.
-                Resource coverage varies by skill.
+                We compare recognized skills with occupations. Confirmed
+                interests can shift their order. Missing skills stay unknown.
               </p>
+              <a href="#career">Browse without a profile</a>
             </div>
           </div>
         </aside>

@@ -10,7 +10,9 @@ const assert = require("node:assert/strict");
     const page = await browser.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto("http://127.0.0.1:5173/#profile");
+    await page.goto(
+      (process.env.TEST_ORIGIN || "http://127.0.0.1:5173") + "/#profile",
+    );
     const term = page.locator(".skill-name input").first();
     await term.fill("Python programming language");
     await page.getByRole("button", { name: "Find supported concepts" }).click();
@@ -67,7 +69,10 @@ const assert = require("node:assert/strict");
       data.suggestions.map((r) => [r.occupation.occupation_id, r.score]),
     );
     await cards.first().getByText("Inspect score calculation").click();
-    await cards.first().getByText(/Standardized neural/).waitFor();
+    await cards
+      .first()
+      .getByText(/Standardized neural/)
+      .waitFor();
     await cards.first().getByText("Vectors and attention weights").click();
     const trace = JSON.parse(await cards.first().locator("pre").innerText());
     assert.equal(trace.score, data.suggestions[0].score);
@@ -114,7 +119,9 @@ const assert = require("node:assert/strict");
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
-    await page.goto("http://127.0.0.1:5173/#profile");
+    await page.goto(
+      (process.env.TEST_ORIGIN || "http://127.0.0.1:5173") + "/#profile",
+    );
     const context = page.locator(".context-review");
     await context.locator("summary").click();
     await context.locator("select").selectOption("activity");
@@ -127,6 +134,10 @@ const assert = require("node:assert/strict");
       .first()
       .click();
     await page.locator("button[type=submit]").click();
+    await page
+      .locator(".reviewed-choices")
+      .getByText(/Design software applications/)
+      .waitFor();
     const rerank = page.waitForResponse(
       (r) =>
         r.request().method() === "POST" &&
@@ -141,7 +152,10 @@ const assert = require("node:assert/strict");
     await first.getByText("Knowledge, tasks and typical preparation").click();
     await first.getByText(/US occupational observations only/).waitFor();
     await first.getByText(/Job Zone Reference.txt/).waitFor();
-    await first.getByText(/Related Occupations.txt/).first().waitFor();
+    await first
+      .getByText(/Related Occupations.txt/)
+      .first()
+      .waitFor();
     assert(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

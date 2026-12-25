@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const {
   profiles,
 } = require("../../evaluation/fixtures/professor_profiles.json");
-const origin = "http://127.0.0.1:5173/";
+const origin = (process.env.TEST_ORIGIN || "http://127.0.0.1:5173") + "/";
 (async () => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_PATH,
@@ -46,7 +46,10 @@ const origin = "http://127.0.0.1:5173/";
     await layout("occupation");
     await page.locator(".career-back").click();
     await page.locator("#career-query").waitFor();
-    await page.locator('.career-results a[href*="27-1013.00"]').first().waitFor();
+    await page
+      .locator('.career-results a[href*="27-1013.00"]')
+      .first()
+      .waitFor();
     assert.equal(await page.locator(".occupation-details").count(), 0);
     assert.equal(await page.locator(".evidence-panel:visible").count(), 0);
     assert.equal(
@@ -64,16 +67,30 @@ const origin = "http://127.0.0.1:5173/";
       await page.locator("main:focus").waitFor();
       const { profile } = profiles.find((p) => p.id === id);
       const fill = (k, v) => page.locator("[name=" + k + "]").fill(v);
+      assert.equal(
+        await page.locator(".background-fields").evaluate((el) => el.open),
+        false,
+      );
+      assert(await page.locator(".skill-name input").isVisible());
+      await page.locator(".background-fields > summary").click();
       await fill("level", profile.education.level);
       await fill("field_of_study", profile.education.field_of_study);
       for (const k of ["interests", "subjects"])
         await fill(k, profile[k].join(", "));
-      const skill = {commerce:"Mathematics",engineering:"Programming",health:"Active Listening"}[id];
+      const skill = {
+        commerce: "Mathematics",
+        engineering: "Programming",
+        health: "Active Listening",
+      }[id];
       await page.locator(".skill-name input").fill(skill);
       await page.locator(".skill-possession select").selectOption("has_skill");
       if (id === "commerce") await layout("profile");
       await page.locator("button[type=submit]").click();
       await page.locator(".success-heading h2:focus").waitFor();
+      assert.equal(
+        await page.locator(".success-panel .skill-tags li").innerText(),
+        skill,
+      );
       await page.locator(".profile-matches").click();
       const first = page.locator(".preview-results > li").first();
       await first.locator("h2 a").waitFor();
@@ -93,7 +110,10 @@ const origin = "http://127.0.0.1:5173/";
         await first.locator("article .evidence-id").first().waitFor();
       }
       assert.equal(await page.locator(".preview-results > li").count(), 8);
-      assert.equal(await page.locator("#recommendation-strategy, .academic-entry").count(), 0);
+      assert.equal(
+        await page.locator("#recommendation-strategy, .academic-entry").count(),
+        0,
+      );
       await layout("skills");
       await page.locator(".skill-ranking > a[href='#profile']").click();
       await fill("interests", "");
@@ -106,6 +126,16 @@ const origin = "http://127.0.0.1:5173/";
       console.log(id, "passed");
     }
     await page.goto(origin + "#profile");
+    await page.locator(".skill-name input").fill("Writing");
+    await page.locator(".skill-possession select").selectOption("has_skill");
+    await page.locator(".skill-name input").fill("Design");
+    assert.equal(
+      await page.locator(".skill-possession select").inputValue(),
+      "unknown",
+    );
+    await page.locator("button[type=submit]").click();
+    await page.locator(".profile-matches").waitFor();
+    assert(await page.locator(".profile-matches").isDisabled());
     await page.locator(".skill-name input").fill("   ");
     await page.locator(".skill-possession select").selectOption("has_skill");
     await page.locator("button[type=submit]").click();

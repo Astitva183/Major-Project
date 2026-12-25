@@ -1,4 +1,4 @@
-// Run against the local build and disposable backend described in docs/resumes.md.
+// Run against the local build and disposable backend started by local.sh.
 const { chromium } = require("playwright-core");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
@@ -55,7 +55,9 @@ const input = (i) => ({
       )
         external++;
     });
-    await page.goto("http://127.0.0.1:5173/#profile");
+    await page.goto(
+      (process.env.TEST_ORIGIN || "http://127.0.0.1:5173") + "/#profile",
+    );
     const panel = page.locator(".resume-review");
     const button = (name) => panel.getByRole("button", { name, exact: true });
     const fit = async () => {
@@ -69,6 +71,7 @@ const input = (i) => ({
         );
       }
     };
+    await page.locator(".background-fields > summary").click();
     await page.locator("[name=interests]").fill("illustration");
     await page.locator(".skill-name input").fill("Writing");
     await page

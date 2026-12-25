@@ -3,92 +3,115 @@ import { Icon } from "../components/Icon";
 const steps = [
   [
     "profile",
-    "Share your skills",
-    "Enter your profile or review skills from a résumé. Add interests and study areas.",
+    "Start with your skills",
+    "Type a skill or review a résumé. You decide which skills to include.",
   ],
   [
-    "results",
-    "Check the evidence",
-    "Review experimental skill rankings and inspect the underlying O*NET sources.",
+    "career",
+    "Explore your matches",
+    "See what people do in each role and which of your skills show up in the work.",
   ],
   [
     "plan",
-    "Choose a learning goal",
-    "Compare skills, then build a roadmap from reviewed resources where available.",
+    "Pick a learning goal",
+    "Choose a skill to practise and find resources that fit your schedule.",
   ],
 ] as const;
 
-export function HomePage() {
+export function HomePage({ hasMatches }: { hasMatches: boolean }) {
   return (
     <section className="home">
       <header className="welcome">
         <div>
-          <span className="eyebrow">UNDERGRADUATE CAREER GUIDE</span>
-          <h1>Where could your interests take you?</h1>
+          <span className="eyebrow">CAREER GUIDE FOR STUDENTS</span>
+          <h1>
+            Where could your <em>skills</em> take you?
+          </h1>
           <p>
-            Find careers connected to your skills and interests, check the
-            evidence and choose a skill to practise.
+            Explore careers connected to what you can already do, then decide
+            what to learn next.
           </p>
           <div className="preview-actions">
-            <a className="button primary" href="#profile">
-              Start with my profile <Icon name="arrow" />
+            <a
+              className="button primary"
+              href={hasMatches ? "#results" : "#profile"}
+            >
+              {hasMatches ? "Return to my matches" : "Find my matches"}{" "}
+              <Icon name="arrow" />
             </a>
             <a className="button" href="#career">
               Browse careers
             </a>
           </div>
-          <small>Explore without an account. Save only when you choose.</small>
+          <small>No account, résumé or work experience required.</small>
         </div>
-        <svg viewBox="0 0 320 320" aria-hidden="true" fill="none">
-          <circle
-            cx="160"
-            cy="160"
-            r="150"
-            stroke="#b0d4cb"
-            strokeDasharray="4 6"
-          />
-          <circle cx="160" cy="160" r="128" stroke="#80b7a9" fill="#fafdf9" />
-          <circle
-            cx="160"
-            cy="160"
-            r="115"
-            stroke="#498878"
-            strokeWidth="9"
-            strokeDasharray="1 11"
+        <svg viewBox="0 0 500 420" aria-hidden="true" fill="none">
+          <defs>
+            <clipPath id="landscape">
+              <path d="M36 400V215a214 207 0 0 1 428 0V400Z" />
+            </clipPath>
+            <g id="pine">
+              <path d="M0 0v-26" stroke="#153e39" strokeWidth="4" />
+              <path d="M0-90-21-34h9l-18 22h60L12-34h9Z" fill="#15574b" />
+            </g>
+          </defs>
+          <g clipPath="url(#landscape)">
+            <path fill="#bce2d9" d="M0 0h500v420H0z" />
+            <circle cx="295" cy="136" r="67" fill="#ffb15e" />
+            <path
+              fill="#fff8e6"
+              d="M48 124q15-17 33-15c10-42 67-45 76-2q29-7 45 17ZM356 161q6-14 32-14c8-27 41-30 53-4l35 18Z"
+            />
+            <path
+              fill="#65ada2"
+              d="M0 256 150 144l70 66 85-54 195 118v132H0Z"
+            />
+            <path
+              fill="#378576"
+              d="m0 224 78-46 108 72 180-123 134 129v156H0z"
+            />
+            <path fill="#94c89d" d="M0 287Q275 166 500 264v160H0Z" />
+            <path fill="#448e68" d="M0 239Q190 252 500 385v40H0Z" />
+            <path fill="#216455" d="M0 423q184-171 500-151v151Z" />
+            <path
+              fill="#ffe9ae"
+              d="M256 216c-132 23 141 35 69 66S167 350 296 410H150c-67-76 82-112 151-131s-183-49-45-63Z"
+            />
+            <use href="#pine" transform="translate(83 324) scale(1.65)" />
+            <use href="#pine" transform="translate(131 300) scale(.8)" />
+            <use href="#pine" transform="translate(430 334) scale(1.25)" />
+            <path
+              fill="#123f3b"
+              d="M0 295q54 0 142 106H0Zm500 10q-95-3-155 105h155Z"
+            />
+          </g>
+          <path d="M255 219v-91" stroke="#183e39" strokeWidth="5" />
+          <path
+            fill="#e65b36"
+            d="M257 128q15-5 32 1t27 0l-7 18 7 11q-14 6-30 0t-29-1Z"
           />
           <path
-            d="M160 56V264M56 160H264M86 86L234 234M86 234L234 86"
-            stroke="#d2e4df"
+            stroke="#183e39"
+            strokeWidth="3"
+            strokeLinecap="round"
+            d="M175 68q10-1 16 8 4-11 15-14m-1 30q7-2 12 4 3-7 10-9"
           />
-          <g transform="rotate(32 160 160)">
-            <path d="M160 49L192 160H128Z" fill="#14796b" />
-            <path d="M160 271L192 160H128Z" fill="#193e51" />
-            <path d="M160 49L192 160L160 271Z" fill="white" opacity=".22" />
-          </g>
-          <circle
-            cx="160"
-            cy="160"
-            r="13"
-            fill="#fff"
-            stroke="#193e51"
-            strokeWidth="5"
-          />
-          <circle cx="85" cy="30" r="8" fill="#da884b" />
         </svg>
       </header>
       <h2>How it works</h2>
       <ol>
-        {steps.map(([icon, title, copy]) => (
+        {steps.map(([icon, title, copy], index) => (
           <li key={icon}>
             <Icon name={icon} size={26} />
+            <span aria-hidden="true">0{index + 1}</span>
             <h3>{title}</h3>
             <p>{copy}</p>
           </li>
         ))}
       </ol>
-      <p className="career-state">
-        Use these suggestions to explore options. O*NET describes US
-        occupations. Check local qualifications and licensing separately.
+      <p className="home-note">
+        Suggestions are for exploration. O*NET describes US occupations. Check
+        qualifications and licensing where you plan to work.
       </p>
     </section>
   );

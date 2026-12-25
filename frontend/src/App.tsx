@@ -10,20 +10,12 @@ import type { StudentProfile } from "./api/types";
 import { HomePage } from "./pages/HomePage";
 
 const navigation = [
-  { id: "home", label: "Home", icon: "compass" },
-  { id: "profile", label: "Your profile", icon: "profile" },
-  {
-    id: "results",
-    label: "Career matches",
-    icon: "results",
-  },
-  { id: "career", label: "Browse careers", icon: "career" },
-  {
-    id: "learning-plan",
-    label: "Learning plan",
-    icon: "plan",
-  },
-  { id: "dashboard", label: "Dashboard", icon: "profile" },
+  { id: "home", label: "Home" },
+  { id: "profile", label: "My skills" },
+  { id: "results", label: "My matches" },
+  { id: "career", label: "Browse careers" },
+  { id: "learning-plan", label: "Learning plan" },
+  { id: "dashboard", label: "My account" },
 ] as const;
 const readPage = () => window.location.hash.slice(1) || "home";
 
@@ -82,46 +74,31 @@ export default function App() {
       >
         Skip to content
       </a>
-      <aside className="sidebar">
-        <a href="#home" className="brand">
-          <span className="brand-symbol">
-            <Icon name="compass" size={26} />
-          </span>
-          <span>
-            Career<span className="brand-light">Compass</span>
-          </span>
-        </a>
-        <p className="nav-label">YOUR EXPLORATION</p>
-        <nav aria-label="Main navigation">
-          {navigation.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={`nav-item ${section === item.id ? "active" : ""}`}
-              aria-current={section === item.id ? "page" : undefined}
-            >
-              <Icon name={item.icon} />
-              <span>{item.label}</span>
-              {section === item.id && <span className="active-dot" />}
-            </a>
-          ))}
-        </nav>
-        <div className="sidebar-bottom">
-          <div className="foundation-pill">
-            <span /> Research project
-          </div>
+      <header className="site-header">
+        <div className="site-bar">
+          <a href="#home" className="wordmark">
+            <Icon name="compass" size={32} />
+            Career Compass
+          </a>
+          <nav aria-label="Main navigation">
+            {navigation
+              .filter((item) => item.id !== "home")
+              .map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  aria-current={section === item.id ? "page" : undefined}
+                >
+                  {item.id === "dashboard" && <Icon name="profile" size={17} />}
+                  {item.label}
+                </a>
+              ))}
+          </nav>
         </div>
-      </aside>
+      </header>
       <div className="main-shell">
-        <header className="topbar">
-          <div>
-            <span className="breadcrumb">Your exploration</span>
-            <span className="breadcrumb-separator">/</span>
-            <span>{current?.label ?? "Not found"}</span>
-          </div>
-        </header>
         <main id="main-content" tabIndex={-1}>
-          {page === "home" && <HomePage />}
+          {page === "home" && <HomePage hasMatches={!!previewProfile} />}
           <div hidden={page !== "profile"}>
             <ProfilePage
               key={draft?.version ?? 0}
@@ -136,10 +113,7 @@ export default function App() {
             />
           </div>
           <div hidden={page !== "results"}>
-            <SkillResults
-              key={exploration}
-              profile={previewProfile}
-            />
+            <SkillResults key={exploration} profile={previewProfile} />
           </div>
           {section === "career" ? (
             <CareerBrowsePage route={page} skills={validatedSkills} />
@@ -170,7 +144,7 @@ export default function App() {
         </main>
         <footer className="page-footer">
           <span>Career Compass</span>
-          <span>Explainable guidance. Informed choices.</span>
+          <span>Occupational information from O*NET · United States</span>
         </footer>
       </div>
     </div>

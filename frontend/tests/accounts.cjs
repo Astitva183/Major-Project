@@ -16,7 +16,7 @@ const assert = require("node:assert/strict");
     page.on("pageerror", (e) => errors.push(e.message));
     const username = "e2e_" + require("node:crypto").randomUUID();
     const pass = require("node:crypto").randomUUID(),
-      base = "http://127.0.0.1:5173/#";
+      base = (process.env.TEST_ORIGIN || "http://127.0.0.1:5173") + "/#";
     const go = (hash) => page.goto(base + hash);
     const btn = (name) =>
       page.getByRole("button", { name, exact: true }).first().click();
@@ -46,14 +46,18 @@ const assert = require("node:assert/strict");
     await btn("Enable storage");
     await wait("Student profile");
     await go("profile");
+    await page.locator(".background-fields > summary").click();
     await page.locator("[name=interests]").fill("agriculture");
     await page.locator(".skill-name input").fill("Writing");
     await page
       .locator(".skill-possession select")
       .selectOption("does_not_have_skill");
-    await page.getByText("+ Add a skill", {exact:true}).click();
+    await page.getByText("+ Add a skill", { exact: true }).click();
     await page.locator(".skill-name input").last().fill("Active Listening");
-    await page.locator(".skill-possession select").last().selectOption("has_skill");
+    await page
+      .locator(".skill-possession select")
+      .last()
+      .selectOption("has_skill");
     await page.locator("button[type=submit]").click();
     await save("Save profile");
     await page.locator(".profile-matches").click();

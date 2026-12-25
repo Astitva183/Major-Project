@@ -9,7 +9,6 @@ import { EvidencePanel } from "../components/EvidencePanel";
 import { ExplanationPanel } from "../components/ExplanationPanel";
 import { SourceNote } from "../components/SourceNote";
 
-
 type GraphReason = {
   input_field: string;
   node_uid: string;
@@ -36,16 +35,21 @@ type Result = {
 };
 
 export function SkillResults({ profile }: { profile: StudentProfile | null }) {
-  if (!profile) return (
-    <section className="career-page">
-      <h1>Start with your profile</h1>
-      <p>Confirm your skills and validate your profile.</p>
-      <div className="preview-actions">
-        <a className="button primary" href="#profile">Your profile</a>
-        <a className="button" href="#career">Browse careers</a>
-      </div>
-    </section>
-  );
+  if (!profile)
+    return (
+      <section className="career-page">
+        <h1>Start with your profile</h1>
+        <p>Tell us which skills you have to see careers worth exploring.</p>
+        <div className="preview-actions">
+          <a className="button primary" href="#profile">
+            Add my skills
+          </a>
+          <a className="button" href="#career">
+            Browse careers
+          </a>
+        </div>
+      </section>
+    );
   return <Matches profile={profile} />;
 }
 
@@ -76,7 +80,7 @@ function Matches({ profile }: { profile: StudentProfile }) {
       } catch {
         if (!controller.signal.aborted)
           setError(
-            "Skills ranking unavailable. Check the local API and CC-SK4 model bundle. No alternate ranking was used.",
+            "We couldn’t load your matches. Try again later or browse careers while you wait.",
           );
       }
     }
@@ -85,39 +89,41 @@ function Matches({ profile }: { profile: StudentProfile }) {
   }, [profile]);
   return (
     <section className="career-page preview-page skill-ranking">
-      <h1>Your career matches</h1>
-      <a href="#profile">Edit your profile</a>
+      <span className="eyebrow">02 / MY MATCHES</span>
+      <h1>Careers to explore</h1>
+      <a href="#profile">Edit my skills</a>
       {error ? (
         <p role="alert">{error}</p>
       ) : !result ? (
-        <p role="status">Checking skills against the local model…</p>
+        <p role="status">Looking for careers connected to your skills…</p>
       ) : (
         <>
           <div className="learned-policy">
-            <strong>Experimental skill compatibility · GCN–GMF</strong>
             {result.encoded.length > 0 ? (
               <>
-                <p>
-                  Tested on constructed O*NET examples. Scores are not
-                  calibrated probabilities.{" "}
-                  {result.encoded.length < 6 &&
-                    "Limited evidence from this short profile. Review the source and try adding other confirmed skills."}
-                </p>
+                <strong>
+                  {result.suggestions.length} suggestions from{" "}
+                  {result.candidates} occupations
+                </strong>
+                <p>Based on your recognized skills</p>
+                <ul className="skill-tags">
+                  {result.encoded.map((name) => (
+                    <li key={name}>{name}</li>
+                  ))}
+                </ul>
                 {!!result.context_used?.length && (
+                  <p>Reviewed context · {result.context_used.join(" · ")}</p>
+                )}
+                <p>
+                  Use these suggestions to explore. Scores don’t predict success
+                  or eligibility.
+                </p>
+                {result.encoded.length < 6 && (
                   <p>
-                    Reviewed context · {result.context_used.join(" · ")}. Up to
-                    8 points from documented knowledge and tasks. All careers
-                    remain eligible for exploration.
+                    A short list gives us less information. Add more skills to
+                    refine your matches.
                   </p>
                 )}
-                <p>Model inputs · {result.encoded.join(", ")}</p>
-                <p>
-                  Top {result.suggestions.length} of {result.candidates}{" "}
-                  occupations. Scores combine learned skill patterns with direct
-                  O*NET matches. These matches do not explain hidden neural
-                  factors. Software examples are not requirements. Scores do not
-                  measure proficiency or predict success.
-                </p>
               </>
             ) : (
               <p role="status">
@@ -132,12 +138,27 @@ function Matches({ profile }: { profile: StudentProfile }) {
                 {result.excluded.join(", ")}
               </p>
             )}
-            <SourceNote source={result.source} />
+            <details>
+              <summary>
+                How we rank careers and where the data comes from
+              </summary>
+              <p>
+                CC-SK4 combines patterns learned by GCN and GMF with direct
+                O*NET matches. Confirmed interests and activities can add up to
+                eight points without excluding any occupation. The model was
+                tested on constructed examples. Scores are relative, not
+                percentages. Software examples are not requirements.
+              </p>
+              <SourceNote source={result.source} />
+            </details>
           </div>
           <ol className="career-results preview-results">
             {result.suggestions.map(
               ({ rank, occupation, score, reasons, context_points }) => {
                 const code = occupation.occupation_id;
+                const overlaps = [
+                  ...new Set(reasons.map((reason) => reason.node_name)),
+                ];
                 const context = {
                   profile,
                   generation: result.generation,
@@ -145,16 +166,23 @@ function Matches({ profile }: { profile: StudentProfile }) {
                 };
                 return (
                   <li key={code} data-code={code} data-score={score}>
-                    <span className="small-muted">
-                      Rank {rank} · O*NET {code} · Compatibility score{" "}
-                      {score.toFixed(3)}
-                    </span>
+                    <span className="match-rank">#{rank}</span>
                     <h2>
                       <a href={"#career/" + code + "?from=results"}>
                         {occupation.title}
                       </a>
                     </h2>
                     <p>{occupation.description}</p>
+                    {overlaps.length > 0 && (
+                      <div className="match-overlap">
+                        <strong>What connects you to this role</strong>
+                        <ul className="skill-tags">
+                          {overlaps.map((name) => (
+                            <li key={name}>{name}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                     {!!result.context_used?.length && (
                       <p>
                         Context contribution · {context_points.toFixed(2)}{" "}
@@ -183,15 +211,23 @@ function Matches({ profile }: { profile: StudentProfile }) {
                         patterns.
                       </p>
                     )}
-                    <ScoreInspection key={score} profile={profile} code={code} score={score} />
-                    <EvidencePanel occupationId={code} />
-                    <ExplanationPanel {...context} occupationId={code} />
                     <SkillGapPanel
                       showBookmark={!!session?.storage}
                       occupationId={code}
                       generation={result.generation}
                       skills={profile.skills}
                     />
+                    <p className="small-muted">
+                      O*NET {code} · Relative score {score.toFixed(3)}
+                    </p>
+                    <ScoreInspection
+                      key={score}
+                      profile={profile}
+                      code={code}
+                      score={score}
+                    />
+                    <EvidencePanel occupationId={code} />
+                    <ExplanationPanel {...context} occupationId={code} />
                     {session?.storage && (
                       <Save
                         path="recommendation"

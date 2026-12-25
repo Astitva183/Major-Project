@@ -328,7 +328,7 @@ export function LearningPlanPage({
   }, [code, skills, attempt]);
   return (
     <section className="career-page learning-page">
-      <span className="eyebrow">Learning plan</span>
+      <span className="eyebrow">03 / LEARNING PLAN</span>
       {!code ? (
         <>
           <h1>Choose a career to start</h1>
@@ -341,7 +341,7 @@ export function LearningPlanPage({
               Browse careers
             </a>
             <a className="button" href="#results">
-              Career exploration
+              My matches
             </a>
           </div>
         </>

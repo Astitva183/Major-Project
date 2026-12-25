@@ -36,7 +36,7 @@ export function ContextReview({
   const [busy, setBusy] = useState(false);
   async function search() {
     setBusy(true);
-    setMessage("Checking the local graph…");
+    setMessage("Finding related terms…");
     setOptions([]);
     try {
       const res = await fetch(BASE + "/recommendations/context", {
@@ -60,7 +60,7 @@ export function ContextReview({
   }
   return (
     <details className="exploration-details context-review">
-      <summary>Review study areas and career direction (optional)</summary>
+      <summary>Add a study area, interest or activity (optional)</summary>
       <p>
         Only choices you confirm here affect the context score. A study area
         does not prove a skill. You can explore a different field.
