@@ -27,7 +27,7 @@ exports.run = (suite) =>
 
 exports.url = (hash = "") => origin + "/" + hash;
 
-exports.fits = async (page, view, widths = [1280, 768, 390, 360, 320]) => {
+exports.fits = async (page, view, widths = [1280, 768, 430, 412, 390, 360, 320]) => {
   for (const width of widths) {
     await page.setViewportSize({ width, height: 850 });
     assert(
@@ -38,6 +38,21 @@ exports.fits = async (page, view, widths = [1280, 768, 390, 360, 320]) => {
     );
   }
   await page.setViewportSize({ width: 1280, height: 900 });
+};
+
+/** Keep the next matching request waiting until the returned function is called. */
+exports.hold = async (page, pattern) => {
+  let release;
+  const gate = new Promise((done) => (release = done));
+  await page.route(
+    pattern,
+    async (route) => {
+      await gate;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  return release;
 };
 
 exports.skillBox = (page) =>
