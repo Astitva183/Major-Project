@@ -28,5 +28,5 @@ Open http://127.0.0.1:5173. The API runs on port 8000 and Ctrl+C stops both.
 | What can the dissertation claim? | [Dissertation guide](docs/dissertation.md) |
 | How do I demonstrate and defend it? | [Demo and viva](docs/viva.md) |
 | Which file does what? | [Model code map](ml/README.md) |
-| What is implemented and checked? | [Status](docs/implementation_status.md) and [verification](docs/verification.md) |
+| What is implemented and checked? | [Status](docs/implementation_status.md), [review findings](docs/improvements.md) and [verification](docs/verification.md) |
 | What data may I reuse? | [Data policy](data/README.md) and [attribution](docs/reuse.md) |
