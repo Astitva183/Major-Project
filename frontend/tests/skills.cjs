@@ -2,7 +2,7 @@
 const { execFileSync } = require("node:child_process");
 const assert = require("node:assert/strict");
 const { join } = require("node:path");
-const { run, url, fits, skillBox, suggestions, addContext } = require("./helpers.cjs");
+const { python, run, url, fits, skillBox, suggestions, addContext } = require("./helpers.cjs");
 
 const root = join(__dirname, "../..");
 const lines = [
@@ -69,7 +69,7 @@ run(async (browser) => {
     mimeType:
       "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     buffer: execFileSync(
-      join(root, ".venv/bin/python"),
+      python,
       [
         "-c",
         "import json,sys;from backend.tests.test_resumes import docx;sys.stdout.buffer.write(docx(json.loads(sys.argv[1])))",

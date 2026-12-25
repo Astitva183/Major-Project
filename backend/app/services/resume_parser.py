@@ -17,6 +17,20 @@ class InvalidDocument(Exception):
     pass
 
 
+def memory(process):
+    """Bytes held by the worker. On Windows a venv python.exe starts the real one as a child."""
+    total = process.memory_info().rss
+    if sys.platform == "win32":
+        import psutil
+
+        for child in process.children(recursive=True):
+            try:
+                total += child.memory_info().rss
+            except psutil.NoSuchProcess:
+                pass
+    return total
+
+
 def parse(data, kind):
     import psutil
 
@@ -42,7 +56,7 @@ def parse(data, kind):
                     if monotonic() > deadline:
                         raise InvalidDocument from None
                     try:
-                        rss = monitor.memory_info().rss
+                        rss = memory(monitor)
                     except psutil.NoSuchProcess:
                         # The worker can exit between the pipe timeout and RSS sampling.
                         # The process table can report that before waitpid does, so allow a

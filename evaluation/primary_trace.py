@@ -122,7 +122,7 @@ if __name__ == "__main__":
     result = run()
     path = DOC / "trace.json"
     if args.record:
-        path.write_text(json.dumps(result, indent=1) + "\n")
+        path.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     expected = json.loads(path.read_bytes())
     stable = ("checkpoint", "profiles", "candidates", "rankings")
     if any(result[k] != expected[k] for k in stable):

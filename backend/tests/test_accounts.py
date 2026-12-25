@@ -240,7 +240,7 @@ def test_persistence_progress_and_withdrawal(client, settings, credentials):
         assert data["profile"]["skills"][0]["possession"] == "does_not_have_skill"
         saved = data["items"][0]
         assert saved["completed"] == 1 and saved["progress"][0]["milestone"] == 1
-        matcher.LOCAL.write_text("[]")
+        matcher.LOCAL.write_text("[]", encoding="utf-8")
         assert dashboard(other)["items"][0]["outdated"]
         assert other.post("/account/consent", json={"enabled": False}).is_success
         assert dashboard(other) == {"items": [], "profile": None}

@@ -4,12 +4,17 @@ const assert = require("node:assert/strict");
 
 const origin = process.env.TEST_ORIGIN || "http://127.0.0.1:5173";
 
+/** The interpreter running local.py. It has the packages that build the test documents. */
+exports.python = process.env.PYTHON || "python";
+
 /** Run one suite in its own browser and always close it. */
 exports.run = (suite) =>
   (async () => {
-    const browser = await chromium.launch({
-      executablePath: process.env.CHROME_PATH,
-    });
+    const browser = await chromium.launch(
+      process.env.CHROME_PATH
+        ? { executablePath: process.env.CHROME_PATH }
+        : { channel: process.env.BROWSER_CHANNEL || "chrome" },
+    );
     try {
       await suite(browser);
     } finally {

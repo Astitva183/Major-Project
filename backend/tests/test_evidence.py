@@ -71,7 +71,7 @@ def test_corpus_provenance_and_determinism(tmp_path, snapshot):
 def test_corrupted_corpus_rejected(tmp_path, snapshot):
     root = tmp_path / "evidence"
     ingest(snapshot, root)
-    next(root.glob("*/passages.jsonl")).write_text("not valid")
+    next(root.glob("*/passages.jsonl")).write_text("not valid", encoding="utf-8")
     with pytest.raises(EvidenceUnavailable):
         read_corpus(snapshot, root)
 
@@ -173,9 +173,9 @@ def test_tampered_document_rejected(snapshot, indexed):
 def test_incompatible_index_rejected(snapshot, indexed):
     root, _ = indexed
     pointer = root / "CURRENT.json"
-    raw = json.loads(pointer.read_text())
+    raw = json.loads(pointer.read_text(encoding="utf-8"))
     raw["metadata"]["catalogue_generation"] = "x"
-    pointer.write_text(json.dumps(raw))
+    pointer.write_text(json.dumps(raw), encoding="utf-8")
     with pytest.raises(EvidenceUnavailable):
         open_index(snapshot, root)
 

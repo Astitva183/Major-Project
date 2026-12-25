@@ -75,7 +75,7 @@ def test_reported_priorities(client, local, weeks, expect):
 
 
 def test_unavailable_and_no_observations(client, local, records):
-    local.write_text("broken")
+    local.write_text("broken", encoding="utf-8")
     data = client.post(URL, json=profile("does_not_have_skill")).json()
     assert data["status"] == "unavailable" and not data["steps"]
     url = f"/careers/{records[1]['occupation_id']}/roadmap"
@@ -305,7 +305,7 @@ def test_practice_step_without_resource_or_index(client, local, monkeypatch):
 
     tasks = [published_task(11, "Fixture leading task."), published_task(12, "Fixture second.")]
     monkeypatch.setattr(learning_plan, "career_tasks", lambda *_: tasks)
-    local.write_text("[]")
+    local.write_text("[]", encoding="utf-8")
     data = client.post(URL, json={"objective_ids": [SKILL]}).json()
     assert data["status"] == "unavailable" and not data["steps"]
     assert "practice steps" in data["message"]

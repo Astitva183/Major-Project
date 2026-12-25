@@ -51,6 +51,10 @@ def commands(gemini):
                     "HOME",
                     "USERPROFILE",
                     "SYSTEMROOT",
+                    "SYSTEMDRIVE",
+                    "WINDIR",
+                    "COMSPEC",
+                    "PATHEXT",
                     "TEMP",
                     "TMP",
                     "TMPDIR",
@@ -71,6 +75,9 @@ def check_ports(ports):
         with socket.socket() as sock:
             if os.name == "posix":
                 sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            else:
+                # Without this, Windows can share a port with a program that is already using it.
+                sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
             try:
                 sock.bind((HOST, port))
             except OSError:
@@ -94,6 +101,9 @@ def run(services):
 
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
+    if hasattr(signal, "SIGBREAK"):
+        # Windows sends this for Ctrl+Break and when the console window is closed.
+        signal.signal(signal.SIGBREAK, stop)
     try:
         for port, (cwd, args, env) in services.items():
             children[port] = subprocess.Popen(
@@ -114,7 +124,7 @@ def run(services):
                             waiting.remove(port)
             if not waiting and not announced:
                 print(
-                    f"Career Compass ready at http://{HOST}:5173/ · Ctrl+C stops all services",
+                    f"Career Compass ready at http://{HOST}:5173/. Ctrl+C stops all services.",
                     flush=True,
                 )
                 announced = True
@@ -122,6 +132,11 @@ def run(services):
                 raise SystemExit(f"Startup timed out on {sorted(waiting)}.")
             time.sleep(0.25)
     finally:
+        if stopping and os.name == "nt":
+            # Ctrl+C reached the children too. Let them close their files before ending them.
+            patience = time.monotonic() + 5
+            while time.monotonic() < patience and any(c.poll() is None for c in children.values()):
+                time.sleep(0.1)
         for port, child in children.items():
             if child.poll() is None:
                 # Uvicorn re-raises its exit signal. SIGINT lets Python finalize
