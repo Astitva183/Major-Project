@@ -350,3 +350,9 @@ def test_nothing_about_the_student_is_logged(client, tmp_path, monkeypatch, capl
     assert client.post(URL, json=body).status_code == 503
     for private in (INJECTION, "Synthetic biology exposure", "not yet", "fixture-only"):
         assert private not in caplog.text
+
+
+def test_having_a_skill_is_never_described_as_wanting_it():
+    text = "You confirmed Python as an example of your interest in Data Scientists."
+    assert judge("skills", text, "skills-2") == "student"
+    assert judge("interests", "You chose Biology as a skill to use.", "interests-1") == "student"

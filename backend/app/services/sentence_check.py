@@ -61,6 +61,11 @@ YOU = re.compile(
 )
 # In these topics nothing may be described as the student's own.
 OPEN_TOPICS = ("preparation", "resources")
+# Having a skill is not wanting it, so neither topic may use the other's words for the student.
+OTHER_ROLE = {
+    "skills": re.compile(r"\b(?:interest(?:s|ed)?|aims?|goals?|want|wish)\b"),
+    "interests": re.compile(r"\b(?:skills?|knowledge)\b"),
+}
 ENDINGS = """ations ation ators ating ated ates ator ate ments ment ings ing ions ion ers er ed es
     is s ly e y""".split()
 
@@ -127,6 +132,8 @@ def problem(topic, text, rows, career):
     if any(row.student.startswith("not ") and row.student not in lower for row in rows):
         return "student"
     if YOU.search(lower) or topic in OPEN_TOPICS and re.search(r"\byour\b", lower):
+        return "student"
+    if topic in OTHER_ROLE and OTHER_ROLE[topic].search(lower):
         return "student"
     if len(outside(text, rows, career)) > MAX_OUTSIDE:
         return "source"
