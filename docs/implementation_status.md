@@ -7,7 +7,7 @@ Updated 25 December 2026. Academic sign-off is pending.
 | Ranking | **CC-SK10** is the only ranker served. No model selector and no fallback |
 | Profile | Typed skills, pasted lists, or a PDF or DOCX read locally. The student confirms every item |
 | Direction | Study areas, activities and interests are optional and never exclude a career |
-| Explanation | Local and cited by default. Gemini is an opt-in for adults and only chooses which evidence leads |
+| Explanation | Local and cited by default. Adults may also ask Gemini for a short summary. Each sentence is [checked against its sources](primary_methodology.md#text-written-by-gemini) and shown with them, above the local explanation |
 | Evidence search | Optional. Needs the MiniLM and Chroma index |
 | Skill comparison | Has, does not have, and unknown stay separate. Priorities state their reason |
 | Learning plan | 62 reviewed resources plus practice steps from the career's own tasks |
@@ -26,6 +26,7 @@ A session ends after 30 minutes without typing or pointer use. Answers that came
 - No Indian qualification, licensing or labour-market data.
 - No résumé reading from scanned images.
 - No deployment. The application runs on one computer.
-- Live Gemini calls were not made in this round. Its behaviour is checked with a simulated provider.
+- Live Gemini calls were not made in this round. Its behaviour is checked with a simulated provider, so how often a real answer passes the check is unknown.
+- The check on Gemini text compares words. It does not prove that a sentence follows from its source.
 
 See the [method](primary_methodology.md), [results](skill_model/sk10/README.md), [review findings](improvements.md) and [verification](verification.md).
