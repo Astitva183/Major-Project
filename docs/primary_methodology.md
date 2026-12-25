@@ -152,7 +152,7 @@ An adult can ask for a short summary with five topics: how confirmed skills line
 | Evidence | Cite one to five known rows, at least one of its own topic, and name something from each. A skill may be tied to a task only where the local matcher already tied them |
 | Source | Take every word from its cited rows, the career title or a fixed list of about 260 ordinary words such as "involves" or "relates". Word endings may differ. Qualifications and resource titles appear in full |
 | Order | Cite one task at most and keep that task's words in order |
-| Claim | Never mention suitability, guarantees, pay, licences, likelihood, percentages, scores or missing skills, even if a source does |
+| Claim | Never mention suitability, guarantees, pay, licences, likelihood, percentages, scores or missing skills, even if a source does. Only an exact copy of a whole row is exempt |
 | Student | Say "not mentioned", "not yet" or "not sure" exactly as the student's answer was. After "you", use only words such as "confirmed", "chose" or "may" |
 | Shape | Be one plain sentence of 5 to 40 words, at most 280 characters, without quotes, markup or links |
 

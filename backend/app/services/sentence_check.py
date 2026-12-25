@@ -44,7 +44,7 @@ ORDINARY = FUNCTION | frozenset(
     typically use used useful uses using want wish work working works worth yet""".split()
 )
 
-# Refused even when the source uses the word.
+# Refused even when the source uses the word, unless the whole row is copied exactly.
 CLAIMS = re.compile(
     r"\b(?:suit(?:s|ed|ab\w*)?|ideal(?:ly)?|perfect(?:ly)?|(?:meant|made|cut out) for"
     r"|(?:right|good|great|strong|natural|excellent|close|clear) (?:career|choice|fit|match|path)"

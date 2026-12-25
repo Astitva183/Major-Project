@@ -18,7 +18,7 @@ bash frontend/tests/local.sh
 
 | Check | Result |
 | --- | --- |
-| Backend tests | 502 passed |
+| Backend tests | 503 passed |
 | Ruff, TypeScript, production build | Passed |
 | Browser suites | Journeys, explanation, résumés, accounts and skills passed against a fresh server and database |
 | Served scores | Recomputed in float64 without the model's own code for 21 profiles × 920 careers. Largest difference 1.5 × 10⁻⁶ |
