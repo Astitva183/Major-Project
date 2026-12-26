@@ -6,12 +6,15 @@ Run on 26 December 2026 on Apple Silicon, macOS, Python 3.12.16.
 export HF_HUB_OFFLINE=1
 python -m pytest
 ruff check .
-python -m scripts.restore_model --baseline
-python -m evaluation.primary_trace
+python -m scripts.restore_model
+python -m evaluation.trace
 python -m evaluation.parity
-python -m evaluation.verify
-python -m evaluation.primary_index
-python -m evaluation.primary_workflow
+python -m evaluation.ranking
+python -m evaluation.disciplines
+python -m evaluation.questions
+python -m evaluation.graph
+python -m evaluation.evidence_index
+python -m evaluation.workflow
 python frontend/tests/launch.py   # start the application, rank once, stop it
 python frontend/tests/local.py    # browser suites, on Windows, Linux or a Mac
 ```
@@ -54,11 +57,3 @@ Not checked: live Gemini calls, Safari, Firefox, screen readers, and use by stud
 - The check changed after that, so the second column is no longer an untouched test. Two faults in comparing word forms were corrected, the order rule was simplified, "all", "every" and "get" left the list of ordinary words, and phrases about starting a career were refused.
 - Allowing one word from outside the sources would have shown 25 of the 102 false sentences instead of 1, and nine more of the honest ones.
 - These examples are few and written for this purpose. They do not predict how often a real Gemini answer passes.
-
-## Earlier records
-
-The recorded results of scripts retired with CC-SK4 remain in `docs/skill_model`. The scripts are at commit `51e7d87`. The [earlier consolidation record](https://github.com/navadeep-17/Major-Project/blob/07152780e841032726a7634de2ef6de03bc5a07e/docs/verification.md) describes the previous cleanup.
-
-## Recovery
-
-The original workstation keeps a private sibling directory named `Career-Compass-Archive-8514cfe`. Its history.bundle contains the archival and academic tags. Verify the bundle with `git bundle verify` inside a repository. For historical work, create a separate checkout with `git worktree add --detach ../Career-Compass-history archive/pre-consolidation-8514cfe`. Check each external .sha256 manifest from the backup root. Copy only authorized paths listed in the corresponding .paths file into that separate checkout at the same relative paths. Never merge historical index generations into the active project. The private review inventory records individual changes, local trees and test counts.

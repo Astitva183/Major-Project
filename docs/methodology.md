@@ -1,43 +1,14 @@
 # Career Compass methodology
 
-This page describes the ranker the application serves, CC-SK10. Its evaluation is in the [results page](skill_model/sk10/README.md). The CC-SK4 method it replaced is preserved in the [earlier version of this page](https://github.com/navadeep-17/Major-Project/blob/07152780e841032726a7634de2ef6de03bc5a07e/docs/primary_methodology.md).
+This page gives the mathematics of CC-SK10, the only ranker the application serves. See also the [architecture](architecture.md) for the whole system, the [evaluation](evaluation.md) for results and the [history](history.md) for earlier models.
 
 **Scope.** A student confirms skills, tools and, if they wish, study areas and activities they like. The system orders 920 occupations and shows eight. The score measures closeness to documented occupational attributes. It is not a percentage, a prediction of success or a check of eligibility.
-
-## The whole system
-
-~~~mermaid
-flowchart LR
-  subgraph Build once
-    A[O*NET 31.0] --> B[Knowledge graph<br/>920 occupations, 10,842 concepts<br/>93,805 links, 8 relations]
-    B --> C[Word2Vec<br/>starting vectors]
-    C --> D[TransE<br/>relation-aware vectors]
-    D --> E[Joint training<br/>GCN + GMF + evidence]
-    R[Related Occupations<br/>graded labels] --> E
-    A --> F[30,782 cited passages<br/>MiniLM + Chroma]
-  end
-  subgraph Each request
-    S[Student confirms skills<br/>and context] --> P[Student encoder]
-    P --> G[GCN branch]
-    P --> M[GMF branch]
-    G --> J[Joint logit]
-    M --> J
-    S --> V[Direct evidence]
-    J --> O[Score and rank 920]
-    V --> O
-    O --> X[Cited explanation]
-    O --> Y[Skill comparison]
-    Y --> Z[Learning plan]
-  end
-  E -.frozen weights.-> P
-  F -.source rows.-> X
-~~~
 
 Related Occupations is used only as a training label. It is never a graph link, a feature or something shown to the network about a student.
 
 ## 1. Knowledge graph
 
-[Code](../ml/sk10/data.py). The catalogue import is pinned by archive hash. The panel keeps 920 occupations with at least 12 distinct attributes and a skill or software observation. Links marked suppressed or not relevant are dropped.
+[Code](../ml/data.py). The catalogue import is pinned by archive hash. The panel keeps 920 occupations with at least 12 distinct attributes and a skill or software observation. Links marked suppressed or not relevant are dropped.
 
 | Relation | Links | Kept when |
 |---|---|---|
@@ -54,7 +25,7 @@ Related Occupations is used only as a training label. It is never a graph link, 
 
 ## 2. Word2Vec, then TransE
 
-[Code](../ml/sk10/train.py). Skip-gram runs over concept labels, one document per occupation and one per concept. Vocabulary 11,268, context window 2, five negative samples, five epochs, width 32. It minimises softplus(−w·c) + Σ softplus(w·n). An occupation or concept starts as the normalised mean of its word vectors.
+[Code](../ml/embeddings.py). Skip-gram runs over concept labels, one document per occupation and one per concept. Vocabulary 11,268, context window 2, five negative samples, five epochs, width 32. It minimises softplus(−w·c) + Σ softplus(w·n). An occupation or concept starts as the normalised mean of its word vectors.
 
 TransE then learns that *occupation + relation ≈ concept*. For each true link (j, r, i) it draws an occupation j′ without that concept and minimises
 
@@ -64,7 +35,7 @@ for 12 epochs. A concept linked to every occupation has no false example, so it 
 
 ## 3. Student encoder
 
-A student is a set of confirmed concepts. No identity is learned, so a new student needs no history.
+[Code](../ml/model.py), `Ranker.student`. A student is a set of confirmed concepts. No identity is learned, so a new student needs no history.
 
 - Attention over skills and tools: aᵢ = softmax(a·eᵢ + ln idfᵢ). Rare concepts start with more weight and training can change that.
 - p = tanh(Wₛ Σ aᵢeᵢ + W꜀ c̄ + b), where c̄ is the mean vector of confirmed study areas, activities and interests. Width 32.
@@ -73,7 +44,7 @@ idfᵢ = 1 + ln(921 / (occupations with i + 1)).
 
 ## 4. Two branches that share the student vector
 
-For occupation j and relation r, tⱼᵣ holds two means side by side: its concepts of that relation, and the occupations that share those concepts. That is a two-hop neighbourhood.
+[Code](../ml/model.py), `Ranker.occupations` and `Ranker.forward`. For occupation j and relation r, tⱼᵣ holds two means side by side: its concepts of that relation, and the occupations that share those concepts. That is a two-hop neighbourhood.
 
 **GCN branch.** Messages mⱼᵣ = tanh(Wₘtⱼᵣ + bₘ). The student decides which relations matter: αⱼᵣ = softmax over present relations of p·r. The occupation becomes oⱼ = Wᵣeⱼ + Σᵣ αⱼᵣ mⱼᵣ, and gⱼ = (p ⊙ oⱼ)·h_G.
 
@@ -83,7 +54,7 @@ No weight belongs to one occupation. This is why an occupation without a trainin
 
 ## 5. Joint prediction
 
-The joint logit is ℓⱼ = gⱼ + fⱼ. It is standardised once across the 920 occupations and added to four direct-evidence terms:
+[Code](../ml/model.py), `Ranker.features` and `Ranker.forward`. The joint logit is ℓⱼ = gⱼ + fⱼ. It is standardised once across the 920 occupations and added to four direct-evidence terms:
 
 **Sⱼ = s · (ℓⱼ − μ)/σ + dⱼ Σₖ wₖ xⱼₖ**, with s, wₖ > 0 learned.
 
@@ -98,13 +69,13 @@ n/(n + 2) stops one lucky match on a short profile from dominating. dⱼ = min(1
 
 ## 6. Training
 
-[Code](../ml/sk10/train.py). For a synthetic profile drawn from occupation y, the target puts mass on y (12) and its related occupations (3, 2 or 1 by published tier). The loss is −Σⱼ target̂ⱼ · log softmax(S)ⱼ over the 460 training occupations. The 138 development and 322 test occupations have no column in this loss, positive or negative.
+[Code](../ml/train.py). For a synthetic profile drawn from occupation y, the target puts mass on y (12) and its related occupations (3, 2 or 1 by published tier). The loss is −Σⱼ target̂ⱼ · log softmax(S)ⱼ over the 460 training occupations. The 138 development and 322 test occupations have no column in this loss, positive or negative.
 
 Profiles have 1 to 15 terms, up to two study areas and two activities, and an unrelated common skill in 30% of cases. AdamW .003, weight decay .001, dropout .2, 40 epochs. All network and evidence weights learn together. Seed 44, epoch 34 had the best development score.
 
 ## Worked example
 
-Fictional student: Programming, SQL, Python and "Design software applications." The top career is Blockchain Engineers. [Full vectors](skill_model/sk10/trace.json).
+Fictional student: Programming, SQL, Python and "Design software applications." The top career is Blockchain Engineers. [Full vectors](../evaluation/records/trace.json).
 
 1. Attention: Programming .406, Python .324, SQL .270.
 2. The student vector starts (−.280, −.255, −.393, .131).
@@ -113,7 +84,7 @@ Fictional student: Programming, SQL, Python and "Design software applications." 
 5. Size correction .938. All three skills match: 3/(3 + 2) × .938 = .563, times 4.859 gives **2.736**. Importance .274 × 1.592 gives **.436**. The chosen activity .938 × 2.540 gives **2.383**. No study area was given.
 6. 3.391 + 2.736 + .436 + 2.383 = **8.946**.
 
-`python -m evaluation.primary_trace` repeats this from stored weights without calling the model, for 21 profiles and all 920 occupations. The largest difference was 1.5 × 10⁻⁶. The same command rebuilds every stored neighbourhood from its 93,805 graph links. The application shows this breakdown under each career, with the links the GCN averaged and the attention each kind received.
+`python -m evaluation.trace` repeats this from stored weights without calling the model, for 21 profiles and all 920 occupations. The largest difference was 1.5 × 10⁻⁶. The same command rebuilds every stored neighbourhood from its 93,805 graph links. The application shows this breakdown under each career, with the links the GCN averaged and the attention each kind received.
 
 ## After ranking
 
@@ -133,7 +104,7 @@ flowchart TD
 
 - **Explanation.** The [service](../backend/app/services/explanations.py) writes these sentences locally from cited source rows. Text by Gemini is optional, separate and described below.
 - **Retrieval.** Ranked matches join their exact source row. [MiniLM and Chroma](../backend/app/services/retrieval.py) serve free-text search and find tasks close to a student's tools. They shortlist passages of one occupation, then compare single statements, with a cosine floor of .35. They never affect the score.
-- **Follow-up questions.** With a thin profile, the [server asks](../backend/app/services/ranking/questions.py) about up to four concepts. It treats the softmax of the scores as belief over careers and picks the concepts whose yes or no answer is least predictable. Nothing is ticked in advance, and a blank answer is never a gap. [Measured](skill_model/sk11/README.md#what-the-study-leaves-in-use) with simulated students only.
+- **Follow-up questions.** With a thin profile, the [server asks](../backend/app/services/ranking/questions.py) about up to four concepts. It treats the softmax of the scores as belief over careers and picks the concepts whose yes or no answer is least predictable. Nothing is ticked in advance, and a blank answer is never a gap. [Measured](evaluation.md#follow-up-questions) with simulated students only.
 - **Skill comparison.** [Unknown stays unknown](../backend/app/services/gap_service.py). A skill the student did not mention is an open question. Reading order comes from O*NET importance, how distinctive an item is, and job-posting flags.
 - **Learning plan.** [Plans](../backend/app/services/learning_plan.py) use reviewed resources only and say when none exists. Each goal also gets a practice step that quotes one of the career's own tasks. A resource is flagged 90 days after review and withdrawn after a year.
 - **Résumé.** [Parsing](../backend/app/services/resume_parser.py) runs in a local worker. It proposes, and the student confirms.
@@ -185,17 +156,3 @@ The source rule replaces separate lists of names, numbers and tools. An invented
 | Cited explanation, comparison, plan | | Extended |
 
 The paper reports accuracy and AUC on interaction data. This project has none, so its figures cannot be compared with the paper's.
-
-## Earlier experiments
-
-| Study | Outcome |
-|---|---|
-| CC-SK1 to SK4 | Joint network, then an evidence head, then context. Served until December 2026. |
-| CC-SK5 | Neural context lowered source retrieval. Not adopted. |
-| CC-SK6, SK7 | Generated factors work for unlabelled occupations. The idea returned in SK10. |
-| CC-SK8 | Graded shared activities did not beat the matched SK7 control. |
-| CC-SK9 | Better activity retrieval, but missed its overlap and variety limits. |
-| CC-SK10 | Two rounds not adopted, the final round adopted. |
-| CC-SK11 | [Not adopted](skill_model/sk11/README.md). Separate *have* and *want* encoding gained overall on development but failed two fixed rules. Reserved careers were not opened. |
-
-Reports for SK5 to SK9 are in the [archived tree](https://github.com/navadeep-17/Major-Project/tree/8514cfe487a5445526dd615a8b9f3d47231ab086/docs/skill_model). The SCIBS questionnaire studies are separate and their sealed partition was not opened.
