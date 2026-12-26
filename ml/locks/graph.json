@@ -1,0 +1,80 @@
+{
+  "after": {
+    "nodes": 31045,
+    "relationships": 354042
+  },
+  "archive": "6883548adf5fde64cf6f801b35d15519c9225f2732c3cab0e281c652d16b23a9",
+  "before": {
+    "attribution": "Contains information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under CC BY 4.0. O*NET\u00ae is a trademark of USDOL/ETA. This project has normalized and reorganized selected files. USDOL/ETA has not approved, endorsed, or tested these modifications.",
+    "catalogue_generation": "9cbedaf6d58a7e1df82a9f61e0416ccbfb9197aaf99f3dbad4695c2ac515b5bd",
+    "graph_generation": "onet-graph-v1:9cbedaf6d58a7e1df82a9f61e0416ccbfb9197aaf99f3dbad4695c2ac515b5bd",
+    "graph_schema": "onet-graph-v1",
+    "nodes": 10050,
+    "relationship_counts": {
+      "HAS_CAREER_INTEREST": 8307,
+      "HAS_ESSENTIAL_SKILL": 18200,
+      "HAS_SPECIFIC_INTEREST": 73062,
+      "HAS_TRANSFERABLE_SKILL": 45500,
+      "HAS_WORK_ACTIVITY": 74702,
+      "USES_SOFTWARE": 31821
+    },
+    "relationships": 251592,
+    "source": {
+      "archive_sha256": "6883548adf5fde64cf6f801b35d15519c9225f2732c3cab0e281c652d16b23a9",
+      "india_pathway_applicability": "unassessed",
+      "jurisdiction": "US",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "publisher": "USDOL/ETA",
+      "release": "31.0",
+      "release_date": "August 2026",
+      "retrieved_at": "2026-12-23",
+      "source_url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip"
+    }
+  },
+  "coverage": {
+    "DWA": 923,
+    "Education": 758,
+    "Family": 1016,
+    "JobZone": 923,
+    "Knowledge": 910,
+    "Occupation": 923,
+    "Task": 923
+  },
+  "edges": {
+    "HAS_KNOWLEDGE": 30030,
+    "IN_JOB_ZONE": 923,
+    "MAPS_TO_DWA": 24087,
+    "PERFORMS_TASK": 18838,
+    "RELATED_TO": 18460,
+    "REPORTS_EDUCATION": 9096,
+    "SOC_PREFIX": 1016
+  },
+  "files": {
+    "Career Interest Types": 8307,
+    "Education": 11495,
+    "Education Categories": 24,
+    "GWAs to IWAs to DWAs": 2087,
+    "Job Zone Reference": 4,
+    "Job Zones": 923,
+    "Knowledge": 60060,
+    "Occupation Data": 1016,
+    "Related Occupations": 18460,
+    "Scales Reference": 33,
+    "Specific Interest Areas": 73062,
+    "Task Ratings": 165780,
+    "Task Statements": 18838,
+    "Tasks to DWAs": 24087,
+    "Training and Experience": 26812,
+    "Training and Experience Categories": 29
+  },
+  "kinds": {
+    "DWA": 2085,
+    "Education": 12,
+    "Family": 23,
+    "JobZone": 4,
+    "Knowledge": 33,
+    "Task": 18838
+  },
+  "sha256": "fcfdb8984fd272412c82af7ab5027e60c9eb1ff294fe9931863fd7a972b4f4f5",
+  "version": "onet-context-v1:9cbedaf6d58a7e1df82a9f61e0416ccbfb9197aaf99f3dbad4695c2ac515b5bd"
+}
