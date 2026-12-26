@@ -106,11 +106,13 @@ run(async (browser) => {
       assert(await add.isDisabled());
       await asked.first().check();
       await add.click();
-      await page.getByRole("heading", { name: "Your profile has changed" }).waitFor();
-      await page.getByRole("button", { name: /matches/i }).click();
+      // One step: the same page refreshes, and the keyboard isn't lost with the button.
+      await page.locator(".strength").getByText("These matches use 2 skills").waitFor();
       await page.locator(".match-list > li").nth(7).waitFor();
-      const data = page.locator(".strength");
-      await data.getByText("These matches use 2 skills").waitFor();
+      await page.locator("main:focus").waitFor();
+      // The careers must start on the first screen, below the questions.
+      const top = await page.locator(".match-list > li").first().evaluate((el) => el.getBoundingClientRect().top);
+      assert(top < 800, `first career starts at ${top}`);
     }
     const detail = page.locator(".match-detail");
     // Nothing on a match reads as a percentage or names the ranking method.
@@ -216,6 +218,12 @@ run(async (browser) => {
   checked();
   await ranking;
   assert(page.url().endsWith("#career"));
+  // A family narrows the list, and its next page stays inside it.
+  await page.locator(".families").getByRole("link", { name: /^Legal/ }).click();
+  await page.getByText(/careers in Legal, A to Z/).waitFor();
+  await fits(page, "browse a family");
+  await page.locator(".families").getByRole("link", { name: /^All families/ }).click();
+  await page.getByText(/careers, A to Z/).waitFor();
   // The next page of careers starts at its top.
   await page.getByText("Next", { exact: true }).click();
   await page.locator("main:focus").waitFor();

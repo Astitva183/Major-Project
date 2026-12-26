@@ -14,6 +14,7 @@ It is a final-year B.Tech project inspired by [KGIMCS (Xu and Gao, 2026)](https:
 - **See eight careers** ranked from 920, each with the O\*NET records behind it.
 - **Answer a few optional questions** when a profile is too thin to tell careers apart.
 - **Compare skills** with a career. A skill they haven't mentioned is shown as unknown, never as missing.
+- **Browse all 1,016 occupations** by title or career family.
 - **Plan learning** from reviewed resources and practice steps based on the career's own tasks.
 
 ![Skill comparison for one career, separating skills the student has from skills they have not mentioned](docs/images/compare.png)

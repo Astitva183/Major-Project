@@ -20,7 +20,7 @@ python frontend/tests/local.py    # browser suites, on Windows, Linux or a Mac
 
 | Check | Result |
 | --- | --- |
-| Backend tests | 509 passed on this Mac |
+| Backend tests | 510 passed on this Mac |
 | Backend tests on GitHub | [Passed on Windows and Ubuntu](https://github.com/Astitva183/Major-Project/actions/runs/51828554744), with Ruff, the production build and `evaluation.verify` |
 | Application on GitHub | [Passed on Windows and Ubuntu](https://github.com/Astitva183/Major-Project/actions/runs/51828554744): the model trained there with `--local`, the application started and ranked, and the browser suites passed in Chrome and, on Windows, Edge |
 | Ruff, TypeScript, production build | Passed |

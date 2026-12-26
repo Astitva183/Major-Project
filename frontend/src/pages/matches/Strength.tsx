@@ -1,9 +1,9 @@
 import { useState } from "react";
 import type { Matches, Question } from "../../api/matches";
 import type { StudentProfile } from "../../api/types";
+import { Marker } from "../../components/Marker";
 import { unusedInRanking } from "../../lib/ranking";
 import { count, listNames, nameKey, shortName } from "../../lib/text";
-import { MAX_CONTEXTS } from "../../state/draft";
 import { useStore } from "../../state/store";
 
 const headings = {
@@ -32,12 +32,28 @@ function leftOut(data: Matches, { skills }: StudentProfile) {
 export function StrengthNotice({ data, ranked }: { data: Matches; ranked: StudentProfile }) {
   const { level, recognized, suggestions, questions = [] } = data.profile_strength;
   if (level === "good") return null;
+  // Something to tick says more than advice about what to add.
+  if (questions.length)
+    return (
+      <section className="notice tip strength asking" aria-labelledby="strength-title">
+        <div>
+          <h2 id="strength-title">{headings[level]}</h2>
+          <p>
+            These matches use {count(recognized, "skill")}. Tick what’s true to sort them better. A
+            blank never counts against you.
+          </p>
+        </div>
+        <Questions questions={questions} />
+      </section>
+    );
   const { tools } = leftOut(data, ranked);
   const only = level === "none" && tools.length > 0;
   return (
     <section className="notice tip strength" aria-labelledby="strength-title">
       <h2 id="strength-title">
-        {only ? "Add another skill to get matches" : (headings[level] ?? "Add more to your profile")}
+        {only
+          ? "Add another skill to get matches"
+          : (headings[level] ?? "Add more to your profile")}
       </h2>
       {only && (
         <p>
@@ -57,10 +73,9 @@ export function StrengthNotice({ data, ranked }: { data: Matches; ranked: Studen
           <li key={tip}>{tip}</li>
         ))}
       </ul>
-      {questions.length > 0 && <Questions questions={questions} />}
       <div className="row">
         <a className="button small" href="#profile">
-          {questions.length ? "Add something else" : "Add to my profile"}
+          Add to my profile
         </a>
         {level === "none" && (
           <a className="button small" href="#career">
@@ -72,58 +87,75 @@ export function StrengthNotice({ data, ranked }: { data: Matches; ranked: Studen
   );
 }
 
-/** Asked because the answers would separate the careers now in front. Nothing is ticked first. */
+/** Asked because the answers would separate the careers now in front. Each starts as a dashed
+ *  ring, "you haven't said", and only a tick fills it. */
 function Questions({ questions }: { questions: Question[] }) {
-  const { draft, putSkill, setContexts } = useStore();
+  const { answer } = useStore();
   const [ticked, setTicked] = useState<string[]>([]);
-  function add() {
+  const groups = [
+    ["skill", "Have you used or practised any of these?"],
+    ["activity", "Would you enjoy any of these?"],
+  ] as const;
+  function update() {
     const chosen = questions.filter((q) => ticked.includes(q.key));
-    for (const q of chosen)
-      if (q.kind === "skill")
-        putSkill({
+    answer(
+      chosen
+        .filter((q) => q.kind === "skill")
+        .map((q) => ({
           name: q.name,
           canonical_element_id: q.key,
           possession: "has_skill",
           proficiency: "unknown",
           source: "self_reported",
-        });
-    const enjoyed = chosen.filter((q) => q.kind === "activity");
-    if (enjoyed.length)
-      setContexts(
-        [
-          ...draft.contexts,
-          ...enjoyed.map(({ key, name }) => ({ role: "activity", key, name, confirmed: true })),
-        ].slice(0, MAX_CONTEXTS) as typeof draft.contexts,
-      );
+        })),
+      chosen
+        .filter((q) => q.kind === "activity")
+        .map((q) => ({ role: "activity", key: q.key, name: q.name, confirmed: true })),
+    );
+    // This button is about to go, so the keyboard moves to the page it refreshes.
+    document.querySelector<HTMLElement>("main")?.focus({ preventScroll: true });
   }
   return (
-    <fieldset className="questions">
-      <legend>Do any of these fit you?</legend>
-      <p className="fine">
-        These would help most to tell your matches apart. Tick only what’s true. Leaving one blank
-        doesn’t count against you.
-      </p>
-      {questions.map((q) => (
-        <label key={q.key} className="check">
-          <input
-            type="checkbox"
-            checked={ticked.includes(q.key)}
-            onChange={(e) =>
-              setTicked((now) =>
-                e.target.checked ? [...now, q.key] : now.filter((key) => key !== q.key),
-              )
-            }
-          />
-          <span>
-            {q.kind === "skill" ? "I’ve used or practised " : "I’d enjoy this: "}
-            <strong>{shortName(q.name)}</strong>
-          </span>
-        </label>
-      ))}
-      <button type="button" className="button small" disabled={!ticked.length} onClick={add}>
-        Add what I ticked
-      </button>
-    </fieldset>
+    <div className="questions">
+      {groups.map(([kind, title]) => {
+        const some = questions.filter((q) => q.kind === kind);
+        if (!some.length) return null;
+        return (
+          <fieldset key={kind}>
+            <legend>{title}</legend>
+            <div className="chips">
+              {some.map((q) => {
+                const on = ticked.includes(q.key);
+                return (
+                  <label key={q.key} className="chip ask">
+                    <input
+                      type="checkbox"
+                      checked={on}
+                      onChange={() =>
+                        setTicked((now) => (on ? now.filter((k) => k !== q.key) : [...now, q.key]))
+                      }
+                    />
+                    <Marker status={on ? "has_skill" : "unknown"} />
+                    {shortName(q.name).replace(/\.$/, "")}
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+        );
+      })}
+      <div className="row">
+        <button
+          type="button"
+          className="button small primary"
+          disabled={!ticked.length}
+          onClick={update}
+        >
+          Update my matches
+        </button>
+        <a href="#profile">Add something else</a>
+      </div>
+    </div>
   );
 }
 
