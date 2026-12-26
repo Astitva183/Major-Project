@@ -70,7 +70,7 @@ python -m scripts.fetch_encoder
 python -m scripts.build_evidence
 ```
 
-The second command takes about 10 minutes and builds 30,782 cited passages. The old index is replaced only when the new one is complete.
+The second command can take up to 10 minutes and builds 30,782 cited passages. The old index is replaced only when the new one is complete.
 
 ## Local files
 

@@ -26,7 +26,7 @@ MODEL = PROJECT_ROOT / "storage/model"
 REL = list(RELATIONSHIPS.values())
 RELATIONS = [*REL, "HAS_KNOWLEDGE", "MAPS_TO_DWA"]
 GRADE = {"Primary-Short": 3.0, "Primary-Long": 2.0, "Supplemental": 1.0}
-# The occupation that supplied a query is relevant too, at twice the closest related tier.
+# The occupation that supplied a query is relevant too, at four times the closest related tier.
 ORIGIN = 12.0
 KINDS = {"Skill": 0, "Software": 1, "Knowledge": 2}
 DIRECTION = 3

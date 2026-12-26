@@ -23,21 +23,34 @@ python frontend/tests/local.py    # browser suites, on Windows, Linux or a Mac
 
 | Check | Result |
 | --- | --- |
-| Backend tests | 510 passed on this Mac |
-| Backend tests on GitHub | [Passed on Windows and Ubuntu](https://github.com/Astitva183/Major-Project/actions/runs/51828554744), with Ruff, the production build and `evaluation.verify` |
-| Application on GitHub | [Passed on Windows and Ubuntu](https://github.com/Astitva183/Major-Project/actions/runs/51828554744): the model trained there with `--local`, the application started and ranked, and the browser suites passed in Chrome and, on Windows, Edge |
+| Backend tests | 503 passed, here and in a fresh clone |
 | Ruff, TypeScript, production build | Passed |
-| Browser suites | Journeys, explanation, résumés, accounts and skills passed against a fresh server and database |
+| Browser suites | Journeys, explanation, résumés, accounts and skills passed against a fresh server and database, including page widths from 320 to 1280 pixels |
+| GitHub, Windows and Ubuntu | [Passed](https://github.com/Astitva183/Major-Project/actions/runs/51945577688). Each trained its own model with `--local`, built the evidence index, started the application and ran the browser suites, on Windows in Edge as well |
+| Fresh clone | Installed from the README. The graph, concept list and model were rebuilt from public data byte for byte |
+| Model pack | Installed in a second clone, where all 36 frozen rankings matched bit for bit. A newly made pack holds the same files |
 | Served scores | Recomputed in float64 without the model's own code for 21 profiles × 920 careers. Largest difference 1.5 × 10⁻⁶. All 93,805 graph links rebuild the stored neighbourhoods |
-| Rebuild from public data | Graph, mapping and model byte-identical |
-| CC-SK4 baseline | 36 published score vectors matched exactly |
-| Source catalogue and graph | 10,050 nodes and 251,592 relationships matched the manifest |
-| Evidence index | 30,782 passages. A separate rebuild gave the same corpus digest |
+| Published evaluation | Every figure repeated exactly for the 24 trained models and three methods without training. CC-SK4 is read from the record |
+| Source graph | 10,050 nodes and 251,592 links matched the manifest |
+| Neo4j | Both layers imported into Community 5.26.20 and read back. The second layer adds 20,995 nodes and 102,450 links |
+| Evidence index | 30,782 passages. A separate rebuild gave the same digest |
 | Offline workflow | Résumé, ranking, explanation, comparison and plan joined. Missing consent, an invented skill and a provider outage were refused and the ranking did not change |
 
-The two GitHub links are for the Windows and Linux fixes alone. Runs on later code are listed under [Checks](https://github.com/Astitva183/Major-Project/actions).
-
 Not checked: live Gemini calls, Safari, Firefox, screen readers, and use by students.
+
+## Did the December 2026 cleanup change the model?
+
+No. The code before the cleanup and the code after it were run on the same inputs.
+
+| Compared | Result |
+| --- | --- |
+| Model file and every stored tensor | Identical |
+| 36 fictional students × 920 careers: scores, order, student vector, GCN and GMF values | Identical, bit for bit |
+| Answers from ranking, inspection, explanation, comparison, plan, context and evidence endpoints | Identical, except one version label on skill search |
+
+`python -m evaluation.parity` repeats the first two against digests taken from the old code.
+
+Ten tests were removed because the code they tested was removed: CC-SK1 to SK3 networks and data checks, and the CC-SK4 adjustment and its decision record. Three were added for the graph's second layer, false examples in TransE, and preparation levels.
 
 ## Check on text written by Gemini
 

@@ -69,7 +69,7 @@ More detail is in [Data and model files](docs/data.md#model).
 
 ### Optional features
 
-- **Search inside career evidence:** run `python -m scripts.build_evidence`. It takes about 10 minutes.
+- **Search inside career evidence:** run `python -m scripts.build_evidence`. It can take up to 10 minutes.
 - **Gemini summary:** copy `.env.example` to `.env`, fill in `LLM_MODEL` and `LLM_API_KEY`, and start with `python -m scripts.start --gemini`. Google may charge for its use.
 
 ### If something goes wrong
